@@ -1,8 +1,8 @@
-/* 北海工作室：卡图一律换成异画（AA）版。异画图直接取自官方卡表网站；加载失败时退回本站存的原版卡图。
+/* 北海工作室：卡图一律换成异画（AA）版。异画图取自官方卡表网站，存在本站 aa/ 文件夹（400px JPG）；加载失败时退回原版卡图。
    有多个异画版本时取最新的一版（编号最大）。没有异画的卡保持原版。 */
 (function(){
   var AA = "EB01-012_p2 EB01-061_p1 EB02-017_p1 EB02-035_p2 EB02-061_p3 EB03-055_p2 EB04-002_p1 EB04-007_p2 EB04-018_p1 EB04-038_p1 EB04-058_p1 EB05-001_p1 EB05-006_p2 EB05-010_p2 EB05-016_p2 EB05-021_p1 EB05-028_p1 EB05-050_p2 EB05-052_p1 EB05-055_p3 EB05-057_p1 OP01-003_p1 OP01-016_p9 OP01-055_p2 OP04-016_p3 OP05-067_p4 OP05-077_p1 OP05-119_p8 OP06-058_p1 OP07-005_p1 OP07-022_p1 OP07-036_p1 OP08-036_p1 OP08-067_p2 OP09-009_p2 OP09-042_p3 OP09-048_p1 OP09-051_p6 OP09-056_p1 OP09-057_p2 OP09-069_p2 OP09-072_p1 OP09-077_p2 OP09-078_p2 OP10-067_p1 OP12-037_p1 OP12-061_p1 OP12-063_p3 OP12-071_p1 OP12-108_p1 OP12-112_p2 OP13-001_p2 OP13-007_p1 OP13-016_p1 OP13-027_p1 OP13-031_p1 OP13-076_p1 OP13-113_p2 OP13-118_p5 OP14-001_p1 OP14-004_p1 OP14-009_p1 OP14-013_p1 OP14-015_p1 OP14-031_p1 OP14-108_p1 OP14-118_p2 OP15-032_p1 OP15-058_p1 OP15-060_p2 OP15-061_p1 OP15-074_p1 OP15-077_p1 OP15-078_p1 OP15-118_p2 OP16-056_p1 OP16-065_p2 OP16-119_p1 OP17-005_p2 OP17-022_p2 OP17-039_p1 OP17-040_p1 OP17-044_p1 OP17-045_p1 OP17-046_p1 OP17-048_p1 OP17-049_p1 OP17-054_p2 OP17-109_p1 OP17-112_p2 OP17-114_p1 OP17-118_p2 OP18-021_p1 OP18-022_p1 OP18-031_p2 OP18-034_p1 OP18-051_p1 OP18-061_p1 OP18-064_p1 OP18-079_p1 OP18-099_p1 OP18-100_p1 OP18-113_p1 OP18-118_p1 P-088_p1 P-093_p1 P-107_p1 PRB02-003_p1 PRB02-005_p1 ST10-010_p3 ST18-001_p3 ST18-004_p2 ST21-003_p2 ST30-004_p1 ST31-004_p1 ST32-001_p1 ST32-002_p1";
-  var BASE = "https://asia-en.onepiece-cardgame.com/images/cardlist/card/";
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/aa\.js(\?.*)?$/, "") + "aa/";
   var map = {};
   AA.split(" ").forEach(function(s){ map[s.split("_")[0]] = s; });
   var RE = /(?:^|\/)((?:[A-Z]{1,5}\d{0,2})-\d{3})\.jpg(?:$|\?)/;
@@ -12,9 +12,8 @@
     var m = src.match(RE);
     if (!m || !map[m[1]]) return;
     img.dataset.aa = map[m[1]];
-    img.onerror = function(){ img.onerror = null; img.src = src; };   // 官网图打不开就退回原版
-    img.referrerPolicy = "no-referrer";
-    img.src = BASE + map[m[1]] + ".png";
+    img.onerror = function(){ img.onerror = null; img.src = src; };   // 异画图打不开就退回原版
+    img.src = BASE + map[m[1]] + ".jpg";
   }
   function scan(root){
     if (root.tagName === "IMG") swap(root);
