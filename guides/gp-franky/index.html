@@ -169,7 +169,7 @@ details.lists{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
 details.lists summary{cursor:pointer;font-weight:700;font-size:14px}
 details.lists .listbar{margin-top:12px}
 .card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
-.card .im img{width:100%;aspect-ratio:523/731;object-fit:cover;display:block}
+.card .im img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain;display:block}
 .qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
 .namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
 .code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
@@ -219,13 +219,18 @@ footer a{color:inherit}
 .fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
 
 /* viewer */
-#lb{position:fixed;inset:0;z-index:20;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+#lb{position:fixed;inset:0;z-index:60;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
   padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
 #lb[hidden]{display:none}
 #lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
 #lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
 #lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
 #lb img{max-width:100%;height:auto}
+#lb .cap{max-width:560px;margin:12px auto 0;color:#eef2f6;font-size:14px;line-height:1.7;text-align:left}
+#lb .cap b{display:block;font-size:15px;margin-bottom:4px}
+#lb .scroll{align-content:start}
+#lb img{max-height:62vh;width:auto;aspect-ratio:63/88;object-fit:contain}
+
 
 @media (max-width:820px){
   .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
@@ -243,6 +248,14 @@ footer a{color:inherit}
   pre{columns:1}
 }
 @media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:4px;border-width:3px;border-radius:9px}
+html:not(.nbs-list) .namebar{font-size:11px;line-height:1.25}
+html:not(.nbs-list) .code{font-size:9px}
+html:not(.nbs-list) .desc{font-size:11px}
+html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bottom:4px;box-shadow:0 0 0 2px var(--panel)}
+}
 </style>
 
 <div class="strip"><div class="in">
@@ -613,7 +626,7 @@ footer a{color:inherit}
   <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
 </footer>
 
-<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><img id="lb-img" alt=""></div></div>
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div></div>
 
 <script>
 let lang = "zh";
@@ -627,8 +640,9 @@ function setLang(l){
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
 setLang(lang);
 
-function showImg(src, title){
+function showImg(src, title, cap){
   const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-cap").innerHTML = cap || "";
   document.getElementById("lb-t").textContent = title;
   document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
 }
@@ -636,7 +650,12 @@ const closeLb = () => { document.getElementById("lb").hidden = true; };
 document.getElementById("lb-x").onclick = closeLb;
 document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
 document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
-document.querySelectorAll(".card .im img, .leader img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => showImg(im.getAttribute("src"), im.alt)); });
+document.querySelectorAll(".card .im img, .leader img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => {
+  const f = im.closest(".card"); let cap = "";
+  if(f){ const d = f.querySelector(".desc"), c = f.querySelector(".code"), n = f.querySelector(".namebar");
+    const t = d ? [...d.children].filter(x => getComputedStyle(x).display!=="none").map(x=>x.textContent).join("") : "";
+    cap = "<b>"+(n?n.textContent:"")+"</b>"+(c?'<div style="opacity:.7;font-size:12px">'+c.textContent+"</div>":"")+(t?"<p style='margin-top:6px'>"+t+"</p>":""); }
+  showImg(im.currentSrc || im.src, im.alt, cap); }); });
 
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", function(){
   const pre = document.getElementById(b.dataset.t), t = pre.textContent;
@@ -648,4 +667,5 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 <footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
 
 
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
 </body></html>
