@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北海工作室 · ONE PIECE CARD GAME 研究</title>
+<meta name="description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 环境报告、牌表、卡组攻略与赛事资料，全部标日期。非官方粉丝站。">
+<meta property="og:title" content="北海工作室 · ONE PIECE CARD GAME 研究">
+<meta property="og:description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 环境报告、牌表、卡组攻略与赛事资料，全部标日期。非官方粉丝站。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="aa.js"></script>
+</head>
+<body>
+
+
+<style>
+/* Layout: Japanese TCG event-site rhythm. Wide white field, thin rules, a red signal line,
+   English display caps over Chinese headings, a dated NEWS list, then a grid of card-shaped tiles
+   framed in leader colours, over a faint sea-chart grid. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);padding-block:64px 56px}
+.hero .in>div{max-width:560px}
+.wall{position:absolute;z-index:0;top:-90px;right:-60px;width:min(62%,760px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg)}
+.wall img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);display:block}
+.wall img:nth-child(5n+2),.wall img:nth-child(5n+4){transform:translateY(38%)}
+.veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sea) 0,var(--sea) 36%,color-mix(in srgb,var(--sea) 70%,transparent) 52%,transparent 72%)}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-family:var(--f-zh);font-weight:900;font-size:clamp(40px,8vw,76px);line-height:1.05;letter-spacing:.04em;margin:10px 0 6px}
+.hero .en{font-family:var(--f-en);font-size:clamp(22px,3.4vw,32px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.hero p{max-width:46ch;color:var(--muted);margin:18px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+.stat b{display:block;font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.vert{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+
+/* section heads */
+section.block{padding-block:36px 8px}
+.ptabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.ptabs .in{display:flex;gap:0}
+.ptabs button{position:relative;background:none;border:0;cursor:pointer;padding:16px 26px 14px;display:flex;align-items:baseline;gap:10px;color:var(--muted)}
+.ptabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:transparent}
+.ptabs .e{font-family:var(--f-en);font-size:30px;letter-spacing:.08em;line-height:1}
+.ptabs .z{font-size:12px;font-weight:700;letter-spacing:.16em}
+.ptabs .n{font-family:var(--f-mono);font-size:11px;font-weight:700;border:1px solid currentColor;padding:0 6px;border-radius:2px}
+.ptabs button[aria-selected="true"]{color:var(--ink)}
+.ptabs button[aria-selected="true"] .e::first-letter{color:var(--red)}
+.ptabs button[aria-selected="true"]::after{background:var(--red)}
+.ptabs button:hover{color:var(--ink)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:44px;letter-spacing:.08em;line-height:.9}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh h2 .e::first-letter{color:var(--red)}
+
+/* news */
+.news{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.news li{border-bottom:1px solid var(--rule)}
+.news .row{display:grid;grid-template-columns:110px 88px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:14px 4px;text-decoration:none;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+.news .row:hover .t{color:var(--red)}
+.news time{font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.04em}
+.tag{display:inline-block;text-align:center;font-size:11px;font-weight:700;letter-spacing:.12em;color:#fff;padding:2px 0;width:76px}
+.tag.intel{background:var(--l-blue)}.tag.deck{background:var(--l-purple)}.tag.event{background:var(--l-red)}.tag.data{background:var(--l-green)}
+.news .t{font-weight:500;transition:color .15s;overflow-wrap:anywhere}
+.news .arr{font-family:var(--f-en);font-size:18px;color:var(--muted)}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 16px;cursor:pointer;display:grid;justify-items:center;gap:0}
+.tabs .e{font-family:var(--f-en);font-size:18px;letter-spacing:.1em;line-height:1.1}
+.tabs .z{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.tabs button[aria-pressed="true"]{border-bottom-color:var(--red)}
+.tabs button[aria-pressed="true"] .e{color:var(--red)}
+
+/* card tiles */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{--c1:var(--l-blue);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.art{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/22px 22px,var(--sea)}
+.cost{position:absolute;left:8px;top:8px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c1);color:#fff;font-family:var(--f-en);font-size:19px;letter-spacing:.02em;box-shadow:0 0 0 2px var(--panel)}
+.kind{position:absolute;right:8px;top:10px;z-index:2;font-family:var(--f-en);font-size:14px;letter-spacing:.14em;background:var(--panel);padding:1px 8px;border-radius:3px}
+.fan{position:absolute;inset:44px 0 14px;display:flex;justify-content:center;align-items:center}
+.fan img{height:74%;width:auto;aspect-ratio:63/88;object-fit:cover;border-radius:6px;box-shadow:0 8px 18px -6px rgba(0,0,0,.55);margin:0 -9%;transform-origin:bottom center}
+.fan img:nth-child(1){transform:rotate(-11deg) translate(4%,6%)}
+.fan img:nth-child(2){z-index:1}
+.fan img:nth-child(3){transform:rotate(11deg) translate(-4%,6%)}
+.fan.two img{margin:0 -4%}
+.fan.two img:nth-child(1){transform:rotate(-7deg)}
+.fan.two img:nth-child(2){transform:rotate(7deg)}
+.big{position:absolute;z-index:1;inset:auto 12px 10px 12px;font-family:var(--f-en);font-size:56px;text-shadow:0 2px 0 var(--panel);line-height:.85;letter-spacing:.04em;color:var(--c1);opacity:.9}
+.big small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);opacity:1;margin-top:6px}
+.bars{position:absolute;inset:54px 12px 12px 12px;display:grid;gap:5px;align-content:center}
+.bars .bar{grid-template-columns:20px 58px 1fr 22px}
+.bars .bar img{width:20px;box-shadow:0 2px 6px -2px rgba(0,0,0,.4);aspect-ratio:63/88;object-fit:cover;object-position:top;border-radius:2px;display:block}
+.vs{position:absolute;inset:44px 0 14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.vs img{height:68%;width:auto;aspect-ratio:63/88;object-fit:cover;border-radius:6px;box-shadow:0 8px 18px -6px rgba(0,0,0,.55)}
+.vs img:first-child{transform:rotate(-5deg)}.vs img:last-child{transform:rotate(5deg)}
+.vs b{font-family:var(--f-en);font-size:34px;color:var(--red);letter-spacing:.04em}
+.binder{position:absolute;inset:48px 18px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:center;justify-items:center}
+.binder img{width:100%;max-width:84px;aspect-ratio:63/88;object-fit:cover;border-radius:4px;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.bar{display:grid;grid-template-columns:62px 1fr 24px;align-items:center;gap:6px;font-size:10px;font-weight:700}
+.bar i{display:block;height:9px;background:var(--navy);border-radius:0 2px 2px 0}
+.bar:first-child i{background:var(--red)}
+.bar em{font-style:normal;font-family:var(--f-mono);text-align:right}
+.split{position:absolute;inset:0;background:linear-gradient(120deg,var(--c1) 0 50%,var(--c2) 50% 100%);opacity:.16}
+.namebar{margin:10px 2px 0;padding:6px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px;line-height:1.35;letter-spacing:.02em}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:8px 4px 0;letter-spacing:.04em}
+.desc{margin:4px 4px 0;font-size:13px;line-height:1.65;color:var(--muted);flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--rule);margin:12px 4px 2px;padding-top:10px}
+.foot time{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.04em}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:4px 10px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+
+/* footer */
+footer{margin-top:72px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 4px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer p,footer ol{margin:0;font-size:13px;opacity:.85}
+footer ol{padding-left:18px}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* image viewer */
+#lb{position:fixed;inset:0;z-index:20;background:rgba(6,12,20,.86);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+
+@media (max-width:720px){
+  .hero .in{padding-block:40px 36px}
+  .wall{width:150%;right:-70%;top:-40px;opacity:.5}
+  .veil{background:linear-gradient(90deg,var(--sea) 0,color-mix(in srgb,var(--sea) 80%,transparent) 60%,transparent 100%)}
+  .vert{display:none}
+  .news .row{grid-template-columns:auto 1fr;gap:6px 12px}
+  .news .t{grid-column:1/-1}
+  .news .arr{display:none}
+  .grid{grid-template-columns:1fr}
+  .ptabs button{padding:12px 14px 10px;gap:6px;flex-wrap:wrap}
+  .ptabs .e{font-size:24px}
+  .ptabs .z{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs button{padding:8px 12px;flex:none}
+  .art{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.card,.news .t{transition:none}.card:hover{transform:none}}
+</style>
+
+<div class="strip"><div class="in">
+  <div class="mark"><i></i>NORTH BLUE STUDIO <small data-i18n="studio"></small></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<div class="hero"><div class="wall" id="wall" aria-hidden="true"></div><div class="veil"></div><div class="in">
+  <div>
+    <div class="eyebrow">ONE PIECE CARD GAME</div>
+    <h1 data-i18n="h1"></h1>
+    <div class="en">NORTH BLUE STUDIO · RESEARCH LOG</div>
+    <p data-i18n="lede"></p>
+    <div class="stats">
+      <div class="stat"><b id="s-items"></b><span data-i18n="sItems"></span></div>
+      <div class="stat"><b id="s-last"></b><span data-i18n="sLast"></span></div>
+      <div class="stat"><b>OP-18</b><span data-i18n="sFormat"></span></div>
+    </div>
+  </div>
+  <div class="vert" aria-hidden="true">偉大なる航路への記録</div>
+</div></div>
+
+<nav class="ptabs" aria-label="Sections"><div class="in" role="tablist">
+  <button type="button" role="tab" id="pt-library" data-view="library"><span class="e">LIBRARY</span><span class="z" data-i18n="libZ"></span><span class="n" id="n-lib"></span></button>
+  <button type="button" role="tab" id="pt-news" data-view="news"><span class="e">NEWS</span><span class="z" data-i18n="newsZ"></span><span class="n" id="n-news"></span></button>
+</div></nav>
+
+<main>
+  <section class="block" id="v-library" role="tabpanel" aria-labelledby="pt-library"><div class="in">
+    <div class="tabs" id="tabs" role="group"></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="block" id="v-news" role="tabpanel" aria-labelledby="pt-news" hidden><div class="in">
+    <ul class="news" id="news"></ul>
+  </div></section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>ABOUT<span data-i18n="howZ"></span></h3><p data-i18n="aboutP"></p><p style="margin-top:8px"><a href="about/index.html" data-i18n="aboutLink"></a></p></div>
+    <div><h3>UPDATES<span data-i18n="accZ"></span></h3><ol id="how"></ol></div>
+  </div>
+  <div class="fine"><div class="in" data-i18n="fine"></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><img id="lb-img" alt=""></div></div>
+
+<script>
+/* One entry per tile. date YYYY-MM-DD · cat intel|deck|event|data · kind label · c1/c2 frame colours.
+   links: url opens in a new tab; img opens in the in-page viewer. art: fan | bars | big | split. */
+const L = {red:"var(--l-red)",green:"var(--l-green)",blue:"var(--l-blue)",purple:"var(--l-purple)",black:"var(--l-black)",yellow:"var(--l-yellow)"};
+const ITEMS = [
+  {date:"2026-11-30", cat:"intel", kind:"DOC", c1:L.blue, c2:L.blue, code:"OP-18 · 11/28 ASIA BAN LIST",
+   art:{type:"fan", imgs:["cards/OP17-039.jpg","cards/OP09-042.jpg","cards/OP15-058.jpg"]},
+   zh:{t:"OP-18 环境报告", d:"当前 OP-18 环境（11/28 亚洲禁卡表后）上位卡组分析，附 GP Franky (OP18-021) 卡表。"},
+   en:{t:"OP-18 meta report", d:"Top decks of the current OP-18 format after the 11/28 Asia ban list, with a GP Franky (OP18-021) list."},
+   links:[{zh:"打开报告",en:"Open report",url:"reports/op18-meta/index.html",main:true}]},
+  {date:"2026-11-30", cat:"intel", kind:"PAGE", c1:L.red, c2:L.blue, code:"32 LISTS · 11/28–11/29",
+   art:{type:"bars", rows:[["B Buggy",90,"OP09-042"],["B Rocks",78,"OP17-039"],["P Enel",65,"OP15-058"],["R Law",58,"OP14-001"],["RG Luffy",57,"OP13-001"]]},
+   zh:{t:"OP-18 牌表与工作室指数", d:"11/28–29 上位牌表 32 份，加工作室自研指数，按成绩、上限、胜负、使用率等维度分开看。"},
+   en:{t:"OP-18 lists and studio index", d:"32 top lists from 11/28–29 plus the studio index, split into results, ceiling, W-L, play rate and more."},
+   links:[{zh:"打开页面",en:"Open page",url:"lists/op18/index.html",main:true}]},
+  {date:"2026-11-30", cat:"deck", kind:"DECK", c1:L.green, c2:L.purple, code:"GP FRANKY · OP18-021",
+   art:{type:"fan", imgs:["cards/OP18-075.jpg","cards/OP18-021.jpg","cards/OP18-034.jpg"]},
+   zh:{t:"GP Franky 构筑资料", d:"SKYE_TCG 在 Coliseum 打出 7-2 的 50 张版本，附收卡清单。"},
+   en:{t:"GP Franky deck kit", d:"SKYE_TCG's 50-card 7-2 Coliseum list, with a buy list."},
+   links:[{zh:"牌表与收卡清单",en:"List & buy list",url:"decks/gp-franky/index.html",main:true}]},
+  {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.green, c2:L.yellow, code:"GY ROBIN · EB05-010",
+   art:{type:"fan", imgs:["cards/EB05-016.jpg","cards/EB05-010.jpg","cards/EB05-055.jpg"]},
+   zh:{t:"GY Robin 卡组攻略", d:"11/28 后玩家战绩、两份带卡号牌表、卡位理由、起手节奏和对主流打法，事实与推测分开标注。"},
+   en:{t:"GY Robin deck guide", d:"Results since 11/28, two lists with card numbers, slot reasoning, opening plans and matchups. Facts and guesses are marked apart."},
+   links:[{zh:"打开攻略",en:"Open guide",url:"guides/gy-robin/index.html",main:true}]},
+];
+
+const CATS = {
+  all:{e:"ALL",zh:"全部",en:"Everything"}, intel:{e:"INTEL",zh:"情报",en:"Meta intel"},
+  deck:{e:"DECKS",zh:"卡组",en:"Decks"}
+};
+const T = {
+  zh:{studio:"北海工作室 · OPTCG", h1:"北海工作室", lede:"ONE PIECE CARD GAME 竞技研究：环境报告、上位牌表和卡组攻略。每项都标日期，最新的排在最前面。",
+      sItems:"项成果", sLast:"最近更新", sFormat:"当前环境", newsZ:"更新记录", libZ:"资料一览",
+      howZ:"关于本站", accZ:"更新方式",
+      aboutP:"北海工作室是一个 ONE PIECE CARD GAME 竞技研究小组。这里放我们整理的环境报告、牌表和攻略。事实和推测分开标注，只采用当前环境的数据。",
+      aboutLink:"关于本站与版权 →",
+      how:["每项成果都标日期，最新的排在最前面。","环境报告和牌表会随新比赛、新禁卡表更新；过期的数据会注明。"],
+      fine:"北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。", close:"关闭"},
+  en:{studio:"北海 · OPTCG", h1:"North Blue Studio", lede:"ONE PIECE CARD GAME research: meta reports, top decklists and deck guides. Every item is dated, newest first.",
+      sItems:"items", sLast:"last update", sFormat:"current format", newsZ:"Update log", libZ:"Library",
+      howZ:"About", accZ:"Updates",
+      aboutP:"North Blue Studio is a small ONE PIECE CARD GAME research group. We publish meta reports, decklists and guides, with facts and guesses marked apart, using current-format data only.",
+      aboutLink:"About & copyright →",
+      how:["Every item is dated, newest first.","Reports and lists are updated after new events and ban lists; outdated data is marked."],
+      fine:"North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.", close:"Close"}
+};
+
+let lang = "zh", cat = "all", view = "library";
+const VIEWS = ["library","news"];
+function setView(v, push){
+  view = VIEWS.includes(v) ? v : "library";
+  VIEWS.forEach(k => {
+    document.getElementById("v-"+k).hidden = k!==view;
+    document.getElementById("pt-"+k).setAttribute("aria-selected", String(k===view));
+  });
+  if(push && location.hash !== "#"+view){ try{ history.replaceState(null,"","#"+view); }catch(e){ location.hash = view; } }
+}
+try{ const s = localStorage.getItem("catalog-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+const el = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text!=null) n.textContent = text; return n; };
+const dot = d => d.replaceAll("-", ".");
+const sorted = () => ITEMS.map((it,i)=>({...it,n:i+1})).sort((a,b)=> b.date.localeCompare(a.date) || a.n-b.n);
+
+
+function art(it){
+  const a = el("div","art"); a.style.setProperty("--c1", it.c1);
+  const cost = el("div","cost", String(it.n).padStart(2,"0")); a.append(cost, el("div","kind", it.kind));
+  const A = it.art;
+  if(A.type==="fan"){
+    const f = el("div","fan"+(A.two?" two":""));
+    A.imgs.forEach(src => { const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; f.append(im); });
+    a.append(f);
+  } else if(A.type==="bars"){
+    const b = el("div","bars"); const max = Math.max(...A.rows.map(r=>r[1]));
+    A.rows.forEach(([name,v,id]) => { const r = el("div","bar"); const i = el("i"); i.style.width = (v/max*100)+"%";
+      const im = el("img"); im.src = "cards/"+id+".jpg"; im.alt = ""; im.loading = "lazy";
+      const track = el("div"); track.append(i); r.append(im, el("span",null,name), track, el("em",null,String(v))); b.append(r); });
+    a.append(b);
+  } else if(A.type==="vs" || A.type==="binder"){
+    const w = el("div", A.type);
+    A.imgs.forEach((src,k) => { const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; w.append(im);
+      if(A.type==="vs" && k===0) w.append(el("b",null,"VS")); });
+    a.append(w);
+  } else {
+    if(A.type==="split") a.append(el("div","split"));
+    const big = el("div","big", A.text); a.append(big);
+  }
+  return a;
+}
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang==="zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t[n.dataset.i18n]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  document.getElementById("how").replaceChildren(...t.how.map(s => el("li", null, s)));
+  document.getElementById("s-items").textContent = ITEMS.length;
+  const all = sorted();
+  document.getElementById("s-last").textContent = dot(all[0].date);
+  document.getElementById("n-lib").textContent = ITEMS.length;
+  document.getElementById("n-news").textContent = ITEMS.length;
+
+  const news = document.getElementById("news"); news.replaceChildren();
+  all.forEach(it => {
+    const li = el("li"); const l0 = it.links[0]; let b;
+    if(l0.img){ b = el("button","row"); b.type = "button"; b.onclick = () => showImg(l0.img, it[lang].t); }
+    else { b = el("a","row"); b.href = l0.url; if(/^https?:/.test(l0.url)){ b.target = "_blank"; b.rel = "noopener"; } }
+    b.append(el("time",null,dot(it.date)), el("span","tag "+it.cat, CATS[it.cat][lang==="zh"?"zh":"e"]), el("span","t",it[lang].t), el("span","arr","→"));
+    li.append(b); news.append(li);
+  });
+
+  const tabs = document.getElementById("tabs"); tabs.replaceChildren();
+  Object.keys(CATS).forEach(k => {
+    const b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(k===cat));
+    b.append(el("span","e",CATS[k].e), el("span","z",CATS[k][lang]));
+    b.onclick = () => { cat = k; render(); }; tabs.append(b);
+  });
+
+  const grid = document.getElementById("grid"); grid.replaceChildren();
+  all.filter(it => cat==="all" || it.cat===cat).forEach(it => {
+    const c = el("article","card"); c.style.setProperty("--c1", it.c1); c.style.setProperty("--c2", it.c2);
+    c.append(art(it), el("div","namebar", it[lang].t), el("div","code", it.code), el("p","desc", it[lang].d));
+    const foot = el("div","foot"); const links = el("div","links");
+    it.links.forEach(l => {
+      let n;
+      if(l.img){ n = el("button","btn"+(l.main?" main":""), l[lang]); n.type = "button"; n.onclick = () => showImg(l.img, it[lang].t+" · "+l[lang]); }
+      else { n = el("a","btn"+(l.main?" main":""), l[lang]); n.href = l.url; if(/^https?:/.test(l.url)){ n.target = "_blank"; n.rel = "noopener"; } }
+      links.append(n);
+    });
+    foot.append(el("time",null,dot(it.date)), links); c.append(foot); grid.append(c);
+  });
+}
+
+const WALL = ["OP09-042","OP18-034","OP17-039","EB02-061","OP15-058","OP17-022","OP14-001","EB05-010","OP13-001","OP18-118","OP18-021","OP09-078","ST10-002","EB05-016","OP18-022","P-107","OP16-056","OP18-061","OP15-078","EB05-055"];
+document.getElementById("wall").replaceChildren(...WALL.map(id => { const im = el("img"); im.src = "cards/"+id+".jpg"; im.alt = ""; return im; }));
+
+function showImg(src, title){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-t").textContent = title; document.getElementById("lb-x").textContent = T[lang].close;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; try{ localStorage.setItem("catalog-lang", lang); }catch(e){} render();
+});
+document.querySelectorAll(".ptabs button").forEach(b => b.onclick = () => setView(b.dataset.view, true));
+window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
+setView(location.hash.slice(1));
+render();
+</script>
+</body></html>

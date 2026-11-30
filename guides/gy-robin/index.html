@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GY Robin (EB05-010) 攻略 · 北海工作室</title>
+<meta name="description" content="GY Robin (EB05-010) 卡组攻略：11/28 后战绩、带卡号牌表、卡位理由与对局思路。">
+<meta property="og:title" content="GY Robin (EB05-010) 攻略 · 北海工作室">
+<meta property="og:description" content="GY Robin (EB05-010) 卡组攻略：11/28 后战绩、带卡号牌表、卡位理由与对局思路。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+.nbs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,140,155,.35);background:inherit;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-mark{display:flex;align-items:center;gap:10px;font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:21px;letter-spacing:.06em;line-height:1;text-decoration:none;color:inherit}
+.nbs-mark i{display:block;width:9px;height:20px;background:#c8102e;transform:skewX(-14deg)}
+.nbs-mark small{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.7}
+.nbs-back{font-size:13px;font-weight:700;text-decoration:none;color:inherit;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}
+.nbs-foot a{color:#fff}
+@media (max-width:520px){.nbs-mark small{display:none}}
+</style>
+<script src="../../aa.js"></script>
+</head>
+<body>
+
+
+
+<style>
+/* Layout: studio deck-guide page in the North Blue Studio look (Japanese TCG event-site rhythm).
+   Sea-chart hero with the leader card large, then chapters headed by English caps over Chinese labels;
+   decklist as card tiles framed in each card's colour; matchups as leader-colour tiles. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,var(--l-green) 0 46%,var(--l-yellow) 46% 100%);opacity:.08;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;padding-block:52px 48px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(22px,3.2vw,30px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero .lede{max-width:52ch;color:var(--muted);margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
+.stat b.l{color:var(--loss)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.stage{position:relative;height:460px}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.stage .lead{width:300px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.stage .b1{width:190px;left:0;top:110px;transform:rotate(-12deg);z-index:1}
+.stage .b2{width:190px;right:0;top:110px;transform:rotate(12deg);z-index:2}
+.compass{position:absolute;right:-50px;bottom:-60px;width:260px;color:var(--navy);opacity:.35}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{font-family:var(--f-en);font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--ink);padding:2px 10px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+
+/* sections */
+section.block{padding-block:60px 4px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:46px;letter-spacing:.08em;line-height:.9;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh .note{font-size:12px;color:var(--muted);max-width:46ch}
+h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:1px 8px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cols>*{min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.w{color:var(--win);font-weight:700}.l{color:var(--loss);font-weight:700}
+
+/* leader */
+.leader{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start}
+.leader img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
+.abil{border-top:2px solid var(--ink)}
+.abil li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.abil{padding:0;gap:0}
+.abil .k{font-family:var(--f-en);font-size:15px;letter-spacing:.1em;color:#fff;background:var(--l-green);padding:2px 10px;height:max-content;white-space:nowrap}
+.abil li:nth-child(2) .k{background:var(--l-yellow);color:#1b1400}
+
+/* tables */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+td a{color:var(--red);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* record bars */
+.rec{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.rec li{display:grid;grid-template-columns:minmax(150px,220px) 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rec .who{font-weight:700;font-size:14px}
+.rec .who small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.rec .wl{font-family:var(--f-en);font-size:28px;letter-spacing:.04em;line-height:1}
+.track{display:flex;height:12px;background:var(--sea);min-width:0}
+.track i{display:block;height:100%}
+.track .tw{background:var(--win)}.track .tl{background:var(--loss)}
+.rec .why{grid-column:3;font-size:12px;color:var(--muted)}
+
+/* deck tiles */
+.deckhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.deckhead h3{font-size:20px}
+.deckhead .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{--c1:var(--l-yellow);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;margin:0;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45)}
+.card.gr{--c1:var(--l-green)}
+.card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
+.card .im img{width:100%;aspect-ratio:523/731;object-fit:cover;display:block}
+.qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
+.namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
+.desc{margin:3px 4px 2px;font-size:13px;line-height:1.6}
+.listbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:22px}
+pre{margin:0;flex:1 1 260px;min-width:0;background:var(--sea);border-top:2px solid var(--ink);padding:12px 14px;font:500 12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:2;column-gap:28px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+.alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.alt img{width:100%;display:block;cursor:zoom-in}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.mini figure{margin:0}
+.mini img{width:100%;border-radius:8px;display:block}
+.mini figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
+
+/* game plan */
+.turns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.turns li{padding:14px 14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.turns b{font-family:var(--f-en);font-size:30px;letter-spacing:.04em;line-height:1;color:var(--red)}
+.turns b small{font-size:15px;color:var(--muted);margin-left:4px}
+.turns span{font-size:13px;line-height:1.6}
+
+/* matchup tiles */
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mu{--c1:var(--l-blue);--c2:var(--c1);display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:14px;padding:16px 18px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent}
+.mu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mu .nm{font-weight:900;font-size:17px;line-height:1.3}
+.mu .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.mu .score.na{font-size:18px;color:var(--muted)}
+.mu p{font-size:13.5px;line-height:1.7}
+
+/* footer */
+footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 6px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer ul{font-size:13px;opacity:.88}
+footer a{color:inherit}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:20;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+
+@media (max-width:820px){
+  .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
+  .stage{height:380px;max-width:420px;width:100%;margin:0 auto}
+  .stage .lead{width:240px}
+  .stage .b1,.stage .b2{width:150px;top:90px}
+  .vert{display:none}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:300px}
+  .alt{grid-template-columns:1fr}
+  .rec li{grid-template-columns:minmax(0,1fr) 60px}
+  .rec .track{grid-column:1/-1}
+  .rec .why{grid-column:1/-1}
+  .sh h2 .e{font-size:38px}
+  pre{columns:1}
+}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+</style>
+
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small><span class="zh">北海工作室</span><span class="en">North Blue Studio</span></small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">DECK GUIDE</div>
+    <h1><span class="zh">GY Robin 攻略</span><span class="en">GY Robin Guide</span></h1>
+    <div class="sub">GREEN / YELLOW ROBIN · EB05-010</div>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
+    <p class="lede"><span class="zh">一副「加命 + 高 Trigger 密度」的卡组。领袖和 Nami、Sweet 3 Generals、Linlin 不断把牌库顶放进生命区，几乎每张牌都带 Trigger，对手越打越容易翻出东西。日本有固定玩家，但在 CS 层级还没有亮眼成绩，对 B Buggy 的样本战绩偏差。</span><span class="en">A life-gain deck packed with Triggers. The leader, Nami, Sweet 3 Generals and Linlin keep adding cards to Life, and almost every card has a Trigger, so each hit the opponent lands can flip something. It has dedicated players in Japan but no strong CS results yet, and its sample record against B Buggy is poor.</span></p>
+    <div class="stats">
+      <div class="stat"><b>15</b><span class="zh">位玩家战报</span><span class="en">player reports</span></div>
+      <div class="stat"><b>2</b><span class="zh">份可读牌表</span><span class="en">readable lists</span></div>
+      <div class="stat"><b class="l">3-7</b><span class="zh">对 B Buggy</span><span class="en">vs B Buggy</span></div>
+      <div class="stat"><b>5-1</b><span class="zh">对紫黑 Gunko</span><span class="en">vs PK Gunko</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#leader">LEADER</a><a href="#players">PLAYERS</a><a href="#decklist">DECKLIST</a><a href="#engine">ENGINE</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a></nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="b1" src="cards/EB05-016.jpg" alt="">
+    <img class="b2" src="cards/EB05-055.jpg" alt="">
+    <img class="lead" src="cards/EB05-010.jpg" alt="">
+    <svg class="compass" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="80" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="44" stroke-width=".8"/>
+      <g stroke-width=".6"><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/></g>
+      <path d="M100 14L112 100 100 186 88 100Z" fill="currentColor" fill-opacity=".14" stroke-width="1.2"/>
+      <path d="M100 14L112 100H88Z" fill="#c8102e" stroke="none"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="vert" aria-hidden="true">緑黄ロビン 攻略記録</div>
+</div></header>
+
+<main>
+
+<section class="block" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">11/28–29 在 X 上找到约 15 位用 GY Robin 打标准赛的玩家（日本为主，美国 1 位，西班牙地区赛前 32 有 1 副）。马来西亚和香港搜不到 GY Robin 的帖子。</span><span class="en">About 15 players posted GY Robin results from standard events on 11/28–29: mostly Japan, one in the US, and one list in a Spanish regional top 32. Searches for Malaysia and Hong Kong found nothing.</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">标准赛合计：对 B Buggy 3-7，对 B Rocks 3-3，对紫黑 Gunko 5-1（其中 4 局是交流会/自由对局）。</span><span class="en">Standard events combined: 3-7 vs B Buggy, 3-3 vs B Rocks, 5-1 vs PK Gunko (4 of those games were casual or free play).</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">至少 2 个店赛冠军：@Saitoooou__K 11/29 自称「5 店连续优胜」；文教堂あきる野店 4 人标准赛冠军「ピオナ」，评语「10 シャン強い」。</span><span class="en">At least two shop wins: @Saitoooou__K claims five shop wins in a row as of 11/29, and "Piona" won a 4-player standard event at Bunkyodo Akiruno ("10-cost Shanks is strong").</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">上限来自「生命区永远补得回来」。弱点是蓝色的回手、放底类解场不算「被 KO」，领袖被动对 B Buggy 基本失效，和 3-7 的样本一致。</span><span class="en">The ceiling comes from always being able to refill Life. The weak spot: blue removal bounces or bottom-decks rather than K.O.s, so the leader's passive rarely fires against B Buggy, which fits the 3-7 sample.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">如果亚洲大赛环境仍以 B Buggy、B Rocks 为主，GY Robin 适合店赛奇袭或当练习对手，不建议作为大赛主卡组。</span><span class="en">If big Asian events stay dominated by B Buggy and B Rocks, GY Robin is better as a shop-event surprise or a practice opponent than as a main deck for a major.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="leader"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领袖能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文</span><span class="en">Text from the studio card database</span></p></div>
+  <div class="leader">
+    <img src="cards/EB05-010.jpg" alt="EB05-010 Nico Robin" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div>
+        <h3><span class="zh">EB05-010 Nico Robin · 绿/黄 · 生命 4 · 5000 · Wisdom</span><span class="en">EB05-010 Nico Robin · Green/Yellow · 4 Life · 5000 · Wisdom</span></h3>
+        <ul class="abil">
+          <li><span class="k">ONCE / TURN</span><span><span class="zh">自己的 &lt;Wisdom&gt; 属性、且没有【Blocker】的角色被 KO 时，把自己牌库顶 1 张放到生命区顶。</span><span class="en">When one of your &lt;Wisdom&gt; Characters without [Blocker] is K.O.'d, add up to 1 card from the top of your deck to the top of your Life cards.</span></span></li>
+          <li><span class="k">ACTIVATE: MAIN</span><span><span class="zh">【每回合 1 次】把自己 1 个 &lt;Wisdom&gt; 属性、力量 6000 以下的角色设为活跃。</span><span class="en">[Once Per Turn] Set up to 1 of your &lt;Wisdom&gt; Characters with 6000 power or less as active.</span></span></li>
+        </ul>
+      </div>
+      <div class="box g">
+        <p><span class="tag g"><span class="zh">推测 · 教练解读</span><span class="en">GUESS · COACH NOTES</span></span></p>
+        <ul>
+          <li><span class="zh">被动不分回合，战斗 KO、效果 KO 都算。Gloriosa 的「改为丢弃自己」、被弹回手、放牌库底都不是 KO，不会加命。</span><span class="en">The passive works on either turn, for battle or effect K.O.s. Gloriosa trashing itself, bounce and bottom-decking are not K.O.s and add no Life.</span></li>
+          <li><span class="zh">启动能力两种用法：Robin 6 费（6000）打完立起来再打一次；或者攻击完立起来，对手就不能攻击它（只有横置角色能被攻击）。</span><span class="en">Two uses for the active ability: attack with the 6-cost Robin (6000), stand it up, attack again. Or attack, then stand it up so it can't be attacked, since only rested Characters can be.</span></li>
+          <li><span class="zh">Pudding（OP17-109）基础 4000，但 Linlin（OP17-112）在场时自己回合变 8000，就不能再用领袖立起来。</span><span class="en">Pudding (OP17-109) is 4000 base, but with Linlin (OP17-112) out it is 8000 on your turn and too big for the leader to stand up.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="players"><div class="in">
+  <div class="sh"><h2><span class="e">PLAYERS</span><span class="z"><span class="zh">玩家与战绩</span><span class="en">Who plays it and how it went</span></span></h2><p class="note"><span class="zh">来自 X 上玩家自己的战报。「对手侧」记的是对手发帖里 GY Robin 的结果。Heroines 3on3 只能用女性领袖，单独说明。</span><span class="en">From players' own posts on X. "Opponent side" rows are GY Robin's result in posts by its opponents. Heroines 3on3 (female leaders only) is noted separately.</span></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">对局（GY Robin 视角）</span><span class="en">GAMES (GY ROBIN'S SIDE)</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/Saitoooou__K/status/2126794097881202846" target="_blank" rel="noopener">@Saitoooou__K</a></td><td><span class="zh">店赛 + 交流会/自由对局</span><span class="en">Shop event + meetup/free play</span></td><td><span class="zh">店赛优胜，自称 5 店连胜</span><span class="en">Won; claims 5 shop wins in a row</span></td><td><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span> <span class="w">W W W W</span> · <span class="zh">镜像</span><span class="en">mirror</span> <span class="w">W</span> · RB Karoo <span class="w">W</span> · B Rocks <span class="w">W W</span> · RY Betty <span class="w">W</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/bunakiruno_TCG/status/2126981328767991942" target="_blank" rel="noopener"><span class="zh">ピオナ（文教堂あきる野店）</span><span class="en">Piona (Bunkyodo Akiruno)</span></a></td><td><span class="zh">标准赛 4 人</span><span class="en">Standard, 4 players</span></td><td><span class="zh">优胜</span><span class="en">1st</span></td><td><span class="zh">无对局明细。评语：「10 シャン強い」</span><span class="en">No round details. Comment: "10-cost Shanks is strong"</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/nakaji_op_cards/status/2126920075232084374" target="_blank" rel="noopener">@nakaji_op_cards</a></td><td><span class="zh">大阪地区赛</span><span class="en">Osaka area event</span></td><td><span class="zh">4-3，第 240 名</span><span class="en">4-3, 240th</span></td><td>B Buggy <span class="w">W</span> <span class="l">L</span> <span class="w">W</span> <span class="l">L</span> · Shirahoshi <span class="w">W</span> · <span class="zh">镜像</span><span class="en">mirror</span> <span class="w">W</span> · GY Shirahoshi <span class="l">L</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/onepi_0713/status/2126987327868420593" target="_blank" rel="noopener">@onepi_0713</a></td><td><span class="zh">酒袋 CS</span><span class="en">Sakabukuro CS</span></td><td><span class="zh">个人 2-3</span><span class="en">2-3</span></td><td>B Buggy <span class="w">W</span> <span class="l">L</span> · B Rocks <span class="l">L</span> · <span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span> <span class="w">W</span> <span class="l">L</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/10price_yen" target="_blank" rel="noopener">@10price_yen</a></td><td><span class="zh">店内生日杯</span><span class="en">Shop birthday cup</span></td><td>0-4</td><td>G Shanks <span class="l">L</span> · RK Sabo <span class="l">L</span> · <span class="zh">紫黑 Kuina</span><span class="en">PK Kuina</span> <span class="l">L</span> · P Kaido <span class="l">L</span></td></tr>
+      <tr><td class="n">11.28</td><td><a href="https://x.com/tapp_onepicard" target="_blank" rel="noopener">@tapp_onepicard</a></td><td>Black Arm Cup 5on</td><td>1-4</td><td>B Rocks <span class="w">W</span> · G Luffy <span class="l">L</span> · <span class="zh">紫黑 Kalgara</span><span class="en">PK Kalgara</span> <span class="l">L L</span> · B Buggy <span class="l">L</span></td></tr>
+      <tr><td class="n">11.28</td><td><a href="https://x.com/PrestoHODL/status/2126521045876412594" target="_blank" rel="noopener">@PrestoHODL</a> <span class="small">US</span></td><td><span class="zh">店内「非主流之夜」</span><span class="en">Shop off-meta night</span></td><td>5-0</td><td><span class="zh">Crocodile、Mono Teach、RG Luffy（Block 1）、PY Pudding、R Law 全胜。休闲场，参考价值低</span><span class="en">Beat Crocodile, Mono Teach, RG Luffy (Block 1), PY Pudding, R Law. Casual night, low weight</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><span class="zh">对手侧 9 局</span><span class="en">Opponent side, 9 games</span></td><td><span class="zh">大阪地区赛、酒袋 CS、EGB、店赛</span><span class="en">Osaka, Sakabukuro CS, EGB, shop events</span></td><td>3-6</td><td>B Buggy <span class="l">L L L</span> · B Rocks <span class="l">L L</span> · RP Luffy <span class="l">L</span> · Bk/Y Moria <span class="l">L</span> · R Law <span class="w">W</span> · RB Karoo <span class="w">W</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/SilverOPTCG/status/2126799803220730115" target="_blank" rel="noopener">Alicante Regional</a> <span class="small">ES</span></td><td>Regional</td><td><span class="zh">前 32 有 1 副</span><span class="en">1 in top 32</span></td><td><span class="zh">前 32：9 Buggy、7 P Enel、6 Rocks、5 RP Luffy、1 GY Robin。欧洲是英文版环境，仅作参考</span><span class="en">Top 32: 9 Buggy, 7 P Enel, 6 Rocks, 5 RP Luffy, 1 GY Robin. English-card format, reference only</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px"><span class="zh">对手侧 9 局的发帖人：@onepicard_taro、@Game_R_zz、@iwa0605ys（B Buggy）；@iro_1208、@Chika_cardG（B Rocks）；@misodare_tcg（RP Luffy）；@qww1t（Bk/Y Moria）；@kikoshinshin（R Law）；@igaguri1811（RB Karoo）。</span><span class="en">Opponent-side posters: @onepicard_taro, @Game_R_zz, @iwa0605ys (B Buggy); @iro_1208, @Chika_cardG (B Rocks); @misodare_tcg (RP Luffy); @qww1t (Bk/Y Moria); @kikoshinshin (R Law); @igaguri1811 (RB Karoo).</span></p>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">按对手汇总（标准赛，GY Robin 视角）</span><span class="en">By opponent (standard events, GY Robin's side)</span></h3>
+  <ul class="rec">
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl l">3-7</span><span class="track"><i class="tw" style="width:30%"></i><i class="tl" style="width:70%"></i></span><span class="why"><span class="zh">样本最多，也是最明确的劣势</span><span class="en">Largest sample and the clearest bad matchup</span></span></li>
+    <li><span class="who">B Rocks<small>OP17-039</small></span><span class="wl">3-3</span><span class="track"><i class="tw" style="width:50%"></i><i class="tl" style="width:50%"></i></span><span class="why"><span class="zh">2 胜来自交流会/自由对局</span><span class="en">2 wins came from casual play</span></span></li>
+    <li><span class="who"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="wl" style="color:var(--win)">5-1</span><span class="track"><i class="tw" style="width:83%"></i><i class="tl" style="width:17%"></i></span><span class="why"><span class="zh">4 胜来自同一位玩家的店赛和自由对局</span><span class="en">4 wins from one player's shop and free games</span></span></li>
+    <li><span class="who">RB Karoo</span><span class="wl">2-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">样本太少</span><span class="en">Too few games</span></span></li>
+    <li><span class="who">R Law<small>OP14-001</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">样本太少</span><span class="en">Too few games</span></span></li>
+    <li><span class="who">RP Luffy<small>ST10-002</small></span><span class="wl">0-1</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">样本太少</span><span class="en">Too few games</span></span></li>
+    <li><span class="who"><span class="zh">其他</span><span class="en">Others</span><small>G Luffy · PK Kalgara · Bk/Y Moria</small></span><span class="wl">0-4</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">各 1–2 局</span><span class="en">1–2 games each</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="zh">P Enel（OP15-058）和 RG Luffy（OP13-001）：11/28 之后的日本标准赛没有找到对局。Heroines 3on3（11/29 福冈等）有 7 位以上玩家用 GY Robin，个人成绩 1-2 到 4-1；@towa_cardgame 评价「事故很少」。对手是女性领袖，不计入上表。</span><span class="en">P Enel (OP15-058) and RG Luffy (OP13-001): no Japanese standard games found after 11/28. At Heroines 3on3 (Fukuoka and others, 11/29) at least 7 players used GY Robin, going from 1-2 to 4-1; @towa_cardgame said it "rarely bricks". Those opponents were female leaders only, so they are left out above.</span></p>
+</div></section>
+
+<section class="block" id="decklist"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">两份都没有文字卡号，卡号是我们把卡图和官网卡表逐张对上的。点卡图看大图。</span><span class="en">Neither source gave card numbers. We matched each card image to the official card list. Tap a card to enlarge.</span></p></div>
+
+  <div class="deckhead">
+    <h3><span class="zh">A · 官方 11/28 型（推荐起点）</span><span class="en">A · Official 11/28 list (recommended start)</span></h3>
+    <span class="meta"><span class="zh">Bandai 官方卡组图 · Standard Regulation · 50 张</span><span class="en">Bandai deck image · Standard Regulation · 50 cards</span></span>
+  </div>
+  <div class="grid" id="deckA">
+    <figure class="card"><div class="im"><img src="cards/EB05-056.jpg" alt="Nico Olvia" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nico Olvia</div><div class="code">EB05-056 · COST 1</div><p class="desc"><span class="zh">丢 1 张 Trigger 牌，抽 2。Counter 2000。</span><span class="en">Trash a Trigger card to draw 2. Counter 2000.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP13-113.jpg" alt="Lilith" loading="lazy"><span class="qty">4</span></div><div class="namebar">Lilith</div><div class="code">OP13-113 · COST 1</div><p class="desc"><span class="zh">看 4 张，拿 1 张 Trigger 牌。</span><span class="en">Look at 4, take a Trigger card.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/EB05-050.jpg" alt="Atlas" loading="lazy"><span class="qty">2</span></div><div class="namebar">Atlas</div><div class="code">EB05-050 · COST 1</div><p class="desc"><span class="zh">看 4 张，拿 1 张 Wisdom 牌。</span><span class="en">Look at 4, take a Wisdom card.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/EB05-057.jpg" alt="Nojiko" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nojiko</div><div class="code">EB05-057 · COST 2</div><p class="desc"><span class="zh">每回合给 Wisdom/Special 1 张横置 DON。Counter 2000。</span><span class="en">Each turn, give a rested DON to a Wisdom or Special card. Counter 2000.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP17-109.jpg" alt="Charlotte Pudding" loading="lazy"><span class="qty">4</span></div><div class="namebar">Charlotte Pudding</div><div class="code">OP17-109 · COST 3</div><p class="desc"><span class="zh">丢 1 张 Trigger 牌，抽 3。</span><span class="en">Trash a Trigger card to draw 3.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP12-112.jpg" alt="Baby 5" loading="lazy"><span class="qty">4</span></div><div class="namebar">Baby 5</div><div class="code">OP12-112 · COST 4</div><p class="desc"><span class="zh">白板 5000，Counter 2000；Trigger：多色领袖抽 2。</span><span class="en">Vanilla 5000, Counter 2000. Trigger: draw 2 with a multicolor leader.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/EB05-052.jpg" alt="Gloriosa" loading="lazy"><span class="qty">4</span></div><div class="namebar">Gloriosa</div><div class="code">EB05-052 · COST 4</div><p class="desc"><span class="zh">要受伤害时可改为丢弃自己，等于 1 点护盾。</span><span class="en">Trash it instead of taking damage: a one-hit shield.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/EB05-055.jpg" alt="Nami" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nami</div><div class="code">EB05-055 · COST 5</div><p class="desc"><span class="zh">自己回合登场：领袖是 Wisdom，生命 +1。</span><span class="en">On Play on your turn: +1 Life with a Wisdom leader.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP14-108.jpg" alt="Silvers Rayleigh" loading="lazy"><span class="qty">4</span></div><div class="namebar">Silvers Rayleigh</div><div class="code">OP14-108 · COST 6</div><p class="desc"><span class="zh">多色领袖且对手生命 ≤3：KO 基础 7000 以下 1 只。</span><span class="en">Multicolor leader and opponent at 3 Life or less: K.O. one 7000-base-or-less Character.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP17-114.jpg" alt="Sweet 3 Generals" loading="lazy"><span class="qty">4</span></div><div class="namebar">Sweet 3 Generals</div><div class="code">OP17-114 · COST 6</div><p class="desc"><span class="zh">横置 2 DON：抽 1、生命 +1、对手 2 只 −3000。</span><span class="en">Rest 2 DON: draw 1, +1 Life, two opposing Characters −3000.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/EB05-016.jpg" alt="Nico Robin" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nico Robin</div><div class="code">EB05-016 · COST 6</div><p class="desc"><span class="zh">自己回合登场：免费放 1 只 5 费以下 Wisdom。</span><span class="en">On Play on your turn: play a Wisdom Character costing 5 or less from hand.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP17-022.jpg" alt="Shanks" loading="lazy"><span class="qty">3</span></div><div class="namebar">Shanks</div><div class="code">OP17-022 · COST 10</div><p class="desc"><span class="zh">速攻，立起 2 DON，横置对手全部角色。</span><span class="en">Rush, set 2 DON active, rest all opposing Characters.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP17-112.jpg" alt="Charlotte Linlin" loading="lazy"><span class="qty">1</span></div><div class="namebar">Charlotte Linlin</div><div class="code">OP17-112 · COST 10</div><p class="desc"><span class="zh">抽 1，再选生命 +1 或拿走对手 1 张生命。</span><span class="en">Draw 1, then +1 Life or take the top of the opponent's Life.</span></p></figure>
+    <figure class="card"><div class="im"><img src="cards/OP14-118.jpg" alt="You'll Frighten Me" loading="lazy"><span class="qty">4</span></div><div class="namebar">You'll Frighten Me… ♡</div><div class="code">OP14-118 · EVENT 1</div><p class="desc"><span class="zh">反击：生命 ≤2 时对手 1 只活跃角色本回合不能攻击。</span><span class="en">Counter: at 2 Life or less, one active opposing Character can't attack this turn.</span></p></figure>
+  </div>
+  <div class="listbar">
+    <pre id="listA">1xEB05-010
+4xEB05-056
+4xOP13-113
+2xEB05-050
+4xEB05-057
+4xOP17-109
+4xOP12-112
+4xEB05-052
+4xEB05-055
+4xOP14-108
+4xOP17-114
+4xEB05-016
+3xOP17-022
+1xOP17-112
+4xOP14-118</pre>
+    <div class="btns">
+      <button class="btn main" type="button" id="copyA"><span class="zh">复制文字牌表</span><span class="en">Copy list</span></button>
+      
+    </div>
+  </div>
+
+  <hr class="sep">
+  <div class="deckhead">
+    <h3><span class="zh">B · 美国 @PrestoHODL 型（照片估算，±1 张）</span><span class="en">B · @PrestoHODL list, US (counted from a photo, ±1)</span></h3>
+    <span class="meta">2026.11.28 · 5-0 off-meta night</span>
+  </div>
+  <div class="alt">
+    <p class="nbs-photo-note" style="font-size:13px;opacity:.7;margin:8px 0">（原图为玩家公开帖子里的照片，本站不转载。）</p>
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="box f"><p><span class="tag f"><span class="zh">事实 · 照片读数</span><span class="en">FACT · FROM PHOTO</span></span></p>
+        <ul>
+          <li><span class="zh">与 A 相同：Olvia 4、Lilith 4、Nojiko 4、Gloriosa 4、Nami 4、Robin 6 费 4、Sweet 3 Generals 4、Shanks 3</span><span class="en">Same as A: Olvia 4, Lilith 4, Nojiko 4, Gloriosa 4, Nami 4, 6-cost Robin 4, Sweet 3 Generals 4, Shanks 3</span></li>
+          <li><span class="zh">Atlas 4（A 是 2）；Pudding 2 + 2 张看不清的 3 费</span><span class="en">Atlas 4 (A has 2); Pudding 2 plus two unreadable 3-costs</span></li>
+          <li><span class="zh">多出：Megalo 约 4、Law 2、Robin 7 费 3、Linlin 3（A 是 1）</span><span class="en">Adds: Megalo ~4, Law 2, 7-cost Robin 3, Linlin 3 (A has 1)</span></li>
+          <li><span class="zh">没有：Baby 5、Rayleigh、OP14-118 事件</span><span class="en">Cuts: Baby 5, Rayleigh, the OP14-118 event</span></li>
+        </ul>
+        <p class="small"><span class="zh">本人说「7 费 Robin 是 MVP」。休闲场，只当构筑思路参考。</span><span class="en">The player called the 7-cost Robin the MVP. Casual event: use it for ideas only.</span></p>
+      </div>
+      <div class="mini">
+        <figure><img src="cards/EB04-018.jpg" alt="Megalo" loading="lazy"><figcaption>EB04-018 Megalo</figcaption></figure>
+        <figure><img src="cards/OP13-031.jpg" alt="Trafalgar Law" loading="lazy"><figcaption>OP13-031 Law</figcaption></figure>
+        <figure><img src="cards/EB03-055.jpg" alt="Nico Robin 7" loading="lazy"><figcaption>EB03-055 Robin</figcaption></figure>
+      </div>
+      <div class="box g"><p><span class="tag g"><span class="zh">推测 · 两版差别</span><span class="en">GUESS · A vs B</span></span><span class="zh">A 版偏防守和过牌：Baby 5、事件、Gloriosa 都能扛，Rayleigh 解场。B 版偏价值和压制：Megalo 打横置角色，Law 重复用 Robin/Nami 的登场效果，7 费 Robin 一次刷新生命，Linlin 多 2 张。对回手/放底多的 B Buggy，A 版更稳。</span><span class="en">A leans on defense and card draw: Baby 5, the event and Gloriosa soak hits, Rayleigh removes. B leans on value and pressure: Megalo hits rested Characters, Law replays Robin or Nami's On Play, the 7-cost Robin refreshes Life, and Linlin goes up to 3. A looks steadier into bounce-heavy B Buggy.</span></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="engine"><div class="in">
+  <div class="sh"><h2><span class="e">ENGINE</span><span class="z"><span class="zh">卡位理由：这副牌靠什么赢</span><span class="en">How the deck wins</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实 · 加命来源</span><span class="en">FACT · LIFE GAIN</span></span></p>
+      <ul>
+        <li><span class="zh">领袖被动：Wisdom 角色被 KO，每回合 +1</span><span class="en">Leader passive: +1 when a Wisdom Character is K.O.'d, once per turn</span></li>
+        <li><span class="zh">Nami（EB05-055）：自己回合登场 +1</span><span class="en">Nami (EB05-055): +1 when played on your turn</span></li>
+        <li><span class="zh">Sweet 3 Generals（OP17-114）：+1，并抽 1</span><span class="en">Sweet 3 Generals (OP17-114): +1 and draw 1</span></li>
+        <li><span class="zh">Linlin（OP17-112）：+1 或拿掉对手 1 张生命</span><span class="en">Linlin (OP17-112): +1, or take one of the opponent's Life</span></li>
+        <li><span class="zh">B 版 Robin 7 费（EB03-055）：丢 1 张生命，再加 2 张</span><span class="en">B's 7-cost Robin (EB03-055): trash 1 Life, add 2</span></li>
+      </ul>
+      <p><span class="tag f"><span class="zh">事实 · Trigger 密度</span><span class="en">FACT · TRIGGERS</span></span><span class="zh">A 版 50 张里 46 张带 Trigger，只有 3 张 Shanks 和 1 张 Linlin 没有。这是读官方卡图得到的，卡片资料库的 Trigger 栏目前是空的。</span><span class="en">46 of A's 50 cards have a Trigger; only the 3 Shanks and the Linlin don't. Read from official card images, because the card database's Trigger column is empty for now.</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测 · 为什么这样组</span><span class="en">GUESS · WHY IT'S BUILT THIS WAY</span></span></p>
+      <ul>
+        <li><span class="zh">加命 + 满 Trigger：生命越多，对手攻击时翻出 Trigger 的次数越多。Nojiko、Nami、事件的 Trigger 都能从手上放角色，掉命反而在铺场。</span><span class="en">More Life means more Trigger flips when the opponent attacks. Nojiko, Nami and the event all play Characters from hand off their Triggers, so losing Life builds your board.</span></li>
+        <li><span class="zh">前期 1 费三件套（Olvia/Lilith/Atlas）+ Pudding 找牌。Olvia 和 Pudding 都要先丢 Trigger 牌，几乎每张都满足。</span><span class="en">The 1-cost trio (Olvia, Lilith, Atlas) plus Pudding dig early. Olvia and Pudding need a Trigger card to trash, and nearly every card qualifies.</span></li>
+        <li><span class="zh">6 费是爆发点：Robin 6 费免费放 Nami，6 DON 换两只 6000 + 1 生命。</span><span class="en">Turn 6 is the spike: the 6-cost Robin plays Nami for free, so 6 DON buys two 6000 bodies and +1 Life.</span></li>
+        <li><span class="zh">10 费 Shanks 横置对手全场，再加领袖立起 Robin 打第二下，是主要的终结方式。</span><span class="en">Shanks at 10 rests the opponent's whole board; standing Robin up with the leader for a second swing is the main finisher.</span></li>
+        <li><span class="zh">Linlin 让基础 4000 的 Trigger 角色（Pudding、Sweet 3 Generals）在自己回合变 8000，B 版带 3 张就是为了这个。</span><span class="en">Linlin turns 4000-base Trigger Characters (Pudding, Sweet 3 Generals) into 8000 on your turn, which is why B runs three.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="plan"><div class="in">
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">起手与节奏</span><span class="en">Mulligan and turn plan</span></span></h2><p class="note"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">教练方案，未经大赛验证</span><span class="en">Coach plan, not yet tested at a major</span></p></div>
+  <div class="cols" style="margin-bottom:28px">
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手（调度）</span><span class="en">Mulligan</span></h3>
+      <ul>
+        <li><span class="zh">留：至少 1 张 1 费找牌或 Pudding，加 1 张 5–6 费主力（Nami 或 Robin 6 费）。</span><span class="en">Keep: at least one 1-cost digger or Pudding, plus one 5–6 cost payoff (Nami or the 6-cost Robin).</span></li>
+        <li><span class="zh">换：全是 4 费以上，或没有 1–3 费的手。</span><span class="en">Mulligan: hands with nothing under 4 cost.</span></li>
+        <li><span class="zh">后攻更看重 Nojiko 和 Counter 2000 的牌（Olvia、Nojiko、Baby 5）。</span><span class="en">Going second, value Nojiko and the 2000 counters (Olvia, Nojiko, Baby 5) more.</span></li>
+      </ul></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+      <ul>
+        <li><span class="zh">领袖被动每回合只有 1 次，后面再被 KO 不会加命。</span><span class="en">The passive fires once per turn; later K.O.s that turn add nothing.</span></li>
+        <li><span class="zh">立起角色前先确认还在 6000 以下：Nojiko 的 DON 和 Linlin 加成都会让它超过。</span><span class="en">Check the target is still 6000 or less before standing it up; Nojiko's DON and Linlin's buff push it over.</span></li>
+        <li><span class="zh">Gloriosa 是一次性护盾，留到对手可能斩杀的那一下。</span><span class="en">Gloriosa is a one-time shield; save it for the lethal swing.</span></li>
+        <li><span class="zh">OP14-118 要生命 ≤2 才有效，是残血保命牌。</span><span class="en">OP14-118 only works at 2 Life or less; it is a last-stand card.</span></li>
+      </ul></div>
+  </div>
+  <ol class="turns">
+    <li><b>1–2<small>DON</small></b><span><span class="zh">Lilith/Atlas 找牌，Olvia 抽牌。2 DON 下 Nojiko，之后每回合给领袖 +1000。</span><span class="en">Lilith/Atlas dig, Olvia draws. Nojiko at 2 gives the leader +1000 every turn after.</span></span></li>
+    <li><b>3<small>DON</small></b><span><span class="zh">Pudding 丢 Trigger 抽 3。手牌厚了才敢用 Counter。</span><span class="en">Pudding: trash a Trigger, draw 3. A full hand lets you counter freely.</span></span></li>
+    <li><b>4–5<small>DON</small></b><span><span class="zh">Gloriosa 或 Baby 5 撑场；5 DON 下 Nami +1 生命。</span><span class="en">Gloriosa or Baby 5 to hold; Nami at 5 for +1 Life.</span></span></li>
+    <li><b>6<small>DON</small></b><span><span class="zh">Robin 6 费 → 免费 Nami（+1 生命）。或 Sweet 3 削弱两只；对手 ≤3 生命时 Rayleigh 解场。</span><span class="en">6-cost Robin into a free Nami (+1 Life). Or Sweet 3 Generals to shrink two; Rayleigh once the opponent is at 3 Life.</span></span></li>
+    <li><b>7–9<small>DON</small></b><span><span class="zh">Robin + 小角色连段，领袖立起 Robin 打两次，攻完再立起防攻击。</span><span class="en">Robin plus small plays; stand Robin up to swing twice, then stand it up again to dodge attacks.</span></span></li>
+    <li><b>10<small>DON</small></b><span><span class="zh">Shanks 速攻横置全场，补 2 DON 给攻击者冲斩杀。生命不稳时改下 Linlin。</span><span class="en">Shanks: Rush, rest their board, 2 DON back for the lethal push. If Life is shaky, Linlin instead.</span></span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="matchups"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组的打法</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩来自上面的 11/28–29 标准赛样本；打法是推测，要实战验证。</span><span class="en">Records are the 11/28–29 standard sample above; plans are guesses to be tested.</span></p></div>
+  <div class="mus">
+    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score l">3-7</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">蓝色解场多是回手、放牌库底，不算 KO，领袖被动加不了命。改靠 Nami、Sweet 3、Linlin 直接加命，保留 Counter 2000，Gloriosa 留到斩杀回合。可以测试 OP18-031 Nico Robin（对手回合角色要被效果移除时改为横置它）。这是我们的想法，没人实战过。</span><span class="en">Blue removal bounces or bottom-decks, which isn't a K.O., so the passive gains nothing. Gain Life through Nami, Sweet 3 Generals and Linlin, hold 2000 counters, and keep Gloriosa for the lethal turn. Worth testing: OP18-031 Nico Robin, which rests itself to save a Character from removal on the opponent's turn. Our idea only; nobody has played it here.</span></p></article>
+    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">3-3</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">正式比赛 0-3，2 胜都是交流会。打法同 B Buggy：少依赖被动，抢在对手展开前用 Shanks 横置全场打一波。</span><span class="en">0-3 in real events; both wins were casual. Play it like B Buggy: rely less on the passive and use Shanks to rest their board before they set up.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">11/28 后没有对局记录。P Enel 在工作室指数里上限 90、抗压 94，是强卡组。GY Robin 能不断补生命，理论上能拖长局面，要先打几局再下结论。</span><span class="en">No games found after 11/28. P Enel scores 90 ceiling and 94 resilience in the studio index. GY Robin can keep refilling Life and drag games out in theory; play some games before judging.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">1-0</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">红色主要靠战斗和 KO，正好触发被动。小角色让对手打，每回合换 1 点生命。Sweet 3 的 −3000 和 Rayleigh 处理关键角色。</span><span class="en">Red wins through battle and K.O.s, which feed the passive. Let small Characters get hit and trade them for Life each turn. Sweet 3 Generals' −3000 and Rayleigh handle key threats.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score na"><span class="zh">无标准赛数据</span><span class="en">NO DATA</span></span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">只有美国休闲场 1 胜。@Saitoooou__K 11/21 说 RG Luffy 被限制后用 GY Robin 连胜 17 场（禁卡表前，不计入）。绿色常打横置角色，攻完用领袖立起来可以避开。</span><span class="en">Only one casual win in the US. On 11/21 @Saitoooou__K claimed a 17-game streak after RG Luffy was restricted (before the ban list, not counted). Green attacks rested Characters, so standing yours back up after attacking dodges that.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score" style="color:var(--win)">5-1</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">目前最好的对局。@Saitoooou__K 11/20 也说这个对局「五五开以上」。照常节奏打即可。</span><span class="en">The best matchup so far; @Saitoooou__K also called it even or better on 11/20. Play the normal curve.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">0-1</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">只有 1 局（输给 EGB 涩谷冠军），先当未知对局。</span><span class="en">One game only (a loss to the Shibuya EGB winner). Treat it as unknown for now.</span></p></article>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
+      <ul>
+        <li><span class="zh">X 搜索（11/30）：日文「緑黄ロビン / 黄緑ロビン」加优胜、レシピ、构筑与图片筛选；英文「GY Robin / Green Yellow Robin」；中文「绿黄罗宾」；马来西亚、香港加 Robin。中文和马港搜索只有垃圾帖。</span><span class="en">X searches on 11/30: Japanese 緑黄ロビン / 黄緑ロビン with result, recipe and image filters; English "GY Robin / Green Yellow Robin"; Chinese 绿黄罗宾; Malaysia and Hong Kong with Robin. Chinese and MY/HK searches returned only spam.</span></li>
+        <li><span class="zh">卡效：工作室卡片资料库英文原文；Trigger 读官网日文卡图。卡图来自 asia-en.onepiece-cardgame.com。</span><span class="en">Card text: the studio card database; Triggers read from official Japanese card images at asia-en.onepiece-cardgame.com.</span></li>
+      </ul></div>
+    <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
+      <ul>
+        <li><span class="zh">只采用 11/28 之后的比赛。@Saitoooou__K 11/20–27 的帖子只当观点引用。欧美是英文版环境，仅作参考。</span><span class="en">Only events after 11/28 count. @Saitoooou__K's 11/20–27 posts are quoted as opinion. US and EU use the English card pool and are reference only.</span></li>
+        <li><span class="zh">没有找到 GY Robin 的 CS 前 8 或 Coliseum 上位牌表。所有「推测」都要实战验证，结果记到对局记录表。</span><span class="en">No CS top 8 or Coliseum GY Robin list was found. Test every guess and log results in the match sheet.</span></li>
+      </ul></div>
+  </div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><img id="lb-img" alt=""></div></div>
+
+<script>
+let lang = "zh";
+try{ const s = localStorage.getItem("robin-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+function setLang(l){
+  lang = l; document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  document.getElementById("lb-x").textContent = l==="en" ? "Close" : "关闭";
+  try{ localStorage.setItem("robin-lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function showImg(src, title){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-t").textContent = title;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll("[data-img]").forEach(n => { n.style.cursor = "zoom-in"; n.addEventListener("click", () => showImg(n.dataset.img, n.dataset[lang])); });
+document.querySelectorAll(".card .im img, .mini img, .leader img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => showImg(im.getAttribute("src"), im.alt)); });
+
+document.getElementById("copyA").addEventListener("click", function(){
+  const b = this, t = document.getElementById("listA").textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("listA")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(t).then(() => { b.querySelector(".zh").textContent = "已复制"; b.querySelector(".en").textContent = "Copied"; }, sel); }catch(e){ sel(); }
+});
+</script>
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+
+</body></html>

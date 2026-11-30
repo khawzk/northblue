@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OP-18 环境报告 · 北海工作室</title>
+<meta name="description" content="OP-18 环境（11/28 亚洲禁卡表后）上位卡组分析与 GP Franky (OP18-021) 牌表。2026.11.30。">
+<meta property="og:title" content="OP-18 环境报告 · 北海工作室">
+<meta property="og:description" content="11/28 禁卡表后两天的强玩家数据、暂定梯队，以及禁令后 GP Franky 的成绩与两份上位牌表。">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Studio report page: sea-chart hero with a card fan, then numbered chapters
+   (English caps over Chinese label), fact / guess callouts, tables, card tiles for decklists. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.in{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;max-width:1120px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--ink);padding:3px 10px;border-radius:2px}
+.back:hover{background:var(--ink);color:var(--bg)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center;padding-block:48px 44px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+h1{font-weight:900;font-size:clamp(36px,6.4vw,64px);line-height:1.08;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(20px,3vw,28px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.fan{position:relative;height:300px}
+.fan img{position:absolute;width:160px;aspect-ratio:63/88;object-fit:cover;border-radius:10px;box-shadow:0 16px 34px -16px rgba(0,0,0,.6)}
+.fan img:nth-child(1){left:0;top:40px;transform:rotate(-12deg)}
+.fan img:nth-child(2){left:70px;top:0;z-index:2}
+.fan img:nth-child(3){right:0;top:40px;transform:rotate(12deg)}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:20px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:13px;color:var(--muted)}
+.tf,.tg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:0 7px;border-radius:2px;vertical-align:1px;margin-right:6px}
+.tf{background:var(--factbg);color:var(--fact)}
+.tg{background:var(--guessbg);color:var(--guess)}
+section{padding-block:40px 4px}
+.sh{display:grid;gap:2px;margin:0 0 18px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh .e{font-family:var(--f-en);font-size:40px;letter-spacing:.08em;line-height:.9}
+.sh .e::first-letter{color:var(--red)}
+.sh .z{font-size:15px;font-weight:900;letter-spacing:.08em}
+.sh .no{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.1em}
+h3{font-size:17px;font-weight:900;margin:26px 0 8px;letter-spacing:.02em}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.update{border:2px solid var(--red);border-radius:4px;padding:4px 18px 12px;background:color-mix(in srgb,var(--red) 4%,var(--bg))}
+.update .badge{display:inline-block;margin-top:14px;background:var(--red);color:#fff;font-family:var(--f-en);letter-spacing:.14em;font-size:16px;padding:0 10px}
+.tbl{overflow-x:auto;margin:12px 0;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+td.n{font-family:var(--f-mono);text-align:center}
+td.z{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.tiers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.tier{border:1px solid var(--rule);border-left:6px solid var(--c,var(--red));padding:10px 14px;background:var(--panel)}
+.tier b{font-family:var(--f-en);font-size:22px;letter-spacing:.1em;display:block;line-height:1.1}
+.tier span{font-size:14px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin:14px 0}
+.deck figure{margin:0;position:relative}
+.deck img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.deck figcaption{font-size:11px;line-height:1.35;margin-top:4px;color:var(--muted)}
+.deck .x{position:absolute;right:6px;top:6px;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:17px;letter-spacing:.04em;padding:0 7px;border-radius:2px}
+.decklabel{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-top:22px}
+.decklabel b{font-size:16px;font-weight:900}
+.decklabel span{font-size:13px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}
+.src a{margin-right:4px}
+footer{margin-top:64px;background:var(--foot);color:var(--foot-ink);font-size:12px;line-height:1.7}
+footer .in{padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;max-width:1120px}
+footer a{color:#fff}
+@media (max-width:720px){
+  .hero .in{grid-template-columns:1fr;padding-block:32px 28px}
+  .fan{height:210px;max-width:300px}
+  .fan img{width:112px}
+  .fan img:nth-child(2){left:94px}
+  .vert{display:none}
+  .mark small{display:none}
+}
+</style>
+<script src="../../aa.js"></script>
+</head>
+<body>
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+  <a class="back" href="../../index.html">← 成果目录</a>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">META REPORT</div>
+    <h1>OP-18 环境报告</h1>
+    <div class="sub">OP-18 · AFTER 11/28 ASIA BAN LIST</div>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span>数据范围 2026.11.28–11.29</span></div>
+    <div class="legend"><span><span class="tf">事实</span>有来源</span><span><span class="tg">推测</span>北海工作室的判断</span></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="../../cards/OP17-039.jpg" alt="">
+    <img src="../../cards/OP14-001.jpg" alt="">
+    <img src="../../cards/OP18-021.jpg" alt="">
+  </div>
+  <div class="vert" aria-hidden="true">環境速報・北の海より</div>
+</div></header>
+
+<main class="in">
+
+<section>
+  <h2 class="sh"><span class="no">UPDATE · 11/30</span><span class="e">FRANKY</span><span class="z">禁令后 GP Franky (OP18-021) 的成绩（以本节为准）</span></h2>
+  <div class="update">
+    <span class="badge">UPDATE</span>
+    <p>第一版写「港马没人用 GP Franky」是错的，那时没有查 X。重新搜了 11/27 以后的帖子，结论如下。</p>
+    <h3><span class="tf">事实</span>禁令后（11/28–29）的成绩</h3>
+    <ul>
+      <li><b>马来西亚 Coliseum</b>：Top 64 里有 2 个 GP Franky（@MonkeyDZeref94 统计的分布）。有一个 GP Franky 在 Top 16 淘汰了 RG Luffy (OP13-001) 玩家 @elzeeyang；PB Gunko 玩家 @ahkaionepi 第 1 轮输给 GP Franky。</li>
+      <li><b>港马 Coliseum（帖子没写是哪一场）</b>：新加坡玩家 @SKYE_TCG 用 GP Franky 打出 7-2，并公开了牌表（下面的「亚洲版」）。香港的 @MindgameTeam（B Rocks）在 Top 32 遇到 GP Franky。</li>
+      <li><b>日本 大阪 CS（11/29）</b>：Top cut 16 人中 9 个 B Buggy、2 个 GP Franky，<b>两个 GP Franky 都进了四强</b>（@sakamoto2918 10-2，@cochanatsume）。</li>
+      <li><b>欧洲 Alicante Regional（11/29，1536 人，禁令后第一个 OP-18 大型地区赛）</b>：<b>Ninja1k 用 GP Franky 夺冠</b>。瑞士轮 9-1，打了 5 局 B Buggy 全胜，几乎全是后攻。Top 32 中只有 1 个 GP Franky。</li>
+      <li>X 上的玩家共识：GP Franky 打 B Buggy 有优势，而 B Buggy 正是亚洲和日本使用人数最多的卡组。</li>
+    </ul>
+
+    <h3><span class="tf">事实</span>两份禁令后的上位牌表</h3>
+    <div class="decklabel"><b>亚洲版 · SKYE_TCG</b><span>Coliseum 7-2 · 来源：BANDAI TCG+ 截图 · 50 张</span></div>
+    <div class="deck" id="deck-asia"></div>
+    <div class="decklabel"><b>欧洲冠军版 · Ninja1k</b><span>Alicante Regional 冠军 · 来源：Egman 牌表库 · 12 张 舞台卡，不放 White Hobby Horse、The Franky Family、OP08 Pudding</span></div>
+    <div class="deck" id="deck-eu"></div>
+    <p>大阪四强 @sakamoto2918 的牌表只有实物照片，张数无法准确读出。可以看出用了 Zoro-Juurou、SEC Luffy、The Franky Family 和 Gum-Gum Giant，舞台卡 看起来是 12 张（没看到 Thousand Sunny）。这份记为估读。</p>
+
+    <h3><span class="tf">事实</span>卡效（卡片资料库原文）</h3>
+    <p><span class="mono">PRB02-005</span> Monkey.D.Luffy：在我方回合登场时，如果领航卡是多色、且对手场上咚!!不超过 7 张，对手下回合主要阶段开始时要将 1 张活动状态的咚!!置为休息状态，等于拖慢对手。<span class="mono">EB02-035</span> Sanji &amp; Pudding：我方回合一次退回 2 张以上咚!!时，加 1 张活动状态的咚!!；登场时如果我方咚!!不多于对手，抽 1 张。</p>
+
+    <h3>北海工作室的建议</h3>
+    <p><b>直接用 SKYE 的亚洲版 50 张。</b>它是唯一一份在亚洲 Coliseum 禁令后打出好成绩的完整牌表，打的正是亚洲大赛的主流场面（B Buggy、B Rocks、RP Luffy、R Law）。它也和日本 11/27–28 冠军表的方向一致：16 张 舞台卡 + Pudding + The Franky Family。</p>
+    <p><span class="tg">推测</span>如果预计场上 B Buggy 特别多，可以参考 Ninja1k 的思路，用 PRB02-005 Luffy 拖慢对手的 咚!!。那是一套不同的构筑（12 张 舞台卡、Mamaragan、Sanji &amp; Pudding），不建议只换几张，要换就整套换。</p>
+
+    <h3><span class="tf">事实</span>SKYE 本人对这副牌的对局说明（X 回复，11/29）</h3>
+    <ul>
+      <li>对 RP Luffy (ST10-002) 很差（“sucks vs RP”），是最大的弱点。</li>
+      <li>对 B Buggy (OP09-042)：先攻大优；后攻只要对手没有完美曲线也还行。</li>
+      <li>对 B Rocks (OP17-039)：我方先攻且有 Pudding 就很轻松；对手先攻时，只要对手 7咚!!时没有 Shiki 也容易。这和 AI 模拟器「对 B Rocks 21%」的结论完全相反，以实战为准。</li>
+      <li>9 费位他认为 Shanks 比 SEC Luffy 好：对 B Rocks、B Buggy，「不能置为休息状态」一个角色作用不大；SEC Luffy 只对 P Enel 好。</li>
+      <li>缺点是不稳定：有时抽到太多 舞台卡，没有角色可以登场。</li>
+    </ul>
+    <p class="src">马来西亚另有一场 Extra Grand Battle（不是标准赛制），有人说 GP Franky 在那里也进了前 8；赛制不同，不采信。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sh"><span class="no">01</span><span class="e">FORMAT</span><span class="z">当前环境的边界</span></h2>
+  <ul>
+    <li><span class="tf">事实</span>最新弹：OP-18《神の支配》，日版 11/21、英文版 11/20 发售。马来西亚 Coliseum 已有人使用 OP-18 领航卡 PB Gunko，说明亚洲 11/28 已可使用。</li>
+    <li><span class="tf">事实</span>最新禁限卡表：亚洲 11/28 生效（北美、欧洲 11/27）。只新增一组禁止组合：<span class="mono">EB05-001</span> Jewelry Bonney 不能与 RG Luffy (OP13-001)、RG Law (OP01-002) 放在同一卡组。没有限制卡。</li>
+    <li><span class="tf">事实</span>卡片资料库原文：R Law (OP14-001) 的特征含 {Supernovas}，所以 Bonney 的登场效果在 R Law 下照样生效，禁令没有影响它。</li>
+    <li><span class="tg">推测</span>R Law 是这次禁令最大的受益者（保留 Bonney，而 RG Luffy 失去了 Bonney）。</li>
+    <li><b>因此真正属于「当前环境」的数据只有 11/28–29 两天</b>：香港、马来西亚 Coliseum 玩家自报的战绩，以及日本 11/28 的店赛。统计站（optcgmeta、opdecks、torecamap Tier）的数据都跨过 11/28，只作背景，不采信排名。</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sh"><span class="no">02</span><span class="e">TOP DECKS</span><span class="z">当前环境上位卡组（11/28–29，强玩家数据）</span></h2>
+  <p>来源：6 位 Coliseum 玩家的逐轮战绩。他们都是 Day 1 成绩好的玩家，正好代表卡组的上限。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>玩家</th><th>卡组</th><th>成绩</th><th>输给</th></tr></thead>
+    <tbody>
+      <tr><td>EdvanTeh03</td><td>R Law <span class="mono">OP14-001</span></td><td><b>马来西亚冠军</b>，瑞士轮 8-1，淘汰赛 6-0</td><td>B Rocks（第 1 轮）</td></tr>
+      <tr><td>kim_pljs</td><td>B Buggy <span class="mono">OP09-042</span></td><td>香港 9-1</td><td>RP Luffy</td></tr>
+      <tr><td>l_velcious</td><td class="z">未确认</td><td>马来西亚 Day 1 9-0（876 人中第 2）</td><td>P Enel</td></tr>
+      <tr><td>Yin</td><td>P Enel <span class="mono">OP15-058</span></td><td>香港 Top 16</td><td>R Ace、P Enel 镜像</td></tr>
+      <tr><td>vigunn</td><td>Y Linlin</td><td>马来西亚 7-2</td><td>RP Luffy、B Rocks</td></tr>
+      <tr><td>Max_TCGs</td><td>RG Luffy <span class="mono">OP13-001</span>（无 Bonney）</td><td>4-0（只报了前 4 轮）</td><td class="z">—</td></tr>
+    </tbody>
+  </table></div>
+  <p>这些高手遇到的对手（约等于上位场面）：B Rocks 13 次、B Buggy 9、RP Luffy 7、P Enel 5、RG Luffy 5、R Law 4、RB Sabo 3。</p>
+  <p><span class="tf">事实</span>在这 6 位高手面前：B Rocks 合计 2 胜 10 负，B Buggy 0 胜 9 负。真正让高手输掉的是 B Rocks、RP Luffy、P Enel、R Ace。</p>
+  <h3><span class="tg">推测</span>暂定梯队（样本很小，下周验证）</h3>
+  <div class="tiers">
+    <div class="tier" style="--c:var(--l-red)"><b>TIER 1</b><span>R Law (OP14-001)：冠军，且禁令后保留 Bonney。B Rocks (OP17-039)：使用人数最多，也最常击败高手。</span></div>
+    <div class="tier" style="--c:var(--l-blue)"><b>TIER 2</b><span>RP Luffy (ST10-002)、P Enel (OP15-058)、B Buggy (OP09-042)：人数多，但在高手面前战绩差。</span></div>
+    <div class="tier" style="--c:var(--l-black)"><b>WATCH</b><span>RG Luffy (OP13-001，失去 Bonney 后上限未知)、Y Linlin、R Ace、PB Gunko、GP Franky (OP18-021)。</span></div>
+  </div>
+  <p class="src">背景（跨禁令，不采信）：optcgmeta 30 天 B Rocks 使用率 17% / 胜率 52.7%，B Buggy 9.9% / 52%，RG Luffy 9.4% / 60.5%（禁令前），PB Gunko 8.7% / 53.5%；torecamap 日本 11/27–28 Tier 1 是 B Buggy、B Rocks。</p>
+</section>
+
+<section>
+  <h2 class="sh"><span class="no">03</span><span class="e">FRANKY LISTS</span><span class="z">GP Franky (OP18-021) 禁令前后的上位牌表（第一版，供参考）</span></h2>
+  <div class="tbl"><table>
+    <thead><tr><th>牌表</th><th>日期</th><th>成绩</th></tr></thead>
+    <tbody>
+      <tr><td>itocco（Bandai Fest FS EX）</td><td class="mono">11/28（禁令后）</td><td>冠军 5-0</td></tr>
+      <tr><td>Kusu（店赛 16 人）</td><td class="mono">11/27</td><td>冠军</td></tr>
+      <tr><td>Hikaru（Unigun CS）</td><td class="mono">11/22</td><td>冠军 7-1</td></tr>
+      <tr><td>pironekogift（TobiCup 3v3）</td><td class="mono">11/22</td><td>冠军 7-0</td></tr>
+      <tr><td>zockerdima（线上 ChinoizeCup #141，78 人）</td><td class="mono">11/25</td><td>第 2，5-1</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="tg">推测</span>禁令没有动到 GP Franky 用的任何一张卡，所以 11/22–28 的构筑可以参考；但这些比赛的对手场面是禁令前的。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>卡</th><th>itocco</th><th>Kusu</th><th>Hikaru</th><th>piro</th><th>zocker</th></tr></thead>
+    <tbody>
+      <tr><td>4 种 舞台卡（OP18-075/076/077/078）</td><td class="n">15</td><td class="n">16</td><td class="n">16</td><td class="n">16</td><td class="n">16</td></tr>
+      <tr><td><span class="mono">OP18-061</span> Iceburg</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">OP18-034</span> Franky</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">OP18-072</span> The Franky Family</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">EB02-017</span> Nami</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">OP08-067</span> Charlotte Pudding</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">OP18-118</span> Luffy（SEC）</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">4</td></tr>
+      <tr><td><span class="mono">EB02-061</span> Luffy</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">0</td></tr>
+      <tr><td><span class="mono">OP18-027</span> Zoro &amp; Sogeking</td><td class="n">2</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td><span class="mono">OP09-069</span> Law</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td><span class="mono">OP09-078</span> Gum-Gum Giant</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">0</td><td class="n">2</td></tr>
+      <tr><td><span class="mono">OP18-066</span> Zambai</td><td class="n">2</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">0</td></tr>
+      <tr><td><span class="mono">ST18-004</span> Zoro-Juurou</td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">4</td><td class="n">0</td></tr>
+      <tr><td>其他</td><td>Tom 2、OP12-037 1</td><td>OP18-038 1</td><td class="z">—</td><td>PRB02-012 4、OP18-038 4</td><td>Tom 2、Shanks 4</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="tf">事实</span>趋势：越新的牌表越偏向「Pudding 4 + SEC Luffy + Zoro &amp; Sogeking」，11/22 那一批用 Zambai + Zoro-Juurou。舞台卡 几乎都是 16 张，没有人用 Shonen TCG 理论推荐的 12 张。</p>
+</section>
+
+<section>
+  <h2 class="sh"><span class="no">04</span><span class="e">WHY IT WORKS</span><span class="z">GP Franky 的引擎（卡效按资料库原文核对）</span></h2>
+  <ul>
+    <li><span class="tf">事实</span>领航卡：手牌中的 舞台卡 有 +3000 反击值；咚!! −1 可从手牌登场一张 5 费以下的 舞台卡。4 种 舞台卡 都是 5 费，登场时「抽 1 张 + 加 1 张休息状态的咚!!」，等于把领航卡退回的咚!!补回来，还多抽 1 张。所以 16 张 舞台卡 既是引擎，也是防守手牌。</li>
+    <li><span class="tf">事实</span>Charlotte Pudding (OP08-067)：我方回合咚!!回到咚!!卡组时，再加 1 张休息状态的咚!!。配合领航卡的咚!!−1，每回合等于净加速 1 张 咚!!。这是新牌表都放 4 张的原因。</li>
+    <li><span class="tf">事实</span>Franky (OP18-034)：登场时从手牌登场一张特征为 Franky Family 或 Straw Hat Crew、5 费以下的卡（舞台卡 属于 Straw Hat Crew，可以直接登场），之后如果场上有 5 费以上 舞台卡，将对手一个费用 6 以下的角色置为休息状态。</li>
+    <li><span class="tf">事实</span>Gum-Gum Giant 要求领航卡带 {Straw Hat Crew}，GP Franky 有。Zoro &amp; Sogeking 登场时重置 2 张 咚!!，并让对手一个 6 费以下角色下回合不能置为休息状态。</li>
+    <li><span class="tg">推测</span>Zambai / Zoro-Juurou 路线更直接打脸，可作为对 B Rocks 的备选：把 Zoro &amp; Sogeking 3、OP18-038 1 换成 Zambai 4。</li>
+  </ul>
+  <p class="src">模拟器数据（可信度低）：optcgdeckexplorer AI 模拟中 GP Franky 对 B Rocks 21%、对 GY Robin 30%、对 PB Gunko 87%、对 RP Luffy 78%。SKYE 的实战说明与此相反，以实战为准。</p>
+</section>
+
+<section>
+  <h2 class="sh"><span class="no">05</span><span class="e">SOURCES</span><span class="z">来源</span></h2>
+  <p class="src">
+    <a href="https://asia-en.onepiece-cardgame.com/news/restriction-2611.html" rel="noopener" target="_blank">官方禁限公告（亚洲）</a>、
+    <a href="https://torecamap.co.jp/column/environment-decks/" rel="noopener" target="_blank">torecamap Tier</a>、
+    <a href="https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/" rel="noopener" target="_blank">onepiecetopdecks 日本 OP-18 牌表</a>、
+    <a href="https://play.limitlesstcg.com/tournament/6afdc376b2fccaf0272d582d/metagame" rel="noopener" target="_blank">Limitless ChinoizeCup #141</a>、
+    <a href="https://www.optcgmeta.com/" rel="noopener" target="_blank">optcgmeta</a>、
+    <a href="https://optcgdeckexplorer.com/guides/OP18-021/" rel="noopener" target="_blank">optcgdeckexplorer</a>、
+    <a href="https://www.shonentcg.com/blog/op-18-franky-decklist-stage-count" rel="noopener" target="_blank">Shonen TCG 舞台卡 数</a>，以及玩家在 X 上公开的战报。
+  </p>
+</section>
+
+</main>
+
+<footer><div class="in">
+  <div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div>
+  <div><a href="../../about/index.html">关于本站与版权</a> · 北海工作室 NORTH BLUE STUDIO · 2026.11.30</div>
+</div></footer>
+
+<script>
+const IMG = id => "../../decks/gp-franky/img/" + id + ".jpg";
+const ASIA = [["OP18-075","Thousand Sunny",4],["OP18-076","Shark Submerge 3",4],["OP18-077","White Hobby Horse 1",4],["OP18-078","Mini-Merry",4],
+  ["EB02-017","Nami",4],["OP18-061","Iceburg",4],["OP08-067","Charlotte Pudding",4],["OP18-066","Zambai",4],["OP18-072","The Franky Family",4],
+  ["OP18-034","Franky",4],["OP18-027","Zoro & Sogeking",3],["EB02-061","Monkey.D.Luffy",2],["OP17-022","Shanks",2],["OP09-078","Gum-Gum Giant",2],["OP12-037","Asura Blades Drawn",1]];
+const EU = [["OP18-075","Thousand Sunny",4],["OP18-076","Shark Submerge 3",4],["OP18-078","Mini-Merry",4],["EB02-017","Nami",4],["OP18-061","Iceburg",4],
+  ["PRB02-005","Monkey.D.Luffy",4],["OP18-027","Zoro & Sogeking",4],["EB02-035","Sanji & Pudding",4],["OP18-034","Franky",4],["EB02-061","Monkey.D.Luffy",2],
+  ["OP15-078","Mamaragan",4],["OP09-078","Gum-Gum Giant",4],["OP18-038","Shoot Down That Flag.",4]];
+function fill(el, list){
+  list.forEach(([id,name,q]) => {
+    const f = document.createElement("figure");
+    const im = document.createElement("img"); im.src = IMG(id); im.alt = name + " " + id; im.loading = "lazy"; im.width = 280; im.height = 390;
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "×" + q;
+    const c = document.createElement("figcaption"); c.textContent = id + " " + name;
+    f.append(im, x, c); el.append(f);
+  });
+}
+fill(document.getElementById("deck-asia"), ASIA);
+fill(document.getElementById("deck-eu"), EU);
+</script>
+</body></html>
