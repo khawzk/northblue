@@ -52,7 +52,7 @@ h1{font-weight:900;font-size:clamp(36px,6.4vw,64px);line-height:1.08;letter-spac
 .dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
 .dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .fan{position:relative;height:300px}
-.fan img{position:absolute;width:160px;aspect-ratio:63/88;object-fit:cover;border-radius:10px;box-shadow:0 16px 34px -16px rgba(0,0,0,.6)}
+.fan img{position:absolute;width:160px;height:auto;aspect-ratio:63/88;object-fit:cover;border-radius:10px;box-shadow:0 16px 34px -16px rgba(0,0,0,.6)}
 .fan img:nth-child(1){left:0;top:40px;transform:rotate(-12deg)}
 .fan img:nth-child(2){left:70px;top:0;z-index:2}
 .fan img:nth-child(3){right:0;top:40px;transform:rotate(12deg)}
@@ -86,7 +86,7 @@ td.z{color:var(--muted)}
 .tier span{font-size:14px}
 .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin:14px 0}
 .deck figure{margin:0;position:relative}
-.deck img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.deck img{width:100%;height:auto;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
 @media (max-width:520px){.deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.deck .x{font-size:14px;right:4px;top:4px;padding:0 5px}}
 .deck figcaption{font-size:11px;line-height:1.35;margin-top:4px;color:var(--muted)}
 .deck .x{position:absolute;right:6px;top:6px;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:17px;letter-spacing:.04em;padding:0 7px;border-radius:2px}
