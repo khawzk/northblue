@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GP Franky (OP18-021) 攻略 · 北海工作室</title>
+<meta name="description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、五份上位牌表对照、卡位理由、起手节奏与对局思路。">
+<meta property="og:title" content="GP Franky (OP18-021) 攻略 · 北海工作室">
+<meta property="og:description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、五份上位牌表对照、卡位理由、起手节奏与对局思路。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+.nbs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,140,155,.35);background:inherit;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-mark{display:flex;align-items:center;gap:10px;font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:21px;letter-spacing:.06em;line-height:1;text-decoration:none;color:inherit}
+.nbs-mark i{display:block;width:9px;height:20px;background:#c8102e;transform:skewX(-14deg)}
+.nbs-mark small{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.7}
+.nbs-back{font-size:13px;font-weight:700;text-decoration:none;color:inherit;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}
+.nbs-foot a{color:#fff}
+@media (max-width:520px){.nbs-mark small{display:none}}
+</style>
+<script src="../../aa.js?v=2"></script>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: studio deck-guide page in the North Blue Studio look (Japanese TCG event-site rhythm).
+   Sea-chart hero with the leader card large, then chapters headed by English caps over Chinese labels;
+   decklist as card tiles framed in each card's colour; matchups as leader-colour tiles. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,var(--l-green) 0 46%,var(--l-purple) 46% 100%);opacity:.08;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;padding-block:52px 48px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(22px,3.2vw,30px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero .lede{max-width:52ch;color:var(--muted);margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
+.stat b.l{color:var(--loss)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.stage{position:relative;height:460px}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.stage .lead{width:300px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.stage .b1{width:190px;left:0;top:110px;transform:rotate(-12deg);z-index:1}
+.stage .b2{width:190px;right:0;top:110px;transform:rotate(12deg);z-index:2}
+.compass{position:absolute;right:-50px;bottom:-60px;width:260px;color:var(--navy);opacity:.35}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{font-family:var(--f-en);font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--ink);padding:2px 10px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+
+/* sections */
+section.block{padding-block:60px 4px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:46px;letter-spacing:.08em;line-height:.9;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh .note{font-size:12px;color:var(--muted);max-width:46ch}
+h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:1px 8px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cols>*{min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.w{color:var(--win);font-weight:700}.l{color:var(--loss);font-weight:700}
+
+/* leader */
+.leader{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start}
+.leader img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
+.abil{border-top:2px solid var(--ink)}
+.abil li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.abil{padding:0;gap:0}
+.abil .k{font-family:var(--f-en);font-size:15px;letter-spacing:.1em;color:#fff;background:var(--l-green);padding:2px 10px;height:max-content;white-space:nowrap}
+.abil li:nth-child(2) .k{background:var(--l-purple)}
+
+/* tables */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+td a{color:var(--red);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* record bars */
+.rec{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.rec li{display:grid;grid-template-columns:minmax(150px,220px) 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rec .who{font-weight:700;font-size:14px}
+.rec .who small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.rec .wl{font-family:var(--f-en);font-size:28px;letter-spacing:.04em;line-height:1}
+.track{display:flex;height:12px;background:var(--sea);min-width:0}
+.track i{display:block;height:100%}
+.track .tw{background:var(--win)}.track .tl{background:var(--loss)}
+.rec .why{grid-column:3;font-size:12px;color:var(--muted)}
+
+/* deck tiles */
+.deckhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.deckhead h3{font-size:20px}
+.deckhead .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{--c1:var(--l-purple);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;margin:0;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45)}
+.card.gr{--c1:var(--l-green)}
+.card.gp{--c1:var(--l-green);--c2:var(--l-purple)}
+.cmp td.n{text-align:center}.cmp th.c{text-align:center}
+.cmp td.z{color:var(--rule);font-family:var(--f-mono);text-align:center}
+.cmp td.n.hi{color:var(--red)}
+.cmp tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.cmp tr.grp td{background:var(--sea);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:5px 8px}
+details.lists{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+details.lists summary{cursor:pointer;font-weight:700;font-size:14px}
+details.lists .listbar{margin-top:12px}
+.card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
+.card .im img{width:100%;aspect-ratio:523/731;object-fit:cover;display:block}
+.qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
+.namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
+.desc{margin:3px 4px 2px;font-size:13px;line-height:1.6}
+.listbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:22px}
+pre{margin:0;flex:1 1 260px;min-width:0;background:var(--sea);border-top:2px solid var(--ink);padding:12px 14px;font:500 12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:2;column-gap:28px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+.alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.alt img{width:100%;display:block;cursor:zoom-in}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.mini figure{margin:0}
+.mini img{width:100%;border-radius:8px;display:block}
+.mini figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
+
+/* game plan */
+.turns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.turns li{padding:14px 14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.turns b{font-family:var(--f-en);font-size:30px;letter-spacing:.04em;line-height:1;color:var(--red)}
+.turns b small{font-size:15px;color:var(--muted);margin-left:4px}
+.turns span{font-size:13px;line-height:1.6}
+
+/* matchup tiles */
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mu{--c1:var(--l-blue);--c2:var(--c1);display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:14px;padding:16px 18px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent}
+.mu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mu .nm{font-weight:900;font-size:17px;line-height:1.3}
+.mu .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.mu .score.na{font-size:18px;color:var(--muted)}
+.mu p{font-size:13.5px;line-height:1.7}
+
+/* footer */
+footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 6px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer ul{font-size:13px;opacity:.88}
+footer a{color:inherit}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:20;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+
+@media (max-width:820px){
+  .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
+  .stage{height:380px;max-width:420px;width:100%;margin:0 auto}
+  .stage .lead{width:240px}
+  .stage .b1,.stage .b2{width:150px;top:90px}
+  .vert{display:none}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:300px}
+  .alt{grid-template-columns:1fr}
+  .rec li{grid-template-columns:minmax(0,1fr) 60px}
+  .rec .track{grid-column:1/-1}
+  .rec .why{grid-column:1/-1}
+  .sh h2 .e{font-size:38px}
+  pre{columns:1}
+}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+</style>
+
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small><span class="zh">北海工作室</span><span class="en">North Blue Studio</span></small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">DECK GUIDE</div>
+    <h1><span class="zh">GP Franky 攻略</span><span class="en">GP Franky Guide</span></h1>
+    <div class="sub">GREEN / PURPLE FRANKY · OP18-021</div>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
+    <p class="lede"><span class="zh">一副「船」卡组。领航卡用咚!!-1 让手牌中的舞台卡登场，4 种船都是 5 费、【登场时】抽 1 张卡片并补回 1 张咚!!，所以每回合都在免费抽卡、铺场。手牌中的船反击值 +3000，进攻和防守用的是同一批卡。禁卡表后第一个周末在亚洲 Coliseum、日本大阪 CS 和欧洲地区赛都打出了成绩，被普遍认为对 B Buggy 有利。</span><span class="en">A Stage deck. The leader spends DON −1 to play Stages from hand; all four ships cost 5 and draw 1 plus add back 1 DON on play, so every turn is a free draw and board piece. Ships in hand have a +3000 Counter, so the same cards attack and defend. In the first weekend after the ban list it posted results at Asian Coliseums, the Osaka CS and a European regional, and players broadly see it as favoured against B Buggy.</span></p>
+    <div class="stats">
+      <div class="stat"><b>7-2</b><span class="zh">SKYE · Coliseum</span><span class="en">SKYE · Coliseum</span></div>
+      <div class="stat"><b>2</b><span class="zh">大阪 CS 四强</span><span class="en">Osaka CS top 4</span></div>
+      <div class="stat"><b>1st</b><span class="zh">欧洲地区赛 1536 人</span><span class="en">EU regional, 1536</span></div>
+      <div class="stat"><b style="color:var(--win)">5-0</b><span class="zh">冠军对 B Buggy</span><span class="en">Winner vs B Buggy</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#leader">LEADER</a><a href="#players">PLAYERS</a><a href="#decklist">DECKLIST</a><a href="#engine">ENGINE</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a></nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="b1" src="cards/OP18-034.jpg" alt="">
+    <img class="b2" src="cards/OP18-075.jpg" alt="">
+    <img class="lead" src="cards/OP18-021.jpg" alt="">
+    <svg class="compass" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="80" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="44" stroke-width=".8"/>
+      <g stroke-width=".6"><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/></g>
+      <path d="M100 14L112 100 100 186 88 100Z" fill="currentColor" fill-opacity=".14" stroke-width="1.2"/>
+      <path d="M100 14L112 100H88Z" fill="#c8102e" stroke="none"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="vert" aria-hidden="true">緑紫フランキー 攻略記録</div>
+</div></header>
+
+<main>
+
+<section class="block" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">Ninja1k 打了 5 局 B Buggy 全胜，几乎都是后攻。SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">Ninja1k went 5-0 against B Buggy, almost all going second. SKYE says the worst matchup is RP Luffy.</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">亚洲和日本人数最多的是 B Buggy，GP Franky 正好吃这个对局，是目前少数「上限有大赛成绩背书」的反制卡组。</span><span class="en">B Buggy is the most-played deck in Asia and Japan, and this deck beats it. It is one of the few counter-picks with a major-event result behind it.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">亚洲大赛建议直接用 SKYE 的 16 船版本（下面 A），它是在亚洲 Coliseum 的场面里打出来的。船抽太多、没有角色卡可以登场是这副牌唯一的稳定性问题，12 船版本是对这个问题的另一种答案。</span><span class="en">For Asian events, start from SKYE's 16-ship list (A below): it was tested in an Asian Coliseum field. Drawing too many ships and no Characters is its one consistency problem; the 12-ship lists are the other answer to that.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="leader"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文</span><span class="en">Text from the studio card database</span></p></div>
+  <div class="leader">
+    <img src="cards/OP18-021.jpg" alt="OP18-021 Franky" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div>
+        <h3><span class="zh">OP18-021 Franky · 绿/紫 · 生命值 4 · 力量值 5000 · 打</span><span class="en">OP18-021 Franky · Green/Purple · 4 Life · 5000 · Strike</span></h3>
+        <ul class="abil">
+          <li><span class="k">PASSIVE</span><span><span class="zh">自己手牌中的所有舞台卡具有反击值 +3000。</span><span class="en">All Stage cards in your hand have a +3000 Counter.</span></span></li>
+          <li><span class="k">ACTIVATE: MAIN</span><span><span class="zh">【每回合 1 次】咚!!-1：从自己的手牌使最多 1 张费用 5 以下的舞台卡登场。</span><span class="en">[Once Per Turn] DON!! −1: Play up to 1 Stage card with a cost of 5 or less from your hand.</span></span></li>
+        </ul>
+      </div>
+      <div class="box g">
+        <p><span class="tag g"><span class="zh">推测 · 教练解读</span><span class="en">GUESS · COACH NOTES</span></span></p>
+        <ul>
+          <li><span class="zh">4 种船都是 5 费，【登场时】「抽 1 张卡片 + 加 1 张休息状态的咚!!」。咚!!-1 退回的那张马上补回来，所以领航卡能力等于「每回合免费抽 1 张、多 1 张船在场」。第 2 回合就能让 5 费的船登场。</span><span class="en">Every ship costs 5 and on play draws 1 and adds 1 rested DON. The DON you pay comes straight back, so the ability is a free card and a free ship each turn, from turn 2.</span></li>
+          <li><span class="zh">有 Charlotte Pudding（OP08-067）在场时，咚!!-1 还会再触发 1 张休息状态的咚!!，变成每回合净加速 1 张咚!!。</span><span class="en">With Charlotte Pudding (OP08-067) out, the DON −1 also triggers another rested DON: net +1 DON every turn.</span></li>
+          <li><span class="zh">舞台卡本身没有反击值，靠领航卡变成 +3000，比一般的 2000 反击还大。所以 16 船的牌表防守并不弱。</span><span class="en">Stages have no Counter on their own; the leader makes them +3000, bigger than a normal 2000 counter. A 16-ship deck still defends well.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="players"><div class="in">
+  <div class="sh"><h2><span class="e">PLAYERS</span><span class="z"><span class="zh">玩家与战绩</span><span class="en">Who plays it and how it went</span></span></h2><p class="note"><span class="zh">来自 X 上玩家自己的战报和牌表网站。只算 11/28 之后的比赛；之前的冠军表放在最后当构筑参考。</span><span class="en">From players' own posts on X and decklist sites. Only events after 11/28 count; earlier winning lists are listed last for build ideas only.</span></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">备注</span><span class="en">NOTES</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n">11.28–29</td><td><a href="https://x.com/SKYE_TCG" target="_blank" rel="noopener">@SKYE_TCG</a> <span class="small">SG</span></td><td><span class="zh">亚洲 Coliseum（港或马，帖子没写）</span><span class="en">Asian Coliseum (HK or MY, not stated)</span></td><td>7-2</td><td><span class="zh">公开 50 张牌表（下面 A）。本人对局说明见 MATCHUPS。</span><span class="en">Posted the full list (A below). His matchup notes are in MATCHUPS.</span></td></tr>
+      <tr><td class="n">11.29</td><td>Ninja1k <span class="small">EU</span></td><td><span class="zh">Alicante 地区赛 · 1536 人</span><span class="en">Alicante Regional · 1536</span></td><td><span class="zh">冠军，瑞士 9-1</span><span class="en">1st, 9-1 swiss</span></td><td><span class="zh">B Buggy 5 局全胜，几乎都是后攻。前 32 只有这 1 副 GP Franky。12 船版本（下面 B）。</span><span class="en">5-0 vs B Buggy, almost all going second. The only GP Franky in top 32. 12-ship list (B below).</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/sakamoto2918" target="_blank" rel="noopener">@sakamoto2918</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强，10-2</span><span class="en">Top 4, 10-2</span></td><td><span class="zh">前 16：9 B Buggy、2 GP Franky。12 船 + SEC Luffy + Killingham（下面 C）。</span><span class="en">Top 16: 9 B Buggy, 2 GP Franky. 12 ships, SEC Luffy, Killingham (C below).</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/cochanatsume" target="_blank" rel="noopener">@cochanatsume</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强</span><span class="en">Top 4</span></td><td><span class="zh">14 船 + Sanji &amp; Pudding + Mamaragan（下面 D）。</span><span class="en">14 ships, Sanji &amp; Pudding, Mamaragan (D below).</span></td></tr>
+      <tr><td class="n">11.28</td><td>itocco <span class="small">JP</span></td><td>Bandai Fest FS EX</td><td><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">15 船 + Pudding + Franky Family，与 A 最接近（下面 E）。</span><span class="en">15 ships, Pudding, Franky Family; closest to A (E below).</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 Coliseum</span><span class="en">Malaysia Coliseum</span></td><td>Coliseum</td><td><span class="zh">前 64 有 2 副</span><span class="en">2 in top 64</span></td><td><span class="zh">其中 1 副在前 16 淘汰 RG Luffy（@elzeeyang）；PB Gunko 玩家 @ahkaionepi R1 输给 GP Franky。两位 GP Franky 玩家没有公开牌表。</span><span class="en">One knocked out RG Luffy (@elzeeyang) in top 16; PB Gunko player @ahkaionepi lost R1 to GP Franky. Neither Franky player posted a list.</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><span class="zh">香港 Coliseum</span><span class="en">Hong Kong Coliseum</span></td><td>Coliseum</td><td>—</td><td><span class="zh">B Rocks 的 @MindgameTeam 在前 32 遇到 GP Franky，胜负没写。</span><span class="en">@MindgameTeam (B Rocks) met GP Franky in top 32; result not stated.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px"><span class="zh">禁卡表前（只看构筑）：11/27 Kusu 店赛冠军、11/22 Hikaru Unigun CS 冠军 7-1、11/22 pironekogift TobiCup 3v3 冠军 7-0、11/25 zockerdima 线上 ChinoizeCup 第 2。禁卡表没有动到 GP Franky 用的任何一张卡，但这些比赛的对手是禁卡表前的环境。</span><span class="en">Before the ban list (build ideas only): Kusu shop win 11/27, Hikaru Unigun CS 7-1 11/22, pironekogift TobiCup 3v3 7-0 11/22, zockerdima 2nd at online ChinoizeCup 11/25. The ban list touched none of this deck's cards, but those fields were pre-ban.</span></p>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">已知对局（11/28 后，GP Franky 视角）</span><span class="en">Known games after 11/28 (GP Franky's side)</span></h3>
+  <ul class="rec">
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl" style="color:var(--win)">5-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">全部来自 Ninja1k 的瑞士轮，多数是后攻</span><span class="en">All from Ninja1k's swiss rounds, mostly going second</span></span></li>
+    <li><span class="who">RG Luffy<small>OP13-001</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">马来西亚 Coliseum 前 16</span><span class="en">Malaysia Coliseum top 16</span></span></li>
+    <li><span class="who">PB Gunko<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">马来西亚 Coliseum R1</span><span class="en">Malaysia Coliseum R1</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="zh">样本很小。SKYE 的 7-2 和大阪两位四强没有公开逐轮对手，所以没算进来。</span><span class="en">Tiny sample. SKYE's 7-2 and the two Osaka top 4s did not post round-by-round opponents, so they are not counted.</span></p>
+</div></section>
+
+<section class="block" id="decklist"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">卡图用异画版（没有异画的卡用原版）。点卡图看大图。</span><span class="en">Parallel art where it exists. Tap a card to enlarge.</span></p></div>
+
+  <div class="deckhead">
+    <h3><span class="zh">A · SKYE_TCG 亚洲 Coliseum 7-2（推荐起点）</span><span class="en">A · SKYE_TCG, Asian Coliseum 7-2 (recommended start)</span></h3>
+    <span class="meta"><span class="zh">16 船 · 角色卡 31 · 事件卡 3 · 50 张</span><span class="en">16 ships · 31 Characters · 3 Events · 50 cards</span></span>
+  </div>
+  <div class="grid" id="deckA">
+    <figure class="card "><div class="im"><img src="cards/OP18-075.jpg" alt="Thousand Sunny" loading="lazy"><span class="qty">4</span></div><div class="namebar">Thousand Sunny</div><div class="code">OP18-075 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片，从咚!!卡组加 1 张休息状态的咚!!。【启动主要】咚!!-2、将它置为休息状态：将 1 张力量值 7000 以下的 Straw Hat Crew 角色卡置为活动状态。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: DON −2 and rest it: set a 7000-or-less Straw Hat Crew Character active.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-076.jpg" alt="Shark Submerge 3" loading="lazy"><span class="qty">4</span></div><div class="namebar">Shark Submerge 3</div><div class="code">OP18-076 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【对方攻击时】将它置为休息状态：力量值 5000 以下的领航卡和最多 2 张角色卡本回合 +1000。</span><span class="en">On Play: draw 1, add 1 rested DON. On your opponent's attack, rest it: leader (5000 or less) and up to 2 Characters +1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-077.jpg" alt="White Hobby Horse 1" loading="lazy"><span class="qty">4</span></div><div class="namebar">White Hobby Horse 1</div><div class="code">OP18-077 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【启动主要】将它置为休息状态：1 张 Straw Hat Crew 角色卡本回合获得【速攻：角色】。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: rest it to give a Straw Hat Crew Character [Rush: Character].</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-078.jpg" alt="Mini-Merry" loading="lazy"><span class="qty">4</span></div><div class="namebar">Mini-Merry</div><div class="code">OP18-078 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【启动主要】将它置为休息状态：给领航卡和角色卡合计最多 4 张各附加 1 张休息状态的咚!!。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: rest it to give up to 4 of your Leader/Characters 1 rested DON each.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/EB02-017.jpg" alt="Nami" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nami</div><div class="code">EB02-017 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 5 张，将 1 张 Nami 以外的 Straw Hat Crew 卡加入手牌。船也是 Straw Hat Crew。</span><span class="en">On Play: look at 5, take a Straw Hat Crew card other than Nami. Ships count.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-061.jpg" alt="Iceburg" loading="lazy"><span class="qty">4</span></div><div class="namebar">Iceburg</div><div class="code">OP18-061 · COST 2</div><p class="desc"><span class="zh">【登场时】查看卡组顶 5 张，将合计最多 2 张舞台卡或 Water Seven 卡加入手牌。反击值 1000。</span><span class="en">On Play: look at 5, take up to 2 Stage or Water Seven cards. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP08-067.jpg" alt="Charlotte Pudding" loading="lazy"><span class="qty">4</span></div><div class="namebar">Charlotte Pudding</div><div class="code">OP08-067 · COST 3</div><p class="desc"><span class="zh">【我方回合中】【每回合 1 次】我方咚!!回到咚!!卡组时，加 1 张休息状态的咚!!。配合领航卡的咚!!-1 等于不亏咚!!。</span><span class="en">Your turn, once per turn: when a DON returns to your DON deck, add 1 rested DON. Makes the leader's DON −1 free.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-066.jpg" alt="Zambai" loading="lazy"><span class="qty">4</span></div><div class="namebar">Zambai</div><div class="code">OP18-066 · COST 5</div><p class="desc"><span class="zh">【启动主要】将自己 1 张费用 5 以下的舞台卡 KO：本回合获得【速攻】。</span><span class="en">Activate: K.O. one of your 5-or-less Stages to gain Rush this turn.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-072.jpg" alt="The Franky Family" loading="lazy"><span class="qty">4</span></div><div class="namebar">The Franky Family</div><div class="code">OP18-072 · COST 5</div><p class="desc"><span class="zh">【防御】。【启动主要】【每回合 1 次】将自己 1 张费用 5 以下的舞台卡 KO：若本回合登场，对手 1 张角色卡本回合 −3000。</span><span class="en">Blocker. Activate, once per turn: K.O. one of your Stages; if played this turn, one opposing Character −3000.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-027.jpg" alt="Zoro &amp; Sogeking" loading="lazy"><span class="qty">3</span></div><div class="namebar">Zoro &amp; Sogeking</div><div class="code">OP18-027 · COST 5</div><p class="desc"><span class="zh">【登场时】将 2 张咚!!置为活动状态，对手 1 张费用 6 以下的角色卡直到对方下回合结束不能置为休息状态。</span><span class="en">On Play: set 2 DON active; one opposing 6-or-less Character can't be rested through their next turn.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-034.jpg" alt="Franky" loading="lazy"><span class="qty">4</span></div><div class="namebar">Franky</div><div class="code">OP18-034 · COST 6</div><p class="desc"><span class="zh">【登场时】从手牌使 1 张费用 5 以下的 Franky Family / Straw Hat Crew 卡登场（船也可以），之后若场上有费用 5 以上的舞台卡，将对手 1 张费用 6 以下的角色卡置为休息状态。</span><span class="en">On Play: play a 5-or-less Franky Family / Straw Hat Crew card from hand (ships too); then, with a 5+ Stage out, rest a 6-or-less opposing Character.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB02-061.jpg" alt="Monkey.D.Luffy" loading="lazy"><span class="qty">2</span></div><div class="namebar">Monkey.D.Luffy</div><div class="code">EB02-061 · COST 6</div><p class="desc"><span class="zh">多色领航卡且对手场上咚!!有 5 张以上时具有【速攻】。【攻击时】【每回合 1 次】将 2 张活动状态的咚!!退回：置为活动状态，再把 1 张生命值卡加入手牌。</span><span class="en">Rush with a multicolor leader when the opponent has 5+ DON. When attacking, return 2 active DON: stand up, then take 1 Life into hand.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP17-022.jpg" alt="Shanks" loading="lazy"><span class="qty">2</span></div><div class="namebar">Shanks</div><div class="code">OP17-022 · COST 10</div><p class="desc"><span class="zh">【速攻】。【登场时】将 2 张咚!!置为活动状态，将对手全部角色卡置为休息状态。</span><span class="en">Rush. On Play: set 2 DON active, rest all opposing Characters.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP09-078.jpg" alt="Gum-Gum Giant" loading="lazy"><span class="qty">2</span></div><div class="namebar">Gum-Gum Giant</div><div class="code">OP09-078 · EVENT 1</div><p class="desc"><span class="zh">【反击】咚!!-2、从手牌废弃 1 张：领航卡具有 Straw Hat Crew 时 +4000，之后抽 2 张卡片。</span><span class="en">Counter: DON −2 and trash 1: +4000 with a Straw Hat Crew leader, then draw 2.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP12-037.jpg" alt="Asura Blades Drawn Dead Man&#x27;s Game" loading="lazy"><span class="qty">1</span></div><div class="namebar">Asura Blades Drawn Dead Man&#x27;s Game</div><div class="code">OP12-037 · EVENT 1</div><p class="desc"><span class="zh">【主要】将 3 张咚!!置为休息状态：将对手合计最多 2 张角色卡或咚!!置为休息状态。【反击】领航卡 +3000。</span><span class="en">Main: rest 3 DON to rest up to 2 opposing Characters or DON. Counter: leader +3000.</span></p></figure>
+  </div>
+  <div class="listbar">
+    <pre id="listS">1xOP18-021
+4xOP18-075
+4xOP18-076
+4xOP18-077
+4xOP18-078
+4xEB02-017
+4xOP18-061
+4xOP08-067
+4xOP18-066
+4xOP18-072
+3xOP18-027
+4xOP18-034
+2xEB02-061
+2xOP17-022
+2xOP09-078
+1xOP12-037</pre>
+    <div class="btns">
+      <button class="btn main copy" type="button" data-t="listS"><span class="zh">复制文字牌表</span><span class="en">Copy list</span></button>
+    </div>
+  </div>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">五份上位牌表对照</span><span class="en">Five top lists side by side</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">A · SKYE<br>7-2</th><th class="c">B · Ninja1k<br><span class="zh">冠军</span><span class="en">1st</span></th><th class="c">C · sakamoto<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">D · natsume<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">E · itocco<br><span class="zh">冠军</span><span class="en">1st</span></th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="7"><span class="zh">舞台卡</span><span class="en">STAGES</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-075</td><td>Thousand Sunny</td><td class="n hi">4</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-076</td><td>Shark Submerge 3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-077</td><td>White Hobby Horse 1</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-078</td><td>Mini-Merry</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td></tr>
+      <tr class="grp"><td colspan="7"><span class="zh">找牌 / 加速</span><span class="en">DIG / RAMP</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-017</td><td>Nami</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-061</td><td>Iceburg</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-069</td><td>Trafalgar Law</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">ST18-004</td><td>Zoro-Juurou</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-070</td><td>Tom</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-067</td><td>Charlotte Pudding</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-035</td><td>Sanji &amp; Pudding</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">PRB02-005</td><td>Monkey.D.Luffy</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-038</td><td>Shoot Down That Flag.</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td></tr>
+      <tr class="grp"><td colspan="7"><span class="zh">5–6 费主力</span><span class="en">5–6 COST CORE</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-066</td><td>Zambai</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-072</td><td>The Franky Family</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">3</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-064</td><td>Saint Killingham</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-027</td><td>Zoro &amp; Sogeking</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-031</td><td>Nico Robin</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-034</td><td>Franky</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-032</td><td>Brook</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="n hi">1</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-061</td><td>Monkey.D.Luffy</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td><td class="n hi">2</td></tr>
+      <tr class="grp"><td colspan="7"><span class="zh">终结</span><span class="en">FINISHERS</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-118</td><td>Monkey.D.Luffy (SEC)</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-022</td><td>Shanks</td><td class="n hi">2</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr class="grp"><td colspan="7"><span class="zh">事件卡</span><span class="en">EVENTS</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-078</td><td>Gum-Gum Giant</td><td class="n hi">2</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-078</td><td>Mamaragan</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP12-037</td><td>Asura Blades…</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td></tr>
+      <tr class="sum"><td></td><td><span class="zh">合计</span><span class="en">Total</span></td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">红字 = 五份之间张数不同的卡。A 来自 SKYE 的 BANDAI TCG+ 截图；B 来自 Egman 牌表库；C、D、E 来自 onepiecetopdecks。</span><span class="en">Red = counts that differ between lists. A from SKYE's BANDAI TCG+ screenshot; B from the Egman decklist site; C, D, E from onepiecetopdecks.</span></p>
+
+  <details class="lists"><summary><span class="zh">B–E 文字牌表（可贴进模拟器）</span><span class="en">Text lists B–E (paste into a simulator)</span></summary>
+    <div class="listbar"><pre id="listN">1xOP18-021
+4xEB02-017
+4xOP18-061
+4xPRB02-005
+4xOP18-027
+4xEB02-035
+4xOP18-034
+2xEB02-061
+4xOP15-078
+4xOP09-078
+4xOP18-038
+4xOP18-075
+4xOP18-076
+4xOP18-078</pre><div class="btns"><button class="btn copy" type="button" data-t="listN"><span class="zh">复制 B</span><span class="en">Copy B</span></button></div></div>
+    <div class="listbar"><pre id="listK">1xOP18-021
+2xOP18-070
+4xOP18-061
+4xST18-004
+4xOP18-064
+4xEB02-017
+4xOP18-027
+2xOP15-032
+4xOP18-034
+4xOP18-118
+4xOP09-078
+4xOP18-076
+4xOP18-077
+4xOP18-078
+2xOP18-038</pre><div class="btns"><button class="btn copy" type="button" data-t="listK"><span class="zh">复制 C</span><span class="en">Copy C</span></button></div></div>
+    <div class="listbar"><pre id="listT">1xOP18-021
+4xOP18-061
+4xEB02-035
+3xOP18-072
+1xEB02-061
+4xEB02-017
+2xOP18-031
+4xOP18-027
+1xOP15-032
+4xOP18-034
+4xOP15-078
+3xOP09-078
+4xOP18-075
+4xOP18-076
+3xOP18-077
+3xOP18-078
+2xOP18-038</pre><div class="btns"><button class="btn copy" type="button" data-t="listT"><span class="zh">复制 D</span><span class="en">Copy D</span></button></div></div>
+    <div class="listbar"><pre id="listE">1xOP18-021
+1xOP09-069
+2xOP18-070
+4xOP18-061
+4xOP08-067
+2xOP18-066
+4xOP18-072
+2xEB02-061
+4xEB02-017
+2xOP18-027
+4xOP18-034
+3xOP18-118
+2xOP09-078
+3xOP18-075
+4xOP18-076
+4xOP18-077
+4xOP18-078
+1xOP12-037</pre><div class="btns"><button class="btn copy" type="button" data-t="listE"><span class="zh">复制 E</span><span class="en">Copy E</span></button></div></div>
+  </details>
+
+  <hr class="sep">
+  <div class="deckhead">
+    <h3><span class="zh">其他版本用到、A 没有的卡</span><span class="en">Cards in the other lists that A doesn't run</span></h3>
+  </div>
+  <div class="grid">
+    <figure class="card gr"><div class="im"><img src="cards/PRB02-005.jpg" alt="Monkey.D.Luffy" loading="lazy"></div><div class="namebar">Monkey.D.Luffy</div><div class="code">PRB02-005 · COST 4</div><p class="desc"><span class="zh">【我方回合中】【登场时】多色领航卡且对手咚!!不超过 7 张：对手下回合主要阶段开始时，将 1 张活动状态的咚!!置为休息状态。</span><span class="en">Your turn, On Play: with a multicolor leader and opponent at 7 DON or less, they rest 1 active DON at the start of their next Main Phase.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB02-035.jpg" alt="Sanji &amp; Pudding" loading="lazy"></div><div class="namebar">Sanji &amp; Pudding</div><div class="code">EB02-035 · COST 5</div><p class="desc"><span class="zh">【我方回合中】【每回合 1 次】一次退回 2 张以上咚!!时，加 1 张活动状态的咚!!。【登场时】我方咚!!不多于对手时抽 1 张卡片。</span><span class="en">Your turn, once per turn: when 2+ DON return at once, add 1 active DON. On Play: draw 1 if your DON ≤ theirs.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP15-078.jpg" alt="Mamaragan" loading="lazy"></div><div class="namebar">Mamaragan</div><div class="code">OP15-078 · EVENT 0</div><p class="desc"><span class="zh">【主要】咚!!-2：抽 1 张卡片，将对手 1 张力量值 5000 以下的角色卡置为休息状态。【反击】+1000，咚!!不多于 6 张时抽 1 张卡片。</span><span class="en">Main: DON −2: draw 1, rest a 5000-or-less Character. Counter: +1000, draw 1 at 6 DON or less.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-038.jpg" alt="Shoot Down That Flag." loading="lazy"></div><div class="namebar">Shoot Down That Flag.</div><div class="code">OP18-038 · EVENT 1</div><p class="desc"><span class="zh">【主要】查看卡组顶 5 张，将 1 张 Sogeking 或 Straw Hat Crew 卡加入手牌。【触发器】抽 1 张卡片。</span><span class="en">Main: look at 5, take Sogeking or a Straw Hat Crew card. Trigger: draw 1.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-118.jpg" alt="Monkey.D.Luffy" loading="lazy"></div><div class="namebar">Monkey.D.Luffy</div><div class="code">OP18-118 · COST 9</div><p class="desc"><span class="zh">【登场时】将 3 张咚!!置为活动状态，对手 1 张角色卡直到对方下回合结束不能置为休息状态。【我方回合结束时】将 1 张 Water Seven 卡置为活动状态。</span><span class="en">On Play: set 3 DON active; one opposing Character can't be rested through their next turn. End of your turn: set a Water Seven card active.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/ST18-004.jpg" alt="Zoro-Juurou" loading="lazy"></div><div class="namebar">Zoro-Juurou</div><div class="code">ST18-004 · COST 4</div><p class="desc"><span class="zh">【登场时】查看卡组顶 5 张，将 1 张紫色 Straw Hat Crew 卡加入手牌（船是紫色）。</span><span class="en">On Play: look at 5, take a purple Straw Hat Crew card (the ships are purple).</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-064.jpg" alt="Saint Killingham" loading="lazy"></div><div class="namebar">Saint Killingham</div><div class="code">OP18-064 · COST 5</div><p class="desc"><span class="zh">【我方回合中】【登场时】咚!!-1：对手 1 张基础力量值 7000 以下和 1 张 5000 以下的角色卡直到对方下回合结束不能攻击。【被KO时】咚!!-1：从废弃区登场。</span><span class="en">Your turn, On Play: DON −1: one 7000-or-less and one 5000-or-less opposing Character can't attack through their next turn. On K.O.: DON −1: play it from trash.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP15-032.jpg" alt="Brook" loading="lazy"></div><div class="namebar">Brook</div><div class="code">OP15-032 · COST 6</div><p class="desc"><span class="zh">【登场时】将对手 1 张卡置为休息状态。【启动主要】将它放置到废弃区：将 1 张基础费用 8 以下的角色卡置为活动状态。</span><span class="en">On Play: rest 1 opposing card. Activate: trash it to set a base-cost-8-or-less Character active.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-031.jpg" alt="Nico Robin" loading="lazy"></div><div class="namebar">Nico Robin</div><div class="code">OP18-031 · COST 4</div><p class="desc"><span class="zh">【对方回合中】我方角色卡要被对手效果移出场时，可改为将它置为休息状态。【我方回合结束时】将 1 张 Water Seven 卡和 1 张咚!!置为活动状态。</span><span class="en">Opponent's turn: rest it instead when a Character would be removed by an effect. End of your turn: set a Water Seven card and a DON active.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-070.jpg" alt="Tom" loading="lazy"></div><div class="namebar">Tom</div><div class="code">OP18-070 · COST 1</div><p class="desc"><span class="zh">【登场时】咚!!-1、从手牌废弃 1 张：从废弃区将最多 2 张舞台卡加入手牌。反击值 2000。</span><span class="en">On Play: DON −1, trash 1: return up to 2 Stages from trash to hand. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP09-069.jpg" alt="Trafalgar Law" loading="lazy"></div><div class="namebar">Trafalgar Law</div><div class="code">OP09-069 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 4 张，将 1 张费用 2 以上的 Straw Hat Crew 或 Heart Pirates 卡加入手牌。</span><span class="en">On Play: look at 4, take a 2+ cost Straw Hat Crew or Heart Pirates card.</span></p></figure>
+  </div>
+</div></section>
+
+<section class="block" id="engine"><div class="in">
+  <div class="sh"><h2><span class="e">ENGINE</span><span class="z"><span class="zh">卡位理由：这副牌靠什么赢</span><span class="en">Why each slot is there</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实 · 所有版本的共同核心</span><span class="en">FACT · THE SHARED CORE</span></span></p>
+      <ul>
+        <li><span class="zh">五份牌表都是 Nami 4、Iceburg 4、Franky 6 费 4、Shark Submerge 3 ×4。这 16 张是不能动的部分。</span><span class="en">All five lists run 4 Nami, 4 Iceburg, 4 six-cost Franky and 4 Shark Submerge 3. Those 16 are fixed.</span></li>
+        <li><span class="zh">Nami 找 Straw Hat Crew，船也算；Iceburg 一次拿 2 张舞台卡或 Water Seven 卡。这两张让你稳定在第 2 回合有船。</span><span class="en">Nami finds Straw Hat Crew cards, ships included; Iceburg takes 2 Stages or Water Seven cards. Together they make a turn-2 ship reliable.</span></li>
+        <li><span class="zh">Franky 6 费：【登场时】从手牌使 1 张费用 5 以下的 Franky Family / Straw Hat Crew 卡登场（可以是船，也可以是 Zoro &amp; Sogeking），之后若有 5 费以上的舞台卡，将对手 1 张费用 6 以下的角色卡置为休息状态。6 咚!!换两张 5–6 费 + 一次控场。</span><span class="en">Six-cost Franky plays a 5-or-less Franky Family or Straw Hat Crew card from hand (a ship, or Zoro &amp; Sogeking), then rests a 6-or-less opposing Character if you have a 5+ Stage. Six DON buys two bodies and a tempo play.</span></li>
+        <li><span class="zh">Zambai 和 The Franky Family 都是「将自己的船 KO」换效果：Zambai 获得【速攻】，Franky Family（本回合登场时）让对手 1 张 −3000。船【登场时】已经抽过卡，KO 掉不亏。</span><span class="en">Zambai and The Franky Family K.O. your own ship for value: Zambai gains Rush, Franky Family (if played this turn) gives −3000. The ship already drew its card, so losing it is cheap.</span></li>
+      </ul>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测 · 两条路线</span><span class="en">GUESS · TWO ROUTES</span></span></p>
+      <ul>
+        <li><span class="zh"><b>16 船 + OP08 Pudding（A、E）</b>：Pudding 在我方回合咚!!退回时补 1 张，配合领航卡每回合净 +1 咚!!，最快第 7–8 回合就能到 10 咚!!下 Shanks。缺点是船太多时手里没有角色卡可以登场（SKYE 本人说的）。</span><span class="en"><b>16 ships + OP08 Pudding (A, E)</b>: Pudding refunds a DON whenever one returns on your turn, so with the leader you gain a DON a turn and can reach Shanks at 10 by turn 7–8. The risk, per SKYE, is a hand of ships with no Characters to play.</span></li>
+        <li><span class="zh"><b>12–14 船 + Sanji &amp; Pudding / Mamaragan（B、D）</b>：Sanji &amp; Pudding 要一次退回 2 张以上咚!!才触发，正好配 Gum-Gum Giant、Mamaragan 的咚!!-2 和 EB02-061 Luffy 的退回 2 张。少几张船，换来更多找牌（Shoot Down That Flag.）和控场（Mamaragan、PRB02-005 Luffy 拖慢对手咚!!）。</span><span class="en"><b>12–14 ships + Sanji &amp; Pudding / Mamaragan (B, D)</b>: Sanji &amp; Pudding needs 2+ DON returned at once, which matches Gum-Gum Giant and Mamaragan's DON −2 and EB02-061 Luffy's return-2. Fewer ships, more digging (Shoot Down That Flag.) and tempo (Mamaragan, PRB02-005 Luffy slowing their DON).</span></li>
+        <li><span class="zh"><b>9–10 费终结</b>：SKYE 选 Shanks 2，理由是对 B Rocks、B Buggy 来说「1 张角色不能置为休息状态」作用不大，SEC Luffy 只对 P Enel 好。日本两份（C、E）用 OP18-118 SEC Luffy 3–4 张。</span><span class="en"><b>9–10 cost finisher</b>: SKYE runs 2 Shanks, saying the "can't be rested" clause does little against B Rocks or B Buggy and SEC Luffy is only good against P Enel. Two Japanese lists (C, E) run 3–4 OP18-118 SEC Luffy instead.</span></li>
+        <li><span class="zh">A 里 White Hobby Horse 1（给角色【速攻：角色】）和 Mini-Merry（一次附加 4 张咚!!）是进攻用的船；Thousand Sunny 能让 Straw Hat Crew 角色再攻击一次；Shark Submerge 3 是防守船。B 和 C 拿掉的是 Sunny 或 Hobby Horse，说明大家认为 Shark 和 Mini-Merry 最不能少。</span><span class="en">In A, White Hobby Horse 1 (Rush: Character) and Mini-Merry (4 DON at once) are attack ships, Thousand Sunny stands a Straw Hat Crew Character up again, and Shark Submerge 3 defends. B and C cut Sunny or Hobby Horse, which suggests Shark and Mini-Merry are the ones nobody wants to lose.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="plan"><div class="in">
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">起手与节奏</span><span class="en">Mulligan and turn plan</span></span></h2><p class="note"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">以 A 为准的教练方案，未经我们自己实战验证</span><span class="en">Coach plan for list A, not yet tested by us</span></p></div>
+  <div class="cols" style="margin-bottom:28px">
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手（重新抽取）</span><span class="en">Mulligan</span></h3>
+      <ul>
+        <li><span class="zh">留：至少 1 张船，加 1 张 Nami / Iceburg / Pudding。船是第 2 回合的引擎，也是 +3000 反击。</span><span class="en">Keep: at least one ship plus a Nami, Iceburg or Pudding. The ship is your turn-2 engine and a +3000 counter.</span></li>
+        <li><span class="zh">重新抽取：没有船、也没有 Nami / Iceburg 的手牌；或者 4 张以上都是船、没有任何角色卡。</span><span class="en">Mulligan: no ship and no Nami/Iceburg, or four-plus ships with no Characters.</span></li>
+        <li><span class="zh">对 B Buggy 后攻也可以留偏防守的手（2 张船 + Franky 6 费）。</span><span class="en">Going second into B Buggy, a defensive hand (two ships plus six-cost Franky) is fine.</span></li>
+      </ul></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+      <ul>
+        <li><span class="zh">先下 Pudding，再用领航卡咚!!-1，才能多拿 1 张咚!!。顺序反了就少 1 张。</span><span class="en">Play Pudding before the leader's DON −1, or you lose the extra DON.</span></li>
+        <li><span class="zh">船加的咚!!是休息状态，当回合不能用来登场卡。规划时只算活动状态的咚!!。</span><span class="en">The DON a ship adds is rested and can't pay for anything that turn. Count only active DON.</span></li>
+        <li><span class="zh">手里留 1–2 张船当 +3000 反击，不要每回合都把船全下完。</span><span class="en">Keep one or two ships in hand as +3000 counters; don't dump every ship.</span></li>
+        <li><span class="zh">Zambai、Franky Family 要 KO 自己的船：优先 KO 已经用过、被置为休息状态的船。</span><span class="en">Zambai and Franky Family K.O. your own ship: pick one you've already rested for its ability.</span></li>
+      </ul></div>
+  </div>
+  <ol class="turns">
+    <li><b>1<small>DON</small></b><span><span class="zh">Nami 找船或 Iceburg。</span><span class="en">Nami to find a ship or Iceburg.</span></span></li>
+    <li><b>2<small>DON</small></b><span><span class="zh">领航卡咚!!-1 → 5 费船登场：抽 1 张、补 1 张休息状态的咚!!。剩下 1 张活动状态的咚!!可以下 Nami。</span><span class="en">Leader DON −1 into a 5-cost ship: draw 1, add a rested DON. The remaining active DON can still play Nami.</span></span></li>
+    <li><b>3<small>DON</small></b><span><span class="zh">Pudding 登场，再用领航卡下船：船和 Pudding 各补 1 张，咚!!开始领先对手。</span><span class="en">Pudding, then the leader into a ship: both refund a DON and you pull ahead on DON.</span></span></li>
+    <li><b>4–5<small>DON</small></b><span><span class="zh">Zambai 或 Franky Family，KO 用过的船换【速攻】或 −3000。Zoro &amp; Sogeking 让 2 张咚!!置为活动状态。Mini-Merry 给全队附加咚!!。</span><span class="en">Zambai or Franky Family off a used ship for Rush or −3000. Zoro &amp; Sogeking refunds 2 DON. Mini-Merry spreads DON.</span></span></li>
+    <li><b>6<small>DON</small></b><span><span class="zh">Franky 6 费 → 免费下 Zoro &amp; Sogeking 或船，并将对手 1 张角色卡置为休息状态。对手咚!!有 5 张以上时 EB02-061 Luffy 有【速攻】。</span><span class="en">Six-cost Franky into a free Zoro &amp; Sogeking or ship, resting one of theirs. EB02-061 Luffy has Rush once they have 5+ DON.</span></span></li>
+    <li><b>8–10<small>DON</small></b><span><span class="zh">Shanks【速攻】将对手全场置为休息状态，2 张咚!!回到活动状态附加给攻击者冲斩杀。</span><span class="en">Shanks: Rush, rest their whole board, 2 DON back for the lethal push.</span></span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="matchups"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组的打法</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩来自上面的已知对局；SKYE 的说法是他本人 11/29 在 X 的回复；打法是推测，要实战验证。</span><span class="en">Records from the known games above; SKYE's views are his own X replies on 11/29; plans are guesses to be tested.</span></p></div>
+  <div class="mus">
+    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score" style="color:var(--win)">5-0</span></div>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">Ninja1k 5-0，几乎都是后攻。SKYE：先攻大优；后攻只要对手没有完美曲线也还行。</span><span class="en">Ninja1k 5-0, almost all going second. SKYE: big favourite going first; fine going second unless they curve perfectly.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">B Buggy 的回到手牌、置于卡组底部对船没有意义，船早已抽过卡。把资源放在角色卡上，手里留船当 +3000 反击，拖到 Shanks 回合。</span><span class="en">Bouncing or bottom-decking a ship does little; it already drew its card. Put pressure through Characters, hold ships as +3000 counters and get to Shanks.</span></p></article>
+    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score na"><span class="zh">无完整数据</span><span class="en">NO RECORD</span></span></div>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">SKYE：我方先攻且有 Pudding 时很轻松；对手先攻时，只要对手 7 咚!!时没有 Shiki 也容易。这和 AI 模拟器的「对 Rocks 21%」完全相反，以实战为准。</span><span class="en">SKYE: easy going first with Pudding; going second, easy as long as they don't have Shiki at 7 DON. That flatly contradicts a simulator's 21%; we trust the games.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">关键是 Pudding 加速，抢在 Shiki 之前把场面压住。</span><span class="en">Pudding's ramp is the key: take the board before Shiki lands.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score l"><span class="zh">劣势</span><span class="en">BAD</span></span></div>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">SKYE 原话：对 RP Luffy「sucks」，是这副牌最大的弱点。</span><span class="en">SKYE says the deck "sucks vs RP"; it is the biggest weakness.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">RP Luffy 在咚!!0 张或 8 张以上时额外加咚!!，节奏比我们更快。如果场上 RP Luffy 多，GP Franky 不是好选择。</span><span class="en">RP Luffy gains extra DON at 0 or 8+, so it out-ramps us. If RP Luffy is popular, pick something else.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">SKYE 说 SEC Luffy（OP18-118）只对 P Enel 好：「不能置为休息状态」能锁住 Enel 堆咚!!的那张角色卡。预计 P Enel 多时，把 Shanks 换成 SEC Luffy。</span><span class="en">SKYE says SEC Luffy (OP18-118) is only good against P Enel: "can't be rested" locks the Character Enel stacks DON on. If you expect P Enel, swap Shanks for SEC Luffy.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">R Law 交换基础力量值打大角色。Franky 6 费、Franky Family −3000 和 Shanks 都能处理或绕开关键角色。马来西亚 Coliseum 冠军是 R Law，值得先练。</span><span class="en">R Law swaps base power to make big attackers. Six-cost Franky, Franky Family's −3000 and Shanks all deal with or bypass them. The Malaysia Coliseum winner played R Law, so it is worth practising.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">1-0</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">只有马来西亚前 16 的 1 胜。RG Luffy 禁卡表后失去 Bonney，压力变小。注意对方领航卡在我方攻击时能给 Straw Hat Crew 角色加力量值，攻击前先算好。</span><span class="en">One win in the Malaysia top 16. RG Luffy lost Bonney in the ban list. Its leader pumps Straw Hat Crew on your attacks, so do the maths first.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-blue)"><div class="top"><span class="nm">PB Gunko<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score">1-0</span></div>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">马来西亚 R1 1 胜。AI 模拟器给的是 87%（可信度低），目前看是好对局。</span><span class="en">One win in Malaysia R1. A simulator says 87% (low trust); looks favourable so far.</span></p></article>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
+      <ul>
+        <li><span class="zh">X 搜索（11/30）：SKYE_TCG 的帖子和回复、马来西亚与香港 Coliseum 战报、Alicante 地区赛前 32 统计。牌表：BANDAI TCG+ 截图、Egman 牌表库、onepiecetopdecks。</span><span class="en">X searches on 11/30: SKYE_TCG's posts and replies, Malaysia and Hong Kong Coliseum reports, the Alicante top-32 breakdown. Lists: BANDAI TCG+ screenshot, Egman's decklist site, onepiecetopdecks.</span></li>
+        <li><span class="zh">卡效：工作室卡片资料库英文原文，并对照官网卡图。术语按官方中文综合规则。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Card text: the studio card database, checked against official card images at asia-en.onepiece-cardgame.com (parallel art where available).</span></li>
+      </ul></div>
+    <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
+      <ul>
+        <li><span class="zh">只采用 11/28 之后的比赛。欧洲是英文版环境，仅作参考。已知对局只有 7 局，所有「推测」都要实战验证，欢迎实战后回报。</span><span class="en">Only events after 11/28 count. Europe uses the English card pool and is reference only. Only 7 known games; every guess needs testing.</span></li>
+        <li><span class="zh">马来西亚两位 GP Franky 玩家没有公开牌表；SKYE 没写是香港还是马来西亚的 Coliseum。</span><span class="en">The two Malaysian GP Franky players posted no lists; SKYE didn't say whether his Coliseum was Hong Kong or Malaysia.</span></li>
+      </ul></div>
+  </div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><img id="lb-img" alt=""></div></div>
+
+<script>
+let lang = "zh";
+try{ const s = localStorage.getItem("franky-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+function setLang(l){
+  lang = l; document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  document.getElementById("lb-x").textContent = l==="en" ? "Close" : "关闭";
+  try{ localStorage.setItem("franky-lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function showImg(src, title){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-t").textContent = title;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll(".card .im img, .leader img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => showImg(im.getAttribute("src"), im.alt)); });
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", function(){
+  const pre = document.getElementById(b.dataset.t), t = pre.textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(t).then(() => { b.querySelector(".zh").textContent = "已复制"; b.querySelector(".en").textContent = "Copied"; }, sel); }catch(e){ sel(); }
+}));
+</script>
+
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+
+
+</body></html>
