@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P Kaido (OP17-058) 攻略 · 北海工作室</title>
+<meta name="description" content="P Kaido (OP17-058) 卡组攻略：OP-18 环境下的战绩、禁卡表前后牌表对照、针对主流卡组的卡位增减与对策。">
+<meta property="og:title" content="P Kaido (OP17-058) 攻略 · 北海工作室">
+<meta property="og:description" content="P Kaido (OP17-058) 卡组攻略：OP-18 环境下的战绩、禁卡表前后牌表对照、针对主流卡组的卡位增减与对策。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+.nbs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,140,155,.35);background:inherit;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-mark{display:flex;align-items:center;gap:10px;font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:21px;letter-spacing:.06em;line-height:1;text-decoration:none;color:inherit}
+.nbs-mark i{display:block;width:9px;height:20px;background:#c8102e;transform:skewX(-14deg)}
+.nbs-mark small{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.7}
+.nbs-back{font-size:13px;font-weight:700;text-decoration:none;color:inherit;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}
+.nbs-foot a{color:#fff}
+@media (max-width:520px){.nbs-mark small{display:none}}
+</style>
+<script src="../../aa.js?v=2"></script>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: studio deck-guide page in the North Blue Studio look (Japanese TCG event-site rhythm).
+   Sea-chart hero with the leader card large, then chapters headed by English caps over Chinese labels;
+   decklist as card tiles framed in each card's colour; matchups as leader-colour tiles. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,var(--l-purple) 0 100%);opacity:.09;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;padding-block:52px 48px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(22px,3.2vw,30px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero .lede{max-width:52ch;color:var(--muted);margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
+.stat b.l{color:var(--loss)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.stage{position:relative;height:460px}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.stage .lead{width:300px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.stage .b1{width:190px;left:0;top:110px;transform:rotate(-12deg);z-index:1}
+.stage .b2{width:190px;right:0;top:110px;transform:rotate(12deg);z-index:2}
+.compass{position:absolute;right:-50px;bottom:-60px;width:260px;color:var(--navy);opacity:.35}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{font-family:var(--f-en);font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--ink);padding:2px 10px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+
+/* sections */
+section.block{padding-block:60px 4px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:46px;letter-spacing:.08em;line-height:.9;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh .note{font-size:12px;color:var(--muted);max-width:46ch}
+h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:1px 8px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cols>*{min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.w{color:var(--win);font-weight:700}.l{color:var(--loss);font-weight:700}
+
+/* leader */
+.leader{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start}
+.leader img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
+.abil{border-top:2px solid var(--ink)}
+.abil li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.abil{padding:0;gap:0}
+.abil .k{font-family:var(--f-en);font-size:15px;letter-spacing:.1em;color:#fff;background:var(--l-purple);padding:2px 10px;height:max-content;white-space:nowrap}
+.abil li:nth-child(2) .k{background:var(--l-purple)}
+
+/* tables */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+td a{color:var(--red);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* record bars */
+.rec{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.rec li{display:grid;grid-template-columns:minmax(150px,220px) 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rec .who{font-weight:700;font-size:14px}
+.rec .who small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.rec .wl{font-family:var(--f-en);font-size:28px;letter-spacing:.04em;line-height:1}
+.track{display:flex;height:12px;background:var(--sea);min-width:0}
+.track i{display:block;height:100%}
+.track .tw{background:var(--win)}.track .tl{background:var(--loss)}
+.rec .why{grid-column:3;font-size:12px;color:var(--muted)}
+
+/* deck tiles */
+.deckhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.deckhead h3{font-size:20px}
+.deckhead .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{--c1:var(--l-purple);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;margin:0;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45)}
+.card.gr{--c1:var(--l-green)}
+.card.gp{--c1:var(--l-green);--c2:var(--l-purple)}
+.cmp td.n{text-align:center}.cmp th.c{text-align:center}
+.cmp td.z{color:var(--rule);font-family:var(--f-mono);text-align:center}
+.cmp td.n.hi{color:var(--red)}
+.cmp tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.cmp tr.grp td{background:var(--sea);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:5px 8px}
+details.lists{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+details.lists summary{cursor:pointer;font-weight:700;font-size:14px}
+details.lists .listbar{margin-top:12px}
+.card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
+.card .im img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain;display:block}
+.qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
+.namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
+.desc{margin:3px 4px 2px;font-size:13px;line-height:1.6}
+.listbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:22px}
+pre{margin:0;flex:1 1 260px;min-width:0;background:var(--sea);border-top:2px solid var(--ink);padding:12px 14px;font:500 12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:2;column-gap:28px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+.alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.alt img{width:100%;display:block;cursor:zoom-in}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.mini figure{margin:0}
+.mini img{width:100%;border-radius:8px;display:block}
+.mini figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
+
+/* game plan */
+.turns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.turns li{padding:14px 14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.turns b{font-family:var(--f-en);font-size:30px;letter-spacing:.04em;line-height:1;color:var(--red)}
+.turns b small{font-size:15px;color:var(--muted);margin-left:4px}
+.turns span{font-size:13px;line-height:1.6}
+
+/* matchup tiles */
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mu{--c1:var(--l-blue);--c2:var(--c1);display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:14px;padding:16px 18px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent}
+.mu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mu .nm{font-weight:900;font-size:17px;line-height:1.3}
+.mu .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.mu .score.na{font-size:18px;color:var(--muted)}
+.mu p{font-size:13.5px;line-height:1.7}
+
+/* footer */
+footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 6px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer ul{font-size:13px;opacity:.88}
+footer a{color:inherit}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+#lb .cap{max-width:560px;margin:12px auto 0;color:#eef2f6;font-size:14px;line-height:1.7;text-align:left}
+#lb .cap b{display:block;font-size:15px;margin-bottom:4px}
+#lb .scroll{align-content:start}
+#lb img{max-height:62vh;width:auto;aspect-ratio:63/88;object-fit:contain}
+
+
+@media (max-width:820px){
+  .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
+  .stage{height:380px;max-width:420px;width:100%;margin:0 auto}
+  .stage .lead{width:240px}
+  .stage .b1,.stage .b2{width:150px;top:90px}
+  .vert{display:none}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:300px}
+  .alt{grid-template-columns:1fr}
+  .rec li{grid-template-columns:minmax(0,1fr) 60px}
+  .rec .track{grid-column:1/-1}
+  .rec .why{grid-column:1/-1}
+  .sh h2 .e{font-size:38px}
+  pre{columns:1}
+}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:4px;border-width:3px;border-radius:9px}
+html:not(.nbs-list) .namebar{font-size:11px;line-height:1.25}
+html:not(.nbs-list) .code{font-size:9px}
+html:not(.nbs-list) .desc{font-size:11px}
+html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bottom:4px;box-shadow:0 0 0 2px var(--panel)}
+}
+
+.card.bl{--c1:var(--l-blue)}.card.yl{--c1:var(--l-yellow)}
+.cmp td.up{color:var(--win)}.cmp td.dn{color:var(--loss)}
+.chg{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.chg li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.chg .d{font-family:var(--f-en);font-size:26px;line-height:1;letter-spacing:.04em;text-align:center;padding-top:2px}
+.chg .d.p{color:var(--win)}.chg .d.m{color:var(--loss)}
+.chg b{font-weight:900}
+.chg .r{font-size:13.5px;line-height:1.7;margin-top:2px}
+.mu .adj{font-size:12.5px;line-height:1.6;background:var(--sea);padding:8px 10px;border-left:3px solid var(--red)}
+.mu .adj b{font-family:var(--f-en);letter-spacing:.08em;font-weight:400;font-size:14px;color:var(--red);margin-right:6px}
+.mu .lead2{display:flex;gap:10px;align-items:center}
+.mu .lead2 img{width:44px;border-radius:5px;aspect-ratio:63/88;object-fit:contain;flex:none}
+</style>
+<body>
+
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small><span class="zh">北海工作室</span><span class="en">North Blue Studio</span></small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">DECK GUIDE</div>
+    <h1><span class="zh">P Kaido 攻略</span><span class="en">P Kaido Guide</span></h1>
+    <div class="sub">PURPLE KAIDO · OP17-058</div>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 11/28 亚洲禁卡表之后 · 重点：现在要怎么调整</span><span class="en">OP-18 format · after the 11/28 Asia ban list · focus: what to change now</span></div>
+    <p class="lede"><span class="zh">紫色加速卡组。前 3 回合用 1–6 费的 Animal Kingdom Pirates 角色卡把咚!!加满，第 4 回合起连续让 9–10 费的大角色卡登场，用「咚!!-X」的强力效果压住场面。领航卡在自己回合和对方回合都能给对手角色卡 -2000。OP-17 时期在日本很强，OP-18 之后在亚洲大赛的上位名单里消失了，这页讲原因和怎么改。</span><span class="en">Purple ramp. Turns 1–3 use 1–6 cost Animal Kingdom Pirates Characters to fill your DON, then from turn 4 you chain 9–10 cost bodies whose DON −X effects lock the board. The leader gives −2000 on both players' turns. It was strong in Japan during OP-17; after OP-18 it vanished from Asian top cuts. This page explains why and what to change.</span></p>
+    <div class="stats">
+      <div class="stat"><b>0</b><span class="zh">马来西亚/香港 Coliseum 上位牌表</span><span class="en">MY/HK Coliseum top lists</span></div>
+      <div class="stat"><b class="l">4-19</b><span class="zh">11/27 后已知对局</span><span class="en">Known games since 11/27</span></div>
+      <div class="stat"><b>0-8</b><span class="zh">后攻战绩</span><span class="en">Going second</span></div>
+      <div class="stat"><b>52</b><span class="zh">对照过的牌表</span><span class="en">Lists compared</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#leader">LEADER</a><a href="#data">DATA</a><a href="#adjust">ADJUST</a><a href="#decklist">DECKLIST</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a><a href="#counter">COUNTER</a></nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="b1" src="cards/OP17-062.jpg" alt="">
+    <img class="b2" src="cards/OP17-065.jpg" alt="">
+    <img class="lead" src="cards/OP17-058.jpg" alt="">
+    <svg class="compass" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="80" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="44" stroke-width=".8"/>
+      <g stroke-width=".6"><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/></g>
+      <path d="M100 14L112 100 100 186 88 100Z" fill="currentColor" fill-opacity=".14" stroke-width="1.2"/>
+      <path d="M100 14L112 100H88Z" fill="#c8102e" stroke="none"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="vert" aria-hidden="true">紫カイドウ 攻略記録</div>
+</div></header>
+
+<main>
+
+<section class="block" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">OP-17 时期 P Kaido 在日本有 20 份上位牌表（10/4 Flame-Flame 大会冠军 16-1），英文区 26 份。OP-18 之后只找到 6 份，最新的是 11/27 日本 Jeep 的 EGB 冠军 5-0。</span><span class="en">During OP-17 P Kaido had 20 top lists in Japan (including a 16-1 Flame-Flame win on 10/4) and 26 in English regions. After OP-18 there are only 6, the newest being Jeep's 5-0 EGB win in Japan on 11/27.</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">11/28 禁卡表之后：马来西亚和香港 Coliseum 的 32 份上位牌表里没有 P Kaido。X 上找到 23 局有它的对局，P Kaido 4 胜 19 负；后攻 0-8，先攻 3-7。禁卡表没有动到 P Kaido 用的任何一张卡（卡片资料库「禁限」列为空）。</span><span class="en">After the 11/28 ban list: none of the 32 top lists from the Malaysia and Hong Kong Coliseums is P Kaido. 23 games involving it turned up on X: P Kaido went 4-19, 0-8 going second and 3-7 going first. The ban list touched none of its cards (empty in our card database).</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">它变弱的主因是环境变快、变蓝：B Buggy、B Rocks 和新来的 PK Gunko、B All Sunday 都能在第 4 回合前打出压力，还会用「回到手牌 / 放到卡组底」处理掉加速角色卡。P Kaido 后攻来不及让 10 费登场。战报作者多半是赢家（我们指数里被报告的对手平均只有 18% 胜率），所以 4-19 不代表它最弱，但确实不在第一梯队。</span><span class="en">The main cause is a faster, bluer field: B Buggy, B Rocks and the new PK Gunko and B All Sunday all apply pressure before turn 4 and remove ramp pieces with bounce or bottom-deck. Going second, P Kaido can't land its 10-costs in time. Reporters skew toward winners (opponents in our index average 18%), so 4-19 doesn't make it the worst deck, but it is not tier 1.</span></p>
+      <p><span class="tag g"><span class="zh">推测 · 怎么改</span><span class="en">GUESS · WHAT TO CHANGE</span></span><span class="zh">照日本最新冠军的方向：4 张新检索 Black Maria（EB05-037）、加 Nola（OP15-069）保护加速角色卡、Lead Performers 加到 4 张补生命值并直接让 Queen 登场、10 费 Kaido（OP17-062）从 4 张减到 2 张、加 1 张清场 Kaido（OP01-094）。猜拳赢了一律先攻。详细见 ADJUST。</span><span class="en">Follow the newest Japanese winners: 4 of the new searcher Black Maria (EB05-037), add Nola (OP15-069) to protect ramp pieces, Lead Performers up to 4 for Life and a free Queen, the 10-cost Kaido (OP17-062) down from 4 to 2, and 1 board-wipe Kaido (OP01-094). Win the roll, go first. Details under ADJUST.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="leader"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文，术语按官方中文综合规则</span><span class="en">Text from the studio card database, terms per the official rules</span></p></div>
+  <div class="leader">
+    <img src="cards/OP17-058.jpg" alt="OP17-058 Kaido" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div>
+        <h3><span class="zh">OP17-058 Kaido · 紫 · 生命值 5 · 力量值 5000 · 特</span><span class="en">OP17-058 Kaido · Purple · 5 Life · 5000 · Special</span></h3>
+        <ul class="abil">
+          <li><span class="k">WHEN ATTACKING</span><span><span class="zh">【攻击时】/【对方攻击时】【每回合 1 次】咚!!-1：本回合中，对手最多 1 张角色卡力量值 -2000。</span><span class="en">[When Attacking]/[On Your Opponent's Attack] [Once Per Turn] DON!! −1: Give up to 1 of your opponent's Characters −2000 power during this turn.</span></span></li>
+        </ul>
+      </div>
+      <div class="box g">
+        <p><span class="tag g"><span class="zh">推测 · 教练解读</span><span class="en">GUESS · COACH NOTES</span></span></p>
+        <ul>
+          <li><span class="zh">「每回合 1 次」是自己回合 1 次、对方回合也 1 次。对方回合用来把攻击的角色卡打低 2000（少用一张反击）；自己回合用来把对手 7000 的【防御】打到 5000 以下，让攻击穿过去。</span><span class="en">Once per turn means once on your turn and once on theirs. On their turn shrink an attacker by 2000 (one fewer counter); on yours drop a 7000 Blocker below your attack.</span></li>
+          <li><span class="zh">只能减角色卡，不能减领航卡。对 RG Luffy、R Law 这种靠领航卡打的对手效果小。</span><span class="en">It only hits Characters, not Leaders, so it does little against leader-driven decks like RG Luffy or R Law.</span></li>
+          <li><span class="zh">5 生命值 + 咚!!-1 成本：前期不要乱用，咚!!要留给第 4 回合的 10 费。加速角色卡（Hawkins、King、Queen）会把退回的咚!!补回来。</span><span class="en">5 Life plus a DON −1 cost: don't spend it early, keep DON for the turn-4 ten-cost. Ramp pieces (Hawkins, King, Queen) give the DON back.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="in">
+  <div class="sh"><h2><span class="e">DATA</span><span class="z"><span class="zh">玩家与战绩</span><span class="en">Who plays it and how it went</span></span></h2><p class="note"><span class="zh">牌表来自 onepiecetopdecks；对局来自 X 上玩家自己的战报（日文、英文、中文搜索，11/30）。11/28 前的比赛只看构筑，标「参考」。</span><span class="en">Lists from onepiecetopdecks; games from players' own posts on X (Japanese, English and Chinese searches on 11/30). Events before 11/28 are used for lists only and marked reference.</span></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">备注</span><span class="en">NOTE</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 / 香港 Coliseum</span><span class="en">Malaysia / Hong Kong Coliseum</span></td><td>Coliseum · 1,100+</td><td><span class="zh">上位牌表 0 副</span><span class="en">0 top lists</span></td><td><span class="zh">马来西亚前 64 是 20 副 B Buggy + 10 副 B Rocks。战报里遇到 P Kaido 4 次，P Kaido 1-3：赢香港一副 RG Luffy；输马来西亚 Red Ace、香港另一位玩家，以及 R Law 的 @itslemsOPCG。</span><span class="en">Malaysia top 64 had 20 B Buggy and 10 B Rocks. P Kaido showed up 4 times in reports: it beat an HK RG Luffy and lost to a Malaysian Red Ace, an HK player and R Law @itslemsOPCG.</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/toytoy_4545" target="_blank" rel="noopener">@toytoy_4545</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（エリア）</span><span class="en">Osaka CS (area)</span></td><td class="l">0-2</td><td><span class="zh">两局都后攻，输 B Buggy、PK Gunko。本人说「遇到 Buggy 和 All Sunday，被打得很惨」。</span><span class="en">Second both games; lost to B Buggy and PK Gunko.</span></td></tr>
+      <tr><td class="n">11.30</td><td><a href="https://x.com/raosot180" target="_blank" rel="noopener">@raosot180</a> <span class="small">JP</span></td><td><span class="zh">店铺交流会</span><span class="en">Shop meetup</span></td><td>1-1</td><td><span class="zh">先攻赢 R Law（「Law 对 Kaido 还算好打」），先攻输 RK Sabo（没抽到回复生命值的卡）。</span><span class="en">Beat R Law going first ("Law is still manageable"), lost to RK Sabo going first (no Life gain drawn).</span></td></tr>
+      <tr><td class="n">11.27–30</td><td><span class="zh">日本各店赛（对手视角）</span><span class="en">Japanese shop events (opponents' posts)</span></td><td><span class="zh">店赛 / 3v3</span><span class="en">Shop / 3v3</span></td><td class="l">2-13</td><td><span class="zh">15 篇对手战报，P Kaido 赢 2 局（赢 GP Franky、一副不明卡组）。</span><span class="en">15 opponents' posts; P Kaido won 2 (vs GP Franky and an unknown deck).</span></td></tr>
+      <tr><td class="n">11.27</td><td>Jeep <span class="small">JP</span></td><td>EGB · Cardshop</td><td class="w"><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">OP-18 + EB05 环境，禁卡表前一天，参考。4 Nola、0 张 OP17-062、2 张清场 Kaido（下面 Jeep 列）。</span><span class="en">OP-18 + EB05 pool, one day before the ban list (reference). 4 Nola, no OP17-062, 2 board-wipe Kaido.</span></td></tr>
+      <tr><td class="n">11.15</td><td>GOoneponep <span class="small">JP</span></td><td>FS · TierOne</td><td class="w"><span class="zh">冠军 4-0</span><span class="en">1st, 4-0</span></td><td><span class="zh">参考。4 Nola、4 Queen（9 费）、2 ST34-004。</span><span class="en">Reference. 4 Nola, 4 Queen (9-cost), 2 ST34-004.</span></td></tr>
+      <tr><td class="n">11.14</td><td>Trueneo <span class="small">EU</span></td><td><span class="zh">Bordeaux 地区赛</span><span class="en">Bordeaux Regional</span></td><td><span class="zh">第 3（9-3）</span><span class="en">3rd (9-3)</span></td><td><span class="zh">英文版环境，参考。还保留 3 张 OP17-062、3 张 ST34-004。</span><span class="en">English pool, reference. Still 3 OP17-062 and 3 ST34-004.</span></td></tr>
+      <tr><td class="n">11.15</td><td>@neto.rf <span class="small">BR</span></td><td><span class="zh">EGB#2 São Paulo 地区赛</span><span class="en">EGB#2 São Paulo Regional</span></td><td><span class="zh">第 2</span><span class="en">2nd</span></td><td><span class="zh">英文版环境，参考。</span><span class="en">English pool, reference.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px"><span class="zh">OP-17 时期（只看构筑）：日本 20 份上位牌表，包括 10/4 Flame-Flame 大会 OnepiEhime 冠军 16-1、mammoth 前 16 12-1；英文区 26 份。</span><span class="en">OP-17 era (lists only): 20 Japanese top lists, including OnepiEhime's 16-1 Flame-Flame win and mammoth's 12-1 top 16 on 10/4; 26 in English regions.</span></p>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">已知对局（11/27 后，P Kaido 视角）</span><span class="en">Known games since 11/27 (P Kaido's side)</span></h3>
+  <ul class="rec">
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl l">0-3</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">大阪 CS 1 局、其他比赛 2 局</span><span class="en">1 at Osaka CS, 2 elsewhere</span></span></li>
+    <li><span class="who">PK Gunko<small>OP18-060</small></span><span class="wl l">0-3</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">两局 P Kaido 先攻也输</span><span class="en">Lost two of them going first</span></span></li>
+    <li><span class="who">R Law<small>OP14-001</small></span><span class="wl">1-2</span><span class="track"><i class="tw" style="width:33%"></i><i class="tl" style="width:67%"></i></span><span class="why"><span class="zh">赢的那局是先攻</span><span class="en">The win was going first</span></span></li>
+    <li><span class="who">B All Sunday<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="wl l">0-2</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">两局都后攻</span><span class="en">Both going second</span></span></li>
+    <li><span class="who">RG Luffy<small>OP13-001</small></span><span class="wl">1-1</span><span class="track"><i class="tw" style="width:50%"></i><i class="tl" style="width:50%"></i></span><span class="why"><span class="zh">赢的是香港 Coliseum</span><span class="en">The win was at the HK Coliseum</span></span></li>
+    <li><span class="who">GP Franky<small>OP18-021</small></span><span class="wl">1-1</span><span class="track"><i class="tw" style="width:50%"></i><i class="tl" style="width:50%"></i></span><span class="why"><span class="zh">店赛</span><span class="en">Shop events</span></span></li>
+    <li><span class="who">B Rocks<small>OP17-039</small></span><span class="wl l">0-1</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">大阪 CS</span><span class="en">Osaka CS</span></span></li>
+    <li><span class="who"><span class="zh">其他</span><span class="en">Others</span><small>RP Luffy · RK Sabo · Red Ace · RB Carue · ?</small></span><span class="wl">1-6</span><span class="track"><i class="tw" style="width:14%"></i><i class="tl" style="width:86%"></i></span><span class="why"><span class="zh">各 1 局，另有 3 局对手卡组不明（1-2）</span><span class="en">One game each, plus 3 vs unknown decks (1-2)</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="zh">合计 4-19。先攻 3-7、后攻 0-8，另有 5 局没写先后攻。样本小，而且写战报的多半是赢家。</span><span class="en">Total 4-19: 3-7 going first, 0-8 going second, 5 games unstated. Small sample, and the people posting are mostly winners.</span></p>
+</div></section>
+
+<section class="block" id="adjust"><div class="in">
+  <div class="sh"><h2><span class="e">ADJUST</span><span class="z"><span class="zh">现在要怎么调整（和 OP-17 时期比）</span><span class="en">What to change now (vs the OP-17 build)</span></span></h2><p class="note"><span class="zh">左边数字 = 北海建议版和 OP-17 日本 20 份上位牌表平均张数的差。张数变化是事实（来自牌表），理由里标「推测」的是我们的判断。</span><span class="en">The number is our build minus the OP-17 Japanese top-20 average. Count changes are from lists; reasons marked guess are our judgment.</span></p></div>
+  <ul class="chg">
+    <li><span class="d p">+4</span><div><b>Black Maria（EB05-037）</b> <span class="small">0 → 4</span><p class="r"><span class="zh"><span class="tag f">事实</span>EB05 的新卡，OP-18 之后 6 份牌表全部投入 4 张。<span class="tag g">推测</span>1 费、查看 3 张拿 Animal Kingdom Pirates 卡，能找 King、Hawkins、Queen、各种 Kaido 和 Lead Performers，第 4 回合 10 费登场的稳定度明显提高。它占掉的是 X.Drake 和 Black Maria（OP08-074）的位置。</span><span class="en"><span class="tag f">FACT</span>New in EB05; all 6 post-OP-18 lists run 4. <span class="tag g">GUESS</span>A 1-cost look-3 for Animal Kingdom Pirates finds King, Hawkins, Queen, every Kaido and Lead Performers, so the turn-4 ten-cost is far more reliable. It takes the X.Drake and OP08-074 Black Maria slots.</span></p></div></li>
+    <li><span class="d p">+3</span><div><b>Nola（OP15-069）</b> <span class="small">0.2 → 3</span><p class="r"><span class="zh"><span class="tag f">事实</span>日本两份 OP-18 冠军牌表（Jeep、GOoneponep）都投入 4 张。<span class="tag g">推测</span>B Buggy、B Rocks、B All Sunday 用「回到手牌 / 放到卡组底」、R Law 和 P Enel 用 K.O. 处理角色卡。Nola 让基础力量值 7000 以下的角色卡（King、Hawkins、Yamato、Queen、Black Maria，也就是全部加速角色卡）被移出场时改成退回 1 张咚!!，加速不会被打断。本身反击值 2000，后攻防守也有用。10 费 Kaido 保护不到。</span><span class="en"><span class="tag f">FACT</span>Both Japanese OP-18 winning lists (Jeep, GOoneponep) run 4. <span class="tag g">GUESS</span>Blue decks bounce or bottom-deck, R Law and P Enel K.O. Nola turns removal of any 7000-base-or-less Character (all of King, Hawkins, Yamato, Queen, Black Maria) into returning 1 DON, so your ramp survives. Counter 2000 too. It can't save the 10-cost Kaidos.</span></p></div></li>
+    <li><span class="d p">+2</span><div><b>Lead Performers（OP17-061）</b> <span class="small">1.9 → 4</span><p class="r"><span class="zh"><span class="tag f">事实</span>OP-18 后平均 3.5 张，Jeep 和 GOoneponep 都是 4 张。<span class="tag g">推测</span>【登场时】加 1 生命值，对 B Buggy、RG Luffy 这种抢血的对手多撑一回合。【启动主要】把自己放到废弃区，就能从手牌让 Queen（OP17-065）或 King、Jack 登场，没有费用限制，等于一回合出两张 9 费。</span><span class="en"><span class="tag f">FACT</span>3.5 average after OP-18; 4 in Jeep's and GOoneponep's. <span class="tag g">GUESS</span>On Play adds a Life against racers like B Buggy and RG Luffy. Its Activate trashes itself to play Queen (OP17-065), King or Jack from hand with no cost limit: two 9-costs in one turn.</span></p></div></li>
+    <li><span class="d p">+2</span><div><b>Queen（OP17-065）</b> <span class="small">1.1 → 3</span><p class="r"><span class="zh"><span class="tag f">事实</span>OP-18 后平均 3 张（GOoneponep 4 张）。<span class="tag g">推测</span>对手 2 张费用 5 以下的角色卡到对手下回合结束都不能攻击，还抽 1 张卡片。B Buggy、B Rocks、PK Gunko 前期铺的都是这种小角色卡，是现在最好的拖时间手段。【放逐】打生命值不给【触发器】。</span><span class="en"><span class="tag f">FACT</span>3 average after OP-18 (4 in GOoneponep's). <span class="tag g">GUESS</span>Two cost-5-or-less Characters can't attack through their next turn, plus a draw. That is exactly what B Buggy, B Rocks and PK Gunko develop early. Banish denies Triggers.</span></p></div></li>
+    <li><span class="d p">+1</span><div><b>Kaido（EB04-030）</b> <span class="small">1.2 → 2</span><p class="r"><span class="zh"><span class="tag f">事实</span>Jeep、GOoneponep 都投入 4 张，Trueneo 3 张。<span class="tag g">推测</span>7 费就能【速攻】并把对手 1 张费用 7 以下的角色卡置为休息状态，后攻时是唯一能提早还手的卡；要被 K.O. 时退回咚!!代替。我们只加到 2 张是为了留位置给 Nola；如果你那边快攻多，直接改 4 张，减掉 OP17-062 和 ST34-004。</span><span class="en"><span class="tag f">FACT</span>4 in Jeep's and GOoneponep's, 3 in Trueneo's. <span class="tag g">GUESS</span>At 7 it gains Rush and rests a cost-7-or-less Character, your only early swing going second, and it dodges K.O. by returning DON. We stop at 2 to fit Nola; in a faster local field play 4 and cut OP17-062 and ST34-004.</span></p></div></li>
+    <li><span class="d p">+1</span><div><b>Kaido（OP01-094）</b> <span class="small">0 → 1</span><p class="r"><span class="zh"><span class="tag f">事实</span>Jeep 投入 2 张（11/27 冠军）。<span class="tag g">推测</span>咚!!-6 把自己以外的所有角色卡 K.O.，专打 B Buggy 用领航卡一直从手牌让 Cross Guild 角色卡登场的场面，和 GP Franky 的 Franky Family。对 PK Gunko 很差（他们的角色卡被 K.O. 会从废弃区回来）。</span><span class="en"><span class="tag f">FACT</span>Jeep ran 2 (11/27 winner). <span class="tag g">GUESS</span>DON −6 K.O.s every other Character: the answer to B Buggy's leader dumping Cross Guild bodies and GP Franky's Franky Family. Poor against PK Gunko, whose Characters come back from the trash.</span></p></div></li>
+    <li><span class="d m">−2</span><div><b>Kaido（OP17-062）</b> <span class="small">3.7 → 2</span><p class="r"><span class="zh"><span class="tag f">事实</span>OP-17 时期几乎 4 张；Jeep 的冠军牌表 0 张；OP-18 后平均 2.2 张。<span class="tag g">推测</span>10 费【防御】加咚!!返还引擎很强，但它要先站在场上才开始赚。后攻 0-8 说明现在没有空间慢慢养引擎，留 2 张当后期补给。</span><span class="en"><span class="tag f">FACT</span>Nearly 4 during OP-17; 0 in Jeep's winning list; 2.2 average after OP-18. <span class="tag g">GUESS</span>A 10-cost Blocker with a DON refund engine, but it only pays off once it sticks. 0-8 going second says there's no time to build the engine; keep 2 for the late game.</span></p></div></li>
+    <li><span class="d m">−1</span><div><b>Charlotte Linlin（ST34-004）</b> <span class="small">3.3 → 2</span><p class="r"><span class="zh"><span class="tag f">事实</span>OP-17 时期 3.3 张，Jeep 0 张、GOoneponep 2 张。<span class="tag g">推测</span>咚!!-4 加废弃 1 张手牌，代价太重。保留 2 张，对 B Rocks 的大型角色卡用「基础力量值变为 0」，同时加 1 生命值。</span><span class="en"><span class="tag f">FACT</span>3.3 in OP-17; 0 in Jeep's, 2 in GOoneponep's. <span class="tag g">GUESS</span>DON −4 plus a discard is a lot. Keep 2 for B Rocks' big bodies (base power 0) and the extra Life.</span></p></div></li>
+    <li><span class="d m">−1</span><div><b>Kaido（OP17-063）</b> <span class="small">1.7 → 1</span><p class="r"><span class="zh"><span class="tag g">推测</span>登场当回合使费用 6 以下角色卡效果无效并 K.O.，加上手牌角色卡反击值 +1000，是好卡但和 OP17-062 抢 10 费位置，保留 1 张。</span><span class="en"><span class="tag g">GUESS</span>Negate-and-K.O. a cost-6-or-less on the turn it lands, plus +1000 Counter on your hand's Characters. Good, but it competes for the 10-cost slot; keep 1.</span></p></div></li>
+    <li><span class="d m">−3</span><div><b>X.Drake（OP17-075）· Black Maria（OP08-074）· Divine Departure（OP13-076）</b> <span class="small">3.6 → 0</span><p class="r"><span class="zh"><span class="tag g">推测</span>Drake 的咚!!-2 废弃对手手牌太慢；OP08-074 一回合爆发 5 张咚!!但回合结束要退回；Divine Departure 要 5 张咚!!加附加。位置换成 Black Maria（EB05-037）和 Nola。</span><span class="en"><span class="tag g">GUESS</span>Drake's DON −2 discard is too slow; OP08-074's 5-DON burst is returned at end of turn; Divine Departure needs 5 rested DON and a given DON. Their slots go to EB05-037 Black Maria and Nola.</span></p></div></li>
+    <li><span class="d">±0</span><div><b><span class="zh">反击事件卡</span><span class="en">Counter events</span>：OP17-076 ×2 · OP07-076 ×2</b> <span class="small">3.4 → 4</span><p class="r"><span class="zh"><span class="tag g">推测</span>OP17-076 是 +3000（比 OP07-076 的 +2000 大），【触发器】还能抽 2 张卡片；OP07-076 的好处是顺便把对手 1 张角色卡置为休息状态。各 2 张。</span><span class="en"><span class="tag g">GUESS</span>OP17-076 is +3000 (bigger than OP07-076's +2000) and its Trigger draws 2; OP07-076 also rests a Character. Two each.</span></p></div></li>
+  </ul>
+</div></section>
+
+<section class="block" id="decklist"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">卡图用异画版（没有异画的卡用原版）。点卡图看大图和卡效。</span><span class="en">Parallel art where it exists. Tap a card for the full image and text.</span></p></div>
+
+  <div class="deckhead">
+    <h3><span class="zh">北海建议版（OP-18 · 11/28 后）</span><span class="en">North Blue build (OP-18, after 11/28)</span></h3>
+    <span class="meta"><span class="zh">角色卡 38 · 事件卡 12 · 50 张 · 未经实战验证</span><span class="en">38 Characters · 12 Events · 50 cards · untested</span></span>
+  </div>
+  <div class="grid" id="deckA">
+    <figure class="card "><div class="im"><img src="cards/OP17-058.jpg" alt="Kaido" loading="lazy"><span class="qty">1</span></div><div class="namebar">Kaido</div><div class="code">OP17-058 · LEADER</div><p class="desc"><span class="zh">【攻击时】/【对方攻击时】【每回合 1 次】咚!!-1：本回合中，对手最多 1 张角色卡力量值 -2000。</span><span class="en">When Attacking / On Your Opponent&#x27;s Attack, once per turn, DON −1: give up to 1 opposing Character −2000 this turn.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB04-032.jpg" alt="Queen" loading="lazy"><span class="qty">4</span></div><div class="namebar">Queen</div><div class="code">EB04-032 · COST 1</div><p class="desc"><span class="zh">【登场时】可以从手牌废弃 1 张 Animal Kingdom Pirates 卡：抽 2 张卡片。【启动主要】【每回合 1 次】将 2 张咚!!置为休息状态：从咚!!卡组加 1 张休息状态的咚!!。</span><span class="en">On Play: trash 1 Animal Kingdom Pirates card from hand: draw 2. Activate: Main, once per turn: rest 2 DON: add 1 rested DON.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB05-037.jpg" alt="Black Maria" loading="lazy"><span class="qty">4</span></div><div class="namebar">Black Maria</div><div class="code">EB05-037 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 3 张，展示 1 张 Animal Kingdom Pirates 卡加入手牌，其余放到卡组底。反击值 2000。</span><span class="en">On Play: look at 3, take 1 Animal Kingdom Pirates card. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-073.jpg" alt="Basil Hawkins" loading="lazy"><span class="qty">4</span></div><div class="namebar">Basil Hawkins</div><div class="code">OP17-073 · COST 3</div><p class="desc"><span class="zh">【登场时】可以从手牌废弃 1 张：领航卡有 Animal Kingdom Pirates 特征时，加 1 张活动状态的咚!!。反击值 2000。</span><span class="en">On Play: trash 1 from hand: add 1 active DON. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-074.jpg" alt="Yamato" loading="lazy"><span class="qty">4</span></div><div class="namebar">Yamato</div><div class="code">OP17-074 · COST 3</div><p class="desc"><span class="zh">【防御】。【登场时】从咚!!卡组加 1 张休息状态的咚!!。</span><span class="en">Blocker. On Play: add 1 rested DON.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB04-031.jpg" alt="King" loading="lazy"><span class="qty">4</span></div><div class="namebar">King</div><div class="code">EB04-031 · COST 6</div><p class="desc"><span class="zh">要被 K.O. 时，可以改为将场上 1 张咚!!退回咚!!卡组。【启动主要】【每回合 1 次】没有其他 King 时，加 1 张活动状态和 1 张休息状态的咚!!。</span><span class="en">If it would be K.O.&#x27;d, you may return 1 DON instead. Activate: Main, once per turn: add 1 active and 1 rested DON.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP15-069.jpg" alt="Nola" loading="lazy"><span class="qty">3</span></div><div class="namebar">Nola</div><div class="code">OP15-069 · COST 1</div><p class="desc"><span class="zh">我方基础力量值 7000 以下的角色卡要被对手的效果移出场时，可以改为将场上 1 张咚!!退回咚!!卡组。反击值 2000。</span><span class="en">If your 7000-base-power-or-less Character would be removed by an opponent&#x27;s effect, you may return 1 DON instead. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB04-030.jpg" alt="Kaido" loading="lazy"><span class="qty">2</span></div><div class="namebar">Kaido</div><div class="code">EB04-030 · COST 7</div><p class="desc"><span class="zh">要被 K.O. 时，可以改为退回 1 张咚!!。【登场时】咚!!-2：本回合获得【速攻】，然后将对手 1 张费用 7 以下的角色卡置为休息状态。</span><span class="en">If it would be K.O.&#x27;d, you may return 1 DON instead. On Play: DON −2: gains Rush this turn, then rest an opposing cost-7-or-less Character.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-061.jpg" alt="Lead Performers" loading="lazy"><span class="qty">4</span></div><div class="namebar">Lead Performers</div><div class="code">OP17-061 · COST 9</div><p class="desc"><span class="zh">【登场时】咚!!-1：将卡组顶 1 张加到生命值区顶部。【启动主要】可以将这张卡放置到废弃区：从手牌使 1 张 King、Queen 或 Jack 登场（没有费用限制）。</span><span class="en">On Play: DON −1: add the top card of your deck to Life. Activate: Main: trash this: play a King, Queen or Jack from hand (no cost limit).</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-065.jpg" alt="Queen" loading="lazy"><span class="qty">3</span></div><div class="namebar">Queen</div><div class="code">OP17-065 · COST 9</div><p class="desc"><span class="zh">【放逐】。【登场时】咚!!-1：抽 1 张卡片，对手最多 2 张费用 5 以下的角色卡直到对手下回合结束阶段结束都不能攻击。</span><span class="en">Banish. On Play: DON −1: draw 1; up to 2 opposing cost-5-or-less Characters can&#x27;t attack until the end of their next End Phase.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-062.jpg" alt="Kaido" loading="lazy"><span class="qty">2</span></div><div class="namebar">Kaido</div><div class="code">OP17-062 · COST 10</div><p class="desc"><span class="zh">【防御】。【我方回合中】【每回合 1 次】场上的咚!!退回咚!!卡组时，加 1 张活动状态的咚!!，然后将我方 1 张咚!!置为活动状态。</span><span class="en">Blocker. Your turn, once per turn: when a DON returns to your DON deck, add 1 active DON, then set 1 DON active.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/ST34-004.jpg" alt="Charlotte Linlin" loading="lazy"><span class="qty">2</span></div><div class="namebar">Charlotte Linlin</div><div class="code">ST34-004 · COST 10</div><p class="desc"><span class="zh">【登场时】咚!!-4、可以从手牌废弃 1 张：将卡组顶 1 张加到生命值区顶部，然后本回合对手 1 张角色卡的基础力量值变为 0。</span><span class="en">On Play: DON −4, trash 1: add 1 to Life, then an opposing Character&#x27;s base power becomes 0 this turn.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-063.jpg" alt="Kaido" loading="lazy"><span class="qty">1</span></div><div class="namebar">Kaido</div><div class="code">OP17-063 · COST 10</div><p class="desc"><span class="zh">手牌中所有没有反击值的角色卡具有反击值 +1000。【启动主要】【每回合 1 次】咚!!-1：如果这张卡是本回合登场的，使对手 1 张费用 6 以下的角色卡效果无效并 K.O.。</span><span class="en">Characters in your hand without a Counter get +1000 Counter. Activate: Main, once per turn, DON −1: if played this turn, negate and K.O. an opposing cost-6-or-less Character.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP01-094.jpg" alt="Kaido" loading="lazy"><span class="qty">1</span></div><div class="namebar">Kaido</div><div class="code">OP01-094 · COST 10</div><p class="desc"><span class="zh">【登场时】咚!!-6：将这张卡以外的所有角色卡 K.O.。</span><span class="en">On Play: DON −6: K.O. all other Characters.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP07-077.jpg" alt="We&#x27;re Going to Claim the One Piece!!!" loading="lazy"><span class="qty">4</span></div><div class="namebar">We&#x27;re Going to Claim the One Piece!!!</div><div class="code">OP07-077 · EVENT 1</div><p class="desc"><span class="zh">【主要】查看卡组顶 5 张，展示 1 张 Animal Kingdom Pirates 或 Big Mom Pirates 卡加入手牌。【触发器】发动【主要】效果。</span><span class="en">Main: look at 5, take an Animal Kingdom Pirates or Big Mom Pirates card. Trigger: activate the Main effect.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP15-078.jpg" alt="Mamaragan" loading="lazy"><span class="qty">4</span></div><div class="namebar">Mamaragan</div><div class="code">OP15-078 · EVENT 0</div><p class="desc"><span class="zh">【主要】咚!!-2：抽 1 张卡片，将对手 1 张力量值 5000 以下的角色卡置为休息状态。【反击】+1000，咚!!不多于 6 张时抽 1 张卡片。</span><span class="en">Main: DON −2: draw 1, rest a 5000-or-less Character. Counter: +1000, draw 1 at 6 DON or less.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-076.jpg" alt="Wo Ro Ro Ro Ro... I Think I&#x27;ve Sobered Up" loading="lazy"><span class="qty">2</span></div><div class="namebar">Wo Ro Ro Ro Ro... I Think I&#x27;ve Sobered Up</div><div class="code">OP17-076 · EVENT</div><p class="desc"><span class="zh">【反击】可以从手牌废弃 1 张：领航卡或角色卡 +3000。【触发器】咚!!-1：抽 2 张卡片。</span><span class="en">Counter: trash 1: +3000. Trigger: DON −1: draw 2.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP07-076.jpg" alt="Slow-Slow Beam Sword" loading="lazy"><span class="qty">2</span></div><div class="namebar">Slow-Slow Beam Sword</div><div class="code">OP07-076 · EVENT 2</div><p class="desc"><span class="zh">【反击】咚!!-1：+2000，然后将对手 1 张角色卡置为休息状态。【触发器】加 1 张活动状态的咚!!。</span><span class="en">Counter: DON −1: +2000, then rest an opposing Character. Trigger: add 1 active DON.</span></p></figure>
+  </div>
+  <div class="listbar">
+    <pre id="listS">1xOP17-058
+4xEB04-032
+4xEB05-037
+4xOP17-073
+4xOP17-074
+4xEB04-031
+3xOP15-069
+2xEB04-030
+4xOP17-061
+3xOP17-065
+2xOP17-062
+2xST34-004
+1xOP17-063
+1xOP01-094
+4xOP07-077
+4xOP15-078
+2xOP17-076
+2xOP07-076</pre>
+    <div class="btns">
+      <button class="btn main copy" type="button" data-t="listS"><span class="zh">复制文字牌表</span><span class="en">Copy list</span></button>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px"><span class="zh"><span class="tag g">推测</span>这份是以 Jeep（11/27 冠军）和 GOoneponep（11/15 冠军）为底，按马来西亚/香港的对手比例微调出来的，还没有人用它打过比赛。</span><span class="en"><span class="tag g">GUESS</span>Built on Jeep's (11/27 winner) and GOoneponep's (11/15 winner) lists, tuned for the Malaysia/Hong Kong field. Nobody has played it in an event yet.</span></p>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">牌表对照：OP-17 时期 → OP-18 → 北海版</span><span class="en">Side by side: OP-17 era → OP-18 → our build</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c"><span class="zh">OP-17<br>日本 20 份平均</span><span class="en">OP-17<br>JP avg of 20</span></th><th class="c"><span class="zh">OP-18<br>6 份平均</span><span class="en">OP-18<br>avg of 6</span></th><th class="c">Jeep<br><span class="zh">11/27 冠军</span><span class="en">11/27 1st</span></th><th class="c">GOoneponep<br><span class="zh">11/15 冠军</span><span class="en">11/15 1st</span></th><th class="c">Trueneo<br><span class="zh">EU 第 3</span><span class="en">EU 3rd</span></th><th class="c"><span class="zh">北海版</span><span class="en">OURS</span></th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="8"><span class="zh">低费：加速与检索</span><span class="en">LOW COST · RAMP & SEARCH</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB04-032</td><td>Queen</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB05-037</td><td>Black Maria</td><td class="z">·</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n up" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-073</td><td>Basil Hawkins</td><td class="n">3.6</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-074</td><td>Yamato</td><td class="n">3.8</td><td class="n">3.8</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB04-031</td><td>King</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-069</td><td>Nola</td><td class="n">0.2</td><td class="n">1.3</td><td class="n">4</td><td class="n">4</td><td class="z">·</td><td class="n up" style="background:var(--sea)">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-074</td><td>Black Maria</td><td class="n">1.2</td><td class="n">0.2</td><td class="z">·</td><td class="z">·</td><td class="n">1</td><td class="n dn" style="background:var(--sea)">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-075</td><td>X.Drake</td><td class="n">1.5</td><td class="n">0.3</td><td class="n">1</td><td class="n">1</td><td class="z">·</td><td class="n dn" style="background:var(--sea)">·</td></tr>
+      <tr class="grp"><td colspan="8"><span class="zh">高费：终端</span><span class="en">TOP END</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB04-030</td><td>Kaido</td><td class="n">1.2</td><td class="n">2.7</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n" style="background:var(--sea)">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-061</td><td>Lead Performers</td><td class="n">1.9</td><td class="n">3.5</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n up" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-065</td><td>Queen</td><td class="n">1.1</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n up" style="background:var(--sea)">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-062</td><td>Kaido</td><td class="n">3.7</td><td class="n">2.2</td><td class="z">·</td><td class="z">·</td><td class="n">3</td><td class="n dn" style="background:var(--sea)">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">ST34-004</td><td>Charlotte Linlin</td><td class="n">3.3</td><td class="n">2.5</td><td class="z">·</td><td class="n">2</td><td class="n">3</td><td class="n dn" style="background:var(--sea)">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-063</td><td>Kaido</td><td class="n">1.7</td><td class="n">0.9</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n" style="background:var(--sea)">1</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP01-094</td><td>Kaido</td><td class="z">·</td><td class="n">0.5</td><td class="n">2</td><td class="z">·</td><td class="z">·</td><td class="n up" style="background:var(--sea)">1</td></tr>
+      <tr class="grp"><td colspan="8"><span class="zh">事件卡</span><span class="en">EVENTS</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP07-077</td><td>We&#x27;re Going to Claim the One Piece!!!</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-078</td><td>Mamaragan</td><td class="n">3.6</td><td class="n">3.8</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n" style="background:var(--sea)">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-076</td><td>Wo Ro Ro Ro Ro... I Think I&#x27;ve Sobered Up</td><td class="n">0.7</td><td class="n">1.2</td><td class="n">2</td><td class="n">2</td><td class="z">·</td><td class="n up" style="background:var(--sea)">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP07-076</td><td>Slow-Slow Beam Sword</td><td class="n">2.7</td><td class="n">2.3</td><td class="z">·</td><td class="z">·</td><td class="n">3</td><td class="n" style="background:var(--sea)">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP13-076</td><td>Divine Departure</td><td class="n">0.9</td><td class="n">0.5</td><td class="n">2</td><td class="z">·</td><td class="z">·</td><td class="n" style="background:var(--sea)">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB04-040</td><td>Flame Dragon Torch</td><td class="n">0.5</td><td class="n">0.3</td><td class="z">·</td><td class="n">1</td><td class="n">1</td><td class="n" style="background:var(--sea)">·</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">「平均」= 所有牌表的张数平均（没投入算 0）。北海版绿色 = 比 OP-17 平均多 1 张以上，红色 = 少 1 张以上。</span><span class="en">Average = mean count over all lists (0 when absent). In our column green = 1+ more than the OP-17 average, red = 1+ fewer.</span></p>
+
+  <details class="lists">
+    <summary><span class="zh">展开三份原始牌表（文字）</span><span class="en">Show the three source lists (text)</span></summary>
+    <div class="listbar"><pre id="listJ">1xOP17-058
+4xEB04-032
+4xEB05-037
+4xOP15-069
+1xOP17-075
+4xOP17-073
+4xOP17-074
+4xEB04-031
+4xEB04-030
+4xOP17-061
+3xOP17-065
+2xOP01-094
+2xOP13-076
+4xOP15-078
+2xOP17-076
+4xOP07-077</pre><div class="btns"><button class="btn copy" type="button" data-t="listJ"><span class="zh">复制 Jeep</span><span class="en">Copy Jeep</span></button></div></div>
+    <div class="listbar"><pre id="listG">1xOP17-058
+4xEB04-032
+4xEB05-037
+4xOP15-069
+1xOP17-075
+4xOP17-073
+4xOP17-074
+4xEB04-031
+4xEB04-030
+4xOP17-061
+4xOP17-065
+2xST34-004
+4xOP15-078
+2xOP17-076
+4xOP07-077
+1xEB04-040</pre><div class="btns"><button class="btn copy" type="button" data-t="listG"><span class="zh">复制 GOoneponep</span><span class="en">Copy GOoneponep</span></button></div></div>
+    <div class="listbar"><pre id="listT">1xOP17-058
+4xEB04-032
+4xEB05-037
+1xOP08-074
+4xOP17-073
+4xOP17-074
+4xEB04-031
+3xEB04-030
+4xOP17-061
+4xOP17-065
+3xST34-004
+3xOP17-062
+4xOP15-078
+4xOP07-077
+1xEB04-040
+3xOP07-076</pre><div class="btns"><button class="btn copy" type="button" data-t="listT"><span class="zh">复制 Trueneo</span><span class="en">Copy Trueneo</span></button></div></div>
+  </details>
+
+  <hr class="sep">
+  <div class="deckhead">
+    <h3><span class="zh">其他牌表用到、北海版没有的卡</span><span class="en">Cards other lists run that ours doesn't</span></h3>
+  </div>
+  <div class="grid">
+    <figure class="card "><div class="im"><img src="cards/OP13-076.jpg" alt="Divine Departure" loading="lazy"></div><div class="namebar">Divine Departure</div><div class="code">OP13-076 · EVENT</div><p class="desc"><span class="zh">【主要】将 5 张咚!!置为休息状态：有附加的咚!!时，对手 1 张角色卡 -8000。【反击】废弃 1 张手牌：+3000。</span><span class="en">Main: rest 5 DON: with DON given, −8000 to a Character. Counter: trash 1: +3000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP08-074.jpg" alt="Black Maria" loading="lazy"></div><div class="namebar">Black Maria</div><div class="code">OP08-074 · COST 3</div><p class="desc"><span class="zh">【启动主要】【每回合 1 次】没有其他 Black Maria 时，加最多 5 张休息状态的咚!!；本回合结束时，退回咚!!直到和对手数量相同。</span><span class="en">Activate: Main, once per turn: add up to 5 rested DON; at end of turn return DON down to your opponent&#x27;s count.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB04-040.jpg" alt="Flame Dragon Torch" loading="lazy"></div><div class="namebar">Flame Dragon Torch</div><div class="code">EB04-040 · EVENT 1</div><p class="desc"><span class="zh">【主要】将 6 张咚!!置为休息状态：1 张 Kaido 卡 +3000，将对手 1 张角色卡置为休息状态。【反击】咚!!-1：领航卡 +4000。</span><span class="en">Main: rest 6 DON: a Kaido +3000, rest an opposing Character. Counter: DON −1: Leader +4000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-075.jpg" alt="X.Drake" loading="lazy"></div><div class="namebar">X.Drake</div><div class="code">OP17-075 · COST 2</div><p class="desc"><span class="zh">【登场时】咚!!-2：对手从手牌废弃 1 张。反击值 2000。</span><span class="en">On Play: DON −2: your opponent trashes 1 card. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-069.jpg" alt="Jack" loading="lazy"></div><div class="namebar">Jack</div><div class="code">OP17-069 · COST 9</div><p class="desc"><span class="zh">【速攻：角色】。【登场时】咚!!-1：对手 1 张角色卡本回合 -2000。</span><span class="en">Rush: Character. On Play: DON −1: an opposing Character −2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP17-064.jpg" alt="King" loading="lazy"></div><div class="namebar">King</div><div class="code">OP17-064 · COST 9</div><p class="desc"><span class="zh">【防御】。【对方攻击时】【每回合 1 次】可以从手牌废弃 1 张：领航卡或角色卡本场战斗 +2000。</span><span class="en">Blocker. On Your Opponent&#x27;s Attack, once per turn, trash 1: Leader or Character +2000 this battle.</span></p></figure>
+  </div>
+</div></section>
+
+<section class="block" id="plan"><div class="in">
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">节奏与操作</span><span class="en">Tempo and habits</span></span></h2><p class="note"><span class="zh">全部是推测，按卡效和牌表结构推出来的</span><span class="en">All guesses, from card text and list structure</span></p></div>
+  <ol class="turns">
+    <li><b>T1</b><span><span class="zh">1 费检索：Black Maria（EB05-037）或 Queen（EB04-032）。也可以用 OP07-077。</span><span class="en">1-cost search: Black Maria (EB05-037) or Queen (EB04-032), or OP07-077.</span></span></li>
+    <li><b>T2</b><span><span class="zh">Hawkins（加 1 张活动状态的咚!!）或 Yamato（【防御】+ 1 张休息状态的咚!!）。</span><span class="en">Hawkins (+1 active DON) or Yamato (Blocker, +1 rested DON).</span></span></li>
+    <li><b>T3</b><span><span class="zh">King（EB04-031）登场后立刻【启动主要】再加 2 张咚!!。场上有 Queen（EB04-032）就再用它的【启动主要】。</span><span class="en">Play King (EB04-031) and activate it at once for 2 more DON; activate Queen (EB04-032) if she's out.</span></span></li>
+    <li><b>T4<small><span class="zh">先攻</span><span class="en">1st</span></small></b><span><span class="zh">9–10 费登场：Lead Performers → 把它放到废弃区让 Queen（OP17-065）登场，或 OP17-063 直接 K.O. 费用 6 以下的角色卡。</span><span class="en">9–10 costs: Lead Performers, then trash it into Queen (OP17-065), or OP17-063 to K.O. a cost-6-or-less.</span></span></li>
+    <li><b>T5+</b><span><span class="zh">每回合 1–2 张大角色卡，用 Queen（OP17-065）锁对手小角色卡，用领航卡 -2000 打穿【防御】。对手场上 3 张以上又没有重要角色卡时才用 OP01-094 清场。</span><span class="en">One or two big bodies a turn; lock small attackers with Queen (OP17-065), use the leader's −2000 to get past Blockers. Fire OP01-094 only when they have 3+ Characters and you have nothing important out.</span></span></li>
+  </ol>
+  <div class="cols" style="margin-top:28px">
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手（重新抽取）</span><span class="en">Mulligan</span></h3>
+      <ul>
+        <li><span class="zh">要有 1 费检索（Black Maria / Queen / OP07-077）+ 1 张 2–3 回合的加速（Hawkins / Yamato / King）。缺一个就重新抽取。</span><span class="en">Keep a 1-cost search plus a turn 2–3 ramp piece. Missing either: mulligan.</span></li>
+        <li><span class="zh">手上 2 张以上 10 费又没有加速，一律重新抽取。</span><span class="en">Two or more 10-costs and no ramp: always mulligan.</span></li>
+      </ul></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+      <ul>
+        <li><span class="zh">猜拳赢了选先攻。已知对局先攻 3-7、后攻 0-8。</span><span class="en">Win the roll, go first: 3-7 first vs 0-8 second in known games.</span></li>
+        <li><span class="zh">咚!!-X 是把咚!!退回咚!!卡组，不是休息状态；算好下回合还剩几张。OP17-062 在场时，自己回合第一次退回会补回 1 张活动状态的咚!!并再置为活动状态 1 张。</span><span class="en">DON −X returns DON to the DON deck, not resting it; count what's left for next turn. With OP17-062 out, the first return on your turn gives back 1 active DON and readies another.</span></li>
+        <li><span class="zh">King（EB04-031）和 Kaido（EB04-030）被 K.O. 时可以退回咚!!代替；Nola 管的是「被效果移出场」，两者可以叠着用。</span><span class="en">King (EB04-031) and Kaido (EB04-030) can return DON instead of being K.O.'d; Nola covers removal by effects, so they stack.</span></li>
+        <li><span class="zh">领航卡 -2000 两边回合各 1 次，对方回合别忘了用。</span><span class="en">The leader's −2000 works once on each player's turn; don't forget it on theirs.</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="matchups"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组：战绩与卡位调整</span><span class="en">Main decks: record and slot changes</span></span></h2><p class="note"><span class="zh">战绩是 11/27 后已知对局（P Kaido 视角）。「调整」是你那边这副卡组特别多时，在北海版上再怎么改（推测）。</span><span class="en">Records are known games since 11/27 from P Kaido's side. "Adjust" is how to tweak our build if that deck dominates your local field (guess).</span></p></div>
+  <div class="mus">
+    <article class="mu"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score l">0-3</span></div>
+      <p><span class="zh">领航卡把 5 张咚!!置为休息状态、废弃 1 张手牌，就能从手牌让 Cross Guild 角色卡登场，所以他们每回合都在不付费地铺大角色卡，还有蓝色的「回到手牌」处理。亚洲人数最多（马来西亚前 64 有 20 副）。</span><span class="en">Its leader rests 5 DON and discards to play a Cross Guild Character from hand, so they flood big bodies without paying cost, backed by blue bounce. Most played deck in Asia (20 in Malaysia's top 64).</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Nola 3→4、OP01-094 1→2、Queen（OP17-065）3→4；减 OP17-063、Kaido（EB04-030）、OP17-062 各 1。</span><span class="en">Nola 3→4, OP01-094 1→2, Queen (OP17-065) 3→4; cut one each of OP17-063, Kaido (EB04-030) and OP17-062.</span></p></article>
+    <article class="mu"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score l">0-1</span></div>
+      <p><span class="zh">领航卡攻击时废弃 1 张手牌，翻到 Rocks Pirates 就抽 2 张卡片，手牌很多；中后期是 Gloriosa、蓝 Kaido、Shiki、Newgate 这些大角色卡。Queen 锁不到（费用超过 5）。</span><span class="en">Its leader discards on attack and draws 2 on a Rocks hit, so they have big hands and late bodies like Gloriosa, blue Kaido, Shiki and Newgate that Queen can't lock (cost over 5).</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">ST34-004 2→3（基础力量值 0 + 加生命值）、OP17-063 1→2；减 OP01-094 和 1 张 Queen（OP17-065）。</span><span class="en">ST34-004 2→3 (base power 0 plus Life), OP17-063 1→2; cut OP01-094 and one Queen (OP17-065).</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm">PK Gunko<small><span class="zh">紫黑 · </span><span class="en">P/Black · </span>OP18-060</small></span></span><span class="score l">0-3</span></div>
+      <p><span class="zh">角色卡从废弃区登场时领航卡抽 2 废 1；Saint Killingham 被 K.O. 会从废弃区回来，SR Gunko 也会从废弃区叫人。K.O. 等于帮他们。</span><span class="en">Its leader draws 2/discards 1 whenever a Character is played from trash; Saint Killingham returns from trash when K.O.'d and SR Gunko recurs bodies. K.O.ing feeds them.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">OP01-094 拿掉，Queen（OP17-065）3→4、OP07-076 2→3（置为休息状态，不是 K.O.）。用「不能攻击 / 置为休息状态 / 基础力量值 0」处理，不用 K.O.。</span><span class="en">Drop OP01-094; Queen (OP17-065) 3→4, OP07-076 2→3 (rests, not K.O.). Answer with can't-attack, rest and base-power-0 effects instead of K.O.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+      <p><span class="zh">咚!!卡组只有 6 张，第 2 回合起领航卡一次加满咚!!并把 4 张附加给 1 张角色卡，香港冠军卡组。他们的 Mamaragan 只能置为休息状态 5000 以下的角色卡，King（7000）不受影响。</span><span class="en">6-card DON deck; from turn 2 its leader fills DON and gives 4 to one Character. Hong Kong winner. Their Mamaragan only rests 5000-or-less, so King (7000) is safe.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">对方回合一定用领航卡 -2000 打低那张被附加 4 张咚!!的角色卡；OP17-076 2→3。</span><span class="en">Always use the leader's −2000 on their turn against the Character holding 4 DON; OP17-076 2→3.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score">1-2</span></div>
+      <p><span class="zh">领航卡交换 2 张 Supernovas / Heart Pirates 角色卡的基础力量值，马来西亚冠军卡组。用过的玩家说 Law「对 Kaido 还算好打」，赢的那局是先攻。</span><span class="en">Its leader swaps base power between two Supernovas/Heart Pirates. Malaysia winner. A Kaido player says Law is "still manageable"; the win was going first.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">北海版不用改。注意 ST34-004 的「基础力量值变为 0」可能被他们交换走，优先用 Kaido（EB04-030）置为休息状态。</span><span class="en">No change. ST34-004's base-power-0 can be swapped away by their leader, so prefer resting with Kaido (EB04-030).</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score">1-1</span></div>
+      <p><span class="zh">对方回合把咚!!置为休息状态，每 1 张给领航卡或 Straw Hat Crew 角色卡 +2000，所以打领航卡很难。11/28 起不能和 Bonney（EB05-001）同组，变弱了。</span><span class="en">On your attacks it rests DON for +2000 each, so its leader is hard to hit. Since 11/28 it can't run Bonney (EB05-001) and is weaker.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">不用改。主攻对手角色卡而不是领航卡；Lead Performers 和 ST34-004 的加生命值很重要。</span><span class="en">No change. Attack their Characters rather than the leader; Life gain from Lead Performers and ST34-004 matters.</span></p></article>
+    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score">1-1</span></div>
+      <p><span class="zh">每回合让 5 费的船登场、抽卡加咚!!，场上是 Zambai、Franky Family 这种 5 费角色卡。</span><span class="en">Plays a 5-cost ship a turn for cards and DON, with 5-cost bodies like Zambai and the Franky Family.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Queen（OP17-065）能锁住他们全部 5 费角色卡；OP01-094 也好用。北海版不用改。</span><span class="en">Queen (OP17-065) locks all their 5-costs and OP01-094 is good. No change.</span></p></article>
+    <article class="mu"><div class="top"><span class="lead2"><span class="nm">B All Sunday<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span></span><span class="score l">0-2</span></div>
+      <p><span class="zh">日本 11/29 起店赛冠军变多，两局都是 P Kaido 后攻输。还没查到马来西亚/香港的上位牌表。</span><span class="en">Rising in Japanese shops since 11/29; both games lost going second. No Malaysia/Hong Kong top lists yet.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">资料不足，先当 B Buggy 处理（Nola 4 张）。</span><span class="en">Too little data; treat like B Buggy (4 Nola).</span></p></article>
+  </div>
+</div></section>
+
+<section class="block" id="counter"><div class="in">
+  <div class="sh"><h2><span class="e">COUNTER</span><span class="z"><span class="zh">对手用 P Kaido 时怎么打</span><span class="en">Playing against P Kaido</span></span></h2><p class="note"><span class="zh">推测，按卡效和上面的战绩整理</span><span class="en">Guesses, from card text and the records above</span></p></div>
+  <div class="cols">
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">在第 4 回合前打出伤害。它后攻 0-8，前 3 回合几乎只在加速。</span><span class="en">Deal damage before turn 4. It is 0-8 going second and spends turns 1–3 ramping.</span></li>
+        <li><span class="zh">处理加速角色卡要用「回到手牌 / 放到卡组底 / 置为休息状态」。King（EB04-031）和 Kaido（EB04-030）被 K.O. 时能退回咚!!代替；场上有 Nola 时先打掉 Nola。</span><span class="en">Remove ramp with bounce, bottom-deck or rest. King (EB04-031) and Kaido (EB04-030) dodge K.O. by returning DON; with Nola out, remove Nola first.</span></li>
+        <li><span class="zh">Lead Performers 和 ST34-004 各加 1 生命值，P Kaido 实际有 6–7 生命值，要多准备一轮攻击。</span><span class="en">Lead Performers and ST34-004 each add a Life, so plan for 6–7 effective Life.</span></li>
+      </ul>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">Queen（OP17-065）锁的是费用 5 以下的角色卡；手上留 1 张费用 6 以上的攻击手，或靠领航卡攻击。</span><span class="en">Queen (OP17-065) locks cost-5-or-less attackers; keep a cost-6+ attacker or rely on your leader.</span></li>
+        <li><span class="zh">对手有 10 张咚!!、手上有牌时，不要一次铺 3 张以上角色卡（OP01-094 清场）。OP17-063 登场当回合会 K.O. 你 1 张费用 6 以下的角色卡。</span><span class="en">At 10 DON with cards in hand, don't commit 3+ Characters (OP01-094 wipe). OP17-063 K.O.s a cost-6-or-less the turn it lands.</span></li>
+        <li><span class="zh">它的领航卡每回合 -2000 一次，攻击时多留 2000 余裕；只影响角色卡，领航卡攻击不受影响。</span><span class="en">Its leader gives −2000 once a turn: attack with a 2000 margin. It only affects Characters, not your leader.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
+      <ul>
+        <li><span class="zh">牌表：onepiecetopdecks（日本 OP-17 20 份、英文 OP-17 26 份、OP-18 后 6 份，共 52 份）。对局：X 搜索「紫カイドウ」「purple kaido」及马来西亚/香港 Coliseum 战报（11/30），加上工作室研究表的玩家战报。</span><span class="en">Lists: onepiecetopdecks (20 Japanese OP-17, 26 English OP-17, 6 post-OP-18; 52 total). Games: X searches for 紫カイドウ / purple kaido and Malaysia/Hong Kong Coliseum reports (11/30), plus the studio's player-report sheet.</span></li>
+        <li><span class="zh">卡效：工作室卡片资料库英文原文。术语按官方中文综合规则。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Card text: the studio card database. Terms per the official Chinese rules. Images from asia-en.onepiece-cardgame.com (parallel art first).</span></li>
+      </ul></div>
+    <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
+      <ul>
+        <li><span class="zh">11/28 后的 23 局多来自日本店赛，亚洲大赛只有 4 局；战报作者偏向赢家。Jeep、GOoneponep 和欧洲、巴西的成绩在 11/28 之前，只作构筑参考（禁卡表没有动到 P Kaido 的卡，但对手卡组有变）。</span><span class="en">Most of the 23 post-11/28 games are Japanese shop events; only 4 are from Asian majors, and reporters skew to winners. Jeep's, GOoneponep's and the EU/Brazil results predate 11/28 and are build references only.</span></li>
+        <li><span class="zh">北海建议版和每个「调整」都还没实战验证。B All Sunday 卡号与卡效还没进资料库。</span><span class="en">Our build and every adjustment are untested. B All Sunday's card ID and text aren't in our database yet.</span></li>
+      </ul></div>
+  </div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div></div>
+
+<script>
+let lang = "zh";
+try{ const s = localStorage.getItem("kaido-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+function setLang(l){
+  lang = l; document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  document.getElementById("lb-x").textContent = l==="en" ? "Close" : "关闭";
+  try{ localStorage.setItem("kaido-lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function showImg(src, title, cap){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-cap").innerHTML = cap || "";
+  document.getElementById("lb-t").textContent = title;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll(".card .im img, .leader img, .mu .lead2 img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => {
+  const f = im.closest(".card"); let cap = "";
+  if(f){ const d = f.querySelector(".desc"), c = f.querySelector(".code"), n = f.querySelector(".namebar");
+    const t = d ? [...d.children].filter(x => getComputedStyle(x).display!=="none").map(x=>x.textContent).join("") : "";
+    cap = "<b>"+(n?n.textContent:"")+"</b>"+(c?'<div style="opacity:.7;font-size:12px">'+c.textContent+"</div>":"")+(t?"<p style='margin-top:6px'>"+t+"</p>":""); }
+  showImg(im.currentSrc || im.src, im.alt, cap); }); });
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", function(){
+  const pre = document.getElementById(b.dataset.t), t = pre.textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(t).then(() => { b.querySelector(".zh").textContent = "已复制"; b.querySelector(".en").textContent = "Copied"; }, sel); }catch(e){ sel(); }
+}));
+</script>
+
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+
+
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
+</body></html>
