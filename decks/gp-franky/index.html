@@ -96,6 +96,28 @@ h2 small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:
 .lead-img{width:72px;height:auto;border-radius:8px;display:block}
 .tag{position:absolute;top:10px;right:10px;font-size:.68rem;color:var(--gold);font-weight:700}
 @media (max-width:560px){.leader{grid-template-columns:auto 1fr}.progress{grid-column:1/-1;text-align:left}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:6px;gap:5px;border-radius:9px;border-top-width:4px;align-content:start;grid-template-rows:auto auto auto auto 1fr}
+html:not(.nbs-list) .card .nbs-more{justify-self:start}
+html:not(.nbs-list) .qty{align-self:end}
+html:not(.nbs-list) .art{border-radius:5px}
+html:not(.nbs-list) .art .x{font-size:.72rem;padding:1px 6px;right:4px;bottom:4px}
+html:not(.nbs-list) .top{gap:5px}
+html:not(.nbs-list) .coin{width:20px;height:20px;font-size:.68rem}
+html:not(.nbs-list) .coin.stage{border-radius:5px}
+html:not(.nbs-list) .name a{font-size:.72rem;line-height:1.25}
+html:not(.nbs-list) .meta{font-size:.6rem}
+html:not(.nbs-list) .rar{font-size:.58rem;padding:0 4px}
+html:not(.nbs-list) .role{font-size:.72rem;line-height:1.45}
+html:not(.nbs-list) .tag{display:none}
+html:not(.nbs-list) .qty{padding-top:6px}
+html:not(.nbs-list) .pips,html:not(.nbs-list) .need{display:none}
+html:not(.nbs-list) .ctl{width:100%;justify-content:space-between;gap:2px;font-size:.72rem}
+html:not(.nbs-list) .ctl button{width:26px;height:26px;border-radius:6px}
+html:not(.nbs-list) .wrap{gap:20px}
+html:not(.nbs-list) .section{gap:8px}
+}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
@@ -189,6 +211,7 @@ function total(){const g=deck.reduce((s,d)=>s+Math.min(owned[d.id]||0,d.q),0);do
 const map={stage:"g-stage",char:"g-char",event:"g-event",alt:"g-alt"};
 [...deck,...alt].forEach(d=>{const t=tile(d);document.getElementById(map[d.s]).appendChild(t);t._draw()});
 </script>
+<script src="../../view.js" data-card=".card" data-text=".role"></script>
 <footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
 
 </body></html>

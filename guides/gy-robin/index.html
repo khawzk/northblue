@@ -234,6 +234,14 @@ footer a{color:inherit}
   pre{columns:1}
 }
 @media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:4px;border-width:3px;border-radius:9px}
+html:not(.nbs-list) .namebar{font-size:11px;line-height:1.25}
+html:not(.nbs-list) .code{font-size:9px}
+html:not(.nbs-list) .desc{font-size:11px}
+html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bottom:4px;box-shadow:0 0 0 2px var(--panel)}
+}
 </style>
 
 <div class="strip"><div class="in">
@@ -544,4 +552,5 @@ document.getElementById("copyA").addEventListener("click", function(){
 </script>
 <footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
 
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
 </body></html>
