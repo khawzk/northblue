@@ -15,6 +15,7 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | GP Franky (OP18-021) 攻略 | [guides/gp-franky/](https://khawzk.github.io/northblue/guides/gp-franky/) | 牌表与玩法 |
 | GP Franky (OP18-021) 收卡清单 | [decks/gp-franky/](https://khawzk.github.io/northblue/decks/gp-franky/) | 50 张收卡清单，可记录已有张数（只存在你自己的浏览器里） |
 | P Kaido (OP17-058) 攻略（不推荐） | [guides/p-kaido/](https://khawzk.github.io/northblue/guides/p-kaido/) | 不在 OP-18 梯队；OP-18 环境调整、牌表对照、对主流卡位增减与对策 |
+| RU Karoo (OP18-001) 攻略（不推荐） | [guides/ru-karoo/](https://khawzk.github.io/northblue/guides/ru-karoo/) | 「红蓝鸭子」；不在 OP-18 梯队；战绩、冠军牌表对照、北海参考构筑与对策 |
 | 关于本站与版权 | [about/](https://khawzk.github.io/northblue/about/) | 非官方声明与版权 |
 
 ## 版权声明

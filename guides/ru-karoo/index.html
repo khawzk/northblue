@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RU Karoo (OP18-001) 攻略 · 北海工作室</title>
+<meta name="description" content="RU Karoo（红蓝鸭子，OP18-001）卡组攻略：OP-18 环境下的战绩、上位牌表对照、北海参考构筑、对主流卡组的卡位调整与对策。结论：不推荐用于大赛。">
+<meta property="og:title" content="RU Karoo (OP18-001) 攻略 · 北海工作室">
+<meta property="og:description" content="RU Karoo（红蓝鸭子，OP18-001）卡组攻略：OP-18 环境下的战绩、上位牌表对照、北海参考构筑、对主流卡组的卡位调整与对策。结论：不推荐用于大赛。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+.nbs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,140,155,.35);background:inherit;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-mark{display:flex;align-items:center;gap:10px;font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:21px;letter-spacing:.06em;line-height:1;text-decoration:none;color:inherit}
+.nbs-mark i{display:block;width:9px;height:20px;background:#c8102e;transform:skewX(-14deg)}
+.nbs-mark small{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.7}
+.nbs-back{font-size:13px;font-weight:700;text-decoration:none;color:inherit;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}
+.nbs-foot a{color:#fff}
+@media (max-width:520px){.nbs-mark small{display:none}}
+</style>
+<script src="../../aa.js?v=2"></script>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: studio deck-guide page in the North Blue Studio look (Japanese TCG event-site rhythm).
+   Sea-chart hero with the leader card large, then chapters headed by English caps over Chinese labels;
+   decklist as card tiles framed in each card's colour; matchups as leader-colour tiles. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,var(--l-red) 0 50%,var(--l-blue) 50% 100%);opacity:.09;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;padding-block:52px 48px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(22px,3.2vw,30px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero .lede{max-width:52ch;color:var(--muted);margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
+.stat b.l{color:var(--loss)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.stage{position:relative;height:460px}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.stage .lead{width:300px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.stage .b1{width:190px;left:0;top:110px;transform:rotate(-12deg);z-index:1}
+.stage .b2{width:190px;right:0;top:110px;transform:rotate(12deg);z-index:2}
+.compass{position:absolute;right:-50px;bottom:-60px;width:260px;color:var(--navy);opacity:.35}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{font-family:var(--f-en);font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--ink);padding:2px 10px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+
+/* sections */
+section.block{padding-block:60px 4px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:46px;letter-spacing:.08em;line-height:.9;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh .note{font-size:12px;color:var(--muted);max-width:46ch}
+h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:1px 8px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cols>*{min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.w{color:var(--win);font-weight:700}.l{color:var(--loss);font-weight:700}
+
+/* leader */
+.leader{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start}
+.leader img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
+.abil{border-top:2px solid var(--ink)}
+.abil li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.abil{padding:0;gap:0}
+.abil .k{font-family:var(--f-en);font-size:15px;letter-spacing:.1em;color:#fff;background:var(--l-red);padding:2px 10px;height:max-content;white-space:nowrap}
+.abil li:nth-child(2) .k{background:var(--l-blue)}
+
+/* tables */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+td a{color:var(--red);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* record bars */
+.rec{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.rec li{display:grid;grid-template-columns:minmax(150px,220px) 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rec .who{font-weight:700;font-size:14px}
+.rec .who small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.rec .wl{font-family:var(--f-en);font-size:28px;letter-spacing:.04em;line-height:1}
+.track{display:flex;height:12px;background:var(--sea);min-width:0}
+.track i{display:block;height:100%}
+.track .tw{background:var(--win)}.track .tl{background:var(--loss)}
+.rec .why{grid-column:3;font-size:12px;color:var(--muted)}
+
+/* deck tiles */
+.deckhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.deckhead h3{font-size:20px}
+.deckhead .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{--c1:var(--l-red);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;margin:0;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45)}
+.card.gr{--c1:var(--l-green)}
+.card.gp{--c1:var(--l-green);--c2:var(--l-purple)}
+.cmp td.n{text-align:center}.cmp th.c{text-align:center}
+.cmp td.z{color:var(--rule);font-family:var(--f-mono);text-align:center}
+.cmp td.n.hi{color:var(--red)}
+.cmp tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.cmp tr.grp td{background:var(--sea);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:5px 8px}
+details.lists{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+details.lists summary{cursor:pointer;font-weight:700;font-size:14px}
+details.lists .listbar{margin-top:12px}
+.card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
+.card .im img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain;display:block}
+.qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
+.namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
+.desc{margin:3px 4px 2px;font-size:13px;line-height:1.6}
+.listbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:22px}
+pre{margin:0;flex:1 1 260px;min-width:0;background:var(--sea);border-top:2px solid var(--ink);padding:12px 14px;font:500 12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:2;column-gap:28px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+.alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.alt img{width:100%;display:block;cursor:zoom-in}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.mini figure{margin:0}
+.mini img{width:100%;border-radius:8px;display:block}
+.mini figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
+
+/* game plan */
+.turns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.turns li{padding:14px 14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.turns b{font-family:var(--f-en);font-size:30px;letter-spacing:.04em;line-height:1;color:var(--red)}
+.turns b small{font-size:15px;color:var(--muted);margin-left:4px}
+.turns span{font-size:13px;line-height:1.6}
+
+/* matchup tiles */
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mu{--c1:var(--l-blue);--c2:var(--c1);display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:14px;padding:16px 18px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent}
+.mu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mu .nm{font-weight:900;font-size:17px;line-height:1.3}
+.mu .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.mu .score.na{font-size:18px;color:var(--muted)}
+.mu p{font-size:13.5px;line-height:1.7}
+
+/* footer */
+footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 6px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer ul{font-size:13px;opacity:.88}
+footer a{color:inherit}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+#lb .cap{max-width:560px;margin:12px auto 0;color:#eef2f6;font-size:14px;line-height:1.7;text-align:left}
+#lb .cap b{display:block;font-size:15px;margin-bottom:4px}
+#lb .scroll{align-content:start}
+#lb img{max-height:62vh;width:auto;aspect-ratio:63/88;object-fit:contain}
+
+
+@media (max-width:820px){
+  .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
+  .stage{height:380px;max-width:420px;width:100%;margin:0 auto}
+  .stage .lead{width:240px}
+  .stage .b1,.stage .b2{width:150px;top:90px}
+  .vert{display:none}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:300px}
+  .alt{grid-template-columns:1fr}
+  .rec li{grid-template-columns:minmax(0,1fr) 60px}
+  .rec .track{grid-column:1/-1}
+  .rec .why{grid-column:1/-1}
+  .sh h2 .e{font-size:38px}
+  pre{columns:1}
+}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:4px;border-width:3px;border-radius:9px}
+html:not(.nbs-list) .namebar{font-size:11px;line-height:1.25}
+html:not(.nbs-list) .code{font-size:9px}
+html:not(.nbs-list) .desc{font-size:11px}
+html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bottom:4px;box-shadow:0 0 0 2px var(--panel)}
+}
+.norec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 2px;padding:8px 12px;border:2px solid var(--loss);background:color-mix(in srgb,var(--loss) 8%,transparent);max-width:560px}
+.norec b{font-weight:900;font-size:15px;letter-spacing:.12em;color:#fff;background:var(--loss);padding:2px 10px;white-space:nowrap}
+.norec>span{font-size:12.5px;line-height:1.6}
+
+.card.bl{--c1:var(--l-blue)}.card.yl{--c1:var(--l-yellow)}
+.cmp td.up{color:var(--win)}.cmp td.dn{color:var(--loss)}
+.chg{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.chg li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.chg .d{font-family:var(--f-en);font-size:26px;line-height:1;letter-spacing:.04em;text-align:center;padding-top:2px}
+.chg .d.p{color:var(--win)}.chg .d.m{color:var(--loss)}
+.chg b{font-weight:900}
+.chg .r{font-size:13.5px;line-height:1.7;margin-top:2px}
+.mu .adj{font-size:12.5px;line-height:1.6;background:var(--sea);padding:8px 10px;border-left:3px solid var(--red)}
+.mu .adj b{font-family:var(--f-en);letter-spacing:.08em;font-weight:400;font-size:14px;color:var(--red);margin-right:6px}
+.mu .lead2{display:flex;gap:10px;align-items:center}
+.mu .lead2 img{width:44px;border-radius:5px;aspect-ratio:63/88;object-fit:contain;flex:none}
+.card.ru{--c1:var(--l-red);--c2:var(--l-blue)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:6px}
+.idx div{padding:12px 14px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.idx b{display:block;font-family:var(--f-en);font-size:30px;line-height:1;letter-spacing:.04em}
+.idx b.l{color:var(--loss)}
+.idx span{font-size:12px;color:var(--muted)}
+.idx small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.norec.big{max-width:none;margin:0 0 26px;padding:14px 16px}
+.norec.big b{font-size:20px}
+.norec.big>span{font-size:14px}
+</style>
+<body>
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small><span class="zh">北海工作室</span><span class="en">North Blue Studio</span></small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">DECK GUIDE</div>
+    <div class="norec" role="note"><b><span class="zh">不推荐</span><span class="en">NOT RECOMMENDED</span></b><span><span class="zh">北海工作室结论：OP-18 环境（11/28 禁卡表后）不在梯队内，不建议用于 CS、Coliseum、EGB 等大赛。本页保留作研究与对策参考。</span><span class="en">North Blue verdict: outside the tiers in OP-18 (after the 11/28 ban list); not advised for CS, Coliseum or EGB events. Kept as research and for playing against it.</span></span></div>
+    <h1><span class="zh">RU Karoo 攻略</span><span class="en">RU Karoo Guide</span></h1>
+    <div class="sub">RED/BLUE KAROO · OP18-001</div>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 11/28 亚洲禁卡表之后 · 俗称「红蓝鸭子」</span><span class="en">OP-18 format · after the 11/28 Asia ban list · nicknamed "the duck"</span></div>
+    <p class="lede"><span class="zh">OP-18 新领航卡，薇薇的超级鸭 Karoo。领航卡让所有《动物》+《阿拉巴斯坦王国》角色卡获得【速攻】和 +1000，所以几乎每张角色卡登场当回合就能攻击。打法是 3–5 费连续登场【速攻】角色卡，靠 Vivi（OP18-011）再 +1000，在对手站稳前把 4 生命值的差距抢回来。开卖第一周在日本店赛拿过冠军，但对 B Buggy、B Rocks 这些主流卡组输得很多。</span><span class="en">New OP-18 leader: Vivi's super spot-billed duck. It gives every {Animal}+{Alabasta} Character Rush and +1000, so nearly every body attacks the turn it lands. You chain 3–5 cost Rush bodies, pump them with Vivi (OP18-011), and race before the opponent stabilises. It won Japanese shop events in its first week but loses badly to B Buggy and B Rocks.</span></p>
+    <div class="stats">
+      <div class="stat"><b>0</b><span class="zh">马来西亚/香港 Coliseum 上位牌表</span><span class="en">MY/HK Coliseum top lists</span></div>
+      <div class="stat"><b>29-28</b><span class="zh">11/27 后已知对局（Karoo 视角）</span><span class="en">Known games since 11/27 (Karoo side)</span></div>
+      <div class="stat"><b class="l">9-22</b><span class="zh">对梯队卡组</span><span class="en">vs tiered decks</span></div>
+      <div class="stat"><b class="l">3-9</b><span class="zh">对 B Buggy</span><span class="en">vs B Buggy</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#leader">LEADER</a><a href="#data">DATA</a><a href="#index">INDEX</a><a href="#adjust">ADJUST</a><a href="#decklist">DECKLIST</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a><a href="#counter">COUNTER</a></nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="b1" src="cards/OP18-011.jpg" alt="">
+    <img class="b2" src="cards/OP18-004.jpg" alt="">
+    <img class="lead" src="cards/OP18-001.jpg" alt="">
+    <svg class="compass" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="80" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="44" stroke-width=".8"/>
+      <g stroke-width=".6"><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/></g>
+      <path d="M100 14L112 100 100 186 88 100Z" fill="currentColor" fill-opacity=".14" stroke-width="1.2"/>
+      <path d="M100 14L112 100H88Z" fill="#c8102e" stroke="none"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="vert" aria-hidden="true">赤青カルー 攻略記録</div>
+</div></header>
+
+<main>
+
+<section class="block" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
+  <div class="norec big" role="note"><b><span class="zh">不推荐</span><span class="en">NOT RECOMMENDED</span></b><span><span class="zh">掉出梯队。对 B Buggy、B Rocks、RG Luffy、RP Luffy、P Enel、GY Robin 等梯队卡组合计 9 胜 22 负；赢的局大多来自非主流对手。适合店赛娱乐和低预算练习，不适合拿去冲大赛。</span><span class="en">Out of the tiers. 9-22 combined against tiered decks (B Buggy, B Rocks, RG Luffy, RP Luffy, P Enel, GY Robin and others); most wins came against off-meta opponents. Fine for shop events and on a budget, not for majors.</span></span></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">onepiecetopdecks 的 OP-18 牌表库里，日本约 100 份上位牌表只有 1 份 RU Karoo（11/22 purukoking，店赛冠军），英文区约 100 份也只有 1 份（11/21 美国 Jin，店赛冠军）。马来西亚和香港 Coliseum（11/28–29）的上位牌表和工作室收集的 15 位玩家、约 200 局战报里，一次都没出现。</span><span class="en">In onepiecetopdecks' OP-18 database, about 100 Japanese top lists include just 1 RU Karoo (purukoking, shop win, 11/22), and about 100 English-region lists include 1 (Jin, US shop win, 11/21). It appears nowhere in the Malaysia and Hong Kong Coliseum (11/28–29) top lists or in the ~200 games from the 15 players in our report sheet.</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">X 上找到 13 位玩家用 RU Karoo 的战报（11/27–30，几乎都是日本店赛）：合计 29 胜 28 负。对梯队卡组 9-22，其中 B Buggy 3-9、B Rocks 3-4；对 BY Spandam、P Kaido 等非主流卡组 20-6。大阪 CS（11/29）有 1 位玩家 3-3 没进决赛圈，「Rocks 的 John 太难打」。另有 11 篇对手写的战报，RU Karoo 1-10。禁卡表没有动到任何 Karoo 用卡。</span><span class="en">13 players' own RU Karoo reports turned up on X (11/27–30, almost all Japanese shop events): 29-28 overall. 9-22 vs tiered decks, including 3-9 vs B Buggy and 3-4 vs B Rocks; 20-6 vs off-meta decks such as BY Spandam and P Kaido. One player went 3-3 at the Osaka CS (11/29) and missed the cut ("Rocks' John is too much"). 11 more posts by opponents show RU Karoo 1-10. The ban list touched none of its cards.</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">原因是结构性的：4 生命值、几乎没有能处理对手大角色卡的手段（只有 Pell 的「基础力量值 3000 以下」、Mr.4 和 Gravity Blade），全靠【速攻】抢节奏。B Buggy 和 B Rocks 会用「回到手牌 / 放到卡组底」拆掉 Vivi（OP18-011），Karoo 的加成一断，攻击就打不过反击值。手牌也容易打空（玩家原话「手牌没了吓一跳」）。</span><span class="en">The problem is structural: 4 Life, almost no way to remove big opposing Characters (only Pell's 3000-base hit, Mr.4 and Gravity Blade), and everything rides on Rush tempo. B Buggy and B Rocks bounce or bottom-deck Vivi (OP18-011); once the pump is gone your attacks no longer beat their counters. It also runs out of cards ("surprised how empty my hand gets").</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">样本偏日本店赛、偏轻度玩家，强玩家手里的上限还看不到。如果你还是想玩：用下面的北海参考版（加 Mr.4、Eyelashes，拿掉 Usopp），猜拳赢了选先攻，在 B Buggy 多的赛场别带。等 ST37（Vivi & Karoo，ST37-013）上市后再重新评估——那是未来卡，现在不算进结论。</span><span class="en">The sample is Japanese shop events and casual players, so we can't see its ceiling in strong hands. If you still want to play it: use our build below (adds Mr.4 and Eyelashes, drops Usopp), go first when you win the roll, and skip it where B Buggy is popular. Re-check once ST37 (Vivi & Karoo, ST37-013) is out; that card is future and isn't in this verdict.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="leader"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文，术语按官方中文综合规则</span><span class="en">Text from the studio card database, terms per the official rules</span></p></div>
+  <div class="leader">
+    <img src="cards/OP18-001.jpg" alt="OP18-001 Karoo" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div>
+        <h3><span class="zh">OP18-001 Karoo · 红/蓝 · 生命值 4 · 力量值 5000 · 打 · 动物/阿拉巴斯坦王国</span><span class="en">OP18-001 Karoo · Red/Blue · 4 Life · 5000 · Strike · Animal/Alabasta</span></h3>
+        <ul class="abil">
+          <li><span class="k">CONTINUOUS</span><span><span class="zh">同时有《动物》和《阿拉巴斯坦王国》特征的我方角色卡全部获得【速攻】，力量值 +1000。</span><span class="en">All of your Characters with both the {Animal} and {Alabasta} types gain [Rush] and +1000 power.</span></span></li>
+          <li><span class="k">ONCE PER TURN</span><span><span class="zh">【每回合 1 次】我方《阿拉巴斯坦王国》特征的角色卡被 K.O. 时，抽 1 张卡片。</span><span class="en">[Once Per Turn] When your {Alabasta} type Character is K.O.'d, draw 1 card.</span></span></li>
+        </ul>
+      </div>
+      <div class="box g">
+        <p><span class="tag g"><span class="zh">推测 · 教练解读</span><span class="en">GUESS · COACH NOTES</span></span></p>
+        <ul>
+          <li><span class="zh">算力量值：领航卡 +1000，每张场上的 Vivi（OP18-011）再 +1000。Karoo（OP18-004）基础 4000：只有领航卡 = 5000【速攻】；1 张 Vivi = 6000 加【放逐】；2 张 Vivi = 7000 加【不可被防御】。</span><span class="en">Power math: leader +1000, each Vivi (OP18-011) another +1000. Karoo (OP18-004) has 4000 base: leader alone = 5000 Rush; one Vivi = 6000 and Banish; two Vivi = 7000 and Unblockable.</span></li>
+          <li><span class="zh">吃到【速攻】的是「动物 + 阿拉巴斯坦」两个特征都有的卡：Karoo 两版、Sea Cat、F-Wani、Chopper（OP18-010）、Eyelashes。Pell 和 Chaka 只有《阿拉巴斯坦王国》，它们靠自己的效果获得【速攻】，但吃不到 +1000。</span><span class="en">Rush goes to cards with both types: both Karoo, Sea Cat, F-Wani, Chopper (OP18-010) and Eyelashes. Pell and Chaka are only {Alabasta}; they get Rush from their own text but not the +1000.</span></li>
+          <li><span class="zh">抽卡只在「被 K.O.」时触发，被「回到手牌 / 放到卡组底」不抽。偏偏 B Buggy、B Rocks 主要用的就是后两种——这是对主流卡组吃亏的原因之一。</span><span class="en">The draw only triggers on K.O., not bounce or bottom-deck, which is exactly what B Buggy and B Rocks use. That is part of why the popular matchups are bad.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="in">
+  <div class="sh"><h2><span class="e">DATA</span><span class="z"><span class="zh">玩家与战绩</span><span class="en">Who plays it and how it went</span></span></h2><p class="note"><span class="zh">牌表来自 onepiecetopdecks；对局来自 X 上玩家自己的战报（日文「赤青カルー」等关键词，11/30 搜索）。11/28 前的比赛只看构筑，标「参考」。卡组名一律带颜色缩写。</span><span class="en">Lists from onepiecetopdecks; games from players' own posts on X (Japanese keywords such as 赤青カルー, searched 11/30). Events before 11/28 are used for lists only and marked reference.</span></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">备注</span><span class="en">NOTE</span></th></tr></thead>
+    <tbody>
+
+      <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 / 香港 Coliseum</span><span class="en">Malaysia / Hong Kong Coliseum</span></td><td>Coliseum · 1,100+</td><td><span class="zh">上位牌表 0 副</span><span class="en">0 top lists</span></td><td><span class="zh">上位名单和 15 位玩家约 200 局的战报里都没有 RU Karoo。</span><span class="en">No RU Karoo in the top lists or in ~200 games from 15 reporters.</span></td></tr>
+      <tr><td class="n">11.30</td><td><a href="https://x.com/fuku_yaeba" target="_blank" rel="noopener">@fuku_yaeba</a> <span class="small">JP</span></td><td><span class="zh">熊本 Standard Battle（店赛）</span><span class="en">Kumamoto Standard Battle (shop)</span></td><td class="w"><span class="zh">冠军 4-0</span><span class="en">1st, 4-0</span></td><td><span class="zh">赢 BY Hancock、B Teach、P Kaido、G Luffy。本人说「运气好避开了 Buggy 和 Rocks」。店家也发了冠军帖。</span><span class="en">Beat BY Hancock, B Teach, P Kaido and G Luffy. "Lucky to dodge Buggy and Rocks." The shop posted the win too.</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/RASIA609" target="_blank" rel="noopener">@RASIA609</a> <span class="small">JP</span></td><td><span class="zh">CS 大阪 エリア大会</span><span class="en">CS Osaka area event</span></td><td>3-3</td><td><span class="zh">先攻赢 P Kaido、B Rocks；后攻输 B Rocks 两局；后攻赢、先攻输 B Buggy。没进决赛圈。「Rocks 的 John 太难打」。</span><span class="en">Beat P Kaido and B Rocks going first; lost to B Rocks twice going second; split with B Buggy. Missed the cut. "Rocks' John is too much."</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/GenwingsGaru" target="_blank" rel="noopener">@GenwingsGaru</a> <span class="small">JP</span></td><td><span class="zh">錦糸町会（店铺大会）</span><span class="en">Kinshicho shop event</span></td><td>3-3</td><td><span class="zh">预赛后攻赢 B Buggy、B Rocks，先攻赢 P Kaido，输 RG Luffy、BY Spandam；决赛圈后攻输 B Buggy。</span><span class="en">Swiss: beat B Buggy and B Rocks going second, P Kaido going first; lost to RG Luffy and BY Spandam. Lost to B Buggy going second in top cut.</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/M_A_C_K_Y_CARD" target="_blank" rel="noopener">@M_A_C_K_Y_CARD</a> <span class="small">JP</span></td><td><span class="zh">Flagship + Standard Battle</span><span class="en">Flagship + Standard Battle</span></td><td>3-4</td><td><span class="zh">Flagship 0-3（输 B Rocks、RP Luffy、B Buggy）；Standard Battle 赢 BY Spandam 两局、RK Sabo，输 GP Franky（第二场后半没写完，只计到已知部分）。</span><span class="en">Flagship 0-3 (B Rocks, RP Luffy, B Buggy); Standard Battles beat BY Spandam twice and RK Sabo, lost to GP Franky (one post cut off; only the known games are counted).</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><a href="https://x.com/3737no31" target="_blank" rel="noopener">@3737no31</a> <span class="small">JP</span></td><td><span class="zh">两天店赛</span><span class="en">Two days of shop events</span></td><td class="l">4-6</td><td><span class="zh">输 B Buggy 两局、RP Luffy 两局、G Luffy、P Enel、BY Hancock；赢 RP Luffy、B Crocodile、Y Enel、B Rocks。</span><span class="en">Lost to B Buggy twice, RP Luffy twice, G Luffy, P Enel, BY Hancock; beat RP Luffy, B Crocodile, Y Enel, B Rocks.</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/u_dwun" target="_blank" rel="noopener">@u_dwun</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS 场边对战</span><span class="en">Side games at the Osaka CS</span></td><td class="l">1-4</td><td><span class="zh">连续 4 局遇到 B Buggy，1-3；另输 PK Gunko。「被『7 Buggy』打哭，但感觉得到可能性」（应指 7 费 Buggy 角色卡，卡号待查）。</span><span class="en">Met B Buggy four times (1-3) and lost to PK Gunko. "Cried at the 7 Buggy, but I felt the potential" (likely the 7-cost Buggy; ID tbc).</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/damenigen_TCG" target="_blank" rel="noopener">@damenigen_TCG</a> <span class="small">JP</span></td><td>Standard Battle</td><td>3-2</td><td><span class="zh">先攻赢 Y Luffy；后攻赢 G Shanks、RU Vivi；后攻输 B Rocks、RG Luffy。</span><span class="en">Beat Y Luffy going first, G Shanks and RU Vivi going second; lost to B Rocks and RG Luffy going second.</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/igaguri1811" target="_blank" rel="noopener">@igaguri1811</a> <span class="small">JP</span></td><td><span class="zh">店铺对战会</span><span class="en">Shop matching</span></td><td>3-2</td><td><span class="zh">赢 RP Luffy、BY Spandam、RG Luffy；输 GY Robin、RK Sabo。「2 费 Vivi 很强；4 费 Usopp 让 F-Wani 登场一直冲」。</span><span class="en">Beat RP Luffy, BY Spandam, RG Luffy; lost to GY Robin and RK Sabo. "The 2-cost Vivi is strong; Usopp into F-Wani and keep swinging."</span></td></tr>
+      <tr><td class="n">11.27–29</td><td><a href="https://x.com/mochioda4869" target="_blank" rel="noopener">@mochioda4869</a> <span class="small">JP</span></td><td><span class="zh">发售纪念活动</span><span class="en">Release events</span></td><td class="w">4-0</td><td><span class="zh">后攻赢 RK Sabo、BY Spandam、B Luffy；先攻赢 P Kaido。</span><span class="en">Beat RK Sabo, BY Spandam and B Luffy going second, P Kaido going first.</span></td></tr>
+      <tr><td class="n">11.29</td><td><span class="zh">另 3 位玩家</span><span class="en">3 more players</span> <span class="small">JP</span></td><td><span class="zh">店赛 / 交流会</span><span class="en">Shop events / meetups</span></td><td class="l">1-4</td><td><span class="zh"><a href="https://x.com/OP02_0225" target="_blank" rel="noopener">@OP02_0225</a> 赢 PY Pudding、输 B Buggy（「7 费 Buggy 太强」）；<a href="https://x.com/saykun77" target="_blank" rel="noopener">@saykun77</a> 输 GY Robin、B Yamato（「好像能赢但赢不了」）；<a href="https://x.com/tanitani_op" target="_blank" rel="noopener">@tanitani_op</a> 先攻输 Y Enel（后面没写）。</span><span class="en"><a href="https://x.com/OP02_0225" target="_blank" rel="noopener">@OP02_0225</a> beat PY Pudding, lost to B Buggy; <a href="https://x.com/saykun77" target="_blank" rel="noopener">@saykun77</a> lost to GY Robin and B Yamato; <a href="https://x.com/tanitani_op" target="_blank" rel="noopener">@tanitani_op</a> lost to Y Enel going first (rest not posted).</span></td></tr>
+      <tr><td class="n">11.27–30</td><td><span class="zh">对手写的战报</span><span class="en">Opponents' posts</span></td><td><span class="zh">店赛 / Flagship / EGB</span><span class="en">Shop / Flagship / EGB</span></td><td class="l">1-10</td><td><span class="zh">11 篇。RU Karoo 只赢 B Teach 一局；输 B Buggy 两局、RP Luffy 两局、GP Franky、B Luffy、B Yamato、BP Luffy、PY 等。</span><span class="en">11 posts. RU Karoo only beat B Teach; lost to B Buggy twice, RP Luffy twice, GP Franky, B Luffy, B Yamato, BP Luffy, a PY deck and others.</span></td></tr>
+      <tr><td class="n">11.22</td><td>purukoking <span class="small">JP</span></td><td><span class="zh">Cardshop 店赛</span><span class="en">Cardshop event</span></td><td class="w"><span class="zh">冠军</span><span class="en">1st</span></td><td><span class="zh">onepiecetopdecks 收录，禁卡表前 6 天，参考。3 Usopp + 3 F-Wani + 2 Gravity Blade。下面 JP 列。</span><span class="en">On onepiecetopdecks, 6 days before the ban list (reference). 3 Usopp, 3 F-Wani, 2 Gravity Blade. JP column below.</span></td></tr>
+      <tr><td class="n">11.21</td><td>Jin <span class="small">US</span></td><td><span class="zh">LGS 店赛</span><span class="en">Local store event</span></td><td class="w"><span class="zh">冠军</span><span class="en">1st</span></td><td><span class="zh">英文版环境，参考。3 Leo、2 Mr.4、2 Eyelashes、4 Pell，不放 Nami。下面 US 列。</span><span class="en">English pool, reference. 3 Leo, 2 Mr.4, 2 Eyelashes, 4 Pell, no Nami. US column below.</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">已知对局（11/27 后，RU Karoo 视角，共 57 局）</span><span class="en">Known games since 11/27 (RU Karoo side, 57 games)</span></h3>
+  <ul class="rec">
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl l">3-9</span><span class="track"><i class="tw" style="width:25%"></i><i class="tl" style="width:75%"></i></span><span class="why"><span class="zh">赢的 3 局都在店赛；大阪 CS 1-1，场边 1-3</span><span class="en">All 3 wins at shop level; 1-1 at the Osaka CS, 1-3 in side games</span></span></li>
+    <li><span class="who">B Rocks<small>OP17-039</small></span><span class="wl l">3-4</span><span class="track"><i class="tw" style="width:43%"></i><i class="tl" style="width:57%"></i></span><span class="why"><span class="zh">大阪 CS 后攻 0-2、先攻 1-0</span><span class="en">Osaka CS: 0-2 going second, 1-0 going first</span></span></li>
+    <li><span class="who">BY Spandam<small><span class="zh">OP-18，卡号待查</span><span class="en">OP-18, ID tbc</span></small></span><span class="wl w">4-1</span><span class="track"><i class="tw" style="width:80%"></i><i class="tl" style="width:20%"></i></span><span class="why"><span class="zh">非主流里遇到最多的</span><span class="en">The most common off-meta opponent</span></span></li>
+    <li><span class="who">P Kaido<small>OP17-058</small></span><span class="wl w">4-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">4 位玩家各赢 1 局</span><span class="en">One win each for 4 players</span></span></li>
+    <li><span class="who">RP Luffy<small>ST10-002</small></span><span class="wl">2-2</span><span class="track"><i class="tw" style="width:50%"></i><i class="tl" style="width:50%"></i></span><span class="why"><span class="zh"></span><span class="en"></span></span></li>
+    <li><span class="who">RG Luffy<small>OP13-001</small></span><span class="wl l">1-2</span><span class="track"><i class="tw" style="width:33%"></i><i class="tl" style="width:67%"></i></span><span class="why"><span class="zh"></span><span class="en"></span></span></li>
+    <li><span class="who">RK Sabo<small><span class="zh">OP13，卡号待查</span><span class="en">OP13, ID tbc</span></small></span><span class="wl w">2-1</span><span class="track"><i class="tw" style="width:67%"></i><i class="tl" style="width:33%"></i></span><span class="why"><span class="zh"></span><span class="en"></span></span></li>
+    <li><span class="who">GY Robin<small>EB05-010</small></span><span class="wl l">0-2</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh"></span><span class="en"></span></span></li>
+    <li><span class="who">GP Franky · P Enel · PK Gunko<small>OP18-021 · OP15-058 · OP18-060</small></span><span class="wl l">0-3</span><span class="track"><i class="tl" style="width:100%"></i></span><span class="why"><span class="zh">各 1 局</span><span class="en">One game each</span></span></li>
+    <li><span class="who"><span class="zh">其他</span><span class="en">Others</span><small>G Luffy · BY Hancock · B Teach · Y Enel · B Yamato · PY · B Luffy · Y Luffy · G Shanks · RU Vivi · B Crocodile</small></span><span class="wl w">10-4</span><span class="track"><i class="tw" style="width:71%"></i><i class="tl" style="width:29%"></i></span><span class="why"><span class="zh">各 1–2 局</span><span class="en">One or two games each</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="zh">合计 29-28（51%）。对梯队卡组（B Buggy、B Rocks、RP Luffy、RG Luffy、GY Robin、GP Franky、P Enel、PK Gunko）9-22（29%），对其他卡组 20-6。写了先后攻的 27 局：先攻 6-5、后攻 8-8。对手视角另有 11 局 RU Karoo 1-10，没算进上面的数字。</span><span class="en">Total 29-28 (51%). Against tiered decks (B Buggy, B Rocks, RP Luffy, RG Luffy, GY Robin, GP Franky, P Enel, PK Gunko) 9-22 (29%); against everything else 20-6. Of the 27 games with turn order: 6-5 going first, 8-8 going second. Opponents' posts add 11 games at 1-10 for RU Karoo, not included above.</span></p>
+</div></section>
+
+<section class="block" id="index"><div class="in">
+  <div class="sh"><h2><span class="e">INDEX</span><span class="z"><span class="zh">北海指数（分维度）</span><span class="en">North Blue index, by dimension</span></span></h2><p class="note"><span class="zh">公式同 OP-18 牌表页：总分 = 45% 战绩 + 35% 强玩家胜率 + 20% 出场率，各项 0–100。数据 11/27–30。</span><span class="en">Same formula as the OP-18 list page: 45% results + 35% strong-player win rate + 20% play rate, each 0–100. Data 11/27–30.</span></p></div>
+  <div class="idx">
+    <div><b class="l">≈10</b><span class="zh">总分</span><span class="en">Total</span><small><span class="zh">v1 指数最低的 GP Franky 是 32，B Buggy 90</span><span class="en">Lowest in v1 was GP Franky at 32; B Buggy 90</span></small></div>
+    <div><b class="l">≈1</b><span class="zh">战绩</span><span class="en">Results</span><small><span class="zh">11/28 后只有 1 个店赛冠军（1 分），没有 CS / Coliseum 成绩</span><span class="en">One shop win since 11/28 (1 point); no CS or Coliseum finishes</span></small></div>
+    <div><b>27</b><span class="zh">上限（收缩胜率）</span><span class="en">Ceiling (shrunk win rate)</span><small><span class="zh">(29+3)/(57+6) = 51%；样本几乎都是店赛玩家，强玩家上限未知</span><span class="en">(29+3)/(57+6) = 51%; almost all shop players, ceiling in strong hands unknown</span></small></div>
+    <div><b>29-28</b>W-L<small><span class="zh">对梯队 9-22</span><span class="en">9-22 vs tiered decks</span></small></div>
+    <div><b class="l">0</b><span class="zh">出场率</span><span class="en">Play rate</span><small><span class="zh">Coliseum 战报里 0 / 约 200 局</span><span class="en">0 of ~200 Coliseum report games</span></small></div>
+    <div><b class="l">0.5</b><span class="zh">韧性（参考）</span><span class="en">Resilience (ref.)</span><small><span class="zh">对手视角 1-10 = 9%，除以平均 18%</span><span class="en">Opponent side 1-10 = 9%, over the 18% average</span></small></div>
+    <div><b>2</b><span class="zh">上位牌表数</span><span class="en">Top lists</span><small><span class="zh">JP 1 · US 1，都在 11/28 前</span><span class="en">JP 1 · US 1, both before 11/28</span></small></div>
+    <div><b><span class="zh">低</span><span class="en">LOW</span></b><span class="zh">置信度</span><span class="en">Confidence</span><small><span class="zh">57 局但几乎没有大赛局</span><span class="en">57 games, almost none at majors</span></small></div>
+  </div>
+</div></section>
+
+<section class="block" id="adjust"><div class="in">
+  <div class="sh"><h2><span class="e">ADJUST</span><span class="z"><span class="zh">环境调整建议（和两份冠军牌表比）</span><span class="en">What to change (vs the two winning lists)</span></span></h2><p class="note"><span class="zh">「JP / US」是两份冠军牌表的张数，右边是北海版。张数是事实，理由里标「推测」的是我们的判断。</span><span class="en">"JP / US" are the two winning lists' counts, then ours. Counts are facts; reasons marked guess are our judgment.</span></p></div>
+  <ul class="chg">
+    <li><span class="d p">+3</span><div><b>Eyelashes（OP18-015）</b> <span class="small">JP 0 / US 2 → 3</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>美国冠军版投入 2 张。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>对方攻击时把自己放到废弃区，给对手领航卡或角色卡 -3000，等于一张不用从手牌出的 3000 反击，本身反击值还有 2000。4 生命值的卡组最怕 B Buggy、B Rocks 用领航卡连续打脸，这是最便宜的防守。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>The US winner ran 2. <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>On their attack, trash it for −3000 on their Leader or Character: a 3000 counter that doesn't come from hand, and it still has a 2000 Counter. With 4 Life you need cheap defence against B Buggy and B Rocks leader swings.</span></p></div></li>
+    <li><span class="d p">+2</span><div><b>Mr.4 & Miss.MerryChristmas（OP18-051）</b> <span class="small">JP 0 / US 2 → 2</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>美国冠军版投入 2 张；大阪 CS 的玩家说「Rocks 的 John 太难打」。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>将 5 张咚!!置为休息状态，把费用 6 以下和费用 5 以下各 1 张放到卡组底，能一次拆掉 Captain John（OP17-044，休息状态时只能攻击它）和 B Buggy 的 Cross Guild 角色卡。放到卡组底，PK Gunko 也拿不回来。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>The US winner ran 2; the Osaka CS player said Rocks' John was too much. <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Rest 5 DON to bottom-deck one cost-6-or-less and one cost-5-or-less: removes Captain John (OP17-044, which forces attacks into itself when rested) and B Buggy's Cross Guild bodies at once. Bottom-deck also beats PK Gunko's recursion.</span></p></div></li>
+    <li><span class="d m">−3</span><div><b>Usopp（EB02-022）</b> <span class="small">JP 3 / US 0 → 0</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>日本冠军版 3 张；也有玩家说「Usopp 型的 RU Karoo 太弱，解散」，另一位玩家则很喜欢「Usopp 让 F-Wani 登场」。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>条件是「我方 5000 以上角色卡 2 张以下」，而这副卡组本来就想铺满 5000 以上的【速攻】角色卡，后期常常用不出来；能叫出来的只有 F-Wani 和 Sea Cat（EB02-001 Karoo 基础 7000 超出范围）。位置给 Eyelashes。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>The JP winner ran 3; one player called the Usopp build "too weak, disbanded", another liked "Usopp into F-Wani". <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>It needs 2 or fewer 5000+ Characters, but this deck wants a board full of them, so it is often dead late; it can only fetch F-Wani or Sea Cat (EB02-001 Karoo is 7000 base). Slot goes to Eyelashes.</span></p></div></li>
+    <li><span class="d m">−2</span><div><b>Igaram（OP18-002）· Leo（OP15-052）</b> <span class="small">JP 2 / US 3 → 0</span><p class="r"><span class="zh"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Igaram 抽 2 废 1 不增加手牌数，还占 1 费的回合；Leo 是把自己另一张角色卡放到卡组底来换，等于 1 换 1，对 B Buggy 的「回到手牌」也没用。用 Nami（EB05-061）的「改为把生命值加入手牌」比较划算。</span><span class="en"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Igaram's draw-2-discard-1 doesn't add cards and eats your turn-1 DON; Leo trades one of your own Characters to the bottom, a one-for-one that does nothing against B Buggy's bounce. Nami (EB05-061) taking a Life card instead is the better deal.</span></p></div></li>
+    <li><span class="d ">±0</span><div><b>Nami（EB05-061）</b> <span class="small">JP 4 / US 0 → 3</span><p class="r"><span class="zh"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>【登场时】从手牌让 2 费 Vivi（OP18-011）登场，一回合两张卡，Vivi 的 +1000 当回合就生效。保护效果只挡「被对手移出场」，3 张就够。</span><span class="en"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>On Play she drops the 2-cost Vivi (OP18-011) from hand, two bodies in one turn with the +1000 live immediately. The protection only covers removal by the opponent; 3 is enough.</span></p></div></li>
+    <li><span class="d ">±0</span><div><b><span class="zh">Vivi（EB03-024）· Pell（OP18-013）</span><span class="en">Vivi (EB03-024) · Pell (OP18-013)</span></b> <span class="small">JP 4·2 / US 4·4 → 3·3</span><p class="r"><span class="zh"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>EB03-024 自己是【防御】，【登场时】再让 5 费以下的 Karoo / Sea Cat 登场并马上【速攻】，是最强的 5 费回合，但之后本回合不能再出角色卡，第 3 张以后容易卡手。Pell 能抽 2 张补手牌，还能处理基础力量值 3000 以下的小角色卡。</span><span class="en"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>EB03-024 is a Blocker that also drops a 5-or-less Karoo or Sea Cat with Rush: your best turn 5, but it stops further plays that turn, so a third copy clogs. Pell refills two cards and kills a 3000-base-or-less body.</span></p></div></li>
+    <li><span class="d p">+2</span><div><b>Gravity Blade Raging Tiger（OP06-058）</b> <span class="small">JP 2 / US 0 → 2</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>日本冠军版 2 张。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>7 费把 2 张费用 6 以下的角色卡放到卡组底，是这副卡组唯一能一次拆两张的手段；【触发器】也有用。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>JP winner ran 2. <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Seven DON to bottom-deck two cost-6-or-less Characters: the deck's only two-for-one removal, and the Trigger helps.</span></p></div></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">这些调整只能把对 B Buggy、B Rocks 的胜率往上拉一点，不改变「不推荐」的结论。</span><span class="en">These changes only nudge the B Buggy and B Rocks matchups; they don't change the not-recommended verdict.</span></p>
+</div></section>
+
+<section class="block" id="decklist"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">卡图用异画版（没有异画的卡用原版）。点卡图看大图和卡效。</span><span class="en">Parallel art where it exists. Tap a card for the full image and text.</span></p></div>
+  <div class="deckhead">
+    <h3><span class="zh">北海参考版（OP-18 · 11/28 后）</span><span class="en">North Blue build (OP-18, after 11/28)</span></h3>
+    <span class="meta"><span class="zh">角色卡 48 · 事件卡 2 · 50 张 · 未经实战验证</span><span class="en">48 Characters · 2 Events · 50 cards · untested</span></span>
+  </div>
+  <div class="grid" id="deckA">
+    <figure class="card ru"><div class="im"><img src="cards/OP18-001.jpg" alt="Karoo" loading="lazy"><span class="qty">1</span></div><div class="namebar">Karoo</div><div class="code">OP18-001 · LEADER</div><p class="desc"><span class="zh">同时有《动物》和《阿拉巴斯坦王国》特征的我方角色卡全部获得【速攻】和力量值 +1000。【每回合 1 次】我方《阿拉巴斯坦王国》特征的角色卡被 K.O. 时，抽 1 张卡片。</span><span class="en">All your Characters with both {Animal} and {Alabasta} gain Rush and +1000. Once per turn, when your {Alabasta} Character is K.O.&#x27;d, draw 1.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP13-012.jpg" alt="Nefeltari Vivi" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nefeltari Vivi</div><div class="code">OP13-012 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 4 张，展示 1 张费用 2 以上的《阿拉巴斯坦王国》或《草帽一伙》特征卡加入手牌，其余放到卡组底。反击值 1000。</span><span class="en">On Play: look at 4, take 1 {Alabasta} or {Straw Hat Crew} card costing 2+. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-011.jpg" alt="Nefeltari Vivi" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nefeltari Vivi</div><div class="code">OP18-011 · COST 2</div><p class="desc"><span class="zh">同时有《动物》和《阿拉巴斯坦王国》特征的我方角色卡全部力量值 +1000。【对方回合中】这张卡获得【防御】，力量值 +6000。反击值 1000。</span><span class="en">All your {Animal}+{Alabasta} Characters +1000. Opponent&#x27;s turn: gains Blocker and +6000. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-015.jpg" alt="Eyelashes" loading="lazy"><span class="qty">3</span></div><div class="namebar">Eyelashes</div><div class="code">OP18-015 · COST 1</div><p class="desc"><span class="zh">【对方攻击时】可以将这张卡放置到废弃区：领航卡有《阿拉巴斯坦王国》特征时，本回合中对手最多 1 张领航卡或角色卡力量值 -3000。反击值 2000。</span><span class="en">On Your Opponent&#x27;s Attack: trash this: with an {Alabasta} leader, give an opposing Leader or Character −3000 this turn. Counter 2000.</span></p></figure>
+    <figure class="card bl"><div class="im"><img src="cards/OP18-051.jpg" alt="Mr.4 &amp; Miss.MerryChristmas" loading="lazy"><span class="qty">2</span></div><div class="namebar">Mr.4 &amp; Miss.MerryChristmas</div><div class="code">OP18-051 · COST 2</div><p class="desc"><span class="zh">【咚!!×1】力量值 +1000。【登场时】可以将 5 张咚!!置为休息状态：将最多 1 张费用 6 以下和 1 张费用 5 以下的角色卡放到持有者卡组底。反击值 1000。</span><span class="en">DON!! x1: +1000. On Play: rest 5 DON: bottom-deck up to one cost-6-or-less and one cost-5-or-less Character. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB05-061.jpg" alt="Nami" loading="lazy"><span class="qty">3</span></div><div class="namebar">Nami</div><div class="code">EB05-061 · COST 3</div><p class="desc"><span class="zh">【每回合 1 次】我方基础力量值 6000 以下的角色卡要被对手移出场时，可以改为将生命值区顶部 1 张加入手牌。【登场时】从手牌使 1 张费用 2 以下的红色角色卡登场。反击值 2000。</span><span class="en">Once per turn: if your 6000-base-or-less Character would be removed by the opponent, you may take your top Life instead. On Play: play a red Character costing 2 or less from hand. Counter 2000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-004.jpg" alt="Karoo" loading="lazy"><span class="qty">4</span></div><div class="namebar">Karoo</div><div class="code">OP18-004 · COST 3</div><p class="desc"><span class="zh">按这张卡的力量值：5000 以上获得【速攻】；6000 以上获得【放逐】；7000 以上获得【不可被防御】。基础 4000，反击值 1000。</span><span class="en">By its power: 5000+ Rush, 6000+ Banish, 7000+ Unblockable. Base 4000, Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-009.jpg" alt="Super Spot-Billed Duck Troops" loading="lazy"><span class="qty">4</span></div><div class="namebar">Super Spot-Billed Duck Troops</div><div class="code">OP18-009 · COST 4</div><p class="desc"><span class="zh">【速攻】。【启动主要】可以将这张卡放置到废弃区：场上有 9 张以上咚!!时，从手牌使最多 1 张 Karoo 登场。力量值 5000，没有反击值。</span><span class="en">Rush. Activate: Main: trash this: with 9+ DON on your field, play a [Karoo] from hand. 5000, no Counter.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-010.jpg" alt="Tony Tony.Chopper" loading="lazy"><span class="qty">4</span></div><div class="namebar">Tony Tony.Chopper</div><div class="code">OP18-010 · COST 4</div><p class="desc"><span class="zh">【被 K.O. 时】从废弃区将最多 1 张力量值 4000 以下的角色卡加入手牌。力量值 5000，反击值 2000。</span><span class="en">On K.O.: add a 4000-power-or-less Character from trash to hand. 5000, Counter 2000.</span></p></figure>
+    <figure class="card bl"><div class="im"><img src="cards/OP18-043.jpg" alt="F-Wani" loading="lazy"><span class="qty">4</span></div><div class="namebar">F-Wani</div><div class="code">OP18-043 · COST 4</div><p class="desc"><span class="zh">没有效果的 6000 力量值角色卡，有《动物》《阿拉巴斯坦王国》特征，配合领航卡是 4 费 7000【速攻】。反击值 1000。</span><span class="en">Vanilla 6000 with {Animal}/{Alabasta}: a 4-cost 7000 Rush with this leader. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB02-001.jpg" alt="Karoo" loading="lazy"><span class="qty">4</span></div><div class="namebar">Karoo</div><div class="code">EB02-001 · COST 5</div><p class="desc"><span class="zh">没有效果的 7000 力量值角色卡，配合领航卡是 5 费 8000【速攻】。反击值 1000。</span><span class="en">Vanilla 7000: a 5-cost 8000 Rush with this leader. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-003.jpg" alt="Sea Cat" loading="lazy"><span class="qty">4</span></div><div class="namebar">Sea Cat</div><div class="code">OP18-003 · COST 5</div><p class="desc"><span class="zh">没有效果的 6000 力量值角色卡（《动物》《阿拉巴斯坦王国》），配合领航卡是 7000【速攻】。反击值 2000。</span><span class="en">Vanilla 6000 {Animal}/{Alabasta}: 7000 Rush with this leader. Counter 2000.</span></p></figure>
+    <figure class="card bl"><div class="im"><img src="cards/EB03-024.jpg" alt="Nefeltari Vivi" loading="lazy"><span class="qty">3</span></div><div class="namebar">Nefeltari Vivi</div><div class="code">EB03-024 · COST 5</div><p class="desc"><span class="zh">【防御】。【登场时】从手牌使 1 张费用 5 以下的《阿拉巴斯坦王国》或《草帽一伙》特征角色卡登场。之后本回合不能再让角色卡登场。反击值 1000。</span><span class="en">Blocker. On Play: play an {Alabasta} or {Straw Hat Crew} Character costing 5 or less from hand; then you can&#x27;t play Characters this turn. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-013.jpg" alt="Pell" loading="lazy"><span class="qty">3</span></div><div class="namebar">Pell</div><div class="code">OP18-013 · COST 5</div><p class="desc"><span class="zh">领航卡有《阿拉巴斯坦王国》特征时获得【速攻】。【登场时】可以从手牌废弃 1 张力量值 5000 以下的角色卡：抽 2 张卡片，将对手最多 1 张基础力量值 3000 以下的角色卡放置到废弃区。反击值 1000。</span><span class="en">Rush with an {Alabasta} leader. On Play: discard a 5000-or-less Character: draw 2 and trash an opposing Character with 3000 base power or less. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-008.jpg" alt="Chaka" loading="lazy"><span class="qty">2</span></div><div class="namebar">Chaka</div><div class="code">OP18-008 · COST 5</div><p class="desc"><span class="zh">领航卡有《阿拉巴斯坦王国》特征时获得【速攻】。【登场时】可以从手牌废弃 1 张力量值 5000 以下的角色卡：抽 2 张卡片，本回合获得【放逐】。反击值 1000。</span><span class="en">Rush with an {Alabasta} leader. On Play: discard a 5000-or-less Character: draw 2 and gain Banish this turn. Counter 1000.</span></p></figure>
+    <figure class="card bl"><div class="im"><img src="cards/OP06-058.jpg" alt="Gravity Blade Raging Tiger" loading="lazy"><span class="qty">2</span></div><div class="namebar">Gravity Blade Raging Tiger</div><div class="code">OP06-058 · EVENT · 7</div><p class="desc"><span class="zh">【主要】将最多 2 张费用 6 以下的角色卡放到持有者卡组底。【触发器】将最多 1 张费用 5 以下的角色卡放到卡组底。</span><span class="en">Main: bottom-deck up to two cost-6-or-less Characters. Trigger: bottom-deck a cost-5-or-less.</span></p></figure>
+  </div>
+  <div class="listbar"><pre id="plA">1xOP18-001
+4xOP13-012
+4xOP18-011
+3xOP18-015
+2xOP18-051
+3xEB05-061
+4xOP18-004
+4xOP18-009
+4xOP18-010
+4xOP18-043
+4xEB02-001
+4xOP18-003
+3xEB03-024
+3xOP18-013
+2xOP18-008
+2xOP06-058</pre>
+    <div class="btns"><button class="btn main copy" type="button" data-t="plA"><span class="zh">复制牌表</span><span class="en">Copy list</span></button></div></div>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">牌表对照：日本冠军 → 美国冠军 → 北海版</span><span class="en">Side by side: JP winner → US winner → ours</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">JP 11/22</th><th class="c">US 11/21</th><th class="c"><span class="zh">北海</span><span class="en">OURS</span></th></tr></thead>
+    <tbody>
+      <tr><td>Nefeltari Vivi <span class="small">OP13-012</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Igaram <span class="small">OP18-002</span></td><td class="n">2</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>Eyelashes <span class="small">OP18-015</span></td><td class="z">·</td><td class="n">2</td><td class="n hi">3</td></tr>
+      <tr><td>Nefeltari Vivi <span class="small">OP18-011</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Mr.4 &amp; Miss.MerryChristmas <span class="small">OP18-051</span></td><td class="z">·</td><td class="n">2</td><td class="n hi">2</td></tr>
+      <tr><td>Nami <span class="small">EB05-061</span></td><td class="n">4</td><td class="z">·</td><td class="n hi">3</td></tr>
+      <tr><td>Karoo <span class="small">OP18-004</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Usopp <span class="small">EB02-022</span></td><td class="n">3</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>Super Spot-Billed Duck Troops <span class="small">OP18-009</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Tony Tony.Chopper <span class="small">OP18-010</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>F-Wani <span class="small">OP18-043</span></td><td class="n">3</td><td class="n">4</td><td class="n hi">4</td></tr>
+      <tr><td>Karoo <span class="small">EB02-001</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Sea Cat <span class="small">OP18-003</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Nefeltari Vivi <span class="small">EB03-024</span></td><td class="n">4</td><td class="n">4</td><td class="n hi">3</td></tr>
+      <tr><td>Pell <span class="small">OP18-013</span></td><td class="n">2</td><td class="n">4</td><td class="n hi">3</td></tr>
+      <tr><td>Chaka <span class="small">OP18-008</span></td><td class="n">2</td><td class="n">3</td><td class="n hi">2</td></tr>
+      <tr><td>Leo <span class="small">OP15-052</span></td><td class="z">·</td><td class="n">3</td><td class="z">·</td></tr>
+      <tr><td>Gravity Blade Raging Tiger <span class="small">OP06-058</span></td><td class="n">2</td><td class="z">·</td><td class="n hi">2</td></tr>
+      <tr class="sum"><td><span class="zh">合计（不含领航卡）</span><span class="en">Total (no leader)</span></td><td class="n">50</td><td class="n">50</td><td class="n">50</td></tr>
+    </tbody></table></div>
+
+  <details class="lists"><summary><span class="zh">其他牌表用到、北海版没有的卡</span><span class="en">Cards other lists run that ours doesn't</span></summary>
+  <div class="grid" style="margin-top:14px">
+    <figure class="card bl"><div class="im"><img src="cards/EB02-022.jpg" alt="Usopp" loading="lazy"><span class="qty">3</span></div><div class="namebar">Usopp</div><div class="code">EB02-022 · COST 4</div><p class="desc"><span class="zh">【登场时】我方力量值 5000 以上的角色卡在 2 张以下时，从手牌使 1 张力量值 6000 以下、没有基础效果的角色卡登场。反击值 1000。</span><span class="en">On Play: with 2 or fewer 5000+ Characters, play a 6000-or-less Character with no base effect from hand. Counter 1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-002.jpg" alt="Igaram" loading="lazy"><span class="qty">2</span></div><div class="namebar">Igaram</div><div class="code">OP18-002 · COST 1</div><p class="desc"><span class="zh">【登场时】可以从手牌废弃 1 张《阿拉巴斯坦王国》特征卡：抽 2 张卡片。力量值 2000，反击值 1000。</span><span class="en">On Play: discard an {Alabasta} card: draw 2. 2000, Counter 1000.</span></p></figure>
+    <figure class="card bl"><div class="im"><img src="cards/OP15-052.jpg" alt="Leo" loading="lazy"><span class="qty">3</span></div><div class="namebar">Leo</div><div class="code">OP15-052 · COST 1</div><p class="desc"><span class="zh">我方基础力量值 7000 以下的角色卡要被对手的效果移出场时，可以改为将我方 1 张角色卡放到卡组底。反击值 2000。</span><span class="en">If your 7000-base-or-less Character would be removed by an opponent&#x27;s effect, you may bottom-deck one of your Characters instead. Counter 2000.</span></p></figure>
+  </div></details>
+</div></section>
+
+<section class="block" id="plan"><div class="in">
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">节奏与操作</span><span class="en">Tempo and habits</span></span></h2><p class="note"><span class="zh">全部是推测，按卡效和牌表结构推出来的</span><span class="en">All guesses, from card text and list structure</span></p></div>
+  <ol class="turns">
+    <li><b>T1</b><span><span class="zh">Vivi（OP13-012）查看 4 张，拿 2 费 Vivi（OP18-011）或 Karoo（OP18-004）。</span><span class="en">Vivi (OP13-012): look at 4, take the 2-cost Vivi (OP18-011) or Karoo (OP18-004).</span></span></li>
+    <li><b>T2</b><span><span class="zh">Vivi（OP18-011）。对方回合她是 6000【防御】，自己回合给全队 +1000。也可以 Mr.4 当 2 费身体。</span><span class="en">Vivi (OP18-011): a 6000 Blocker on their turn, +1000 to the team on yours. Mr.4 can be the 2-drop body.</span></span></li>
+    <li><b>T3</b><span><span class="zh">Karoo（OP18-004）= 6000【速攻】+【放逐】，或 Nami 带出第 2 张 Vivi。</span><span class="en">Karoo (OP18-004) = 6000 Rush and Banish, or Nami dropping a second Vivi.</span></span></li>
+    <li><b>T4</b><span><span class="zh">F-Wani 8000【速攻】 / Duck Troops 7000【速攻】 / Chopper 7000【速攻】，配合领航卡打满。</span><span class="en">F-Wani 8000 Rush, Duck Troops 7000 Rush or Chopper 7000 Rush, swinging with the leader too.</span></span></li>
+    <li><b>T5+</b><span><span class="zh">Vivi（EB03-024）带出 Karoo（EB02-001）9000【速攻】；Pell / Chaka 抽 2 补手牌；9 咚!!后 Duck Troops 把自己放到废弃区换 Karoo 登场。</span><span class="en">Vivi (EB03-024) into Karoo (EB02-001) at 9000 Rush; Pell or Chaka to draw 2; at 9 DON, trash Duck Troops to drop a Karoo.</span></span></li>
+  </ol>
+  <div class="cols" style="margin-top:28px">
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手（重新抽取）</span><span class="en">Mulligan</span></h3>
+      <ul>
+        <li><span class="zh">要有 Vivi（OP13-012 或 OP18-011）+ 1 张 3–4 费【速攻】角色卡。没有任何 Vivi 就重新抽取。</span><span class="en">Keep a Vivi (OP13-012 or OP18-011) plus a 3–4 cost Rush body. No Vivi at all: mulligan.</span></li>
+        <li><span class="zh">手上 3 张以上 5 费又没有 1–3 费，重新抽取。</span><span class="en">Three or more 5-costs and nothing from 1–3: mulligan.</span></li>
+      </ul></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+      <ul>
+        <li><span class="zh">Vivi（OP18-011）是核心，自己回合她 0 力量值、没有【防御】，很容易被拆；有两张时分开回合登场。</span><span class="en">Vivi (OP18-011) is the engine and has 0 power and no Blocker on your turn, so she dies easily; stagger two copies across turns.</span></li>
+        <li><span class="zh">领航卡的抽卡要「被 K.O.」才触发：对手的攻击能用角色卡挡就挡（交换掉的是【速攻】身体，换 1 张卡片）。</span><span class="en">The leader draw needs a K.O.: let Rush bodies absorb attacks when you can and trade them for a card.</span></li>
+        <li><span class="zh">4 生命值，不要拿生命值换场面。Eyelashes 留在场上等对方攻击时用。</span><span class="en">Only 4 Life: don't trade Life for board. Keep Eyelashes on the field for their attack step.</span></li>
+        <li><span class="zh">Mr.4 要 5 张咚!!置为休息状态，2 费 + 5 = 实际 7 咚!!的回合才用得出来，先算好。</span><span class="en">Mr.4 needs 5 DON rested on top of its 2 cost: plan it for a 7-DON turn.</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="matchups"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组：战绩与卡位调整</span><span class="en">Main decks: record and slot changes</span></span></h2><p class="note"><span class="zh">战绩是 11/27 后已知对局（RU Karoo 视角）。「调整」是你那边这副卡组特别多时，在北海版上再怎么改（推测）。</span><span class="en">Records are known games since 11/27 from RU Karoo's side. "Adjust" is how to tweak our build if that deck dominates your local field (guess).</span></p></div>
+  <div class="mus">
+    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score l">3-9</span></div>
+      <p><span class="zh">最差的对局，也是亚洲人数最多的卡组（马来西亚前 64 有 20 副）。领航卡不付费用让 Cross Guild 角色卡登场，两位玩家都提到被「7 Buggy」（应是 7 费 Buggy 角色卡，推测）打得很惨。它用「回到手牌」拆 Vivi，Karoo 的领航卡抽卡也不会触发。</span><span class="en">The worst matchup and the most played deck in Asia (20 of Malaysia's top 64). Its leader drops Cross Guild bodies for free and two players singled out the "7 Buggy" (likely its 7-cost Buggy; guess). It bounces Vivi, which also denies your leader draw.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Mr.4 2→3、Gravity Blade 2→3；减 Chaka 2→0。先攻，第 3–4 回合前打掉 2 点生命值。</span><span class="en">Mr.4 2→3, Gravity Blade 2→3; Chaka 2→0. Go first and take 2 Life by turn 3–4.</span></p></article>
+    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score l">3-4</span></div>
+      <p><span class="zh">赢的都是先攻或店赛。Captain John（OP17-044）在休息状态时你只能攻击它，【速攻】的攻击全被吸走；后期还有 Gloriosa 的「放到卡组底」。</span><span class="en">Wins came going first or at shop level. With Captain John (OP17-044) rested you can only attack John, which soaks all your Rush swings; Gloriosa bottom-decks late.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Mr.4 2→3（专拆 John）、Karoo（OP18-004）保持 4（2 张 Vivi 时【不可被防御】）；减 1 张 Sea Cat。</span><span class="en">Mr.4 2→3 (for John), keep 4 Karoo (OP18-004) for Unblockable with two Vivi; cut a Sea Cat.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/ST10-002.jpg" alt="" loading="lazy"><span class="nm">RP Luffy<small>ST10-002</small></span></span><span class="score ">2-2</span></div>
+      <p><span class="zh">对攻节奏差不多，看谁先把对方生命值打到 2。</span><span class="en">A straight race; whoever gets the other to 2 Life first usually wins.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Eyelashes 3 张都留着当防守；Vivi（EB03-024）的【防御】很关键，保持 3 张。</span><span class="en">Keep all 3 Eyelashes for defence; Vivi (EB03-024)'s Blocker matters, keep 3.</span></p></article>
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score l">1-2</span></div>
+      <p><span class="zh">他们靠领航卡打，你的场面压力不太影响他们；生命值比赛 RU Karoo 先倒。</span><span class="en">They win with their leader, so your board pressure matters less; in a Life race RU Karoo falls first.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">Eyelashes 3→4（-3000 打领航卡）；减 1 张 Gravity Blade。</span><span class="en">Eyelashes 3→4 (−3000 on their leader); cut a Gravity Blade.</span></p></article>
+    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/EB05-010.jpg" alt="" loading="lazy"><span class="nm">GY Robin<small>EB05-010</small></span></span><span class="score l">0-2</span></div>
+      <p><span class="zh">两局都输。样本太小，原因待查。</span><span class="en">Lost both. Too few games to say why.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">暂不调整，等更多对局。</span><span class="en">No change until there's more data.</span></p></article>
+    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP17-058.jpg" alt="" loading="lazy"><span class="nm">P Kaido<small>OP17-058</small></span></span><span class="score w">4-0</span></div>
+      <p><span class="zh">好打。P Kaido 前 3 回合在加速，挡不住第 3 回合起的【速攻】。</span><span class="en">Good. P Kaido spends turns 1–3 ramping and can't stop Rush from turn 3.</span></p>
+      <p class="adj"><b>ADJUST</b><span class="zh">不用改。</span><span class="en">No change needed.</span></p></article>
+  </div>
+</div></section>
+
+<section class="block" id="counter"><div class="in">
+  <div class="sh"><h2><span class="e">COUNTER</span><span class="z"><span class="zh">对手用 RU Karoo 时怎么打</span><span class="en">Playing against RU Karoo</span></span></h2><p class="note"><span class="zh">推测，按卡效和上面的战绩整理</span><span class="en">Guesses, from card text and the records above</span></p></div>
+  <div class="cols">
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">先拆 Vivi（OP18-011）。她在 RU Karoo 自己回合力量值 0、没有【防御】，一拆掉全队 -1000，Karoo（OP18-004）也会掉【放逐】和【不可被防御】。</span><span class="en">Remove Vivi (OP18-011) first. On their own turn she has 0 power and no Blocker; once she's gone the whole team drops 1000 and Karoo (OP18-004) loses Banish and Unblockable.</span></li>
+        <li><span class="zh">能用「回到手牌 / 放到卡组底」就不要 K.O.：K.O. 会让对方领航卡抽 1 张。</span><span class="en">Prefer bounce or bottom-deck over K.O.; a K.O. draws them a card.</span></li>
+        <li><span class="zh">它只有 4 生命值，而且手牌常常打空：撑过第 5 回合后反打领航卡就好。</span><span class="en">It has 4 Life and often runs out of cards: survive to turn 5, then hit their leader.</span></li>
+      </ul>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">留意 Eyelashes：对方攻击时它能给你 -3000，攻击时多留 3000 余裕。</span><span class="en">Watch Eyelashes: it gives you −3000 on your attack, so attack with a 3000 margin.</span></li>
+        <li><span class="zh">对方 7 咚!!以上时，Mr.4 能一次把你两张角色卡放到卡组底；对方 7 咚!!时 Gravity Blade 也一样，重要角色卡别都押在费用 6 以下。</span><span class="en">From 7 DON, Mr.4 or Gravity Blade can bottom-deck two of your Characters; don't stake everything on cost-6-or-less bodies.</span></li>
+        <li><span class="zh">Nami（EB05-061）在场时，你的移除会变成对方「把生命值加入手牌」，等于帮他们补手牌——先打掉 Nami，或用 K.O. 以外的方式。</span><span class="en">With Nami (EB05-061) out, your removal turns into them taking a Life card to hand; deal with Nami first.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
+      <ul>
+        <li><span class="zh">牌表：onepiecetopdecks 的日本与英文 EB05+OP18 牌表库（11/30 读取，各约 100 份，RU Karoo 各 1 份）。对局：X 搜索「赤青カルー」「カルー」等（11/30），加上工作室研究表 Local Results / Player Reports。</span><span class="en">Lists: onepiecetopdecks' Japanese and English EB05+OP18 databases (read 11/30, ~100 each, one RU Karoo in each). Games: X searches for 赤青カルー, カルー and similar (11/30), plus the studio sheet's Local Results and Player Reports.</span></li>
+        <li><span class="zh">卡效：工作室卡片资料库英文原文。术语按官方中文综合规则。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Card text: the studio card database. Terms per the official Chinese rules. Images from asia-en.onepiece-cardgame.com (parallel art first).</span></li>
+      </ul></div>
+    <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
+      <ul>
+        <li><span class="zh">57 局几乎全是日本店赛，大赛只有大阪 CS 的 6 局；战报作者偏向赢家，也偏向喜欢这副卡组的玩家。两份冠军牌表都在 11/28 禁卡表之前（禁卡表没有动到 RU Karoo 的卡），只作构筑参考。</span><span class="en">Almost all 57 games are Japanese shop events; only 6 are from the Osaka CS. Reporters skew toward winners and toward fans of the deck. Both winning lists predate the 11/28 ban list (which didn't touch RU Karoo's cards) and are build references only.</span></li>
+        <li><span class="zh">北海参考版和每个「调整」都还没实战验证。BY Spandam、RK Sabo 的领航卡卡号还没核对；7 费 Buggy 的卡号待查。ST37 的 Vivi & Karoo（ST37-013）是未发售的未来卡，不在结论里。</span><span class="en">Our build and every adjustment are untested. BY Spandam and RK Sabo leader IDs aren't checked yet; the 7-cost Buggy's ID is unknown. ST37's Vivi & Karoo (ST37-013) is unreleased and not in the verdict.</span></li>
+      </ul></div>
+  </div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div></div>
+
+<script>
+let lang = "zh";
+try{ const s = localStorage.getItem("karoo-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+function setLang(l){
+  lang = l; document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  document.getElementById("lb-x").textContent = l==="en" ? "Close" : "关闭";
+  try{ localStorage.setItem("karoo-lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function showImg(src, title, cap){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-cap").innerHTML = cap || "";
+  document.getElementById("lb-t").textContent = title;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll(".card .im img, .leader img, .mu .lead2 img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => {
+  const f = im.closest(".card"); let cap = "";
+  if(f){ const d = f.querySelector(".desc"), c = f.querySelector(".code"), n = f.querySelector(".namebar");
+    const t = d ? [...d.children].filter(x => getComputedStyle(x).display!=="none").map(x=>x.textContent).join("") : "";
+    cap = "<b>"+(n?n.textContent:"")+"</b>"+(c?'<div style="opacity:.7;font-size:12px">'+c.textContent+"</div>":"")+(t?"<p style='margin-top:6px'>"+t+"</p>":""); }
+  showImg(im.currentSrc || im.src, im.alt, cap); }); });
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", function(){
+  const pre = document.getElementById(b.dataset.t), t = pre.textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(t).then(() => { b.querySelector(".zh").textContent = "已复制"; b.querySelector(".en").textContent = "Copied"; }, sel); }catch(e){ sel(); }
+}));
+</script>
+
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+
+
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
+</body></html>
