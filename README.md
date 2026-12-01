@@ -16,6 +16,7 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | P Kaido (OP17-058) 攻略（不推荐） | [guides/p-kaido/](https://khawzk.github.io/northblue/guides/p-kaido/) | 不在 OP-18 梯队；OP-18 环境调整、牌表对照、对主流卡位增减与对策 |
 | RU Karoo (OP18-001) 攻略（不推荐） | [guides/ru-karoo/](https://khawzk.github.io/northblue/guides/ru-karoo/) | 「红蓝鸭子」；不在 OP-18 梯队；战绩、冠军牌表对照、北海参考构筑与对策 |
 | PK Gunko (OP18-060) 攻略 | [guides/pk-gunko/](https://khawzk.github.io/northblue/guides/pk-gunko/) | 「紫黑军子宫」；第二梯队；战绩、牌表对照、适合度、对局互动与节奏、视频总结 |
+| B Rocks 对 B Buggy 对局攻略 | [guides/rocks-vs-buggy/](https://khawzk.github.io/northblue/guides/rocks-vs-buggy/) | OP17-039 对 OP09-042；43 局战绩、先后攻、上位牌表与副卡、必学要点、威胁时间表、斩杀线 |
 | 关于本站与版权 | [about/](https://khawzk.github.io/northblue/about/) | 非官方声明与版权 |
 
 ## 版权声明
