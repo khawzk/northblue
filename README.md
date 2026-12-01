@@ -17,6 +17,7 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | RU Karoo (OP18-001) 攻略（不推荐） | [guides/ru-karoo/](https://khawzk.github.io/northblue/guides/ru-karoo/) | 「红蓝鸭子」；不在 OP-18 梯队；战绩、冠军牌表对照、北海参考构筑与对策 |
 | PK Gunko (OP18-060) 攻略 | [guides/pk-gunko/](https://khawzk.github.io/northblue/guides/pk-gunko/) | 「紫黑军子宫」；第二梯队；战绩、牌表对照、适合度、对局互动与节奏、视频总结 |
 | B Rocks 对 B Buggy 对局攻略 | [guides/rocks-vs-buggy/](https://khawzk.github.io/northblue/guides/rocks-vs-buggy/) | OP17-039 对 OP09-042；43 局战绩、先后攻、上位牌表与副卡、必学要点、威胁时间表、斩杀线 |
+| TCG+ 找赛助手 | [tools/tcg-plus/](https://khawzk.github.io/northblue/tools/tcg-plus/) | Bandai TCG+ 找赛指南、搜索链接生成、赛事比较表（资料只存在你的浏览器里） |
 | 关于本站与版权 | [about/](https://khawzk.github.io/northblue/about/) | 非官方声明与版权 |
 
 ## 版权声明
@@ -38,7 +39,7 @@ ONE PIECE 及相关名称、角色和卡图的版权归 ©尾田荣一郎／集�
 ### 目录
 
 - `index.html` 成果目录。新成果加在 `ITEMS` 数组里，带日期和类别。
-- `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `about/` 关于与版权
+- `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `tools/` 小工具 · `about/` 关于与版权
 - `cards/`、各页面下的 `cards/` / `img/`：原版卡图
 - `aa/` + `aa.js`：异画（AA）卡图。每个页面都载入 `aa.js`，它把卡图换成 `aa/<卡号>_pN.jpg`（有多个异画时取最新一版，400px JPG）；没有异画或加载失败时显示原版。新增异画：把图放进 `aa/`，再把卡号加进 `aa.js` 的清单。
 - `view.js`：手机上卡图默认一行 3 张、卡效点开看，左下角按钮可切回列表大图（选择存在浏览器里）。

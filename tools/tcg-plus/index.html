@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TCG+ 找赛助手 · 北海工作室</title>
+<meta name="description" content="用 Bandai TCG+ 找 ONE PIECE CARD GAME 店赛和大赛：搜索链接生成、报名流程、注意事项，以及一个只存在你自己浏览器里的赛事比较表。">
+<meta property="og:title" content="TCG+ 找赛助手 · 北海工作室">
+<meta property="og:description" content="Bandai TCG+ 找赛指南和赛事比较小工具，非官方。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="../../aa.js?v=2"></script>
+<style>
+:root{--bg:#fff;--sea:#f3f5f8;--panel:#fff;--ink:#0f1720;--muted:#5d6977;--rule:#dfe3e8;--red:#c8102e;--navy:#0b2545;--chart:rgba(11,37,69,.07);
+  --green:#169a5a;--yellow:#e2b40f;--blue:#1f62b0;--purple:#7a3fa0;--warn:#b45309;--warn-bg:#fff4e0;--ok-bg:#e6f5ec;--bad-bg:#fde8ea;
+  --f-en:"Bebas Neue",Impact,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a111c;--sea:#0e1726;--panel:#101b2c;--ink:#e8edf3;--muted:#97a3b3;--rule:#233149;--red:#ff4d5e;--navy:#9cc3ee;--chart:rgba(156,195,238,.07);--warn:#fbbf24;--warn-bg:#2d2412;--ok-bg:#12291d;--bad-bg:#33151a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a111c;--sea:#0e1726;--panel:#101b2c;--ink:#e8edf3;--muted:#97a3b3;--rule:#233149;--red:#ff4d5e;--navy:#9cc3ee;--chart:rgba(156,195,238,.07);--warn:#fbbf24;--warn-bg:#2d2412;--ok-bg:#12291d;--bad-bg:#33151a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.in{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;padding-block:12px;max-width:1120px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;text-decoration:none;line-height:1}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--ink);padding:3px 10px;white-space:nowrap}
+.hero{background:linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule);overflow:hidden}
+.hero .in{padding-block:40px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red)}
+h1{font-weight:900;font-size:clamp(30px,6vw,50px);margin:4px 0 8px;line-height:1.15}
+.lede{max-width:60ch;color:var(--muted);margin:0}
+.date{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:10px}
+.fan{position:relative;width:230px;height:190px}
+.fan img{position:absolute;bottom:0;width:120px;height:auto;aspect-ratio:63/88;object-fit:contain;border-radius:7px;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);transform-origin:bottom center}
+.fan img:nth-child(1){left:0;transform:rotate(-12deg)}
+.fan img:nth-child(2){left:55px;z-index:2}
+.fan img:nth-child(3){left:110px;transform:rotate(12deg)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+nav.toc a{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:4px 12px;background:var(--panel)}
+h2{font-family:var(--f-en);font-weight:400;font-size:34px;letter-spacing:.08em;margin:44px 0 12px;border-bottom:2px solid var(--ink);line-height:1.1;padding-bottom:6px}
+h2::first-letter{color:var(--red)}
+h2 span{font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;letter-spacing:.1em;margin-left:10px}
+h3{font-size:17px;font-weight:900;margin:22px 0 6px}
+.note{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;padding:0 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.f{background:var(--ok-bg);color:var(--green)}
+.tag.g{background:var(--warn-bg);color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+ol.steps>li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-family:var(--f-en);font-size:18px;margin-top:2px}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.series div{border:1px solid var(--rule);border-left:5px solid var(--c,var(--navy));border-radius:8px;padding:10px 12px;background:var(--panel)}
+.series b{display:block;font-size:15px}
+.series small{color:var(--muted);font-size:13px;line-height:1.6;display:block}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--sea);border:1px solid var(--rule);border-radius:4px;padding:0 5px;word-break:break-all}
+/* forms */
+label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.grid2 .wide{grid-column:1/-1}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--ink);background:var(--panel);color:var(--ink)}
+.btn.primary{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.btn.small{font-size:12px;padding:4px 9px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.out{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.out a{font-family:var(--f-mono);font-size:12px;word-break:break-all;flex:1 1 260px}
+/* event list */
+.evs{display:grid;gap:10px;margin-top:14px}
+.ev{border:1px solid var(--rule);border-left:5px solid var(--c,var(--navy));border-radius:8px;padding:10px 12px;background:var(--panel);display:grid;gap:6px}
+.ev .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev .name{font-weight:900;font-size:16px;line-height:1.35}
+.ev .when{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.ev .facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.ev .facts b{color:var(--ink)}
+.flag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px}
+.flag.bad{background:var(--bad-bg);color:var(--red)}
+.flag.warn{background:var(--warn-bg);color:var(--warn)}
+.flag.ok{background:var(--ok-bg);color:var(--green)}
+.ev .prize{font-size:13px;white-space:pre-wrap}
+.ev .act{display:flex;gap:6px;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:14px;border:1px dashed var(--rule);border-radius:8px;padding:18px;text-align:center}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:400;color:var(--ink)}
+.check input{width:18px;height:18px;margin-top:4px;flex:none}
+details.add summary{cursor:pointer;font-weight:900;font-size:15px}
+footer{margin-top:56px;background:#0b2545;color:#dfe6ee;font-size:12px;line-height:1.7}
+footer .in{padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;max-width:1120px}
+footer a{color:#fff}
+@media (max-width:640px){
+  .hero .in{grid-template-columns:1fr}
+  .fan{width:200px;height:150px;margin:0 auto}
+  .fan img{width:96px}.fan img:nth-child(2){left:52px}.fan img:nth-child(3){left:104px}
+  .mark small{display:none}
+  h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="in"><a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a><a class="back" href="../../index.html">← 成果目录</a></div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">TOOLS · BANDAI TCG+</div>
+    <h1>TCG+ 找赛助手</h1>
+    <p class="lede">用 Bandai TCG+ 找 ONE PIECE CARD GAME 店赛和大赛的整套做法：怎么搜、怎么看名额、怎么报名、容易踩的坑，再加一个比较赛事的小工具。工具里填的内容只存在你自己的浏览器里，不会上传。</p>
+    <div class="date">2026.12.01 · 非官方整理，规则以 TCG+ 和官方活动页为准</div>
+    <nav class="toc" aria-label="本页目录"><a href="#search">搜索链接</a><a href="#series">赛事种类</a><a href="#steps">报名流程</a><a href="#tips">注意事项</a><a href="#compare">赛事比较表</a><a href="#day">比赛当天</a></nav>
+  </div>
+  <div class="fan" aria-hidden="true"><img src="../../cards/OP18-075.jpg" alt=""><img src="../../cards/OP17-022.jpg" alt=""><img src="../../cards/EB02-061.jpg" alt=""></div>
+</div></header>
+
+<main class="in">
+
+<h2 id="search">SEARCH<span>生成 TCG+ 搜索链接</span></h2>
+<p>TCG+ 网页版的赛事搜索可以直接用网址带条件。填下面几项，按「生成链接」，再在你已登录 TCG+ 的浏览器里打开。一次只能带一个州 / 地区代码，想看几个地区就生成几次。</p>
+<div class="panel">
+  <div class="grid2">
+    <label>国家代码（两个字母）<input id="cc" placeholder="例如 JP、SG、TH" maxlength="2" autocapitalize="characters"></label>
+    <label>州 / 地区代码（可留空）<input id="pc" placeholder="格式：国家-编号"></label>
+    <label>赛事系列编号（可留空）<input id="sid" inputmode="numeric" placeholder="在 TCG+ 的 Event Series 下拉里看"></label>
+  </div>
+  <div class="out"><button class="btn primary" type="button" id="mk">生成链接</button><a id="link" href="#" target="_blank" rel="noopener" hidden></a><button class="btn small" type="button" id="cp" hidden>复制</button></div>
+  <p class="note" style="margin:10px 0 0">网址格式：<code>https://www.bandai-tcg-plus.com/event?country_code[]=国家&amp;pref_code[]=地区&amp;event_series_id=编号</code>。地区代码的格式是「国家代码-编号」。不知道编号的话，在 TCG+ 搜索页选好地区后看网址就知道。</p>
+</div>
+
+<h2 id="series">SERIES<span>赛事种类</span></h2>
+<p class="note"><span class="tag g">提示</span>以下是 ONE PIECE CARD GAME 在 TCG+ 上常见的赛事系列，各地区开放的种类和名称会不一样，以 TCG+ 上的 Event Series 下拉为准。</p>
+<div class="series">
+  <div style="--c:var(--green)"><b>Flagship Battle</b><small>店家主办的定期店赛，名额通常较多，有店赛奖品。</small></div>
+  <div style="--c:var(--purple)"><b>Extra Grand Battle</b><small>店赛里规格较高的一种，奖品通常比 Flagship 好，名额较少。</small></div>
+  <div style="--c:var(--yellow)"><b>8 PACKS BATTLE</b><small>现场开包组卡的限定赛，不用带自己的卡组。</small></div>
+  <div style="--c:var(--red)"><b>Championship / Extra Championship</b><small>官方大赛（CS），名额和报名方式另外公布，优先度最高。</small></div>
+</div>
+<p class="note" style="margin-top:10px">大赛的日期、场地、名额、各名次奖品和参加奖，看官方活动页：<a href="https://asia-en.onepiece-cardgame.com/events/" target="_blank" rel="noopener">asia-en.onepiece-cardgame.com/events</a>（亚洲英文版）。</p>
+
+<h2 id="steps">APPLY<span>报名流程</span></h2>
+<ol class="steps">
+  <li><div><b>先看「My Events」。</b>确认自己已经报了什么、哪些已中签，避免重复或时间撞车。网页版在 <code>bandai-tcg-plus.com/my_event</code>。</div></li>
+  <li><div><b>用上面的链接搜赛事。</b>按地区、赛事系列筛选，一个州搜一次。</div></li>
+  <li><div><b>打开每场的 Details。</b>重点看：Capacity（名额）、Applicants / Number of vacancies（报名人数 / 剩余名额）、抽签还是先到先得、Application Period（报名期间）、Entry Conditions（参赛条件）。详情页有时载入很慢，耐心等。</div></li>
+  <li><div><b>挑场次。</b>把候选填进下面的<a href="#compare">赛事比较表</a>，它会帮你标出时间撞车、报名快截止、名额竞争大的场次。</div></li>
+  <li><div><b>报名。</b>Apply → Confirm Contents and Apply → Application Complete → Confirm。</div></li>
+  <li><div><b>取消报名。</b>My Events → Details → Cancel Application → 再按 Cancel Application → Cancel your application。</div></li>
+  <li><div><b>报完回 My Events 再看一次</b>，确认状态正确。抽签赛等公布结果后再看中没中。</div></li>
+</ol>
+
+<h2 id="tips">TIPS<span>注意事项</span></h2>
+<ul>
+  <li><span class="tag f">经验</span>TCG+ 不让你报两场开始时间相差不到约 2 小时的赛事，会弹出时间重叠的提示。看到这个提示先按 Back，想清楚要哪场，不要急着取消已有的报名。</li>
+  <li><span class="tag f">经验</span>下个月的店赛通常是抽签，报名截止和公布结果的时间写在每场的 Application Period 里；当月剩下的名额多半是先到先得。截止日期各地区不同，以活动页为准。</li>
+  <li><span class="tag f">经验</span>已经中签（Successful）的场次，如果不能去，记得按上面的步骤取消，把名额让给别人。</li>
+  <li><span class="tag g">建议</span>同一天有大赛就以大赛为准；判断撞车要看具体时间，不是整天都不能报。</li>
+  <li><span class="tag g">建议</span>同样的奖品，报名人数 ÷ 名额越低越容易中签；离你越近越好，来回路程也算进成本。</li>
+  <li><span class="tag g">建议</span>店赛奖品常常要到店家或官方活动页才看得到，比较时把奖品记下来。</li>
+</ul>
+
+<h2 id="compare">COMPARE<span>赛事比较表</span></h2>
+<p>把考虑中的赛事填进来，表会按日期排好，并自动标出：<span class="flag bad">时间撞车</span>（两场开始时间相差不到 2 小时）、<span class="flag warn">快截止</span>（3 天内）、<span class="flag warn">竞争大</span>（报名人数超过名额）。资料只存在这个浏览器里，换手机或清除浏览器资料就会不见，需要时可以导出 CSV。</p>
+
+<div class="panel">
+<details class="add" id="addbox" open>
+  <summary>新增赛事</summary>
+  <form id="f" style="margin-top:12px;display:grid;gap:10px">
+    <div class="grid2">
+      <label class="wide">赛事名称 / 店家<input name="name" required placeholder="例如 某某店 Extra Grand Battle"></label>
+      <label>赛事系列<select name="series"><option>Flagship Battle</option><option>Extra Grand Battle</option><option>8 PACKS BATTLE</option><option>Championship</option><option>Extra Championship</option><option>其他</option></select></label>
+      <label>日期<input name="date" type="date" required></label>
+      <label>开始时间<input name="time" type="time"></label>
+      <label>地点 / 地区<input name="place" placeholder="例如 购物中心名、城市"></label>
+      <label>单程路程（分钟）<input name="travel" type="number" min="0" inputmode="numeric"></label>
+      <label>名额<input name="cap" type="number" min="0" inputmode="numeric"></label>
+      <label>报名人数<input name="apps" type="number" min="0" inputmode="numeric"></label>
+      <label>报名方式<select name="method"><option value="lottery">抽签</option><option value="fcfs">先到先得</option><option value="">不确定</option></select></label>
+      <label>报名截止<input name="deadline" type="datetime-local"></label>
+      <label>状态<select name="status"><option value="consider">考虑中</option><option value="applied">已报名</option><option value="won">已中签</option><option value="lost">没中</option><option value="skip">不去</option></select></label>
+      <label class="wide">TCG+ 链接（可留空）<input name="url" type="url" placeholder="https://www.bandai-tcg-plus.com/event/..."></label>
+    </div>
+    <label>奖品（冠军 / 前几名 / 参加奖）<textarea name="prize" rows="2" placeholder="例如 冠军：某某平行卡；参加奖：活动卡包"></textarea></label>
+    <div class="row"><button class="btn primary" type="submit" id="save">加入比较表</button><button class="btn" type="button" id="cancelEdit" hidden>取消编辑</button></div>
+  </form>
+</details>
+</div>
+
+<div class="row" style="margin-top:14px">
+  <label style="display:flex;align-items:center;gap:6px;font-size:13px">排序
+    <select id="sort" style="width:auto"><option value="date">按日期</option><option value="deadline">按报名截止</option><option value="odds">按中签机会</option><option value="travel">按路程</option></select></label>
+  <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="hideSkip" style="width:auto"> 隐藏「不去」和「没中」</label>
+  <span style="flex:1"></span>
+  <button class="btn small" type="button" id="exp">导出 CSV</button>
+  <label class="btn small" style="display:inline-block;color:var(--ink)">导入 CSV<input type="file" id="imp" accept=".csv,text/csv" hidden></label>
+  <button class="btn small" type="button" id="clr">全部清除</button>
+</div>
+<div class="evs" id="evs"></div>
+
+<h2 id="day">MATCH DAY<span>比赛当天清单</span></h2>
+<p class="note">勾选状态也只存在你的浏览器里，第二天按「重置」重新用。</p>
+<ul class="check" id="check">
+  <li><label><input type="checkbox">手机里的 TCG+ 能打开，登录正常（现场签到要用）</label></li>
+  <li><label><input type="checkbox">卡组：领航卡 1 张 + 主卡组 50 张，数过一遍</label></li>
+  <li><label><input type="checkbox">咚!!卡组 10 张</label></li>
+  <li><label><input type="checkbox">卡套套好、没有破损或记号</label></li>
+  <li><label><input type="checkbox">骰子或计数工具、笔</label></li>
+  <li><label><input type="checkbox">确认开始时间、地点和签到截止时间</label></li>
+  <li><label><input type="checkbox">算好路程，提早出门</label></li>
+  <li><label><input type="checkbox">参赛费（如有）和交通费</label></li>
+</ul>
+<div class="row" style="margin-top:10px"><button class="btn small" type="button" id="resetCheck">重置</button></div>
+
+<p class="note" style="margin-top:36px">本页由北海工作室整理自自己使用 TCG+ 的经验，不是 BANDAI 官方说明；TCG+ 改版后按钮名称和规则可能不同。发现写错了，欢迎在 GitHub 开 issue 告诉我们。</p>
+</main>
+
+<footer><div class="in">
+  <div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。Bandai TCG+ 是 BANDAI 的服务，本站与其无关。</div>
+  <div lang="en">North Blue Studio is a personal, non-commercial fan research site, not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI.</div>
+  <div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO · 2026.12.01</div>
+</div></footer>
+
+<script>
+(function(){
+  var KEY = "nbs-tcgp-events-v1", CKEY = "nbs-tcgp-check-v1";
+  function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+  function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---- search link ---- */
+  $("mk").onclick = function(){
+    var cc = $("cc").value.trim().toUpperCase(), pc = $("pc").value.trim().toUpperCase(), sid = $("sid").value.trim();
+    var q = [];
+    if (/^[A-Z]{2}$/.test(cc)) q.push("country_code[]=" + cc);
+    if (/^[A-Z]{2}-[0-9A-Z]{1,3}$/.test(pc)) q.push("pref_code[]=" + encodeURIComponent(pc));
+    if (/^\d+$/.test(sid)) q.push("event_series_id=" + sid);
+    var u = "https://www.bandai-tcg-plus.com/event" + (q.length ? "?" + q.join("&") : "");
+    var a = $("link"); a.href = u; a.textContent = u; a.hidden = false; $("cp").hidden = false;
+  };
+  $("cp").onclick = function(){
+    var t = $("link").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $("cp").textContent = "已复制"; setTimeout(function(){ $("cp").textContent = "复制"; }, 1500); });
+  };
+
+  /* ---- compare table ---- */
+  var evs = load(KEY, []), editing = null;
+  var COLORS = {"Flagship Battle":"var(--green)","Extra Grand Battle":"var(--purple)","8 PACKS BATTLE":"var(--yellow)","Championship":"var(--red)","Extra Championship":"var(--red)"};
+  var STATUS = {consider:"考虑中", applied:"已报名", won:"已中签", lost:"没中", skip:"不去"};
+  var METHOD = {lottery:"抽签", fcfs:"先到先得"};
+  var f = $("f");
+  function startMs(e){ return e.date ? new Date(e.date + "T" + (e.time || "00:00")).getTime() : NaN; }
+  function ratio(e){ return (+e.cap > 0 && e.apps !== "" && e.apps != null) ? (+e.apps) / (+e.cap) : null; }
+  function flags(e){
+    var out = [], s = startMs(e), active = function(x){ return x.status !== "skip" && x.status !== "lost"; };
+    if (active(e) && e.time) {
+      var clash = evs.filter(function(o){ return o.id !== e.id && active(o) && o.date === e.date && o.time && Math.abs(startMs(o) - s) < 2*3600e3; });
+      if (clash.length) out.push(["bad", "时间撞车：" + clash.map(function(o){ return o.name; }).join("、")]);
+    }
+    if (e.deadline && e.status === "consider") {
+      var left = new Date(e.deadline).getTime() - Date.now();
+      if (left < 0) out.push(["bad", "报名已截止"]);
+      else if (left < 3*86400e3) out.push(["warn", "快截止：剩 " + Math.max(1, Math.round(left/3600e3)) + " 小时"]);
+    }
+    var r = ratio(e);
+    if (r != null) out.push(r > 1 ? ["warn", "竞争大：" + e.apps + " 人抢 " + e.cap + " 位"] : ["ok", "名额充足：" + e.apps + " / " + e.cap]);
+    if (s < Date.now() - 86400e3) out.push(["warn", "已过期"]);
+    return out;
+  }
+  function sorted(){
+    var by = $("sort").value, list = evs.slice();
+    if ($("hideSkip").checked) list = list.filter(function(e){ return e.status !== "skip" && e.status !== "lost"; });
+    var key = {
+      date: function(e){ return startMs(e) || Infinity; },
+      deadline: function(e){ return e.deadline ? new Date(e.deadline).getTime() : Infinity; },
+      odds: function(e){ var r = ratio(e); return r == null ? Infinity : r; },
+      travel: function(e){ return e.travel === "" || e.travel == null ? Infinity : +e.travel; }
+    }[by];
+    return list.sort(function(a,b){ return key(a) - key(b) || (startMs(a) - startMs(b)); });
+  }
+  function el(t, c, txt){ var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; }
+  function render(){
+    var box = $("evs"); box.replaceChildren();
+    var list = sorted();
+    if (!list.length) { box.append(el("div", "empty", evs.length ? "全部都被隐藏了。" : "还没有赛事。用上面的表单加第一场。")); return; }
+    list.forEach(function(e){
+      var c = el("article", "ev"); c.style.setProperty("--c", COLORS[e.series] || "var(--navy)");
+      var top = el("div", "top");
+      var nm = el("div", "name");
+      if (e.url && /^https:\/\//.test(e.url)) { var a = el("a", null, e.name); a.href = e.url; a.target = "_blank"; a.rel = "noopener"; nm.append(a); } else nm.textContent = e.name;
+      top.append(nm, el("span", "when", (e.date || "日期未定").replace(/-/g, ".") + (e.time ? " " + e.time : "")));
+      c.append(top);
+      var facts = el("div", "facts");
+      [["系列", e.series], ["状态", STATUS[e.status]], ["地点", e.place], ["路程", e.travel !== "" && e.travel != null ? e.travel + " 分钟" : ""], ["方式", METHOD[e.method]], ["截止", e.deadline ? e.deadline.replace("T", " ").replace(/-/g, ".") : ""]]
+        .forEach(function(p){ if (p[1]) { var s = el("span"); s.append(p[0] + " ", el("b", null, p[1])); facts.append(s); } });
+      c.append(facts);
+      var fl = flags(e);
+      if (fl.length) { var fw = el("div", "row"); fl.forEach(function(x){ fw.append(el("span", "flag " + x[0], x[1])); }); c.append(fw); }
+      if (e.prize) c.append(el("div", "prize", "奖品：" + e.prize));
+      var act = el("div", "act");
+      var ed = el("button", "btn small", "编辑"); ed.type = "button"; ed.onclick = function(){ edit(e.id); };
+      var del = el("button", "btn small", "删除"); del.type = "button"; del.onclick = function(){ evs = evs.filter(function(x){ return x.id !== e.id; }); store(KEY, evs); render(); };
+      act.append(ed, del); c.append(act);
+      box.append(c);
+    });
+  }
+  var FIELDS = ["name","series","date","time","place","travel","cap","apps","method","deadline","status","url","prize"];
+  function edit(id){
+    var e = evs.find(function(x){ return x.id === id; }); if (!e) return;
+    editing = id; FIELDS.forEach(function(k){ f.elements[k].value = e[k] == null ? "" : e[k]; });
+    $("addbox").open = true; $("save").textContent = "保存修改"; $("cancelEdit").hidden = false;
+    $("addbox").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+  function resetForm(){ f.reset(); editing = null; $("save").textContent = "加入比较表"; $("cancelEdit").hidden = true; }
+  $("cancelEdit").onclick = resetForm;
+  f.onsubmit = function(ev){
+    ev.preventDefault();
+    var o = {}; FIELDS.forEach(function(k){ o[k] = f.elements[k].value.trim(); });
+    if (editing) { evs = evs.map(function(x){ return x.id === editing ? Object.assign({id: x.id}, o) : x; }); }
+    else { o.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); evs.push(o); }
+    store(KEY, evs); resetForm(); render();
+  };
+  $("sort").onchange = render; $("hideSkip").onchange = render;
+  $("clr").onclick = function(){ if (!evs.length) return; $("clr").textContent = $("clr").dataset.armed ? "全部清除" : "再按一次确认"; if ($("clr").dataset.armed) { evs = []; store(KEY, evs); render(); delete $("clr").dataset.armed; } else { $("clr").dataset.armed = "1"; setTimeout(function(){ delete $("clr").dataset.armed; $("clr").textContent = "全部清除"; }, 3000); } };
+  function csvCell(v){ v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $("exp").onclick = function(){
+    var rows = [FIELDS.join(",")].concat(evs.map(function(e){ return FIELDS.map(function(k){ return csvCell(e[k]); }).join(","); }));
+    var b = new Blob(["﻿" + rows.join("\n")], {type: "text/csv"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = "tcg-plus-events.csv"; document.body.append(a); a.click(); a.remove();
+  };
+  function parseCSV(t){
+    var rows = [], row = [], cell = "", q = false;
+    for (var i = 0; i < t.length; i++) { var ch = t[i];
+      if (q) { if (ch === '"') { if (t[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true; else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch; }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  $("imp").onchange = function(){
+    var file = this.files[0]; if (!file) return;
+    file.text().then(function(t){
+      var rows = parseCSV(t.replace(/^﻿/, "")), head = rows.shift() || [];
+      rows.forEach(function(r){ if (!r.join("").trim()) return; var o = {}; FIELDS.forEach(function(k){ var i = head.indexOf(k); o[k] = i >= 0 ? (r[i] || "") : ""; });
+        if (!o.name) return; o.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); evs.push(o); });
+      store(KEY, evs); render();
+    });
+    this.value = "";
+  };
+  if (evs.length) $("addbox").open = false;
+  render();
+
+  /* ---- match-day checklist ---- */
+  var boxes = document.querySelectorAll("#check input"), st = load(CKEY, []);
+  boxes.forEach(function(b, i){ b.checked = !!st[i]; b.onchange = function(){ st[i] = b.checked; store(CKEY, st); }; });
+  $("resetCheck").onclick = function(){ st = []; store(CKEY, st); boxes.forEach(function(b){ b.checked = false; }); };
+})();
+</script>
+</body></html>
