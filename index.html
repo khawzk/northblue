@@ -275,16 +275,11 @@ const ITEMS = [
    zh:{t:"OP-18 牌表与工作室指数", d:"11/28–29 上位牌表 32 份，加工作室自研指数，按成绩、上限、胜负、使用率等维度分开看。"},
    en:{t:"OP-18 lists and studio index", d:"32 top lists from 11/28–29 plus the studio index, split into results, ceiling, W-L, play rate and more."},
    links:[{zh:"打开页面",en:"Open page",url:"lists/op18/index.html",main:true}]},
-  {date:"2026-11-30", cat:"deck", kind:"DECK", c1:L.green, c2:L.purple, code:"GP FRANKY · OP18-021",
-   art:{type:"fan", imgs:["cards/OP18-075.jpg","cards/OP18-021.jpg","cards/OP18-034.jpg"]},
-   zh:{t:"GP Franky 构筑资料", d:"SKYE_TCG 在 Coliseum 打出 7-2 的 50 张版本，附收卡清单。"},
-   en:{t:"GP Franky deck kit", d:"SKYE_TCG's 50-card 7-2 Coliseum list, with a buy list."},
-   links:[{zh:"牌表与收卡清单",en:"List & buy list",url:"decks/gp-franky/index.html",main:true}]},
   {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.green, c2:L.purple, code:"GP FRANKY · OP18-021",
    art:{type:"fan", imgs:["cards/OP18-034.jpg","cards/OP18-021.jpg","cards/OP18-075.jpg"]},
    zh:{t:"GP Franky 卡组攻略", d:"禁卡表后战绩（SKYE 7-2、大阪 CS 两副四强、欧洲地区赛冠军）、五份上位牌表对照、卡位理由、起手节奏和对主流打法，事实与推测分开标注。"},
    en:{t:"GP Franky deck guide", d:"Post-ban results (SKYE 7-2, two Osaka CS top 4s, an EU regional win), five top lists side by side, slot reasoning, opening plans and matchups. Facts and guesses are marked apart."},
-   links:[{zh:"打开攻略",en:"Open guide",url:"guides/gp-franky/index.html",main:true},{zh:"收卡清单",en:"Buy list",url:"decks/gp-franky/index.html"}]},
+   links:[{zh:"打开攻略",en:"Open guide",url:"guides/gp-franky/index.html",main:true}]},
   {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.green, c2:L.yellow, code:"GY ROBIN · EB05-010",
    art:{type:"fan", imgs:["cards/EB05-016.jpg","cards/EB05-010.jpg","cards/EB05-055.jpg"]},
    zh:{t:"GY Robin 卡组攻略", d:"11/28 后玩家战绩、两份带卡号牌表、卡位理由、起手节奏和对主流打法，事实与推测分开标注。"},
@@ -331,7 +326,7 @@ const sorted = () => ITEMS.map((it,i)=>({...it,n:i+1})).sort((a,b)=> b.date.loca
 
 function art(it){
   const a = el("div","art"); a.style.setProperty("--c1", it.c1);
-  const cost = el("div","cost", String(it.n).padStart(2,"0")); a.append(cost, el("div","kind", it.kind));
+  a.append(el("div","kind", it.kind));
   const A = it.art;
   if(A.type==="fan"){
     const f = el("div","fan"+(A.two?" two":""));

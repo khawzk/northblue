@@ -13,7 +13,6 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | OP-18 牌表与指数 | [lists/op18/](https://khawzk.github.io/northblue/lists/op18/) | 上位牌表与多维度卡组指数 |
 | GY Robin (EB05-010) 攻略 | [guides/gy-robin/](https://khawzk.github.io/northblue/guides/gy-robin/) | 牌表、卡位理由、对局思路 |
 | GP Franky (OP18-021) 攻略 | [guides/gp-franky/](https://khawzk.github.io/northblue/guides/gp-franky/) | 牌表与玩法 |
-| GP Franky (OP18-021) 收卡清单 | [decks/gp-franky/](https://khawzk.github.io/northblue/decks/gp-franky/) | 50 张收卡清单，可记录已有张数（只存在你自己的浏览器里） |
 | P Kaido (OP17-058) 攻略（不推荐） | [guides/p-kaido/](https://khawzk.github.io/northblue/guides/p-kaido/) | 不在 OP-18 梯队；OP-18 环境调整、牌表对照、对主流卡位增减与对策 |
 | RU Karoo (OP18-001) 攻略（不推荐） | [guides/ru-karoo/](https://khawzk.github.io/northblue/guides/ru-karoo/) | 「红蓝鸭子」；不在 OP-18 梯队；战绩、冠军牌表对照、北海参考构筑与对策 |
 | PK Gunko (OP18-060) 攻略 | [guides/pk-gunko/](https://khawzk.github.io/northblue/guides/pk-gunko/) | 「紫黑军子宫」；第二梯队；战绩、牌表对照、适合度、对局互动与节奏、视频总结 |
@@ -38,7 +37,7 @@ ONE PIECE 及相关名称、角色和卡图的版权归 ©尾田荣一郎／集�
 ### 目录
 
 - `index.html` 成果目录。新成果加在 `ITEMS` 数组里，带日期和类别。
-- `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `decks/` 构筑与收卡清单 · `about/` 关于与版权
+- `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `about/` 关于与版权
 - `cards/`、各页面下的 `cards/` / `img/`：原版卡图
 - `aa/` + `aa.js`：异画（AA）卡图。每个页面都载入 `aa.js`，它把卡图换成 `aa/<卡号>_pN.jpg`（有多个异画时取最新一版，400px JPG）；没有异画或加载失败时显示原版。新增异画：把图放进 `aa/`，再把卡号加进 `aa.js` 的清单。
 - `view.js`：手机上卡图默认一行 3 张、卡效点开看，左下角按钮可切回列表大图（选择存在浏览器里）。
