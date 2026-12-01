@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PK Gunko 攻略 · 北海工作室</title>
+<meta name="description" content="PK Gunko（紫黑军子宫，OP18-060）卡组攻略：OP-18 环境下 89 局战绩、HK Coliseum 上位牌表对照、北海参考构筑、各对局的互动与节奏、YouTube / 哔哩哔哩对局录像总结、打法风格适合度。">
+<meta property="og:title" content="PK Gunko (OP18-060) 攻略 · 北海工作室">
+<meta property="og:description" content="PK Gunko（紫黑军子宫，OP18-060）卡组攻略：OP-18 环境下 89 局战绩、HK Coliseum 上位牌表对照、北海参考构筑、各对局的互动与节奏、YouTube / 哔哩哔哩对局录像总结、打法风格适合度。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+.nbs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,140,155,.35);background:inherit;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-mark{display:flex;align-items:center;gap:10px;font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:21px;letter-spacing:.06em;line-height:1;text-decoration:none;color:inherit}
+.nbs-mark i{display:block;width:9px;height:20px;background:#c8102e;transform:skewX(-14deg)}
+.nbs-mark small{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;opacity:.7}
+.nbs-back{font-size:13px;font-weight:700;text-decoration:none;color:inherit;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}
+.nbs-foot a{color:#fff}
+@media (max-width:520px){.nbs-mark small{display:none}}
+</style>
+<script src="../../aa.js?v=2"></script>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: studio deck-guide page in the North Blue Studio look (Japanese TCG event-site rhythm).
+   Sea-chart hero with the leader card large, then chapters headed by English caps over Chinese labels;
+   decklist as card tiles framed in each card's colour; matchups as leader-colour tiles. */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --foot:#0b2545; --foot-ink:#eef2f6; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad; --foot:#050a12;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,var(--l-purple) 0 50%,var(--l-black) 50% 100%);opacity:.09;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px;align-items:center;padding-block:52px 48px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.03em;margin:10px 0 8px}
+.hero .sub{font-family:var(--f-en);font-size:clamp(22px,3.2vw,30px);letter-spacing:.12em;color:var(--navy);line-height:1}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero .lede{max-width:52ch;color:var(--muted);margin-top:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
+.stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
+.stat b.l{color:var(--loss)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.stage{position:relative;height:460px}
+.stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.stage .lead{width:300px;left:50%;top:8px;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.stage .b1{width:190px;left:0;top:110px;transform:rotate(-12deg);z-index:1}
+.stage .b2{width:190px;right:0;top:110px;transform:rotate(12deg);z-index:2}
+.compass{position:absolute;right:-50px;bottom:-60px;width:260px;color:var(--navy);opacity:.35}
+.vert{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:24px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{font-family:var(--f-en);font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--ink);padding:2px 10px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+
+/* sections */
+section.block{padding-block:60px 4px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:2px}
+.sh h2 .e{font-family:var(--f-en);font-size:46px;letter-spacing:.08em;line-height:.9;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.sh .note{font-size:12px;color:var(--muted);max-width:46ch}
+h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:1px 8px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cols>*{min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.w{color:var(--win);font-weight:700}.l{color:var(--loss);font-weight:700}
+
+/* leader */
+.leader{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start}
+.leader img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
+.abil{border-top:2px solid var(--ink)}
+.abil li{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.abil{padding:0;gap:0}
+.abil .k{font-family:var(--f-en);font-size:15px;letter-spacing:.1em;color:#fff;background:var(--l-purple);padding:2px 10px;height:max-content;white-space:nowrap}
+.abil li:nth-child(2) .k{background:var(--l-black)}
+
+/* tables */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+td a{color:var(--red);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* record bars */
+.rec{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.rec li{display:grid;grid-template-columns:minmax(150px,220px) 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.rec .who{font-weight:700;font-size:14px}
+.rec .who small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.rec .wl{font-family:var(--f-en);font-size:28px;letter-spacing:.04em;line-height:1}
+.track{display:flex;height:12px;background:var(--sea);min-width:0}
+.track i{display:block;height:100%}
+.track .tw{background:var(--win)}.track .tl{background:var(--loss)}
+.rec .why{grid-column:3;font-size:12px;color:var(--muted)}
+
+/* deck tiles */
+.deckhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.deckhead h3{font-size:20px}
+.deckhead .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.card{--c1:var(--l-red);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;margin:0;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
+  box-shadow:0 1px 0 var(--rule),0 10px 24px -18px rgba(11,37,69,.45)}
+.card.gr{--c1:var(--l-green)}
+.card.gp{--c1:var(--l-green);--c2:var(--l-purple)}
+.cmp td.n{text-align:center}.cmp th.c{text-align:center}
+.cmp td.z{color:var(--rule);font-family:var(--f-mono);text-align:center}
+.cmp td.n.hi{color:var(--red)}
+.cmp tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+.cmp tr.grp td{background:var(--sea);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:5px 8px}
+details.lists{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+details.lists summary{cursor:pointer;font-weight:700;font-size:14px}
+details.lists .listbar{margin-top:12px}
+.card .im{position:relative;border-radius:8px;overflow:hidden;background:var(--sea)}
+.card .im img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain;display:block}
+.qty{position:absolute;left:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--f-en);font-size:22px;box-shadow:0 0 0 3px var(--panel)}
+.namebar{margin:10px 2px 0;padding:5px 10px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;line-height:1.35}
+.code{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:7px 4px 0;letter-spacing:.04em}
+.desc{margin:3px 4px 2px;font-size:13px;line-height:1.6}
+.listbar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:22px}
+pre{margin:0;flex:1 1 260px;min-width:0;background:var(--sea);border-top:2px solid var(--ink);padding:12px 14px;font:500 12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;columns:2;column-gap:28px}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red)}
+.alt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.alt img{width:100%;display:block;cursor:zoom-in}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.mini figure{margin:0}
+.mini img{width:100%;border-radius:8px;display:block}
+.mini figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
+
+/* game plan */
+.turns{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.turns li{padding:14px 14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.turns b{font-family:var(--f-en);font-size:30px;letter-spacing:.04em;line-height:1;color:var(--red)}
+.turns b small{font-size:15px;color:var(--muted);margin-left:4px}
+.turns span{font-size:13px;line-height:1.6}
+
+/* matchup tiles */
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mu{--c1:var(--l-blue);--c2:var(--c1);display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:14px;padding:16px 18px;
+  background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent}
+.mu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mu .nm{font-weight:900;font-size:17px;line-height:1.3}
+.mu .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+.mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.mu .score.na{font-size:18px;color:var(--muted)}
+.mu p{font-size:13.5px;line-height:1.7}
+
+/* footer */
+footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding-block:40px}
+footer h3{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;margin:0 0 6px;font-weight:400}
+footer h3 span{font-family:var(--f-zh);font-size:12px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+footer ul{font-size:13px;opacity:.88}
+footer a{color:inherit}
+.fine{border-top:1px solid rgba(255,255,255,.14)}
+.fine .in{padding-block:14px;font-size:11px;letter-spacing:.06em;opacity:.7;display:block}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(6,12,20,.88);display:grid;grid-template-rows:auto 1fr;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px))}
+#lb[hidden]{display:none}
+#lb .barx{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700}
+#lb .barx button{background:#fff;color:#0f1720;border:0;padding:6px 14px;font-weight:700;cursor:pointer}
+#lb .scroll{overflow:auto;min-height:0;display:grid;place-items:start center}
+#lb img{max-width:100%;height:auto}
+#lb .cap{max-width:560px;margin:12px auto 0;color:#eef2f6;font-size:14px;line-height:1.7;text-align:left}
+#lb .cap b{display:block;font-size:15px;margin-bottom:4px}
+#lb .scroll{align-content:start}
+#lb img{max-height:62vh;width:auto;aspect-ratio:63/88;object-fit:contain}
+
+
+@media (max-width:820px){
+  .hero .in{grid-template-columns:1fr;padding-block:36px 32px}
+  .stage{height:380px;max-width:420px;width:100%;margin:0 auto}
+  .stage .lead{width:240px}
+  .stage .b1,.stage .b2{width:150px;top:90px}
+  .vert{display:none}
+  .leader{grid-template-columns:1fr}
+  .leader img{max-width:300px}
+  .alt{grid-template-columns:1fr}
+  .rec li{grid-template-columns:minmax(0,1fr) 60px}
+  .rec .track{grid-column:1/-1}
+  .rec .why{grid-column:1/-1}
+  .sh h2 .e{font-size:38px}
+  pre{columns:1}
+}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desc{font-size:12px}.namebar{font-size:13px}}
+@media (max-width:700px){
+html:not(.nbs-list) .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(.nbs-list) .card{padding:4px;border-width:3px;border-radius:9px}
+html:not(.nbs-list) .namebar{font-size:11px;line-height:1.25}
+html:not(.nbs-list) .code{font-size:9px}
+html:not(.nbs-list) .desc{font-size:11px}
+html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bottom:4px;box-shadow:0 0 0 2px var(--panel)}
+}
+.norec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 2px;padding:8px 12px;border:2px solid var(--loss);background:color-mix(in srgb,var(--loss) 8%,transparent);max-width:560px}
+.norec b{font-weight:900;font-size:15px;letter-spacing:.12em;color:#fff;background:var(--loss);padding:2px 10px;white-space:nowrap}
+.norec>span{font-size:12.5px;line-height:1.6}
+
+.card.bl{--c1:var(--l-blue)}.card.yl{--c1:var(--l-yellow)}
+.cmp td.up{color:var(--win)}.cmp td.dn{color:var(--loss)}
+.chg{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.chg li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.chg .d{font-family:var(--f-en);font-size:26px;line-height:1;letter-spacing:.04em;text-align:center;padding-top:2px}
+.chg .d.p{color:var(--win)}.chg .d.m{color:var(--loss)}
+.chg b{font-weight:900}
+.chg .r{font-size:13.5px;line-height:1.7;margin-top:2px}
+.mu .adj{font-size:12.5px;line-height:1.6;background:var(--sea);padding:8px 10px;border-left:3px solid var(--red)}
+.mu .adj b{font-family:var(--f-en);letter-spacing:.08em;font-weight:400;font-size:14px;color:var(--red);margin-right:6px}
+.mu .lead2{display:flex;gap:10px;align-items:center}
+.mu .lead2 img{width:44px;border-radius:5px;aspect-ratio:63/88;object-fit:contain;flex:none}
+.card.ru{--c1:var(--l-red);--c2:var(--l-blue)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:6px}
+.idx div{padding:12px 14px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.idx b{display:block;font-family:var(--f-en);font-size:30px;line-height:1;letter-spacing:.04em}
+.idx b.l{color:var(--loss)}
+.idx span{font-size:12px;color:var(--muted)}
+.idx small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.norec.big{max-width:none;margin:0 0 26px;padding:14px 16px}
+.norec.big b{font-size:20px}
+.norec.big>span{font-size:14px}
+.card.pu{--c1:var(--l-purple)}.card.bk{--c1:var(--l-black)}.card.pk{--c1:var(--l-purple);--c2:var(--l-black)}
+.tier{display:inline-flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-left:5px solid var(--l-green);background:var(--panel);max-width:640px}
+.tier b{font-family:var(--f-en);font-size:18px;letter-spacing:.08em;color:var(--l-green)}
+.tier span{font-size:13px}
+.fit{display:grid;gap:14px}
+.fit .row{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1.3fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.fit .q{font-weight:700}
+.fit .q small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.fit .v{font-family:var(--f-en);font-size:26px;letter-spacing:.06em;text-align:center;line-height:1.1}
+.fit .v small{display:block;font-family:var(--f-zh);font-size:11px;letter-spacing:0}
+.fit .v.ok{color:var(--win)}.fit .v.mid{color:var(--guess)}.fit .v.no{color:var(--loss)}
+.fit .a{font-size:14px}
+.fitsum{margin-top:18px;padding:16px 18px;border:2px solid var(--ink);border-radius:12px}
+.fitsum b.big{font-family:var(--f-en);font-size:30px;letter-spacing:.06em;color:var(--guess);margin-right:10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.vid{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.vid .src{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.vid .src .pf{color:#fff;padding:1px 7px;border-radius:2px;font-weight:700}
+.vid .src .yt{background:#c4302b}.vid .src .bb{background:#00a1d6}
+.vid h4{margin:0;font-size:15px;line-height:1.45}
+.vid ul{margin:0;padding-left:18px;font-size:13.5px}
+.vid a.go{font-size:12.5px;font-weight:700}
+.mu .rt{font-size:12.5px;color:var(--muted)}
+.mu .rt b{color:var(--ink)}
+.mu h5{margin:4px 0 0;font-size:12px;letter-spacing:.12em;font-family:var(--f-en);color:var(--muted)}
+@media (max-width:700px){.fit .row{grid-template-columns:1fr;gap:6px}.fit .v{text-align:left}}
+
+</style>
+<div class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small><span class="zh">北海工作室</span><span class="en">North Blue Studio</span></small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" data-lang="zh">中文</button>
+    <button id="lang-en" type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">DECK GUIDE</div>
+    <div class="tier" role="note"><b><span class="zh">梯队内 · 第二梯队</span><span class="en">IN THE TIERS · TIER 2</span></b><span><span class="zh">北海指数 v1 第 6 名（44 分），上限维度并列第一（100）。</span><span class="en">6th on North Blue index v1 (44), tied first on the ceiling dimension (100).</span></span></div>
+    <h1><span class="zh">PK Gunko 攻略</span><span class="en">PK Gunko Guide</span></h1>
+    <div class="sub">PURPLE/BLACK SAINT GUNKO · OP18-060</div>
+    <div class="dateline"><time datetime="2026-12-01">2026.12.01</time><span class="zh">OP-18 环境 · 11/28 亚洲禁卡表之后 · 中文名「紫黑军子宫」</span><span class="en">OP-18 format · after the 11/28 Asia ban list · JP 紫黒軍子宮</span></div>
+    <p class="lede"><span class="zh">OP-18 的神之骑士团卡组。领航卡每回合一次「角色卡从废弃区登场 → 抽 2 废 1」，而且对手回合也能触发。整副卡组围绕「从废弃区叫人」：1 费 Saint Gunko 的【启动主要】、黑色 Killingham 带出 Sleeptids、8 费 Shamrock 再叫一个。场上永远有 4–5 个角色卡，被 K.O. 还会自己回来。香港 Coliseum 有 Top 8 和 Top 16，日本店赛冠军不少，但对 B Buggy、R Law、GY Robin 不算好打。</span><span class="en">The Holy Knights of God deck from OP-18. Once per turn, whenever a Character is played from your trash, the leader draws 2 and discards 1, on either player's turn. Everything plays bodies out of the trash: the 1-cost Saint Gunko's Activate: Main, black Killingham fetching Sleeptids, the 8-cost Shamrock fetching another. You keep 4–5 Characters on board and they come back when K.O.'d. It made Top 8 and Top 16 at the Hong Kong Coliseum and won plenty of Japanese shop events, but B Buggy, R Law and GY Robin are not easy.</span></p>
+    <div class="stats">
+      <div class="stat"><b class="w">55-34</b><span class="zh">11/28 后已知对局（Gunko 视角）</span><span class="en">Known games since 11/28 (Gunko side)</span></div>
+      <div class="stat"><b>39-31</b><span class="zh">对梯队卡组</span><span class="en">vs tiered decks</span></div>
+      <div class="stat"><b>T8 · T16</b><span class="zh">香港 Coliseum（1,118 人）</span><span class="en">Hong Kong Coliseum (1,118)</span></div>
+      <div class="stat"><b>6</b><span class="zh">读完的对局 / 攻略视频</span><span class="en">Match and guide videos reviewed</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#fit">FIT</a><a href="#leader">LEADER</a><a href="#data">DATA</a><a href="#index">INDEX</a><a href="#decklist">DECKLIST</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a><a href="#videos">VIDEOS</a><a href="#counter">COUNTER</a></nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <img class="b1" src="cards/OP18-084.jpg" alt="">
+    <img class="b2" src="cards/OP18-119.jpg" alt="">
+    <img class="lead" src="cards/OP18-060.jpg" alt="">
+    <svg class="compass" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/><circle cx="100" cy="100" r="80" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="44" stroke-width=".8"/>
+      <g stroke-width=".6"><path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/></g>
+      <path d="M100 14L112 100 100 186 88 100Z" fill="currentColor" fill-opacity=".14" stroke-width="1.2"/>
+      <path d="M100 14L112 100H88Z" fill="#c8102e" stroke="none"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="vert" aria-hidden="true">紫黒軍子宮 攻略記録</div>
+</div></header>
+
+<main>
+
+<section class="block" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
+  <div class="cols">
+    <div class="box f">
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">香港 Coliseum（11/28–29，1,118 人）：BrianLaw8 瑞士轮第 4 名进 Top 8，Arlen 进 Top 16（在 Top 16 输给 Gunko 同门）。马来西亚 Coliseum 的上位名单里没看到 Gunko。日本 11/28–30 有至少 7 个店赛 / Flash 冠军用 Gunko。onepiecetopdecks 收录 14 份上位牌表（日本库 5 份含香港 Arlen，英文库 9 份）。</span><span class="en">Hong Kong Coliseum (11/28–29, 1,118 players): BrianLaw8 finished 4th after Swiss and made Top 8; Arlen made Top 16 (lost the Gunko mirror there). No Gunko in the Malaysia Coliseum top lists we have. At least 7 Japanese shop or flash events from 11/28–30 were won with it. onepiecetopdecks has 14 top lists (5 in the JP database including Arlen's HK list, 9 in the EN one).</span></p>
+      <p><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span><span class="zh">X 上 11/28 后找到 89 局：合计 55-34。但 Gunko 玩家自己写的战报是 46-10，对手写的是 9-24。真实胜率应该在两者之间——英文模拟器 ladder（METAHUB，11/8–22）统计 Gunko 对其他领航卡 49%，是那边出场最多的领航卡。</span><span class="en">89 games on X since 11/28: 55-34. But Gunko players' own posts are 46-10 while opponents' posts are 9-24, so the true rate sits in between. The English sim ladder (METAHUB, 11/8–22) has Gunko at 49% against other leaders and as its most played leader.</span></p>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">强度：第二梯队，上限高。强在「场面打不掉」——角色卡被 K.O. 会回来，而且回来时还抽 2 张；对 RG Luffy、RP Luffy、B Rocks 这种靠场面和领航卡打的卡组压力很大。弱在两件事：① 没有抗移除，B Buggy 的 Mr.4 & Miss.MerryChristmas、Alvida 的无效化、10 费 Buggy 的「放到卡组底」都能绕过复活；② 4 生命值，被 R Law 这类快攻先打掉节奏就很难回。</span><span class="en">Strength: tier 2 with a high ceiling. Its edge is a board that won't die: K.O.'d bodies come back and draw 2 on the way, which crushes decks that fight on board or with their leader (RG Luffy, RP Luffy, B Rocks). Two weak spots: (1) no protection, so B Buggy's Mr.4 &amp; Miss.MerryChristmas, Alvida's negation and the 10-cost Buggy's bottom-deck all skip the recursion; (2) 4 Life, so fast decks like R Law can run it over.</span></p>
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span><span class="zh">建议：值得认真练，但先打 20 局模拟器 + 2 个店赛再决定要不要带去 CS / EGB。起点用香港 Coliseum Top 16 的 Arlen 版（亚洲现行环境），再按下面「北海参考版」换 4 张。</span><span class="en">Advice: worth real practice, but play 20 sim games and two shop events before bringing it to a CS or EGB. Start from Arlen's HK Coliseum Top 16 list (current Asian format) and swap the four cards in our build below.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="fit"><div class="in">
+  <div class="sh"><h2><span class="e">FIT</span><span class="z"><span class="zh">打法风格适合度</span><span class="en">Does it suit your style?</span></span></h2><p class="note"><span class="zh">对照三种常见的「玩得不舒服」：GP Franky 那种卡组、RG Luffy 冲不穿 5 生命值、不习惯下大怪拉长盘。判断是推测，依据写在右边。</span><span class="en">Checked against three common complaints: GP Franky-style decks, RG Luffy stalling against 5-Life decks, and not liking big bodies in long games. Judgments are guesses; the reasons are on the right.</span></p></div>
+  <div class="fit">
+    <div class="row"><div class="q"><span class="zh">不喜欢 GP Franky：舞台卡多、角色卡少、没节奏、每个对局的互动都很怪</span><span class="en">Dislike GP Franky: many Stages, few Characters, no rhythm, odd interactions</span><small><span class="zh">GP Franky（OP18-021）投 12–16 张舞台卡</span><span class="en">GP Franky (OP18-021) runs 12–16 Stages</span></small></div><div class="v ok">✓<small><span class="zh">对得上</span><span class="en">fits</span></small></div><div class="a"><span class="zh">舞台卡只有 4 张五芒星，其余几乎全是角色卡；场上常驻 4–5 个身体。节奏是固定的：后攻 2/4/6 咚!!用 1 费 Gunko 从废弃区叫人，先攻第 4 回合（7 咚!!）用五芒星减费出 Shamrock，之后每回合 Shamrock 或 10 费 Gunko。互动大多是常规的【防御】、K.O.、锁攻击。唯一要习惯的是「废弃区是资源」：反击时先丢你下回合要叫的卡、偶尔要故意盖掉自己的角色卡再叫回来。</span><span class="en">Only 4 Stages (Abyss Pentagram); nearly everything else is a Character, and you hold 4–5 bodies. The rhythm is fixed: going second, use the 1-cost Gunko to revive at 2/4/6 DON; going first, Pentagram makes turn-4 (7 DON) Shamrock; after that it's Shamrock or the 10-cost Gunko each turn. Interactions are mostly standard Blockers, K.O.s and attack locks. The one new habit: your trash is a resource, so counter with the card you want to revive next turn, and sometimes play over your own body to recycle it.</span></div></div>
+    <div class="row"><div class="q"><span class="zh">RG Luffy 遇到 5 生命值卡组冲不穿就输</span><span class="en">RG Luffy loses when it can't punch through 5-Life decks</span><small><span class="zh">RG Luffy（OP13-001）是要打穿对手的卡组</span><span class="en">RG Luffy (OP13-001) has to break through</span></small></div><div class="v ok">✓<small><span class="zh">对得上</span><span class="en">fits</span></small></div><div class="a"><span class="zh">Gunko 不靠冲脸赢，靠的是「我的场面打不掉、你的攻击被锁、我的手牌越打越多」。紫色 Killingham 一次锁对手两张角色卡不能攻击，Sommers / Marcus Mars 按费用 K.O.。收尾有 Shamrock + Cerberus（【速攻】【放逐】【不可被防御】），对 5 生命值的卡组也有最后一击的手段。代价是领航卡只有 4 生命值，要会防守。</span><span class="en">Gunko doesn't win by racing. It wins because its board won't die, your attacks get locked, and its hand grows. Purple Killingham stops two attackers at once; Sommers and Marcus Mars K.O. by cost. To finish, Shamrock plus Cerberus gives Rush, Banish or Unblockable, so it can close out 5-Life decks too. The price: only 4 Life, so you must defend well.</span></div></div>
+    <div class="row"><div class="q"><span class="zh">不习惯下大怪、拉长盘</span><span class="en">Not used to big bodies and long games</span><small><span class="zh">要判断何时挡、何时打、手牌留多少</span><span class="en">Means judging blocks, swings and hand size</span></small></div><div class="v no">✗<small><span class="zh">对不上</span><span class="en">clashes</span></small></div><div class="a"><span class="zh">这正是 Gunko 的核心：8 费 Shamrock（9000）、10 费 Gunko（11000【防御】）、9 费 Sleeptids（从废弃区免费出），对局常打到 10 咚!!。不过它的大怪不是「手牌憋着等」，而是从废弃区免费叫出来，比 P Kaido 那种加速后硬下大怪轻松。对快攻卡组对局只有 5–6 回合（HK Coliseum 对 RG Luffy 那局就是）。高手的提醒：10 费 Gunko 别 99% 时间站着当【防御】，该打就打。</span><span class="en">This is Gunko's core: the 8-cost Shamrock (9000), the 10-cost Gunko (11000 Blocker) and the 9-cost Sleeptids (free from trash); games often reach 10 DON. But the big bodies come out of the trash for free rather than sitting in hand, which is gentler than ramping into hard-cast fatties like P Kaido. Against aggro the game lasts only 5–6 turns (as in the HK Coliseum game vs RG Luffy). A pro's tip: don't leave the 10-cost Gunko standing as a Blocker 99% of the time; swing with it.</span></div></div>
+  </div>
+  <div class="fitsum"><b class="big"><span class="zh">中</span><span class="en">MEDIUM</span></b><span class="zh">三项对上两项。如果你嫌 GP Franky 乱、嫌 RG Luffy 打不穿，Gunko 会舒服很多；但它本质是中后期的资源卡组，要接受「拉到 8–10 咚!!」。建议先在模拟器打 20 局确认手感。如果打完还是不喜欢长盘，下一个可以看 B Buggy（北海指数 90，靠领航卡免费出 Cross Guild 角色卡抢节奏，推测更合口味）。</span><span class="en">Two of three fit. If GP Franky feels messy and RG Luffy can't break through, Gunko will feel much better; but it is a mid-to-late resource deck and you have to accept games that reach 8–10 DON. Play 20 sim games first. If you still dislike long games after that, look at B Buggy next (index 90; its leader drops Cross Guild bodies for free and plays for tempo; a guess that it suits better).</span></div>
+</div></section>
+
+<section class="block" id="leader"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文，术语按官方中文综合规则</span><span class="en">Text from the studio card database, terms per the official rules</span></p></div>
+  <div class="leader">
+    <img src="cards/OP18-060.jpg" alt="OP18-060 Saint Gunko" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div>
+        <h3><span class="zh">OP18-060 Saint Gunko · 紫/黑 · 生命值 4 · 力量值 5000 · 天龙人/神之骑士团</span><span class="en">OP18-060 Saint Gunko · Purple/Black · 4 Life · 5000 · Celestial Dragons/Holy Knights of God</span></h3>
+        <ul class="abil">
+          <li><span class="k">ONCE PER TURN</span><span><span class="zh">【每回合 1 次】我方角色卡从废弃区登场时，抽 2 张卡片，从手牌废弃 1 张。</span><span class="en">[Once Per Turn] When a Character is played from your trash, draw 2 cards and trash 1 card from your hand.</span></span></li>
+          <li><span class="k">ACTIVATE: MAIN</span><span><span class="zh">【启动主要】【每回合 1 次】可以从手牌废弃 1 张：我方有基础力量值 8000 以上的角色卡时，从咚!!卡组追加最多 1 张活动状态的咚!!。</span><span class="en">[Activate: Main] [Once Per Turn] You may trash 1 card from your hand: if you have a Character with 8000 base power or more, add up to 1 DON!! card as active from your DON!! deck.</span></span></li>
+        </ul>
+      </div>
+      <div class="box g">
+        <p><span class="tag g"><span class="zh">推测 · 教练解读</span><span class="en">GUESS · COACH NOTES</span></span></p>
+        <ul>
+          <li><span class="zh">抽 2 废 1 不限「我方回合」：对手回合把被 K.O. 的 Killingham / Sommers / Shamrock 复活，也会触发。一个回合循环可以抽 4 废 2（视频 Hashtag EMB）。</span><span class="en">The draw-2 isn't limited to your turn: reviving a K.O.'d Killingham, Sommers or Shamrock on their turn triggers it too, so one turn cycle can be draw 4, discard 2 (Hashtag EMB).</span></li>
+          <li><span class="zh">1 费 Gunko 的「4 咚!!叫人」等于「抽 3 废 1 + 一个身体」，这是整副卡组的引擎。后攻第 2 回合就要它。</span><span class="en">The 1-cost Gunko's "rest 4 DON, revive" is effectively draw 3, discard 1 plus a body: the engine. Going second you want it on turn 2.</span></li>
+          <li><span class="zh">加咚!!的条件是「基础力量值 8000 以上」：Shamrock（9000）或 10 费 Gunko（11000）在场才能用。标准动作：出 Shamrock → 领航卡废 1 加 1 活动咚!! → 用这 1 咚!!出 Cerberus 给【速攻】。</span><span class="en">The DON ramp needs an 8000+ base body: Shamrock (9000) or the 10-cost Gunko (11000). Standard line: Shamrock, then leader discard for an active DON, then use it on Cerberus for Rush.</span></li>
+          <li><span class="zh">废弃区就是第二手牌。缺目标时可以先用领航卡废 1 张角色卡进废弃区（手牌数不亏，因为叫出来会抽 2）。</span><span class="en">The trash is a second hand. If nothing good is there, discard a Holy Knight with the leader first; you get the card back when the revive draws 2.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="data"><div class="in">
+  <div class="sh"><h2><span class="e">DATA</span><span class="z"><span class="zh">玩家与战绩</span><span class="en">Who plays it and how it went</span></span></h2><p class="note"><span class="zh">只算 11/28 亚洲禁卡表之后（禁卡表没有动到 Gunko 的卡）。来源：工作室研究表（HK/MY Coliseum 战报）、X 日文搜索「軍子」（12/1）、onepiecetopdecks。日本玩家常把「軍子」打错或被翻成别的字，已逐条对过。</span><span class="en">Only games after the 11/28 Asia ban list (which touched no Gunko card). Sources: the studio sheet (HK/MY Coliseum reports), X searches for 軍子 (12/1) and onepiecetopdecks. Japanese posts often garble 軍子 in translation; each was checked by hand.</span></p></div>
+  <div class="tbl"><table>
+    <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">备注</span><span class="en">NOTE</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n">11.28–29</td><td><a href="https://x.com/BrianLaw8/status/2127059268675514869" target="_blank" rel="noopener">BrianLaw8</a> <span class="small">HK</span></td><td><span class="zh">香港 Coliseum · 1,118 人</span><span class="en">Hong Kong Coliseum · 1,118</span></td><td class="w">Top 8</td><td><span class="zh">瑞士轮 9-1（第 4 名）。赢 RG Luffy 两局、RP Luffy 两局、BY Spandam 两局、GY Robin、B Buggy、YP Rosinante；只输 RG Luffy 1 局。</span><span class="en">9-1 Swiss (4th). Beat RG Luffy twice, RP Luffy twice, BY Spandam twice, GY Robin, B Buggy, YP Rosinante; one loss to RG Luffy.</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><a href="https://x.com/Arlen_0623/status/2126980410257322294" target="_blank" rel="noopener">Arlen</a> <span class="small">HK</span></td><td><span class="zh">香港 Coliseum · 1,118 人</span><span class="en">Hong Kong Coliseum · 1,118</span></td><td class="w">Top 16</td><td><span class="zh">赢 B Rocks、RG Luffy、B Buggy 各两局、P Enel、RP Luffy；输同门两局、P Enel 一局。牌表在 onepiecetopdecks，是下面的「HK」列。</span><span class="en">Beat B Rocks, RG Luffy and B Buggy twice each, P Enel and RP Luffy; lost two mirrors and one P Enel. List on onepiecetopdecks: the HK column below.</span></td></tr>
+      <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 Coliseum</span><span class="en">Malaysia Coliseum</span></td><td>Coliseum · 1,200</td><td><span class="zh">上位 0 副</span><span class="en">0 top lists</span></td><td><span class="zh">研究表的上位名单没有 Gunko；有玩家战报显示 Gunko 输给 GP Franky、Y Linlin。</span><span class="en">No Gunko in our top lists; reports show Gunko losing to GP Franky and Y Linlin.</span></td></tr>
+      <tr><td class="n">11.30</td><td><a href="https://x.com/iryu_card/status/2127332580240642464" target="_blank" rel="noopener">@iryu_card</a> <span class="small">JP</span></td><td><span class="zh">带广 Flash</span><span class="en">Obihiro Flash</span></td><td class="w"><span class="zh">冠军</span><span class="en">1st</span></td><td><span class="zh">先攻赢 B Buggy、RY Betty、RG Luffy；后攻赢 GP Franky、同门。</span><span class="en">Beat B Buggy, RY Betty and RG Luffy going first; GP Franky and the mirror going second.</span></td></tr>
+      <tr><td class="n">11.28</td><td><a href="https://x.com/3n7MvCPaKOkUzED" target="_blank" rel="noopener">@3n7MvCPaKOkUzED</a> <span class="small">JP</span></td><td>Flagship + Standard Battle</td><td class="w">8-1</td><td><span class="zh">Flagship 4-1（只输 B Buggy），店赛 4-0 冠军（赢 B Buggy、GP Franky、同门、RG Luffy）。原话「军子很强，但也有弱点」。</span><span class="en">Flagship 4-1 (only loss to B Buggy), shop event 4-0 win (B Buggy, GP Franky, mirror, RG Luffy). "Gunko is strong, but it has weak spots."</span></td></tr>
+      <tr><td class="n">11.29</td><td><a href="https://x.com/Reobread/status/2126924257456501199" target="_blank" rel="noopener">@Reobread</a> <span class="small">JP</span></td><td>EX Battle + Standard Battle</td><td class="w">8-1</td><td><span class="zh">EX Battle 4-1，「对 Buggy 3-1」；店赛 4-0 冠军（RP Luffy、BY Hancock、B Buggy、GP Franky）。</span><span class="en">EX Battle 4-1 ("3-1 vs Buggy"); shop event 4-0 win (RP Luffy, BY Hancock, B Buggy, GP Franky).</span></td></tr>
+      <tr><td class="n">11.29</td><td><span class="zh">另 8 位 Gunko 玩家</span><span class="en">8 more Gunko players</span> <span class="small">JP</span></td><td><span class="zh">店赛 / EGB / 交流会</span><span class="en">Shop / EGB / meetups</span></td><td>18-11</td><td><span class="zh">含店赛冠军 @erufen2；EGB 的 <a href="https://x.com/kazu60603699062" target="_blank" rel="noopener">@kazu60603699062</a> 输 B Buggy、B Rocks 两局（「全场大事故」）；<a href="https://x.com/hoikoro_paopao" target="_blank" rel="noopener">@hoikoro_paopao</a>：「同门后攻资源多一点；Shamrock 比 10 费 Gunko 强」。另有 3 家店发帖说 Gunko 拿了冠军。</span><span class="en">Includes shop winner @erufen2; at an EGB <a href="https://x.com/kazu60603699062" target="_blank" rel="noopener">@kazu60603699062</a> lost to B Buggy and twice to B Rocks ("bricked every game"); <a href="https://x.com/hoikoro_paopao" target="_blank" rel="noopener">@hoikoro_paopao</a>: "second has more resources in the mirror; Shamrock beats the 10-cost Gunko". Three shops also posted Gunko wins.</span></td></tr>
+      <tr><td class="n">11.28–30</td><td><span class="zh">对手写的战报</span><span class="en">Opponents' posts</span></td><td><span class="zh">大阪 CS / Flagship / 店赛</span><span class="en">Osaka CS / Flagship / shop</span></td><td class="l">9-24</td><td><span class="zh">约 25 篇。GY Robin 强玩家 <a href="https://x.com/Saitoooou__K" target="_blank" rel="noopener">@Saitoooou__K</a> 一人赢 Gunko 5 局；大阪 CS 的 B Buggy、BY Spandam 玩家多数赢 Gunko。</span><span class="en">About 25 posts. GY Robin specialist <a href="https://x.com/Saitoooou__K" target="_blank" rel="noopener">@Saitoooou__K</a> alone beat Gunko 5 times; most B Buggy and BY Spandam players at the Osaka CS beat it.</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">已知对局（11/28 后，Gunko 视角，不含同门，共 89 局）</span><span class="en">Known games since 11/28 (Gunko side, mirrors excluded, 89 games)</span></h3>
+  <ul class="rec">
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl w">11-8</span><span class="track"><i class="tw" style="width:58%"></i><i class="tl" style="width:42%"></i></span><span class="why"><span class="zh">Gunko 自己的战报 10-4，对手写的 1-4</span><span class="en">Gunko players' own posts 10-4; opponents' posts 1-4</span></span></li>
+    <li><span class="who">RG Luffy<small>OP13-001</small></span><span class="wl w">6-1</span><span class="track"><i class="tw" style="width:86%"></i><i class="tl" style="width:14%"></i></span><span class="why"><span class="zh">HK Coliseum 两位 Gunko 玩家合计 4-1</span><span class="en">4-1 between the two HK Coliseum Gunko players</span></span></li>
+    <li><span class="who">RP Luffy<small>ST10-002</small></span><span class="wl w">4-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">包括 HK Coliseum Top 64 两局</span><span class="en">Includes two HK Coliseum Top 64 games</span></span></li>
+    <li><span class="who">B Rocks<small>OP17-039</small></span><span class="wl ">4-4</span><span class="track"><i class="tw" style="width:50%"></i><i class="tl" style="width:50%"></i></span><span class="why"><span class="zh">自己战报 4-2，对手战报 0-2</span><span class="en">Own posts 4-2, opponents' 0-2</span></span></li>
+    <li><span class="who">GP Franky<small>OP18-021</small></span><span class="wl w">4-3</span><span class="track"><i class="tw" style="width:57%"></i><i class="tl" style="width:43%"></i></span><span class="why"><span class="zh">马来西亚 Coliseum 第 1 轮输过 Franky</span><span class="en">Lost to Franky in Malaysia Coliseum R1</span></span></li>
+    <li><span class="who">BY Spandam<small>OP18-079</small></span><span class="wl l">3-4</span><span class="track"><i class="tw" style="width:43%"></i><i class="tl" style="width:57%"></i></span><span class="why"><span class="zh">大阪 CS 有 2 局都输</span><span class="en">Lost both Osaka CS games</span></span></li>
+    <li><span class="who">P Enel<small>OP15-058</small></span><span class="wl w">3-2</span><span class="track"><i class="tw" style="width:60%"></i><i class="tl" style="width:40%"></i></span><span class="why"><span class="zh">HK Coliseum 1-1</span><span class="en">1-1 at HK Coliseum</span></span></li>
+    <li><span class="who">R Law<small>OP14-001</small></span><span class="wl l">2-4</span><span class="track"><i class="tw" style="width:33%"></i><i class="tl" style="width:67%"></i></span><span class="why"><span class="zh">全部来自 R Law 玩家的战报</span><span class="en">All from R Law players' posts</span></span></li>
+    <li><span class="who">GY Robin<small>EB05-010</small></span><span class="wl l">2-5</span><span class="track"><i class="tw" style="width:29%"></i><i class="tl" style="width:71%"></i></span><span class="why"><span class="zh">5 败里 5 局都输给同一位日本 GY Robin 强玩家</span><span class="en">All 5 losses are to one strong JP GY Robin player</span></span></li>
+    <li><span class="who"><span class="zh">其他</span><span class="en">Others</span><small>RB Sabo · BY Hancock · K Imu · R Ace · RY Betty · YP Rosinante …</small></span><span class="wl w">16-3</span><span class="track"><i class="tw" style="width:84%"></i><i class="tl" style="width:16%"></i></span><span class="why"><span class="zh">输 Ms. All Sunday、Y Linlin、Y Enel 各 1</span><span class="en">Lost once each to Ms. All Sunday, Y Linlin and Y Enel</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:12px"><span class="zh">合计 55-34（62%）。对梯队卡组 39-31（56%）。其中 Gunko 玩家自己写的 46-10，对手写的 9-24——战报作者偏向赢家，两边差这么多，真实胜率应该接近 METAHUB ladder 的 49–53%。同门另计：4 胜 7 负（多数是输的人才写）。</span><span class="en">Total 55-34 (62%); 39-31 (56%) against tiered decks. Gunko players' own posts are 46-10, opponents' 9-24: reporters skew to winners, so the real rate is likely near METAHUB's 49–53%. Mirrors separately: 4-7.</span></p>
+</div></section>
+
+<section class="block" id="index"><div class="in">
+  <div class="sh"><h2><span class="e">INDEX</span><span class="z"><span class="zh">北海指数（分维度）</span><span class="en">North Blue index, by dimension</span></span></h2><p class="note"><span class="zh">总分和上限取自 OP-18 牌表页 v1（11/28–29 数据，45% 战绩 + 35% 强玩家胜率 + 20% 出场率）。其余是本页新整理的数据。</span><span class="en">Total and ceiling from the OP-18 list page v1 (11/28–29 data; 45% results + 35% strong-player win rate + 20% play rate). The rest is new data from this page.</span></p></div>
+  <div class="idx">
+    <div><b>44</b><span class="zh">总分（v1）</span><span class="en">Total (v1)</span><small><span class="zh">第 6 名。B Buggy 90、B Rocks 78、P Enel 65、R Law 58、RG Luffy 57</span><span class="en">6th. B Buggy 90, B Rocks 78, P Enel 65, R Law 58, RG Luffy 57</span></small></div>
+    <div><b class="w">100</b><span class="zh">上限（v1）</span><span class="en">Ceiling (v1)</span><small><span class="zh">和 R Law 并列第一：强玩家手里胜率最高</span><span class="en">Tied first with R Law: best win rate in strong hands</span></small></div>
+    <div><b>55-34</b>W-L<small><span class="zh">对梯队 39-31；自己写 46-10 / 对手写 9-24</span><span class="en">39-31 vs tiers; own posts 46-10, opponents' 9-24</span></small></div>
+    <div><b><span class="zh">中</span><span class="en">MID</span></b><span class="zh">出场率</span><span class="en">Play rate</span><small><span class="zh">亚洲 Coliseum 战报里少；日本店赛、英文 ladder 很多</span><span class="en">Rare in Asian Coliseum reports; common in JP shops and on the EN ladder</span></small></div>
+    <div><b class="w">1.5</b><span class="zh">韧性（参考）</span><span class="en">Resilience (ref.)</span><small><span class="zh">对手视角 9-24 = 27%，除以平均 18%</span><span class="en">Opponent side 9-24 = 27%, over the 18% average</span></small></div>
+    <div><b>14</b><span class="zh">上位牌表数</span><span class="en">Top lists</span><small><span class="zh">JP 库 5（含 HK）· EN 库 9</span><span class="en">JP database 5 (incl. HK) · EN 9</span></small></div>
+    <div><b><span class="zh">中</span><span class="en">MID</span></b><span class="zh">置信度</span><span class="en">Confidence</span><small><span class="zh">89 局，但大赛只有 HK Coliseum 约 22 局</span><span class="en">89 games, only ~22 from the HK Coliseum</span></small></div>
+  </div>
+</div></section>
+
+<section class="block" id="decklist"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">卡图用异画版（没有异画的卡用原版）。点卡图看大图和卡效。</span><span class="en">Parallel art where it exists. Tap a card for the full image and text.</span></p></div>
+  <div class="deckhead">
+    <h3><span class="zh">北海参考版（以 HK Coliseum Top 16 为底）</span><span class="en">North Blue build (based on the HK Coliseum Top 16 list)</span></h3>
+    <span class="meta"><span class="zh">角色卡 40 · 事件卡 10 · 舞台卡 4 · 50 张 · 未经实战验证</span><span class="en">40 Characters · 10 Events · 4 Stages · 50 cards · untested</span></span>
+  </div>
+  <div class="grid" id="deckA">
+    <figure class="card pk"><div class="im"><img src="cards/OP18-060.jpg" alt="Saint Gunko" loading="lazy"><span class="qty">1</span></div><div class="namebar">Saint Gunko</div><div class="code">OP18-060 · LEADER</div><p class="desc"><span class="zh">【每回合 1 次】我方角色卡从废弃区登场时，抽 2 张卡片，从手牌废弃 1 张。【启动主要】【每回合 1 次】可以从手牌废弃 1 张：我方有基础力量值 8000 以上的角色卡时，从咚!!卡组追加最多 1 张活动状态的咚!!。</span><span class="en">Once per turn, when a Character is played from your trash: draw 2, trash 1. Activate: Main, once per turn: trash 1 from hand: if you have a Character with 8000+ base power, add 1 active DON!!.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-084.jpg" alt="Saint Gunko" loading="lazy"><span class="qty">4</span></div><div class="namebar">Saint Gunko</div><div class="code">OP18-084 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 4 张，展示 1 张《神之骑士团》特征卡加入手牌，其余放置到废弃区。【启动主要】可以将 4 张咚!!置为休息状态：从废弃区使 1 张费用 6 以下的《神之骑士团》角色卡登场。力量值 2000。</span><span class="en">On Play: look at 4, take a {Holy Knights of God} card, trash the rest. Activate: Main: rest 4 DON!!: play a cost-6-or-less Holy Knight from trash. 2000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-085.jpg" alt="Cerberus" loading="lazy"><span class="qty">4</span></div><div class="namebar">Cerberus</div><div class="code">OP18-085 · COST 1</div><p class="desc"><span class="zh">【启动主要】可以将这张卡回到持有者手牌：本回合中我方最多 1 张 Saint Shamrock 获得【速攻】、【放逐】或【不可被防御】。反击值 2000。</span><span class="en">Activate: Main: return this to hand: one Saint Shamrock gains Rush, Banish or Unblockable this turn. Counter 2000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-095.jpg" alt="I&#x27;m Late, I&#x27;m Very Late!!" loading="lazy"><span class="qty">4</span></div><div class="namebar">I&#x27;m Late, I&#x27;m Very Late!!</div><div class="code">OP18-095 · EVENT · 1</div><p class="desc"><span class="zh">【主要】领航卡有《天龙人》特征时，查看卡组顶 5 张，展示 1 张 Sleeptids 或《神之骑士团》特征卡加入手牌，其余按任意顺序放到卡组底。【触发器】发动【主要】效果。</span><span class="en">Main: with a Celestial Dragons leader, look at 5, take a Sleeptids or Holy Knight. Trigger: activate Main.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-097.jpg" alt="Abyss Pentagram" loading="lazy"><span class="qty">4</span></div><div class="namebar">Abyss Pentagram</div><div class="code">OP18-097 · STAGE · 1</div><p class="desc"><span class="zh">领航卡有《天龙人》特征时，从手牌使费用 2 以上的《神之骑士团》或《五老星》角色卡登场的费用 -1。【登场时】抽 1 张卡片，将卡组顶 2 张放置到废弃区。</span><span class="en">With a Celestial Dragons leader, Holy Knights / Five Elders costing 2+ cost 1 less from hand. On Play: draw 1, trash the top 2 of your deck.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-096.jpg" alt="I&#x27;ll Make the Call" loading="lazy"><span class="qty">4</span></div><div class="namebar">I&#x27;ll Make the Call</div><div class="code">OP18-096 · EVENT · 1</div><p class="desc"><span class="zh">【主要】可以将 3 张咚!!置为休息状态：从废弃区使 1 张费用 6 以下的《神之骑士团》角色卡登场。【反击】废弃区 10 张以上时，本次战斗中领航卡或 1 张角色卡力量值 +4000。</span><span class="en">Main: rest 3 DON!!: play a cost-6-or-less Holy Knight from trash. Counter: with 10+ in trash, +4000 this battle.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP17-074.jpg" alt="Yamato" loading="lazy"><span class="qty">3</span></div><div class="namebar">Yamato</div><div class="code">OP17-074 · COST 3</div><p class="desc"><span class="zh">【防御】。【登场时】从咚!!卡组追加最多 1 张休息状态的咚!!。力量值 1000，反击值 1000。</span><span class="en">Blocker. On Play: add 1 rested DON!!. 1000, Counter 1000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-083.jpg" alt="Saint Killingham" loading="lazy"><span class="qty">4</span></div><div class="namebar">Saint Killingham</div><div class="code">OP18-083 · COST 5</div><p class="desc"><span class="zh">【我方回合中】【登场时】从废弃区使最多 1 张 Sleeptids 登场。【被 K.O. 时】可以从手牌废弃 2 张：从废弃区使这张卡登场。力量值 6000，反击值 1000。</span><span class="en">Your Turn, On Play: play a Sleeptids from trash. On K.O.: trash 2 from hand: play this from trash. 6000, Counter 1000.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP18-064.jpg" alt="Saint Killingham" loading="lazy"><span class="qty">4</span></div><div class="namebar">Saint Killingham</div><div class="code">OP18-064 · COST 5</div><p class="desc"><span class="zh">【我方回合中】【登场时】咚!!-1：对手最多 1 张基础力量值 7000 以下和 1 张 5000 以下的角色卡，到对手下个结束阶段为止不能攻击。【被 K.O. 时】咚!!-1：从废弃区使这张卡登场。力量值 6000。</span><span class="en">Your Turn, On Play, DON!! −1: one opposing 7000-or-less and one 5000-or-less Character can&#x27;t attack until the end of their next turn. On K.O., DON!! −1: replay from trash. 6000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-088.jpg" alt="Saint Sommers" loading="lazy"><span class="qty">4</span></div><div class="namebar">Saint Sommers</div><div class="code">OP18-088 · COST 6</div><p class="desc"><span class="zh">【我方回合中】【登场时】我方场上有 6 张以上咚!!时，K.O. 对手最多 1 张基础费用 4 以下的角色卡。【被 K.O. 时】可以从手牌废弃 2 张：从废弃区使这张卡登场。力量值 6000，反击值 2000。</span><span class="en">Your Turn, On Play: with 6+ DON!!, K.O. an opposing base-cost-4-or-less Character. On K.O.: trash 2: replay from trash. 6000, Counter 2000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP13-091.jpg" alt="St. Marcus Mars" loading="lazy"><span class="qty">1</span></div><div class="namebar">St. Marcus Mars</div><div class="code">OP13-091 · COST 6</div><p class="desc"><span class="zh">废弃区 7 张以上时，不会被对手的效果移出场，并获得【防御】。【登场时】可以从手牌废弃 1 张：K.O. 对手最多 1 张基础费用 5 以下的角色卡。力量值 5000，反击值 1000。</span><span class="en">With 7+ in trash: can&#x27;t be removed by opponent&#x27;s effects and gains Blocker. On Play: trash 1: K.O. a base-cost-5-or-less Character. 5000, Counter 1000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-119.jpg" alt="Saint Shamrock" loading="lazy"><span class="qty">4</span></div><div class="namebar">Saint Shamrock</div><div class="code">OP18-119 · COST 8</div><p class="desc"><span class="zh">【被 K.O. 时】可以从手牌废弃 1 张：从废弃区使这张卡登场。【启动主要】【每回合 1 次】这张卡本回合登场时，从废弃区使 1 张费用 6 以下的《神之骑士团》角色卡登场。力量值 9000。</span><span class="en">On K.O.: trash 1: replay from trash. Activate: Main, once per turn: if played this turn, play a cost-6-or-less Holy Knight from trash. 9000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP18-093.jpg" alt="Sleeptids (MMA)" loading="lazy"><span class="qty">6</span></div><div class="namebar">Sleeptids (MMA)</div><div class="code">OP18-093 · COST 9</div><p class="desc"><span class="zh">规则上这张卡可以投入任意张数。【防御】。力量值 3000，反击值 2000。</span><span class="en">Any number allowed in a deck. Blocker. 3000, Counter 2000.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP18-065.jpg" alt="Saint Gunko" loading="lazy"><span class="qty">2</span></div><div class="namebar">Saint Gunko</div><div class="code">OP18-065 · COST 10</div><p class="desc"><span class="zh">【防御】。【登场时】咚!!-1：从废弃区使最多 1 张力量值 6000 以下的《天龙人》角色卡登场。力量值 11000。</span><span class="en">Blocker. On Play, DON!! −1: play a 6000-or-less {Celestial Dragons} Character from trash. 11000.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP15-077.jpg" alt="Lightning Dragon" loading="lazy"><span class="qty">2</span></div><div class="namebar">Lightning Dragon</div><div class="code">OP15-077 · EVENT · 0</div><p class="desc"><span class="zh">【主要】咚!!-1：抽 1 张卡片。之后对手最多 1 张力量值 6000 以下的休息状态角色卡，在对手下个刷新阶段不会变成活动状态。</span><span class="en">Main, DON!! −1: draw 1; an opposing rested 6000-or-less Character doesn&#x27;t refresh next turn.</span></p></figure>
+  </div>
+  <div class="listbar"><pre id="plA">1xOP18-060
+4xOP18-084
+4xOP18-085
+4xOP18-095
+4xOP18-097
+4xOP18-096
+3xOP17-074
+4xOP18-083
+4xOP18-064
+4xOP18-088
+1xOP13-091
+4xOP18-119
+6xOP18-093
+2xOP18-065
+2xOP15-077</pre>
+    <div class="btns"><button class="btn main copy" type="button" data-t="plA"><span class="zh">复制牌表</span><span class="en">Copy list</span></button></div></div>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">和 Arlen 版比换了什么（4 张）</span><span class="en">What we changed from Arlen's list (4 cards)</span></h3>
+  <ul class="chg">
+    <li><span class="d p">+2</span><div><b>Lightning Dragon（OP15-077）</b> <span class="small">HK 0 / EU 2 / US 4 → 2</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>欧洲 121 人模拟赛冠军和美国店赛冠军都投入；200 场玩家 Hashtag EMB 认为是「目前最好的技术卡」；CoolKidTCG 对 B Buggy 那局，Gunko 用它让 Alvida 下回合不能重置。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>0 费、抽 1，同时冻住一个 6000 以下的休息状态角色卡，对 B Buggy 的 Alvida、RG Luffy、同门都有用。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>The EU 121-player sim winner and the US shop winner both ran it; 200-game player Hashtag EMB calls it the best tech; in CoolKidTCG's Buggy game Gunko used it to keep Alvida from refreshing. <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Free, draws 1, and freezes a rested 6000-or-less body: good vs B Buggy's Alvida, RG Luffy and the mirror.</span></p></div></li>
+    <li><span class="d p">+1</span><div><b>St. Marcus Mars（OP13-091）</b> <span class="small">HK 0 → 1</span><p class="r"><span class="zh"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>HK Coliseum 第 5 轮解说：Gunko 用 Marcus Mars 连续 K.O. 两张 5 费 Luffy，「Mars 扛起了这局」。<span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>R Law 冠军牌表投入 4 张 Jewelry Bonney，RG Luffy 也靠 4–5 费身体；1 张 Mars 让 10 费 Gunko 有个「叫出来就 K.O. 5 费」的目标（它是《天龙人》、5000 力量值）。</span><span class="en"><span class="tag f"><span class="zh">事实</span><span class="en">FACT</span></span>In the HK Coliseum round 5 commentary, Marcus Mars K.O.'d two 5-cost Luffys and "carried the game". <span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>The R Law winning list runs 4 Jewelry Bonney and RG Luffy relies on 4–5 cost bodies; one Mars gives the 10-cost Gunko a revive target that K.O.s a 5-cost (it's a 5000 {Celestial Dragons}).</span></p></div></li>
+    <li><span class="d p">+1</span><div><b>Saint Sommers（OP18-088）</b> <span class="small">HK 3 / JP 4 / EU 4 / US 4 → 4</span><p class="r"><span class="zh"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>其他三份冠军版都是 4 张。2000 反击值 + K.O. 基础费用 4 以下（打 B Rocks 的 Stussy、RG Luffy 的 4 费 Luffy）。</span><span class="en"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>The other three winning lists all run 4. A 2000 Counter that also K.O.s a base-cost-4-or-less (B Rocks' Stussy, RG Luffy's 4-cost Luffy).</span></p></div></li>
+    <li><span class="d m">−4</span><div><b>Yamato（OP17-074）−1 · Charlotte Linlin −1 · Warcury −1 · Five Elders −1</b><p class="r"><span class="zh"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Yamato 留 3：B 站对 B Rocks 那局靠它「4 跳 7」后攻第 4 回合就出 Shamrock，但 Hashtag EMB 认为它让你那回合不能用 1 费 Gunko 叫人、手牌亏。Linlin、Warcury、Five Elders 各 1 张是单张技术位，换成上面更常用的卡。</span><span class="en"><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span>Keep 3 Yamato: in the Bilibili B Rocks game it enabled a turn-4 Shamrock going second, but Hashtag EMB notes it costs you the 1-cost Gunko revive that turn. The single Linlin, Warcury and Five Elders were one-off techs; their slots go to the more common cards above.</span></p></div></li>
+  </ul>
+
+  <hr class="sep">
+  <h3 style="margin-bottom:14px"><span class="zh">牌表对照：香港 → 日本 → 欧洲 → 美国 → 北海</span><span class="en">Side by side: HK → JP → EU → US → ours</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">HK 11/29<br><span class="small">Arlen T16</span></th><th class="c">JP 11/22<br><span class="small">Nosuke 1st</span></th><th class="c">EU 11/16<br><span class="small">FlyestRaven 1st</span></th><th class="c">US 11/23<br><span class="small">AceOfSpades 1st</span></th><th class="c"><span class="zh">北海</span><span class="en">OURS</span></th></tr></thead>
+    <tbody>
+      <tr><td>Saint Gunko <span class="small">OP18-084</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Cerberus <span class="small">OP18-085</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>St. Topman Warcury <span class="small">OP13-089</span></td><td class="n">1</td><td class="n">2</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>Saint Killingham（黑） <span class="small">OP18-083</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Saint Sommers <span class="small">OP18-088</span></td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n hi">4</td></tr>
+      <tr><td>Saint Shamrock <span class="small">OP18-119</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Sleeptids <span class="small">OP18-093</span></td><td class="n">6</td><td class="n">8</td><td class="n">5</td><td class="n">6</td><td class="n">6</td></tr>
+      <tr><td>Yamato <span class="small">OP17-074</span></td><td class="n">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">3</td></tr>
+      <tr><td>Saint Killingham（紫） <span class="small">OP18-064</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Charlotte Linlin <span class="small">ST34-004</span></td><td class="n">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>Monkey.D.Luffy <span class="small">OP05-119</span></td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n">1</td><td class="z">·</td></tr>
+      <tr><td>Saint Gunko（10 费） <span class="small">OP18-065</span></td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">2</td></tr>
+      <tr><td>St. Marcus Mars <span class="small">OP13-091</span></td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td></tr>
+      <tr><td>The Five Elders Are at Your Service!!! <span class="small">OP13-096</span></td><td class="n">1</td><td class="n">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>I&#x27;m Late, I&#x27;m Very Late!! <span class="small">OP18-095</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>I&#x27;ll Make the Call <span class="small">OP18-096</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td>Lightning Dragon <span class="small">OP15-077</span></td><td class="z">·</td><td class="z">·</td><td class="n">2</td><td class="n">4</td><td class="n hi">2</td></tr>
+      <tr><td>Mamaragan <span class="small">OP15-078</span></td><td class="z">·</td><td class="z">·</td><td class="n">4</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td>Slow-Slow Beam Sword <span class="small">OP07-076</span></td><td class="z">·</td><td class="z">·</td><td class="n">1</td><td class="n">1</td><td class="z">·</td></tr>
+      <tr><td>Abyss Pentagram <span class="small">OP18-097</span></td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr class="sum"><td><span class="zh">合计（不含领航卡）</span><span class="en">Total (no leader)</span></td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td></tr>
+    </tbody></table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">HK 是亚洲现行环境（11/28 禁卡表后）。JP、EU、US 都在 11/28 前，只作构筑参考；EU 是 121 人的模拟器比赛。Sleeptids 规则上可以投入任意张数，所以会有 6–8 张。</span><span class="en">HK is the current Asian format (after the 11/28 list). JP, EU and US predate it and are build references only; EU is a 121-player sim event. Sleeptids has no copy limit, hence 6–8 copies.</span></p>
+
+  <details class="lists"><summary><span class="zh">其他牌表用到、北海版没有的卡（数字是各版投入张数范围）</span><span class="en">Cards other lists run that ours doesn't (numbers are the ranges seen)</span></summary>
+  <div class="grid" style="margin-top:14px">
+    <figure class="card bk"><div class="im"><img src="cards/OP13-089.jpg" alt="St. Topman Warcury" loading="lazy"><span class="qty">1–2</span></div><div class="namebar">St. Topman Warcury</div><div class="code">OP13-089 · COST 4</div><p class="desc"><span class="zh">废弃区 7 张以上时，不会被对手的效果移出场，并获得【防御】。【被 K.O. 时】抽 1 张卡片。力量值 5000，反击值 1000。</span><span class="en">With 7+ in trash: can&#x27;t be removed by opponent&#x27;s effects and gains Blocker. On K.O.: draw 1. 5000, Counter 1000.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP13-096.jpg" alt="The Five Elders Are at Your Service!!!" loading="lazy"><span class="qty">1</span></div><div class="namebar">The Five Elders Are at Your Service!!!</div><div class="code">OP13-096 · EVENT · 1</div><p class="desc"><span class="zh">【主要】查看卡组顶 3 张，展示 1 张这张卡以外的《天龙人》特征卡加入手牌，其余放置到废弃区。【触发器】发动【主要】效果。</span><span class="en">Main: look at 3, take a Celestial Dragons card (not this), trash the rest. Trigger: activate Main.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/ST34-004.jpg" alt="Charlotte Linlin" loading="lazy"><span class="qty">1–3</span></div><div class="namebar">Charlotte Linlin</div><div class="code">ST34-004 · COST 10</div><p class="desc"><span class="zh">【登场时】咚!!-4，可以从手牌废弃 1 张：将卡组顶 1 张加到生命值区顶部。之后本回合对手最多 1 张角色卡的基础力量值变为 0。</span><span class="en">On Play, DON!! −4, trash 1: add your top card to Life. Then an opposing Character&#x27;s base power becomes 0 this turn.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP15-078.jpg" alt="Mamaragan" loading="lazy"><span class="qty">4</span></div><div class="namebar">Mamaragan</div><div class="code">OP15-078 · EVENT · 0</div><p class="desc"><span class="zh">【主要】咚!!-2：抽 1 张卡片，将对手最多 1 张力量值 5000 以下的角色卡置为休息状态。【反击】+1000；场上咚!!6 张以下时再抽 1 张。</span><span class="en">Main, DON!! −2: draw 1, rest a 5000-or-less Character. Counter: +1000, draw 1 if you have 6 or fewer DON!!.</span></p></figure>
+    <figure class="card pu"><div class="im"><img src="cards/OP07-076.jpg" alt="Slow-Slow Beam Sword" loading="lazy"><span class="qty">1</span></div><div class="namebar">Slow-Slow Beam Sword</div><div class="code">OP07-076 · EVENT · 2</div><p class="desc"><span class="zh">【反击】咚!!-1：本次战斗中领航卡或角色卡力量值 +2000，之后将对手最多 1 张角色卡置为休息状态。【触发器】追加 1 张活动状态的咚!!。</span><span class="en">Counter, DON!! −1: +2000 this battle, then rest an opposing Character. Trigger: add 1 active DON!!.</span></p></figure>
+    <figure class="card bk"><div class="im"><img src="cards/OP17-095.jpg" alt="Roronoa Zoro" loading="lazy"><span class="qty">2–4</span></div><div class="namebar">Roronoa Zoro</div><div class="code">OP17-095 · COST 2</div><p class="desc"><span class="zh">场上有费用 12 以上的角色卡时力量值 +3000。我方角色卡要被对手的效果移出场时，可以改为将废弃区 3 张按任意顺序放到卡组底。反击值 2000。</span><span class="en">+3000 if a cost-12+ Character is out. If your Character would be removed by an opponent&#x27;s effect, you may put 3 cards from trash on the bottom instead. Counter 2000.</span></p></figure>
+  </div></details>
+</div></section>
+
+<section class="block" id="plan"><div class="in">
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">节奏与操作</span><span class="en">Tempo and habits</span></span></h2><p class="note"><span class="zh">来自 Hashtag EMB（200+ 局）和 METAHUB（ladder 统计）两个视频，加上对局录像；标「推测」的是我们的整理</span><span class="en">From Hashtag EMB (200+ games) and METAHUB (ladder stats), plus match videos; our own reading is marked guess</span></p></div>
+  <div class="cols">
+    <div><h3 style="margin-bottom:10px"><span class="zh">先攻</span><span class="en">Going first</span></h3>
+      <ol class="turns">
+        <li><b>1</b><span><span class="zh">五芒星，或 1 费 Gunko / 迟到了 去找五芒星。先攻起手最优先找五芒星。</span><span class="en">Pentagram, or 1-cost Gunko / I'm Late to find it. Going first, Pentagram is the top mulligan priority.</span></span></li>
+        <li><b>3</b><span><span class="zh">继续找五芒星；有了就整理废弃区，确保下回合有 Holy Knight 可叫。</span><span class="en">Keep digging for Pentagram; if you have it, set up the trash so a Holy Knight is there to revive.</span></span></li>
+        <li><b>5</b><span><span class="zh">1 费 Gunko 叫黑色 Killingham → 带出 Sleeptids，两个身体加抽 2。</span><span class="en">1-cost Gunko revives black Killingham, which brings Sleeptids: two bodies and draw 2.</span></span></li>
+        <li><b>7</b><span><span class="zh">五芒星减费出 Shamrock → 领航卡废 1 加 1 活动咚!! → Cerberus 给【速攻】打 → Shamrock 再叫 1 个。METAHUB：第 4 回合出 Shamrock 的局胜率明显高。</span><span class="en">Pentagram-discounted Shamrock, leader discard for a DON, Cerberus for Rush, swing, then Shamrock revives one more. METAHUB: games with a turn-4 Shamrock go much better.</span></span></li>
+        <li><b>9+</b><span><span class="zh">每回合 Shamrock 或 10 费 Gunko。快攻对局多出 Shamrock 打，慢对局多出 Gunko 挡。后期优先叫紫色 Killingham 锁两张攻击。</span><span class="en">Shamrock or the 10-cost Gunko every turn: Shamrock to pressure fast decks, Gunko to wall slow ones. Late, prefer purple Killingham to lock two attackers.</span></span></li>
+      </ol></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">后攻</span><span class="en">Going second</span></h3>
+      <ol class="turns">
+        <li><b>2</b><span><span class="zh">1 费 Gunko（后攻起手最优先），有五芒星也一起出。</span><span class="en">1-cost Gunko (top priority going second), plus Pentagram if you have it.</span></span></li>
+        <li><b>4</b><span><span class="zh">Gunko【启动主要】叫黑色 Killingham → Sleeptids。</span><span class="en">Gunko's Activate: Main for black Killingham into Sleeptids.</span></span></li>
+        <li><b>6</b><span><span class="zh">不按费用出牌，再用一次 Gunko 叫人，囤手牌（或 Yamato 加咚!!准备下回合 Shamrock）。</span><span class="en">Don't play on curve: revive with Gunko again and build hand (or Yamato to ramp toward Shamrock).</span></span></li>
+        <li><b>8</b><span><span class="zh">Shamrock + Cerberus【速攻】，有五芒星就不用领航卡加咚!!。</span><span class="en">Shamrock plus Cerberus Rush; with Pentagram you don't need the leader ramp.</span></span></li>
+        <li><b>10</b><span><span class="zh">同先攻：Shamrock 或 10 费 Gunko，持续铺场、锁攻击。</span><span class="en">As going first: Shamrock or 10-cost Gunko, keep widening and locking.</span></span></li>
+      </ol></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手（重新抽取）</span><span class="en">Mulligan</span></h3>
+      <ul>
+        <li><span class="zh">没有 1 费 Gunko 也没有「迟到了」就重新抽取（METAHUB：高分玩家多数这样做；起手有 1 费 Gunko 的局胜率过半）。</span><span class="en">No 1-cost Gunko and no I'm Late: mulligan (METAHUB: top players mostly do; hands with the 1-cost Gunko win over half).</span></li>
+        <li><span class="zh">先攻多看五芒星，后攻多看 1 费 Gunko。次要：黑色 Killingham + Sleeptids。</span><span class="en">First: look harder for Pentagram. Second: for the 1-cost Gunko. Secondary: black Killingham plus Sleeptids.</span></li>
+        <li><span class="zh">先后攻：快的对局拿先攻，慢的拿后攻。METAHUB 统计：对 B Buggy、P Enel、R Law 选先攻；对 BY Spandam 选后攻；同门后攻资源多（日本玩家经验）。</span><span class="en">Roll: take first vs fast decks, second vs slow ones. METAHUB: first vs B Buggy, P Enel and R Law; second vs BY Spandam; second in the mirror has more resources (JP player).</span></li>
+      </ul></div>
+    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+      <ul>
+        <li><span class="zh">防守规则：一张卡能挡住的攻击（5000、6000）就反击；7000 以上要两张的就吃生命值。场面打不掉，所以手牌比生命值更值钱（Hashtag EMB）。</span><span class="en">Defence rule: counter attacks that one card stops (5000, 6000); take 7000+ ones that need two. Your board won't die, so cards are worth more than Life (Hashtag EMB).</span></li>
+        <li><span class="zh">反击时先丢你下回合要叫的 Holy Knight；Cerberus 最后才拿去反击（它能反复回手）。</span><span class="en">Counter with the Holy Knight you want to revive next turn; use Cerberus last (it keeps returning to hand).</span></li>
+        <li><span class="zh">场满 5 张时：先出 Cerberus 给效果再回手，然后才出 Shamrock / Gunko，不然会白白盖掉一个身体。也可以故意盖掉紫色 Killingham，再马上从废弃区叫回来。</span><span class="en">With a full board: play and bounce Cerberus before Shamrock or Gunko, or you overwrite a body for nothing. You can also overwrite purple Killingham on purpose and revive it at once.</span></li>
+        <li><span class="zh">10 费 Gunko 不要一直站着当【防御】，该打就打。后期叫紫色 Killingham（锁两张）比叫黑色 Killingham + Sleeptids 更有用。</span><span class="en">Don't keep the 10-cost Gunko home as a Blocker; swing. Late, purple Killingham (locks two) beats black Killingham plus Sleeptids.</span></li>
+        <li><span class="zh">「我叫人了」的 +4000 反击要废弃区 10 张，HK 那局 Gunko 就是靠它和 2000 反击值刚好守住获胜。</span><span class="en">I'll Make the Call's +4000 needs 10 in trash; in the HK game it and the 2000 counters held exactly enough to win.</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="matchups"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">各对局：互动与节奏</span><span class="en">Each matchup: interaction and tempo</span></span></h2><p class="note"><span class="zh">战绩是 11/28 后已知对局（Gunko 视角）。「互动」写双方的关键卡怎么碰；「节奏」写这局大概几回合、谁主动。有录像的标了来源，其余是推测。</span><span class="en">Records are known games since 11/28 (Gunko side). "Interaction" is how the key cards collide; "Tempo" is how long and who drives. Video-backed points name the source; the rest are guesses.</span></p></div>
+  <div class="mus">
+    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score w">11-8</span></div>
+      <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">ladder 统计远低于五成；日本自己的战报 10-4、对手战报 1-4</span><span class="en">well under 50% on the ladder; JP own posts 10-4, opponents' 1-4</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">Buggy 的 Alvida 会无效化你的角色卡，被无效的 Killingham / Shamrock 被 K.O. 就回不来；10 费 Buggy 和 Mr.4 &amp; Miss.MerryChristmas 是「放到卡组底」，直接绕过复活（日本 ZOKUCHI 录像：「Mr.4 一张把我 5、6 费全拿走，我们没有抗移除」）。你的回答是紫色 Killingham 锁 Alvida（基础 7000 以下），Lightning Dragon 冻住休息状态的 Alvida。</span><span class="en">Buggy's Alvida negates your bodies, so a negated Killingham or Shamrock stays dead when K.O.'d; the 10-cost Buggy and Mr.4 &amp; Miss.MerryChristmas bottom-deck, skipping recursion entirely (ZOKUCHI JP video: "Mr.4 took my 5- and 6-costs, and we have no protection"). Your answers: purple Killingham locks Alvida (7000 base or less) and Lightning Dragon freezes a rested Alvida.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">Buggy 用领航卡免费出 Cross Guild 角色卡，节奏比你快一拍。先攻时你第 4 回合 Shamrock 能抢回主动；后攻容易被打到 2 生命值。CoolKidTCG（Buggy 视角）：「模拟器上 Buggy 后攻很难打，Gunko 一直出紫色 Killingham 锁 Alvida」。</span><span class="en">Buggy's leader drops Cross Guild bodies for free and is a beat faster. Going first, your turn-4 Shamrock takes the initiative back; going second you often fall to 2 Life. CoolKidTCG (Buggy side): "on the sim Buggy going second is really hard when Gunko keeps locking Alvida with purple Killingham".</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score w">6-1</span></div>
+      <p class="rt"><b><span class="zh">先后攻皆可</span><span class="en">Either seat</span></b> · <span class="zh">亚洲数据好；ladder 统计远低于五成，结论分歧</span><span class="en">Good in Asia; well under 50% on the ladder, so mixed</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">HK Coliseum 第 5 轮（Atrocious TCG 解说）：Luffy 的连段是 4 费 Luffy → Sanji → 5 费 Luffy；Gunko 用 Sommers（基础 4 费以下）和 Marcus Mars（5 费以下）按费用 K.O.，Luffy 没有保护效果，「身体留不过回合就很难打」。小心 Luffy 的攻击时效果会把你的【防御】置为休息状态。</span><span class="en">HK Coliseum round 5 (Atrocious TCG): Luffy's combo is 4-cost Luffy into Sanji into 5-cost Luffy; Gunko K.O.'d them by cost with Sommers (base 4 or less) and Marcus Mars (5 or less). Luffy has no protection, so "if its bodies don't survive it struggles". Watch the Luffy attack effect that rests your Blocker.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">短局，约 5 回合。Luffy 会在第 5 回合全押；那局 Gunko 只剩 1 生命值，靠 3 张 2000 反击值加「我叫人了」刚好挡住，反手赢。要点：留够反击，不要为了打脸把手牌用光。</span><span class="en">Short, about 5 turns. Luffy goes all-in around turn 5; in that game Gunko was at 1 Life and survived on three 2000 counters plus I'll Make the Call, then won. Key: keep counters; don't empty your hand to race.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/ST10-002.jpg" alt="" loading="lazy"><span class="nm">RP Luffy<small>ST10-002</small></span></span><span class="score w">4-0</span></div>
+      <p class="rt"><b><span class="zh">先攻</span><span class="en">Go first</span></b> · <span class="zh">HK Coliseum Top 64 两位 Gunko 都赢</span><span class="en">Both HK Gunko players won it in Top 64</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">推测：RP Luffy 靠场面和领航卡打，你的复活场面会吃掉它的攻击；紫色 Killingham 一次锁两张（7000 和 5000 以下）正好针对它的中型身体。</span><span class="en">Guess: RP Luffy fights on board and with its leader; your recurring board soaks its attacks, and purple Killingham's two locks (7000 and 5000 or less) hit its mid-size bodies.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">推测：中速。前 3 回合守好生命值，第 4 回合 Shamrock 之后主动权在你。</span><span class="en">Guess: mid-paced. Protect Life for three turns; after the turn-4 Shamrock you drive.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score">4-4</span></div>
+      <p class="rt"><b><span class="zh">后攻可</span><span class="en">Second is fine</span></b> · <span class="zh">ladder 略高于五成</span><span class="en">slightly above 50% on the ladder</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">哔哩哔哩「肥羊」解说：Rocks 基本解不掉 Gunko 的场——你被打掉就废 1–2 张复活，还在对手回合抽 2，「等于丢 1 张手牌换回 1 个怪」。Rocks 能用的只有 Stussy 锁和 Hancock 吹掉 5 费以下；METAHUB：紫色 Killingham 通常锁 Charlotte Linlin，Sommers K.O. Stussy。他们的 Hancock 会先处理掉你的 1 费 Gunko。</span><span class="en">Bilibili commentator 肥羊: Rocks basically can't clear Gunko's board; each K.O. costs you 1–2 cards to revive and draws 2 on their turn, "one card for one monster back". Its outs are Stussy locks and Hancock removing 5-costs or less. METAHUB: purple Killingham usually locks Charlotte Linlin and Sommers K.O.s Stussy. Their Hancock will target your 1-cost Gunko early.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">中长局。那局 Gunko 后攻用 Yamato「4 跳 7」第 4 回合就出 Shamrock，下回合直接 10 咚!!，比 Rocks 多一费，之后两张 11000【防御】守住。日本 EGB 也有人连输 Rocks 两局，原因是起手事故。</span><span class="en">Mid-to-long. In that game Gunko went second, used Yamato to jump 4 to 7 DON for a turn-4 Shamrock, hit 10 DON a turn ahead of Rocks, then walled with two 11000 Blockers. A JP EGB player lost twice to Rocks, both from bad opening hands.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score w">4-3</span></div>
+      <p class="rt"><b><span class="zh">先后攻皆可</span><span class="en">Either seat</span></b></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">Franky 玩家原话：「Gunko 的 MMA（Sleeptids）【防御】地狱，我的攻击次数不够」。Franky 场上角色少，你的 Sleeptids 一个个挡就行；他们的舞台卡【被 K.O. 时】效果和你无关。</span><span class="en">A Franky player: "Gunko's MMA (Sleeptids) blocker hell, I didn't have enough attacks". Franky has few bodies, so Sleeptids can block them one by one.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">推测：长局，你比较舒服。Franky 赢的局多半是一回合爆发，记得在他 8 咚!!左右留 Sleeptids 和反击。</span><span class="en">Guess: long, and comfortable for you. Franky's wins come from one burst turn; keep Sleeptids and counters up around their 8 DON.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-black);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/OP18-079.jpg" alt="" loading="lazy"><span class="nm">BY Spandam<small>OP18-079</small></span></span><span class="score l">3-4</span></div>
+      <p class="rt"><b><span class="zh">选后攻</span><span class="en">Go second</span></b> · <span class="zh">METAHUB 统计；大阪 CS 两局都输</span><span class="en">per METAHUB; lost both Osaka CS games</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">Hashtag EMB：投 Zoro（OP17-095）后「对 Spandam 直接有利」——被效果移出场时改为把废弃区 3 张放到卡组底；Lightning Dragon 能冻住 Kumadori。Spandam 还能用领航卡加生命值，拖长局。</span><span class="en">Hashtag EMB: with Zoro (OP17-095) "Spandam becomes favoured", since removal turns into putting 3 trash cards on the bottom; Lightning Dragon freezes Kumadori. Spandam's leader adds Life, which drags games out.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">长局。如果你的环境 Spandam 多，北海版拿掉 2 张 Lightning Dragon 换 2 张 Zoro（OP17-095）。</span><span class="en">Long. If Spandam is common locally, swap our 2 Lightning Dragon for 2 Zoro (OP17-095).</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score w">3-2</span></div>
+      <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">METAHUB 统计</span><span class="en">per METAHUB</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">推测：P Enel（香港 Coliseum 冠军）投 24 张事件卡，其中 21 张 0 费，多是置为休息状态 / 不能重置这类控制。你的身体是从废弃区回来的，被休息不等于被打掉；要注意的是 Sleeptids 只有 3000，容易被 5000 以下的效果休息掉，【防御】就没了。</span><span class="en">Guess: P Enel (HK Coliseum champion) runs 24 Events, 21 of them free, mostly rest or don't-refresh control. Your bodies come back from trash, and being rested isn't being removed; but Sleeptids is only 3000 and easy to rest with 5000-or-less effects, which turns off your Blockers.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">推测：Enel 在控你的咚!!和场面，你要尽早把场铺宽，让他一回合控不完。</span><span class="en">Guess: Enel taxes your DON and board; go wide early so they can't control everything in one turn.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score l">2-4</span></div>
+      <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">马来西亚 Coliseum 冠军卡组</span><span class="en">Malaysia Coliseum winning deck</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">推测：R Law 冠军版投 4 Jewelry Bonney、3 Newgate、4 Rakuyo，是红色快攻。你的 4 生命值是弱点，前 3 回合 1 费 Gunko + Sleeptids 的【防御】最重要；Marcus Mars 可以 K.O. Bonney 这类 5 费以下身体。</span><span class="en">Guess: the R Law winning list runs 4 Jewelry Bonney, 3 Newgate and 4 Rakuyo: red aggro. Your 4 Life is the weak spot, so the early 1-cost Gunko plus Sleeptids Blockers matter most; Marcus Mars can K.O. 5-cost-or-less bodies like Bonney.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">短局。拖过第 5 回合、场上有 2 个以上【防御】就是你的；拖不过就输。</span><span class="en">Short. Survive past turn 5 with two or more Blockers and it's yours; otherwise you lose.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/EB05-010.jpg" alt="" loading="lazy"><span class="nm">GY Robin<small>EB05-010</small></span></span><span class="score l">2-5</span></div>
+      <p class="rt"><b><span class="zh">样本偏</span><span class="en">Skewed sample</span></b> · <span class="zh">5 败都输给同一位强玩家</span><span class="en">all 5 losses to one strong player</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">事实：日本 GY Robin 强玩家 @Saitoooou__K 11/29–30 连赢 Gunko 5 局；HK Coliseum 的 BrianLaw8 赢过 GY Robin。原因还没找到录像，待查。北海 GY Robin 攻略也记录 GY Robin 对 PK Gunko 5-1（GY 视角）。</span><span class="en">Fact: JP GY Robin specialist @Saitoooou__K beat Gunko 5 times on 11/29–30; BrianLaw8 beat GY Robin at the HK Coliseum. No video yet, so the reason is unknown. Our GY Robin guide also has GY Robin 5-1 vs PK Gunko.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">待查。先把它当劣势对局。</span><span class="en">Unknown; treat it as unfavourable for now.</span></p></article>
+
+    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm"><span class="zh">同门</span><span class="en">Mirror</span><small>OP18-060</small></span></span><span class="score l">4-7</span></div>
+      <p class="rt"><b><span class="zh">选后攻</span><span class="en">Go second</span></b> · <span class="zh">日本玩家经验</span><span class="en">JP player experience</span></p>
+      <h5>INTERACTION</h5>
+      <p><span class="zh">比谁的大身体多：「Shamrock 比 10 费 Gunko 强，大型卡张数差了就输」。Lightning Dragon 能冻住对手的 6000 身体，Hashtag EMB 说这是它最有用的地方。</span><span class="en">It's about who has more big bodies: "Shamrock beats the 10-cost Gunko; fall behind on big cards and you lose." Lightning Dragon freezes their 6000 bodies, its best use per Hashtag EMB.</span></p>
+      <h5>TEMPO</h5>
+      <p><span class="zh">长局，后攻资源多一点。</span><span class="en">Long; going second has slightly more resources.</span></p></article>
+  </div>
+</div></section>
+
+<section class="block" id="videos"><div class="in">
+  <div class="sh"><h2><span class="e">VIDEOS</span><span class="z"><span class="zh">对局录像总结</span><span class="en">Match videos, summarised</span></span></h2><p class="note"><span class="zh">12/1 用字幕 / 自动字幕读完的视频。视频里的说法是事实（某人这么说），我们的延伸判断在上面各节标「推测」。</span><span class="en">Read through captions or auto-captions on 12/1. What the videos say is fact (someone said it); our extrapolations are marked guess above.</span></p></div>
+  <div class="vids">
+    <div class="vid"><div class="src"><span class="pf yt">YouTube</span>Atrocious TCG · 11/30 · <span class="zh">亚洲现行环境</span><span class="en">current Asian format</span></div>
+      <h4><span class="zh">香港 Coliseum 第 5 轮：Gunko vs RG Luffy（Luffy &amp; Ace）英文解说</span><span class="en">HK Coliseum round 5: Gunko vs RG Luffy (Luffy &amp; Ace), English commentary</span></h4>
+      <ul><li><span class="zh">Gunko 后攻，Five Elders 事件 + 1 费 Gunko 起步；第 4 回合 Shamrock + Cerberus【速攻】把 Luffy 打到 1。</span><span class="en">Gunko went second, opened with the Five Elders event and 1-cost Gunko; turn-4 Shamrock plus Cerberus Rush put Luffy to 1.</span></li>
+        <li><span class="zh">Sommers、Marcus Mars 按费用 K.O. Luffy 的 4、5 费身体，「对没有保护的 Luffy 最有效」。</span><span class="en">Sommers and Marcus Mars K.O.'d Luffy's 4- and 5-cost bodies by cost, "the best answer to unprotected Luffys".</span></li>
+        <li><span class="zh">Gunko 剩 1 生命值，靠 2000 反击值刚好挡下全押，反手获胜。</span><span class="en">At 1 Life, Gunko held the all-in with exactly enough 2000 counters and won.</span></li></ul>
+      <a class="go" href="https://www.youtube.com/watch?v=MLc43ZqwDWA" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+    <div class="vid"><div class="src"><span class="pf yt">YouTube</span>CoolKidTCG · 11/30 · <span class="zh">实体对局</span><span class="en">in person</span></div>
+      <h4>B Buggy vs PK Gunko</h4>
+      <ul><li><span class="zh">Buggy 先攻获胜。玩家说「输了猜拳很难打，赢了还不错」，模拟器上 Buggy 后攻很难。</span><span class="en">Buggy won going first. "Hard when you lose the roll, decent when you win"; on the sim Buggy going second struggled.</span></li>
+        <li><span class="zh">紫色 Killingham 最烦，会锁 Alvida；要先用 Alvida 无效化，再攻击 Killingham / Shamrock，否则它们会复活。</span><span class="en">Purple Killingham is the problem card, locking Alvida; Buggy must negate with Alvida before attacking Killingham or Shamrock, or they come back.</span></li>
+        <li><span class="zh">Gunko 用 Sugar（-4000）和 Lightning Dragon 冻 Alvida；最后 Buggy 用 12 费 Buggy 和大量 2000 反击值赢。</span><span class="en">Gunko used Sugar (−4000) and Lightning Dragon on Alvida; Buggy won with the 12-cost Buggy and a pile of 2000 counters.</span></li></ul>
+      <a class="go" href="https://www.youtube.com/watch?v=iqtdbaXqawQ" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+    <div class="vid"><div class="src"><span class="pf yt">YouTube</span>ZOKUCHI RECO · <span class="zh">日语</span><span class="en">Japanese</span></div>
+      <h4><span class="zh">青バギー vs 紫黒軍子宮（Buggy 先攻）</span><span class="en">Blue Buggy vs Purple/Black Gunko (Buggy first)</span></h4>
+      <ul><li><span class="zh">Buggy 险胜。Gunko 方：「1 费 Gunko 不花钱叫人还加手牌，太强」。</span><span class="en">Buggy won narrowly. Gunko side: "the 1-cost Gunko revives for free and grows your hand, too strong".</span></li>
+        <li><span class="zh">关键卡是 Mr.4 &amp; Miss.MerryChristmas：「2 费 4000 太强，5、6 费以下全被拿走，我们没有抗移除」。</span><span class="en">The key card was Mr.4 &amp; Miss.MerryChristmas: "a 2-cost 4000 that takes all our 5- and 6-costs; we have no protection".</span></li>
+        <li><span class="zh">赛后：这对局先攻有利，Gunko 后攻其实「只是慢一回合」，牌顺的话后攻也能赢。</span><span class="en">Afterwards: first player is favoured; for Gunko, second is "just a turn slower" and can still win with a good draw.</span></li></ul>
+      <a class="go" href="https://www.youtube.com/watch?v=3Skp2jwANvM" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+    <div class="vid"><div class="src"><span class="pf bb">bilibili</span><span class="zh">还是一只肥肥肥肥羊 · 11/24 · 中文解说</span><span class="en">肥羊 · 11/24 · Chinese commentary</span></div>
+      <h4><span class="zh">黑紫军子 vs 蓝洛克斯</span><span class="en">Purple/Black Gunko vs Blue Rocks</span></h4>
+      <ul><li><span class="zh">Gunko 后攻 Yamato「4 跳 7」，第 4 回合 Shamrock，比 Rocks 早一回合到 10 咚!!。</span><span class="en">Going second, Yamato jumped Gunko from 4 to 7 DON for a turn-4 Shamrock, reaching 10 DON a turn before Rocks.</span></li>
+        <li><span class="zh">「Rocks 打 Gunko 基本解不了场」：丢 1–2 张手牌复活，还能在对手回合抽 2 废 1。Rocks 只能靠 Stussy 锁、Hancock 吹 5 费以下。</span><span class="en">"Rocks basically can't clear Gunko": 1–2 cards to revive, and it draws 2 on Rocks' turn. Rocks' outs are Stussy locks and Hancock's 5-or-less removal.</span></li>
+        <li><span class="zh">最后两张 11000【防御】+ 一堆 2000 反击值，Rocks 投降。</span><span class="en">Two 11000 Blockers plus 2000 counters; Rocks conceded.</span></li></ul>
+      <a class="go" href="https://www.bilibili.com/video/BV1GLy7zwE5u" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+    <div class="vid"><div class="src"><span class="pf yt">YouTube</span>METAHUB · 11/24 · <span class="zh">英文模拟器 ladder 统计</span><span class="en">EN sim ladder stats</span></div>
+      <h4><span class="zh">Gunko 攻略：高手怎么打</span><span class="en">Saint Gunko guide: how the best players play it</span></h4>
+      <ul><li><span class="zh">ladder 出场最多，对其他领航卡 49%；赢猜拳 53%、输猜拳 46%。</span><span class="en">Most played leader; 49% vs other leaders; 53% when winning the roll, 46% when losing it.</span></li>
+        <li><span class="zh">对 B Rocks 略高于五成；对 B Buggy、RG Luffy 远低于五成。对 Buggy、Enel、Law 选先攻，对 Spandam 选后攻。</span><span class="en">Slightly above 50% vs B Rocks; well under vs B Buggy and RG Luffy. First vs Buggy, Enel and Law; second vs Spandam.</span></li>
+        <li><span class="zh">第 4 回合出 Shamrock 的局明显更好；先攻要靠五芒星减费才出得来。</span><span class="en">Games with a turn-4 Shamrock go much better; going first it needs the Pentagram discount.</span></li></ul>
+      <a class="go" href="https://www.youtube.com/watch?v=1fGqh0mgO_k" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+    <div class="vid"><div class="src"><span class="pf yt">YouTube</span>Hashtag EMB · 11/8 · <span class="zh">禁卡表前，英文</span><span class="en">pre-ban, English</span></div>
+      <h4><span class="zh">打了 200+ 局 Gunko 的心得</span><span class="en">200+ games with Gunko: what I learned</span></h4>
+      <ul><li><span class="zh">引擎：1 费 Gunko 的叫人 = 抽 3 废 1；对手回合复活也触发领航卡。</span><span class="en">Engine: the 1-cost Gunko revive is draw 3, discard 1; reviving on their turn also triggers the leader.</span></li>
+        <li><span class="zh">常见错误：10 费 Gunko 不打；Cerberus 太早拿去反击；场满时先出大怪盖掉身体；后期还在叫黑色 Killingham 而不是紫色。</span><span class="en">Common mistakes: never swinging the 10-cost Gunko; countering with Cerberus too early; overwriting bodies with a full board; still reviving black Killingham late instead of purple.</span></li>
+        <li><span class="zh">技术卡评价：Lightning Dragon 最好；Yamato、Warcury、EB05 Yamato 一般；Marcus Mars 看环境；10 费 Linlin 值得测。</span><span class="en">Techs: Lightning Dragon is best; Yamato, Warcury and the EB05 Yamato are meh; Marcus Mars depends on the field; the 10-cost Linlin is worth testing.</span></li></ul>
+      <a class="go" href="https://www.youtube.com/watch?v=nqQkL7s3iKw" target="_blank" rel="noopener"><span class="zh">看视频 ↗</span><span class="en">Watch ↗</span></a></div>
+  </div>
+  <p class="small" style="margin-top:14px"><span class="zh">没读的：P Enel vs Gunko（Wild Card Cyclone）几乎没有解说；日本「しゅーまい杯」系列有 Gunko 对 Buggy / Enel / Law / RP Luffy 的比赛录像，但没有解说字幕；BijuTCG 的 POV 视频无解说。哔哩哔哩官方「航海指针」第 061 期是紫黑军子宫的构筑介绍（无字幕，未读）。</span><span class="en">Not read: Wild Card Cyclone's P Enel vs Gunko has almost no commentary; the Japanese しゅーまい杯 series has Gunko vs Buggy, Enel, Law and RP Luffy matches but no captions; BijuTCG's POV videos are silent. The official Bilibili 航海指针 episode 061 introduces the deck (no captions, not read).</span></p>
+</div></section>
+
+<section class="block" id="counter"><div class="in">
+  <div class="sh"><h2><span class="e">COUNTER</span><span class="z"><span class="zh">对手用 PK Gunko 时怎么打</span><span class="en">Playing against PK Gunko</span></span></h2><p class="note"><span class="zh">整理自上面的录像和战报</span><span class="en">From the videos and reports above</span></p></div>
+  <div class="cols">
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">K.O. 没用，要「放到卡组底 / 回到手牌 / 无效化后再 K.O.」。B Buggy 的 Mr.4、10 费 Buggy、Alvida 都是这个思路。</span><span class="en">K.O. alone doesn't work: bottom-deck, bounce, or negate then K.O. That's why B Buggy's Mr.4, 10-cost Buggy and Alvida work.</span></li>
+        <li><span class="zh">优先处理 1 费 Gunko（B Rocks 的 Hancock 就是这么做）：它是前期唯一的引擎。</span><span class="en">Kill the 1-cost Gunko first (as B Rocks' Hancock does): it's the only early engine.</span></li>
+        <li><span class="zh">它只有 4 生命值，而且前 3 回合几乎不打你：前期多打领航卡。</span><span class="en">It has 4 Life and barely attacks in the first three turns: pressure the leader early.</span></li>
+      </ul>
+    </div>
+    <div class="box g">
+      <p><span class="tag g"><span class="zh">推测</span><span class="en">GUESS</span></span></p>
+      <ul>
+        <li><span class="zh">算好紫色 Killingham：它锁「基础力量值 7000 以下」和「5000 以下」各 1 张，主力攻击手放 8000 以上的身体就锁不到。</span><span class="en">Plan around purple Killingham: it locks one 7000-base-or-less and one 5000-or-less; 8000+ attackers dodge it.</span></li>
+        <li><span class="zh">废弃区 10 张以上时，「我叫人了」是 +4000 反击，攻击要留 4000 余裕。</span><span class="en">With 10+ in their trash, I'll Make the Call is a +4000 counter; attack with 4000 to spare.</span></li>
+        <li><span class="zh">留意 Shamrock + Cerberus：可以【不可被防御】【放逐】，你的【防御】挡不住，生命值要留余量。</span><span class="en">Watch Shamrock plus Cerberus: Unblockable and Banish make your Blockers useless, so keep a Life buffer.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
+      <ul>
+        <li><span class="zh">牌表：onepiecetopdecks 日本与英文 EB05+OP18 牌表库（12/1 读取，Gunko 14 份）。对局：工作室研究表 Player Reports（HK / MY Coliseum）、X 搜索「軍子 優勝」「軍子 使用」（12/1）。北海指数取自 OP-18 牌表页 v1。</span><span class="en">Lists: onepiecetopdecks' Japanese and English EB05+OP18 databases (read 12/1; 14 Gunko lists). Games: the studio sheet's Player Reports (HK / MY Coliseum) and X searches for 軍子 優勝 and 軍子 使用 (12/1). Index from the OP-18 list page v1.</span></li>
+        <li><span class="zh">视频：YouTube（Atrocious TCG、CoolKidTCG、ZOKUCHI RECO、METAHUB、Hashtag EMB）与哔哩哔哩（还是一只肥肥肥肥羊），读字幕或自动字幕。卡效：工作室卡片资料库英文原文，术语按官方中文综合规则。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Videos: YouTube (Atrocious TCG, CoolKidTCG, ZOKUCHI RECO, METAHUB, Hashtag EMB) and Bilibili (肥羊), read via captions or auto-captions. Card text: the studio card database; terms per the official Chinese rules. Images from asia-en.onepiece-cardgame.com (parallel art first).</span></li>
+      </ul></div>
+    <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
+      <ul>
+        <li><span class="zh">89 局里大赛只有 HK Coliseum 约 22 局，其余是日本店赛、Flagship、EGB；自己写和对手写的战报胜率差很多（82% 对 27%），两边都有偏差。METAHUB 和 Hashtag EMB 是英文环境、模拟器数据，Hashtag EMB 在禁卡表前。</span><span class="en">Only ~22 of the 89 games are from a major (HK Coliseum); the rest are JP shop, Flagship and EGB games. Own-post and opponent-post win rates differ hugely (82% vs 27%); both are biased. METAHUB and Hashtag EMB are English-format sim data, and Hashtag EMB predates the ban list.</span></li>
+        <li><span class="zh">北海参考版和每个对局的「推测」都还没实战验证。GY Robin 为什么克 Gunko 还没找到录像。自动字幕会把卡名听错（例如 Sleeptids 被写成 MMA、Cerberus 被写成 Sarabus），已按卡效核对。</span><span class="en">Our build and every guess are untested. We haven't found footage explaining why GY Robin beats Gunko. Auto-captions mishear card names (Sleeptids as MMA, Cerberus as Sarabus); we checked them against card text.</span></li>
+      </ul></div>
+  </div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.12.01 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.12.01 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+</footer>
+
+<div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div></div>
+
+<script>
+let lang = "zh";
+try{ const s = localStorage.getItem("gunko-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
+function setLang(l){
+  lang = l; document.documentElement.lang = l==="en" ? "en" : "zh-CN";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  document.getElementById("lb-x").textContent = l==="en" ? "Close" : "关闭";
+  try{ localStorage.setItem("gunko-lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function showImg(src, title, cap){
+  const img = document.getElementById("lb-img"); img.src = src; img.alt = title;
+  document.getElementById("lb-cap").innerHTML = cap || "";
+  document.getElementById("lb-t").textContent = title;
+  document.getElementById("lb").hidden = false; document.getElementById("lb-x").focus();
+}
+const closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id==="lb"||e.target.classList.contains("scroll")) closeLb(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
+document.querySelectorAll(".card .im img, .leader img, .mu .lead2 img").forEach(im => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => {
+  const f = im.closest(".card"); let cap = "";
+  if(f){ const d = f.querySelector(".desc"), c = f.querySelector(".code"), n = f.querySelector(".namebar");
+    const t = d ? [...d.children].filter(x => getComputedStyle(x).display!=="none").map(x=>x.textContent).join("") : "";
+    cap = "<b>"+(n?n.textContent:"")+"</b>"+(c?'<div style="opacity:.7;font-size:12px">'+c.textContent+"</div>":"")+(t?"<p style='margin-top:6px'>"+t+"</p>":""); }
+  showImg(im.currentSrc || im.src, im.alt, cap); }); });
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", function(){
+  const pre = document.getElementById(b.dataset.t), t = pre.textContent;
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try{ navigator.clipboard.writeText(t).then(() => { b.querySelector(".zh").textContent = "已复制"; b.querySelector(".en").textContent = "Copied"; }, sel); }catch(e){ sel(); }
+}));
+</script>
+
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+
+
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
+</body></html>
