@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>P Enel 完全攻略 · 北海工作室</title>
+<meta name="description" content="P Enel (OP15-058) 完全攻略：OP-18 环境 HK Coliseum 冠军构筑、12 份上位牌表对照、每张卡的理由、咚!!循环与事件顺序、各对局先后攻与斩杀线、对局录像要点。">
+<meta property="og:title" content="P Enel 完全攻略 · 北海工作室">
+<meta property="og:description" content="OP-18 环境 P Enel (OP15-058)：数据、构筑、资源管理、各对局打法。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}.nbs-foot a{color:#fff}</style>
+<script src="../../aa.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: North Blue Studio match study. Hero, then FOCUS: six must-learn plays, each a big panel with
+   the real video frame beside a step diagram built from card images, arrows and power numbers.
+   Then compact per-video notes (centred VS block, deck traits in the same left/right order). */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e; --mark:#0b2545; --markbg:#eef2f6;
+  --good:#169a5a; --goodbg:#e7f6ee; --bad:#d7262e; --badbg:#fdecee;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.strip .ds{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;padding-block:40px 36px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(32px,5.6vw,56px);line-height:1.12;letter-spacing:.03em;margin:0;text-wrap:balance}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.lede{max-width:64ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.vert{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:20px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.idx a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.4}
+.idx a b{font-family:var(--f-en);font-size:26px;color:var(--red);font-weight:400;line-height:1}
+.idx a:hover{border-color:var(--ink)}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;padding:0 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;line-height:1.7}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.tag.c{color:var(--muted);background:var(--sea);border:1px solid var(--rule)}
+
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:4px}
+.sh h2 .e{font-family:var(--f-en);font-size:clamp(32px,5vw,46px);letter-spacing:.06em;line-height:.95;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:18px;font-weight:900;letter-spacing:.02em;text-wrap:balance}
+.src{font-size:12px;color:var(--muted);max-width:46ch}
+.src a{color:var(--red)}
+
+/* ---------- FOCUS panels ---------- */
+#focus{padding-block:52px 10px}
+.fp{border-top:3px solid var(--ink);padding-block:26px 40px;display:grid;gap:18px}
+.fp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.fp-no{font-family:var(--f-en);font-size:64px;line-height:.8;color:var(--red)}
+.fp-head h3{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3;text-wrap:balance}
+.fp-head .from{font-size:12px;color:var(--muted);margin-top:4px}
+.rule-line{font-size:16px;font-weight:700;background:var(--sea);border-left:5px solid var(--red);padding:10px 14px;max-width:72ch}
+.fp-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+figure.shot{margin:0;display:grid;gap:6px;min-width:0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+figure.shot figcaption{font-size:12px;color:var(--muted)}
+figure.shot figcaption a{color:var(--red);font-family:var(--f-mono);font-weight:700;text-decoration:none}
+
+/* step diagram */
+.dia{background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea);
+  border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:10px;min-width:0}
+.dia-t{font-family:var(--f-en);font-size:16px;letter-spacing:.14em;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:8px 0}
+.step+.step::before{content:"";position:absolute;left:30px;top:-6px;width:2px;height:14px;background:var(--red)}
+.step+.step::after{content:"";position:absolute;left:26px;top:4px;border:5px solid transparent;border-top-color:var(--red)}
+.step img{width:62px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 12px -8px rgba(0,0,0,.6);background:var(--panel);display:block}
+.step .ic{width:62px;aspect-ratio:63/88;border-radius:4px;border:2px dashed var(--muted);display:grid;place-items:center;font-family:var(--f-en);font-size:15px;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.1;padding:4px}
+.step .tx{display:grid;gap:2px;min-width:0}
+.step .tx b{font-size:14px;font-weight:900}
+.step .tx span{font-size:13px;color:var(--muted);line-height:1.6}
+.num{font-family:var(--f-mono);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.step .tx .num .o,.num .o{text-decoration:line-through;color:var(--muted)}
+.step .tx .num .n,.num .n{color:#fff;background:var(--red);padding:0 6px;border-radius:2px}
+.step .tx .num .k,.num .k{color:#fff;background:var(--good);padding:0 6px;border-radius:2px}
+.vsrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lane{border-radius:4px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.lane.ok{background:var(--goodbg);border:1px solid var(--good)}
+.lane.no{background:var(--badbg);border:1px solid var(--bad)}
+.lane h5{margin:0;font-size:13px;font-weight:900}
+.lane.ok h5{color:var(--good)}.lane.no h5{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain img{width:46px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+.chain i{font-style:normal;font-family:var(--f-en);color:var(--red);font-size:18px}
+.chain .x{width:46px;aspect-ratio:63/88;border:2px dashed var(--bad);border-radius:3px;display:grid;place-items:center;color:var(--bad);font-weight:900;font-size:20px}
+.lane p{font-size:12.5px;line-height:1.6}
+.don{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.don span{width:30px;height:42px;border-radius:3px;display:grid;place-items:center;font-family:var(--f-en);font-size:13px;color:#fff;background:var(--l-blue)}
+.don span.r{background:var(--muted);transform:rotate(90deg) translateX(-6px);margin:0 6px}
+.why-box{display:grid;gap:8px;max-width:76ch}
+.why-box p{font-size:14.5px}
+.use{background:var(--markbg);border-left:5px solid var(--mark);padding:12px 14px;font-size:14px}
+.use b{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--mark);margin-right:8px}
+
+/* ---------- per-video notes ---------- */
+section.ch{padding-block:48px 8px;border-top:1px solid var(--rule)}
+.vs{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,40px);margin:0 auto 24px;flex-wrap:wrap}
+.side{display:grid;justify-items:center;gap:6px;text-align:center}
+.side img{width:110px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.side b{font-size:16px;font-weight:900;line-height:1.2}
+.side code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.res{font-family:var(--f-en);font-size:14px;letter-spacing:.12em;padding:0 8px;color:#fff;display:inline-block}
+.res.w{background:var(--win)}.res.l{background:var(--loss)}
+.vsx{font-family:var(--f-en);font-size:42px;color:var(--red);letter-spacing:.05em}
+.solo{display:flex;gap:18px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.solo img{width:96px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.solo>div{flex:1;min-width:240px}
+h4.sub{font-size:15px;font-weight:900;margin:24px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h4.sub::before{content:"";width:14px;height:3px;background:var(--red)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{min-width:0;border-top:4px solid var(--c,var(--ink));background:var(--sea);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.pair h5{margin:0;font-size:14px;font-weight:900}
+ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px}
+ol.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.log>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.when{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;padding-top:3px}
+.when em{display:block;font-style:normal;color:var(--ink)}
+.what{display:grid;gap:5px;min-width:0;font-size:14px}
+.why{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding-left:10px}
+.why b{color:var(--ink)}
+.see{font-size:13px;margin-top:12px}
+.see a{color:var(--red);font-weight:700}
+.formark{margin-top:20px;margin-bottom:36px;background:var(--markbg);border-left:5px solid var(--mark);padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.formark h5{margin:0;font-family:var(--f-en);font-size:19px;letter-spacing:.1em;font-weight:400;color:var(--mark)}
+
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td b{white-space:nowrap}
+.fit{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+footer{padding-block:36px 48px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+@media (max-width:820px){
+  .fp-body{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vert{display:none}
+  .fp-no{font-size:48px}
+  .vsrow{grid-template-columns:1fr}
+  ol.log>li{grid-template-columns:1fr;gap:2px}
+  .side img{width:88px}
+  .vsx{font-size:30px}
+}
+
+/* ---------- additions for the matchup guide ---------- */
+html{scroll-behavior:smooth}
+body{margin:0}
+.strip .back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.hero .wall{position:absolute;z-index:0;top:-90px;right:-80px;width:min(64%,780px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
+.hero .wall img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);display:block}
+.hero .wall img:nth-child(5n+2),.hero .wall img:nth-child(5n+4){transform:translateY(38%)}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sea) 0,var(--sea) 40%,color-mix(in srgb,var(--sea) 72%,transparent) 58%,color-mix(in srgb,var(--sea) 20%,transparent) 80%)}
+.hero .in{z-index:2}
+.hero h1{max-width:16ch}
+.vs-hero{justify-content:flex-start;margin:4px 0 0}
+.vs-hero .side img{width:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--sea);border-top:4px solid var(--ink);padding:12px 14px;display:grid;gap:2px}
+.stat b{font-family:var(--f-en);font-size:44px;line-height:1;letter-spacing:.03em;font-weight:400}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.stat.good{border-top-color:var(--good)}.stat.good b{color:var(--good)}
+.stat.bad{border-top-color:var(--bad)}.stat.bad b{color:var(--bad)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red);padding:6px 0}
+.fp-body.solo-dia{grid-template-columns:minmax(0,1fr)}
+.lane .chain img{cursor:zoom-in}
+.step img{cursor:zoom-in}
+.side img{cursor:zoom-in}
+table.tl tr.hot td{background:var(--badbg)}
+table.tl td:first-child{white-space:nowrap}
+td code,th code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{margin:0;position:relative;display:grid;gap:6px;align-content:start;min-width:0}
+.card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px -12px rgba(0,0,0,.6);display:block;cursor:zoom-in;background:var(--sea)}
+.card figcaption{display:grid;gap:2px;min-width:0}
+.card figcaption b{font-size:13px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}
+.card figcaption code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.card .desc{font-size:12px;line-height:1.55;color:var(--muted)}
+.card.sR figcaption b{border-left:3px solid var(--l-blue);padding-left:6px}
+.card.sB figcaption b{border-left:3px solid var(--l-black);padding-left:6px}
+.cnt{position:absolute;top:6px;right:6px;z-index:1;font-family:var(--f-en);font-size:18px;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:2px;line-height:1.2}
+ol.chk{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14.5px;max-width:80ch}
+ol.chk b{font-weight:900}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.82);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb-in{position:relative;background:var(--panel);color:var(--ink);border-radius:8px;max-width:760px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;padding:18px}
+.lb-in img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px}
+.lb-tx{display:grid;gap:8px;align-content:start}
+.lb-tx b{font-size:18px;font-weight:900;line-height:1.3;padding-right:28px}
+.lb-tx code{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lb-tx p{font-size:14px;line-height:1.75}
+.lb-x{position:absolute;top:8px;right:10px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+@media (max-width:820px){.hero .wall{width:140%;right:-75%;top:-40px;opacity:.45}.hero .veil{background:linear-gradient(90deg,var(--sea) 0,color-mix(in srgb,var(--sea) 85%,transparent) 65%,transparent 100%)}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card figcaption b{font-size:11.5px}.card .desc{font-size:11px}.cnt{font-size:14px;top:4px;right:4px}}
+@media (max-width:560px){.lb-in{grid-template-columns:1fr}.lb-in img{max-width:260px;margin:0 auto}.stat b{font-size:36px}.vs-hero .side img{width:78px}}
+@media (max-width:700px){.grid .desc{display:none}}
+:root{--pp:#7a3fa0;--ppbg:#f3ecf8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pp:#c39be0;--ppbg:#251a33}}
+:root[data-theme="dark"]{--pp:#c39be0;--ppbg:#251a33}
+.eyebrow{color:var(--pp)}.eyebrow::after{background:var(--pp)}
+.sh h2 .e::first-letter{color:var(--pp)}
+.idx a b{color:var(--pp)}
+.rule-line{border-left-color:var(--pp)}
+.don span{background:var(--pp)}
+.don span.g{background:var(--good);width:auto;padding:0 6px}
+.verdict{display:inline-block;font-weight:900;font-size:12px;padding:0 8px;border-radius:2px;color:#fff;white-space:nowrap}
+.verdict.v1{background:var(--good)}.verdict.v2{background:#5c8f3a}.verdict.v3{background:var(--muted)}.verdict.v4{background:#c0661b}.verdict.v5{background:var(--bad)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.mu{border-top:3px solid var(--ink);padding-block:22px 30px;display:grid;gap:14px}
+.mu-h{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mu-h img{width:70px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);cursor:zoom-in}
+.mu-h h3{margin:0;font-size:22px;font-weight:900;line-height:1.25}
+.mu-h h3 code{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
+.mu-h .sub{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--sea);border:1px solid var(--rule);padding:4px 10px;font-size:13px;line-height:1.5}
+.chip b{font-family:var(--f-mono)}
+.chip.go{border-color:var(--pp);background:var(--ppbg);font-weight:900}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid4>div{background:var(--sea);border-top:3px solid var(--c,var(--ink));padding:10px 14px;display:grid;gap:6px;align-content:start;min-width:0}
+.grid4 h5{margin:0;font-size:13.5px;font-weight:900}
+.grid4 ul{font-size:13.5px}
+.lethal{background:var(--ppbg);border-left:5px solid var(--pp);padding:10px 14px;font-size:14px}
+.lethal b.k{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--pp);margin-right:8px}
+.fitrow td:first-child{font-weight:900}
+.minichain{display:flex;gap:4px;flex-wrap:wrap}
+.minichain img{width:40px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;cursor:zoom-in}
+@media (max-width:820px){.grid4{grid-template-columns:1fr}}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;margin:8px 0 10px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea)}
+.side-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;align-items:center}
+.side-row.opp{border-bottom:1px dashed var(--rule)}
+.side-row .ldr{display:grid;justify-items:center;gap:4px;width:64px}
+.side-row .ldr img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;transition:transform .45s;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.side-row .ldr.rest img{transform:rotate(90deg) scale(.82)}
+.side-row .ldr.atk img{animation:lungeU .6s}
+.opp .ldr.atk img{animation:lungeD .6s}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--red);transition:background .4s,transform .4s}
+.pips i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.pips i.lost{animation:pop .7s}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.dons{display:flex;gap:3px;align-items:center}
+.dons i{width:14px;height:20px;border-radius:2px;background:var(--pp);transition:all .4s;display:block}
+.dons i.r{background:var(--muted);transform:rotate(90deg) scale(.85)}
+.dons i.g{background:var(--good)}
+.dons i.d{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.dcount{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.hand{display:flex;align-items:center;gap:0}
+.hand i{width:12px;height:17px;border-radius:2px;margin-left:-4px;background:linear-gradient(135deg,var(--navy),var(--pp));border:1px solid var(--panel);transition:opacity .3s}
+.hand b{font-family:var(--f-mono);margin-left:6px;color:var(--ink)}
+.field{display:flex;flex-wrap:wrap;gap:8px;min-height:78px;align-items:center}
+.fc{position:relative;width:52px;transition:transform .45s,opacity .5s,filter .5s}
+.fc img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;display:block;box-shadow:0 4px 10px -6px rgba(0,0,0,.6);background:var(--panel)}
+.fc .pw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;white-space:nowrap}
+.fc .dn{position:absolute;right:-6px;top:-6px;font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--good);color:#fff;border-radius:99px;padding:0 5px}
+.fc .tg{position:absolute;left:-4px;top:30%;font-style:normal;font-size:9px;font-weight:900;background:var(--bad);color:#fff;padding:0 3px;border-radius:2px;white-space:nowrap}
+.fc.rest{transform:rotate(90deg) scale(.85);margin:0 10px}
+.fc.new{animation:enter .6s}
+.fc.ko{opacity:.25;filter:grayscale(1)}
+.fc.ko::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--bad)}
+.me .fc.atk{animation:lungeU .6s}
+.opp .fc.atk{animation:lungeD .6s}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--ink);color:var(--bg)}
+.banner b{font-family:var(--f-en);font-size:22px;letter-spacing:.08em;font-weight:400}
+.banner span{font-size:12px;text-align:right}
+.banner.win{background:var(--good)}.banner.lose{background:var(--bad)}
+.stage .tagline{font-size:12px;font-weight:700;padding:6px 12px;background:var(--ppbg);color:var(--pp);min-height:30px;transition:opacity .3s}
+.steps2{display:grid;gap:0}
+.st{min-height:62vh;padding:18px 0;display:flex;align-items:center;opacity:.35;transition:opacity .3s}
+.st.on{opacity:1}
+.st .bx{border-left:4px solid var(--rule);padding:6px 0 6px 14px;display:grid;gap:6px;font-size:14px}
+.st.on .bx{border-left-color:var(--pp)}
+.st.o .bx{background:none}
+.st .who{font-family:var(--f-en);font-size:24px;letter-spacing:.06em;line-height:1}
+.st .who small{font-family:var(--f-zh);font-size:12px;color:var(--muted);margin-left:8px;letter-spacing:0}
+.st .w{color:var(--muted);font-size:13px;border-top:1px dashed var(--rule);padding-top:6px}
+.st .nums{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.st:last-child{min-height:48vh}
+@keyframes enter{from{transform:translateY(-16px) scale(.6);opacity:0}to{opacity:1}}
+@keyframes lungeU{40%{transform:translateY(-16px)}}
+@keyframes lungeD{40%{transform:translateY(16px)}}
+@keyframes pop{0%{transform:scale(1.8);background:var(--bad)}100%{transform:scale(1)}}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .stage{top:calc(env(safe-area-inset-top,0px) + 4px);z-index:3}
+  .side-row{padding:6px 8px;gap:8px}
+  .side-row .ldr{width:44px}.side-row .ldr img{width:38px}
+  .fc,.fc img{width:38px}
+  .field{min-height:58px;gap:6px}
+  .banner b{font-size:18px}
+  .st{min-height:70vh;align-items:flex-start;padding-top:24px}
+  .st .bx{background:var(--bg);padding:10px 12px;border:1px solid var(--rule);border-left-width:4px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc img,.ldr img,.dons i,.pips i{transition:none;animation:none!important}}
+
+table.sim{min-width:860px}
+table.sim td{font-size:13.5px}
+table.sim td.t{white-space:nowrap;font-weight:900}
+table.sim tr.b td{background:var(--sea)}
+table.sim td.lf{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+table.sim td .w{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;border-left:3px solid var(--pp);padding-left:8px}
+.cond{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cond>div{padding:10px 14px;display:grid;gap:6px;align-content:start}
+.cond .ok{background:var(--goodbg);border-top:3px solid var(--good)}
+.cond .no{background:var(--badbg);border-top:3px solid var(--bad)}
+.cond h5{margin:0;font-size:14px;font-weight:900}
+.assume{font-size:13px;color:var(--muted);background:var(--sea);border:1px dashed var(--rule);padding:8px 12px;margin-bottom:10px}
+@media (max-width:820px){.cond{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+  <a class="back" href="../../index.html">← 成果目录</a>
+</div></header>
+<div class="hero" id="top">
+  <div class="wall" aria-hidden="true"><img src="cards/OP15-118.jpg" alt=""><img src="cards/OP15-078.jpg" alt=""><img src="cards/OP15-061.jpg" alt=""><img src="cards/OP15-075.jpg" alt=""><img src="cards/OP15-060.jpg" alt=""><img src="cards/OP15-067.jpg" alt=""><img src="cards/OP15-076.jpg" alt=""><img src="cards/OP15-066.jpg" alt=""><img src="cards/OP15-077.jpg" alt=""><img src="cards/OP12-071.jpg" alt=""><img src="cards/OP15-074.jpg" alt=""><img src="cards/OP18-064.jpg" alt=""><img src="cards/OP05-077.jpg" alt=""><img src="cards/OP13-076.jpg" alt=""><img src="cards/ST10-010.jpg" alt=""></div>
+  <div class="veil"></div>
+  <div class="in">
+  <div class="vert">航海日志 · 構築研究</div>
+  <div class="eyebrow">DECK GUIDE</div>
+  <h1>P Enel 完全攻略</h1>
+  <div class="vs vs-hero"><div class="side"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><b>P Enel</b><code>OP15-058</code></div></div>
+  <div class="dateline"><time>2026.12.01</time><span>OP-18 · 亚洲 11/28 禁限后 · 12 份上位牌表 · METAHUB 9,864 局 · X 逐局战报约 320 局 · 4 部对局视频 · 卡效已逐张对照卡片资料库原文</span></div>
+  <p class="lede"><b>结论：</b>P Enel 在当前环境是<b>梯队内卡组</b>，不是「不推荐」：HK Coliseum 冠军（14-2，决赛是 Enel 镜像），METAHUB A 级 52%，Alicante 区域赛 Top 32 有 7 副。它是<b>速攻型</b>：每回合用 0 费雷事件除去、领航卡把 4 张咚!!附加到 1 费角色，第 5–6 回合打完；拖过 10 回合就明显变弱。最大的变数是<b>先后攻</b>（先攻 59%、后攻 43%）。好打 RP Luffy、PK Gunko、R Law；难打 RG Luffy、GY Robin，对 B Rocks 略劣。</p>
+  <div class="legend"><span><span class="tag f">事实</span>战报、牌表、视频里看到的</span><span><span class="tag c">解说观点</span>解说、攻略作者或玩家的判断</span><span><span class="tag g">我们推测</span>工作室的推论，未实测</span></div>
+  <nav class="idx" aria-label="目录">
+    <a href="#fit"><b>V</b>结论：怎样赢</a>
+    <a href="#engine"><b>E</b>领航卡：咚!!循环</a>
+    <a href="#data"><b>D</b>对局数据</a>
+    <a href="#sim"><b>S</b>逐回合沙盘推演</a>
+    <a href="#cards"><b>L</b>构筑 50 + 候补 10</a>
+    <a href="#res"><b>R</b>手牌与事件管理</a>
+    <a href="#mull"><b>M</b>留牌与先后攻</a>
+    <a href="#focus"><b>F</b>6 个必学要点</a>
+    <a href="#mu"><b>U</b>各对局打法</a>
+    <a href="#log"><b>V</b>录像日志</a>
+  </nav>
+  </div>
+</div>
+<main>
+<section class="ch" id="fit"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z">结论：怎样赢</span></h2><p class=src>数据见 DATA，逐回合打法见 SANDBOX。</p></div>
+
+  <div class="stats">
+    <div class="stat good"><b>14-2</b><span>HK Flame-Flame Fruit Coliseum 冠军（Ohm，决赛 Enel 镜像）</span></div>
+    <div class="stat"><b>52.0%</b><span>METAHUB 天梯 9,864 局（A 级，出场率 9.6%）</span></div>
+    <div class="stat good"><b>58.8%</b><span>Enel 先攻胜率</span></div>
+    <div class="stat bad"><b>43.3%</b><span>Enel 后攻胜率</span></div>
+    <div class="stat"><b>10.7</b><span>平均回合数（双方合计）</span></div>
+  </div>
+  <ol class="chk">
+   <li><b>猜拳赢了就先攻。</b><span class="tag f">事实</span>先攻 59%、后攻 43%，镜像先攻方 60%。</li>
+   <li><b>每回合咚!!用满：事件和登场时抽牌先打，领航卡最后启动。</b><span class="tag g">我们推测</span>一回合最多 5 张咚!!−X 是免费的，少打一张就少一张牌或一次除去（<a href="#engine">LEADER</a>）。</li>
+   <li><b>第 2 回合就打进 2 血。</b><span class="tag g">我们推测</span>2 个 1 费 + El Thor 清掉对手的 1 费，Shura【速攻】吃 4 张咚!!变 6000–7000。</li>
+   <li><b>在对手的大回合前把它压到 2 血、手牌压到 6 张左右。</b><span class="tag f">事实</span>对手 7 张以上手牌时 Law 撕 2 张（撕到过 Newgate、Alvida）。</li>
+   <li><b>只拆【防御】，不跟大怪换。</b><span class="tag f">事实</span>Mamaragan 休息、Lightning Dragon 不让它起来，用三个 6000–7000 逼对手每下出 2 张反击。</li>
+   <li><b>留 2–3 张 +2000 反击给对手的斩杀回合。</b><span class="tag g">我们推测</span>Varie / El Thor / Kiten 都能当反击，Mamaragan 反击还抽 1。</li>
+   <li><b>第 5–6 回合打完。</b><span class="tag c">攻略</span>METAHUB 旧环境统计：10 回合内结束的局赢 89%，超过 16 回合只赢 21%。</li>
+  </ol>
+  <p class="src" style="margin-top:12px">好打：RP Luffy、PK Gunko、R Law。难打：RG Luffy、GY Robin、BY Spandam，对 B Rocks 略劣。各对局见 <a href="#mu">MATCHUPS</a>。</p>
+</div></section>
+<section class="ch" id="engine"><div class="in">
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z">领航卡：咚!!只有 6 张，咚!!−X 几乎是免费的</span></h2><p class=src>卡效来自卡片资料库原文。Q&amp;A 编号来自官方问答。</p></div>
+
+  <div class="solo"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><div><p><span class="tag f">事实</span><b>咚!!卡组只有 6 张。第 2 回合起每回合 1 次：补 1 张活动 + 最多 4 张休息咚!!，再把最多 4 张休息咚!!附加给 1 个角色。</b>（点卡图看原文）</p></div></div>
+  <div class="vsrow" style="margin-bottom:18px">
+   <div class="lane ok"><h5>先攻：第 2 回合启动后</h5><div class="don"><span>咚</span><span>咚</span><span>咚</span><span>咚</span><span class="r">咚</span><span class="r">咚</span></div><p>咚!!卡组 6 张：第 1 回合 1 张，第 2 回合 +2 = 3 张，领航卡补 1 活动 + 2 休息，场上 6 张（4 活动、2 休息），2 张休息附加给 1 费角色 → 4000。</p></div>
+   <div class="lane ok"><h5>后攻：第 2 回合启动后</h5><div class="don"><span>咚</span><span>咚</span><span>咚</span><span>咚</span><span>咚</span><span class="r">咚</span></div><p>第 1 回合 2 张，第 2 回合 +2 = 4 张，领航卡补 1 活动 + 1 休息，场上 6 张（5 活动、1 休息）。后攻第 2 回合可以多 1 张活动咚!!。</p></div>
+  </div>
+  <div class="dia"><div class="dia-t">每回合标准顺序（第 3 回合起，6 张咚!!全活动）</div><ol class="steps">
+   <li class="step"><img src="cards/OP15-067.jpg" alt="Shura" data-id="OP15-067" loading="lazy"><div class="tx"><b>① 先登场 1 费角色</b><span class=num><span class=o>6 活动</span><span class=n>5 活动 + 1 休息</span></span><span>登场把 1 张咚!!置为休息。</span></div></li>
+   <li class="step"><img src="cards/OP15-078.jpg" alt="Mamaragan" data-id="OP15-078" loading="lazy"><div class="tx"><b>② 再用咚!!−X：登场时抽牌、雷事件</b><span class=num><span class=n>咚!!卡组 4 张</span></span><span>Shura 登场时咚!!−1、Mamaragan 咚!!−2、El Thor 咚!!−1……退回去的咚!!等一下全部会被领航卡补回来。</span></div></li>
+   <li class="step"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><div class="tx"><b>③ 启动领航卡</b><span class=num><span class=k>+1 活动</span><span class=k>+最多 4 休息</span></span><span>咚!!卡组里有几张就补几张（最多 5）。</span></div></li>
+   <li class="step"><img src="cards/OP15-061.jpg" alt="Ohm" data-id="OP15-061" loading="lazy"><div class="tx"><b>④ 4 张休息咚!!附加给 1 个 1 费角色</b><span class=num><span class=o>2000</span><span class=n>6000</span></span><span>休息状态的咚!!只能靠领航卡这一步附加，所以一定要附加满。</span></div></li>
+   <li class="step"><img src="cards/OP15-118.jpg" alt="Enel（SEC）" data-id="OP15-118" loading="lazy"><div class="tx"><b>⑤ 剩下的活动咚!!：登场 / 附加 / 留着</b><span>活动咚!!可以再附加给领航卡或角色（每张 +1000），或者留给对手回合不用（这副卡组的反击不需要咚!!）。</span></div></li>
+  </ol></div>
+  <div class="why-box" style="margin-top:16px">
+   <p><span class="tag f">事实</span><b>「咚!!在 6 张以下」的条件在这副卡组几乎永远成立</b>，因为咚!!卡组本来就只有 6 张。所以 Ohm −1000、Satori 看顶 2 张、Shura【速攻】、Enel +2000 和「不会被对手效果离场」都是常驻效果。</p>
+   <p><span class="tag f">事实</span>第 1 回合启动领航卡什么都不会发生（Q&amp;A Q1249，卡效写的是「第 2 个回合以后」）。</p>
+   <p><span class="tag f">事实</span>MY Coliseum 第 1 轮解说提到裁判纠正过一次：领航卡补进来的<b>休息</b>咚!!要在领航卡效果里附加；活动咚!!要另外在主要阶段附加（<a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=373s" target="_blank" rel="noopener">6:13</a>）。</p>
+   <p><span class="tag g">我们推测</span>领航卡一回合最多补 5 张（1 活动 + 4 休息），所以<b>一回合咚!!−X 加起来不超过 5 都是「免费」的</b>；超过 5 张的那部分才真的少了咚!!。先登场再用咚!!−1，退回的可以选刚置为休息的那张（我们对综合规则的理解，如有疑问以裁判为准），这样活动咚!!不会浪费。</p>
+   <p><span class="tag g">我们推测</span><b>最常见的错：</b>先启动领航卡再打事件。这样事件退回的咚!!本回合就补不回来了，等于每张雷事件真的花了 1–2 费。</p>
+  </div>
+</div></section>
+<section class="ch" id="data"><div class="in">
+  <div class="sh"><h2><span class="e">DATA</span><span class="z">对局数据：A 级，但先后攻差 15%</span></h2><p class=src>天梯数据：METAHUB（optcgwebsim.com，11/15–11/29，含 11/28 禁限前约两周的局）。X 战报：11/27–12/01 玩家逐局帖约 320 局（禁限后为主），换算成 Enel 方胜负。</p></div>
+
+  <div class="why-box" style="margin-bottom:16px">
+   <p><span class="tag f">事实</span>11/28 亚洲禁限只加了一组（EB05-001 Bonney 不能和 OP13-001 / OP01-002 同卡组），没有动到 Enel 的任何卡。<b>但 RG Luffy 因此少了 Bonney</b>，所以 METAHUB 的 RG Luffy 数字有一部分是禁限前更强的版本。</p>
+   <p><span class="tag f">事实</span>出场率：onepiecetopdecks 日本区 215 份上位牌表里 16 份 Enel，英文区 186 份里 7 份；torecamap 11/28 梯队表 Standard tier 1；SilverOPTCG 说 Alicante 区域赛 Enel 的进 Top 32 转换率最高（7 副）。</p>
+   <p><span class="tag f">事实</span>X 战报有偏差：Enel 玩家自己报的是 110-43，对手报的是 47-89（大家更爱报赢的局），所以只看大致方向。</p>
+  </div>
+  <div class="tbl"><table><thead><tr><th>对手</th><th class="n">METAHUB 胜率</th><th class="n">局数</th><th class="n">Enel 先攻</th><th class="n">Enel 后攻</th><th class="n">X 战报</th><th>判断</th></tr></thead><tbody><tr><td><b>B Buggy</b> <code>OP09-042</code></td><td class="n">53.9%</td><td class="n">822</td><td class="n">69%</td><td class="n">39%</td><td class="n">31-38</td><td><span class="verdict v3">五五，先攻有利</span></td></tr><tr><td><b>B Rocks</b> <code>OP17-039</code></td><td class="n">44.2%</td><td class="n">1,165</td><td class="n">52%</td><td class="n">35%</td><td class="n">37-33</td><td><span class="verdict v4">略劣，后攻很难</span></td></tr><tr><td><b>PK Gunko</b> <code>OP18-060</code></td><td class="n">58.0%</td><td class="n">1,232</td><td class="n">66%</td><td class="n">48%</td><td class="n">19-12</td><td><span class="verdict v2">有利</span></td></tr><tr><td><b>RP Luffy</b> <code>ST10-002</code></td><td class="n">73.6%</td><td class="n">707</td><td class="n">77%</td><td class="n">70%</td><td class="n">35-11</td><td><span class="verdict v1">大优</span></td></tr><tr><td><b>GP Franky</b> <code>OP18-021</code></td><td class="n">53.3%</td><td class="n">642</td><td class="n">56%</td><td class="n">50%</td><td class="n">9-12</td><td><span class="verdict v3">五五</span></td></tr><tr><td><b>BY Spandam（黑黄）</b> <code>OP18-079</code></td><td class="n">43.4%</td><td class="n">488</td><td class="n">45%</td><td class="n">39%</td><td class="n">11-9</td><td><span class="verdict v4">略劣</span></td></tr><tr><td><b>RG Luffy</b> <code>OP13-001</code></td><td class="n">36.8%</td><td class="n">486</td><td class="n">48%</td><td class="n">23%</td><td class="n">5-14</td><td><span class="verdict v5">劣</span></td></tr><tr><td><b>R Law</b> <code>OP14-001</code></td><td class="n">57.4%</td><td class="n">474</td><td class="n">69%</td><td class="n">46%</td><td class="n">14-12</td><td><span class="verdict v2">有利</span></td></tr><tr><td><b>GY Robin</b> <code>EB05-010</code></td><td class="n">37.5%</td><td class="n">413</td><td class="n">46%</td><td class="n">26%</td><td class="n">3-4</td><td><span class="verdict v5">劣</span></td></tr><tr><td><b>RB Sabo（红黑）</b> <code>OP13-004</code></td><td class="n">60.6%</td><td class="n">358</td><td class="n">68%</td><td class="n">53%</td><td class="n">—</td><td><span class="verdict v2">有利</span></td></tr><tr><td><b>G Luffy</b> <code>OP18-022</code></td><td class="n">54.7%</td><td class="n">274</td><td class="n">61%</td><td class="n">45%</td><td class="n">3-1</td><td><span class="verdict v3">五五偏好</span></td></tr><tr><td><b>RG Luffy &amp; Ace</b> <code>ST30-001</code></td><td class="n">42.5%</td><td class="n">275</td><td class="n">56%</td><td class="n">31%</td><td class="n">—</td><td><span class="verdict v4">略劣</span></td></tr><tr><td><b>B All Sunday</b> <code>OP18-041</code></td><td class="n">45.5%</td><td class="n">264</td><td class="n">53%</td><td class="n">36%</td><td class="n">—</td><td><span class="verdict v4">略劣</span></td></tr><tr><td><b>K Teach</b> <code>OP09-081</code></td><td class="n">53.6%</td><td class="n">138</td><td class="n">—</td><td class="n">—</td><td class="n">4-4</td><td><span class="verdict v3">五五</span></td></tr><tr><td><b>P Kaido</b> <code>OP17-058</code></td><td class="n">40.8%</td><td class="n">130</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="verdict v4">略劣</span></td></tr><tr><td><b>BY Nami</b> <code>OP11-041</code></td><td class="n">29.6%</td><td class="n">71</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="verdict v5">很劣（样本小）</span></td></tr><tr><td><b>Y Enel</b> <code>OP05-098</code></td><td class="n">32.0%</td><td class="n">50</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="verdict v5">很劣（样本小）</span></td></tr><tr><td><b>镜像 P Enel</b> <code>OP15-058</code></td><td class="n">—</td><td class="n">282</td><td class="n">60%</td><td class="n">40%</td><td class="n">—</td><td><span class="verdict v3">先攻者 60%</span></td></tr></tbody></table></div>
+  <p class="src" style="margin:8px 0 22px">「判断」是工作室综合 METAHUB、X 战报和强玩家结果给的，<span class="tag g">我们推测</span>。METAHUB 是 OPTCGSim 天梯，水平参差，强玩家对局见下表。</p>
+  <h4 class="sub">大赛与强玩家结果</h4>
+  <div class="tbl"><table><thead><tr><th>玩家</th><th>比赛</th><th>成绩</th><th>要点</th></tr></thead><tbody><tr><td><b>Ohm (@ohmapsswg)</b></td><td>HK Flame-Flame Fruit Coliseum</td><td class="fit">冠军 14-2</td><td>决赛 Enel 镜像。牌表就是标准型（见 LISTS）。</td></tr><tr><td><b>Jet Sheng</b></td><td>HK Coliseum</td><td class="fit">亚军 12-3</td><td>4 Satori、3 Law、1 Franky、1 Senor Pink。</td></tr><tr><td><b>Yin</b></td><td>HK Coliseum</td><td class="fit">Top 16（10-4）</td><td>瑞士轮赢 Rocks ×2、G Luffy、R Law、RP Luffy、RB Sabo、Buggy；输 R Ace、镜像。</td></tr><tr><td><b>Tien Khai</b></td><td>MY Flame-Flame Fruit Coliseum</td><td class="fit">Top 16（8-3）</td><td>4 Reiju、0 Law。</td></tr><tr><td><b>PBJOnePi</b></td><td>MY Coliseum</td><td class="fit">Top 16（9-3）</td><td>后攻 2-0 赢 Rocks、后攻赢 Buggy、先攻输 RG Luffy、先攻赢 RP Luffy。</td></tr><tr><td><b>julian</b></td><td>MY Coliseum</td><td class="fit">3-3</td><td>直播局后攻输 BY Teach；先攻对 Rocks 1-1（「Gamma Knife 放假了」）；先攻输 BY Spandam。</td></tr><tr><td><b>Belgate (@you96)</b></td><td>大阪 CS</td><td class="fit">Top 8（9-2）</td><td>后攻对 Buggy 1-1，对 RP Luffy 3-0，先攻赢 RG Luffy、Kaido。</td></tr><tr><td><b>gabriele Di Bella</b></td><td>Alicante EGB</td><td class="fit">Top 16（8-1）</td><td>对 Buggy 3-0、Rocks 1-1、Gunko、Spandam、Rosinante 都赢；大多赢了猜拳。</td></tr><tr><td><b>Andrea Zanotti</b></td><td>Alicante EGB</td><td class="fit">Top 8（8-1）</td><td>4 Holly + 4 Law 的另类构筑。</td></tr><tr><td><b>Mufasa</b></td><td>Alicante 区域赛</td><td class="fit">Top 32</td><td>对 Buggy 3-1（输的那局「没抽到 Gamma Knife」），Top 32 输 Rocks。</td></tr><tr><td><b>Zakki</b></td><td>日本 3v3 CS</td><td class="fit">冠军</td><td>3 Law、2 Franky、4 Gamma Knife。</td></tr><tr><td><b>Pandorobou</b></td><td>日本 SB（11/27）</td><td class="fit">冠军</td><td>1 Killingham、1 Law、2 Reiju。</td></tr></tbody></table></div>
+  <div class="why-box" style="margin-top:14px">
+   <p><span class="tag f">事实</span>对手视角：MY Coliseum 的 RG Luffy 玩家 KongRedrabbit 先攻两次赢 Enel，AtlasLearner 对 Enel 2-1；Gunko 玩家 Gavrielteo 两次赢 Enel，RyanKai 两次输；Rocks 玩家 JonatanMS8 两次赢 Enel；Buggy 玩家 pagandei 输给 Enel（「没抽到 Alvida」）。</p>
+  </div>
+</div></section>
+<section class="ch" id="sim"><div class="in">
+  <div class="sh"><h2><span class="e">SANDBOX</span><span class="z">逐回合沙盘推演：节奏 = 每回合咚!!用满</span></h2><p class=src>推演 A、B 是工作室按卡效原文和 Coliseum 录像里的常见出牌推的，手牌是一种合理抽法，不是唯一结果。推演 C 是 MY Coliseum R2 的真实对局（看不到手牌张数）。E = Enel 回合，B / R = 对手回合。</p></div>
+
+  <div class="why-box" style="margin-bottom:18px">
+   <p><span class="tag g">我们推测</span><b>先看一个数字：</b>Enel 从第 2 回合起每回合有 6 张咚!!，<b>再加最多 5 张「免费」的咚!!−X</b>（领航卡补回来）。所以每回合实际能用的资源是 6 + 5 = 11 左右。一回合只打 1 张事件、或者先启动领航卡再打事件，都是在浪费这 5 张。下面每一回合都按「咚!!−X 打满」来推。</p>
+   <p><span class="tag g">我们推测</span>Buggy 的强势回合：后攻第 3 回合（6 咚!!）/ 先攻第 3 回合（5 咚!!）领航卡出 Alvida → Croc &amp; Mihawk；连续两回合 Alvida；之后 Mr.3（4 费 Galdino）+ 领航卡出 10 费 Buggy。前期 Buggy 通常不出拳，拿血换手牌。</p>
+  </div>
+  <h4 class="sub">推演 A：Enel 先攻 vs B Buggy（推荐的打法）</h4>
+  <p class="assume">起手：Pudding、Ohm、Shura、El Thor、Gamma Knife（2 个 1 费 + 2 张除去，保留）。Buggy 走「前两回合 Alvida、后面 Mr.3 + 10 费 Buggy」的最强路线。</p>
+  <div class="scrolly" data-sim="A"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP09-042.jpg" alt="B Buggy" data-id="OP09-042"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Buggy</b><span>咚!! <b class="dcount">0</b></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP15-058.jpg" alt="P Enel" data-id="OP15-058"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">P Enel</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st e" data-i="0"><div class="bx"><div class="who">E1<small>咚!! 1/1 · 血 Enel/对手 5 / 5</small></div><div>Pudding（1）看顶 4 张拿 Mamaragan。</div></div></div><div class="st o" data-i="1"><div class="bx"><div class="who">B1<small>咚!! 2/2 · 血 Enel/对手 5 / 5</small></div><div>Mr.3 Galdino（1）检索 Alvida；Cross Guild 事件（1）检索 Croc &amp; Mihawk。</div></div></div><div class="st e" data-i="2"><div class="bx"><div class="who">E2<small>咚!! 3 + 咚!!−X 3 张（全部补回） · 血 Enel/对手 5 / 3</small></div><div>Ohm（1）→ 咚!!−1 抽 1；Shura（1）→ 咚!!−1 抽 1；El Thor 咚!!−1：KO Galdino、Shura +1000。<b>然后</b>领航卡：+1 活动 +4 休息，4 张附加 Shura。Shura【速攻】7000、领航卡附加 1 张 6000，两下都打脸。</div><div class="w">咚!!−X 3 次换来 2 张牌 + 1 次除去，没有少用一张咚!!。Buggy 前期不出拳、拿血换手牌，所以直接吃 2 血。</div></div></div><div class="st o" data-i="3"><div class="bx"><div class="who">B2<small>咚!! 4/4 · 血 Enel/对手 4 / 3</small></div><div>4 费 Buggy（4）：废弃自己 + 1 张，登场 6 费 Mihawk（7000【防御】，抽 2 弃 1）。领航卡 5000 打 Enel，Enel 吃。</div></div></div><div class="st e" data-i="4"><div class="bx"><div class="who">E3<small>咚!! 6 + 咚!!−X 3 张 · 血 Enel/对手 4 / 2</small></div><div>Law（4）→ 咚!!−1：Buggy 手牌 7 张 → 废弃 2 张（它自己选）。Gamma Knife（2）→ 咚!!−1：Mihawk 7000 → 2000。Kiten 咚!!−1 抽 1。领航卡 +1 活动 +2 休息：Ohm 附加 4 张 6000 打 Mihawk（战斗 KO，不是效果），领航卡 +1 打 6000 进。</div><div class="w">Buggy 后攻第 3 回合（6 咚!!）才出 Alvida。你要在那之前：把它打到 2 血、把它手牌压到 6 张左右、场上不留【防御】。</div></div></div><div class="st o" data-i="5"><div class="bx"><div class="who">B3<small>咚!! 6/6 · 血 Enel/对手 3 / 2</small></div><div>领航卡（休息 5 + 废弃 1）：Alvida 抽 2 → 登场 Croc &amp; Mihawk（抽 2 弃 1）→ 登场 Cabaji。剩 1 咚!!：Mr.3 Galdino 检索。领航卡 5000 打 Enel，Enel 吃（拿到 Gamma）。</div></div></div><div class="st e" data-i="6"><div class="bx"><div class="who">E4<small>咚!! 6 + 咚!!−X 4 张 · 血 Enel/对手 3 / 1</small></div><div>Gamma（2）→ 咚!!−1：Cabaji 6000 → 1000。Mamaragan 咚!!−2：休息 Cabaji、抽 1。Shura #2（1）→ 咚!!−1 抽 1。领航卡 +1 活动 +3 休息 → Shura #2 附加 3（【速攻】5000），剩 3 活动分给 Shura #2 / 领航卡 / Law → 三个 6000。2000 的小怪去打 Galdino（战斗 KO，C&amp;M 保护不到）。</div><div class="w"><b>不去碰 Alvida。</b>拆掉唯一的【防御】，用三个 6000 逼 Buggy 每下出 2000 以上反击：它挡 2 下、吃 1 下，手牌掉 3–4 张。</div></div></div><div class="st o" data-i="7"><div class="bx"><div class="who">B4<small>咚!! 8/8 · 血 Enel/对手 3 / 1</small></div><div>8 咚!!：领航卡出第二只 Alvida（抽 2，带 Mihawk）+ Mr.1（2）让领航卡【防御不可】。攻击：Alvida 7000、C&amp;M 7000、领航卡 6000【防御不可】。</div></div></div><div class="st e" data-i="8"><div class="bx"><div class="who">E 防守<small>咚!! — · 血 Enel/对手 3 / 1</small></div><div>Law【防御】挡 Alvida（Law 被打掉）；C&amp;M 7000：Varie +2000 + Kiten +2000；领航卡 6000：El Thor +2000。3 张 0 费事件挡住，<b>Enel 留在 3 血</b>。</div><div class="w">这就是为什么 E4 不能把事件全打光：Buggy 的斩杀回合要 3 张反击。</div></div></div><div class="st e" data-i="9"><div class="bx"><div class="who">E5<small>咚!! 6 + 咚!!−X · 血 Enel/对手 3 / 0</small></div><div>Enel SEC（6）→ 咚!!−1 看顶 5 张拿 Mamaragan / Gamma，休息 Mihawk 或 −5000 后打掉。剩下的 6000 + 1 费群攻打最后 1 血 + 斩杀。</div><div class="w">必须在这回合打完：Buggy 下回合 10 咚!! = Mr.3（4，你费用 9 以下的角色不能攻击）+ 领航卡出 10 费 Buggy（5，把你一个 1 费送卡组底）。</div></div></div></div></div><p class="src" style="margin:4px 0 0">牌桌说明：Enel 的咚!!，紫 = 活动、灰横置 = 休息、绿 = 已附加、空框 = 在咚!!卡组；卡片下方是当前力量值，右上绿色数字是附加的咚!!；红点是血；✕ = 被 KO 或离场。往下滑，牌桌跟着每一步变化。</p>
+  <div class="cond"><div class="ok"><h5>✓ 赢的条件</h5><ul><li>E2 打进 2 血：要有 2 个 1 费身体，其中一个是 Shura（【速攻】）或者 El Thor 能清掉 Galdino。</li><li>E3 拆掉 Mihawk + Law 撕 2 张：Buggy 出 Alvida 前只剩 2 血、手牌 6 张左右。</li><li>E4 只拆【防御】不碰 Alvida，三个 6000 逼它出牌；<b>手里留 3 张 +2000 反击</b>给它的 Mr.1 回合。</li><li>E5 有 Mamaragan / Gamma 处理新的 Mihawk，在它 10 咚!!前打完。</li></ul></div><div class="no"><h5>✗ 缺了就会输</h5><ul><li>E2 只有 1 个身体：只打进 1 血，Buggy 第 3 回合 Alvida 时还有 4 血，后面要多打一整回合。</li><li>E3 拿 Gamma 去打 Alvida：C&amp;M 每回合一次保护会让你白花一张（要 Gamma + El Thor ×2 才打得掉）。</li><li>E4 把 Varie / Kiten / El Thor 全当主要用掉：B4 Mr.1 回合挡不住，Enel 从 3 血直接被打死。</li><li>拖到 B5：Mr.3 锁 Enel SEC + 10 费 Buggy，你没有攻击者了。</li></ul></div></div>
+  <h4 class="sub" style="margin-top:30px">推演 B：Enel 后攻 vs B Buggy（为什么只有 39%）</h4>
+  <p class="assume">同样的 Buggy 路线，但它先攻：第 3 回合 5 咚!!就出 Alvida 全套，比推演 A 早你一个回合。</p>
+  <div class="scrolly" data-sim="B"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP09-042.jpg" alt="B Buggy" data-id="OP09-042"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Buggy</b><span>咚!! <b class="dcount">0</b></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP15-058.jpg" alt="P Enel" data-id="OP15-058"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">P Enel</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st o" data-i="0"><div class="bx"><div class="who">B1<small>咚!! 1/1 · 血 Enel/对手 5 / 5</small></div><div>Mr.3 Galdino（1）检索。</div></div></div><div class="st e" data-i="1"><div class="bx"><div class="who">E1<small>咚!! 2 + 咚!!−X 2 · 血 Enel/对手 5 / 5</small></div><div>2 咚!!：Ohm（1）→ 咚!!−1 抽 1；Shura（1）→ 咚!!−1 抽 1。场上 0 咚!!，咚!!卡组 6 张。</div><div class="w">代价：第 2 回合开始只有 2 张活动咚!!（领航卡补回的大多是休息状态）。但雷事件都是 0 费，第 2 回合只需要 1 张活动咚!!出 Pudding，所以这 2 张牌是划算的。</div></div></div><div class="st o" data-i="2"><div class="bx"><div class="who">B2<small>咚!! 3/3 · 血 Enel/对手 5 / 5</small></div><div>3 咚!!：Cross Guild 事件 + Galdino #2 检索，铺手牌。不攻击。</div></div></div><div class="st e" data-i="3"><div class="bx"><div class="who">E2<small>咚!! 2 + 咚!!−X 2（领航卡补到 5–6 张） · 血 Enel/对手 5 / 3</small></div><div>2 张活动咚!!：Pudding（1）找事件；El Thor 咚!!−1 KO 1 个 Galdino；Kiten 咚!!−1 抽 1 + 另一个 Galdino −1000 → 用 Ohm 2000 战斗打掉。领航卡补满，4 张附加 Shura → 6000（+1000 El Thor = 7000），领航卡 6000 打脸。</div></div></div><div class="st o" data-i="4"><div class="bx"><div class="who">B3<small>咚!! 5/5 · 血 Enel/对手 4 / 3</small></div><div>5 咚!!：领航卡 → Alvida 抽 2 → Croc &amp; Mihawk 抽 2 弃 1 → Cabaji。领航卡 5000 打 Enel。</div><div class="w">差别在这里：先攻时你 E3 有一整回合拆 Mihawk、出 Law；后攻时你 E3 面对的已经是 Alvida 全套。</div></div></div><div class="st e" data-i="5"><div class="bx"><div class="who">E3<small>咚!! 6 + 咚!!−X 4 · 血 Enel/对手 4 / 1–2</small></div><div>Law（4）→ 咚!!−1：Buggy 废弃 2。Gamma（2）→ 咚!!−1：Cabaji 1000。Mamaragan 咚!!−2：休息 Cabaji。领航卡补咚!!后 6000 ×2 打脸。</div><div class="w">一回合要同时用 Law、Gamma、Mamaragan：任何一张没摸到就只能打进 1 下。</div></div></div><div class="st o" data-i="6"><div class="bx"><div class="who">B4<small>咚!! 7/7 · 血 Enel/对手 2 / 1–2</small></div><div>7 咚!!：Alvida（攻击时无效化你 1 个角色）、C&amp;M 打 Enel；Mr.4（休息 5 咚!!）把你 2 个 1 费 / Law 送卡组底（Enel 不受影响）。</div></div></div><div class="st e" data-i="7"><div class="bx"><div class="who">E4<small>咚!! 6 · 血 Enel/对手 2 / ?</small></div><div>手里剩 2–3 张。要打完 Buggy 的 1–2 血，还要穿过 Mihawk / Cabaji【防御】。</div></div></div><div class="st o" data-i="8"><div class="bx"><div class="who">B5<small>咚!! 9/9 · 血 Enel/对手 0 / ?</small></div><div>9 咚!!：Mr.3（4）让 Enel SEC 不能攻击 + 领航卡出 10 费 Buggy（5）送走你一个角色；Alvida ×2 + C&amp;M 打 2 血的 Enel。</div></div></div></div></div><p class="src" style="margin:4px 0 0">牌桌说明：Enel 的咚!!，紫 = 活动、灰横置 = 休息、绿 = 已附加、空框 = 在咚!!卡组；卡片下方是当前力量值，右上绿色数字是附加的咚!!；红点是血；✕ = 被 KO 或离场。往下滑，牌桌跟着每一步变化。</p>
+  <div class="cond"><div class="ok"><h5>✓ 赢的条件</h5><ul><li>E1 两个 1 费都咚!!−1 抽牌，E2 打进 2 血。</li><li>E3 同时有 Law、Gamma、Mamaragan：把 Buggy 打到 1 血、手牌压到 5 张以下。</li><li>B4 用 Mamaragan 当反击（抽牌），保住 3 血进 E4。</li></ul></div><div class="no"><h5>✗ 缺了就会输</h5><ul><li>E3 三张里缺一张：Buggy 还有 3 血，你要打两个回合，但 B5 的 Mr.3 + 10 费 Buggy 只给你一个回合。</li><li>B4 用 Varie / Kiten 挡完后手牌只剩 1–2 张：E4 打不出 3 次有效攻击。</li></ul></div></div>
+  <p class="src" style="margin-top:10px"><span class="tag g">我们推测</span>结论：后攻对 Buggy 要「一个都不能缺」，所以数据只有 39%。猜拳输了被迫后攻，起手要更看重 Law 和 Gamma，而不是第二个 1 费。</p>
+  <h4 class="sub" style="margin-top:30px">推演 C：Enel 后攻 vs B Rocks（MY Coliseum R2 真实对局，Enel 胜）</h4>
+  <p class="assume">视频没有显示全部手牌张数，只记录了能看到的咚!!用法和血量。</p>
+  <div class="scrolly" data-sim="C"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP17-039.jpg" alt="B Rocks" data-id="OP17-039"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Rocks</b><span>咚!! <b class="dcount">0</b></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP15-058.jpg" alt="P Enel" data-id="OP15-058"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">P Enel</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st e" data-i="0"><div class="bx"><div class="who">E1<small>咚!! 2 · 血 Enel/对手 5 / 5</small></div><div>后攻 2 咚!!：Pudding + Satori（咚!!−1 抽 1）。Rocks 用 Stussy 锁 Satori。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=191s" target="_blank" rel="noopener">3:11</a> Rocks 特意锁 Satori：它的看顶 2 张会让 Enel 每回合都找到要的事件。</div></div></div><div class="st e" data-i="1"><div class="bx"><div class="who">E2<small>咚!! 4 + 咚!!−X 2 · 血 Enel/对手 5 / 4</small></div><div>领航卡 4 张附加 Pudding；<b>Law（4）咚!!−1</b>：Rocks 手牌 7 张以上 → 废弃 Newgate 和「No Authority…」。Varie 咚!!−1：Law 费用 6，躲 Gloriosa。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=247s" target="_blank" rel="noopener">4:07</a> 没花 Gamma 就处理掉 Newgate。</div></div></div><div class="st o" data-i="2"><div class="bx"><div class="who">R<small>咚!!  · 血 Enel/对手 </small></div><div>Stussy【启动主要】锁 Enel 的主力；Boa Hancock 等你手牌 9 张以上再拆 4 张。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=383s" target="_blank" rel="noopener">6:23</a> 解说：Stussy 是 Rocks 赢 Enel 的原因。<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=506s" target="_blank" rel="noopener">8:26</a>：Enel 方希望 Rocks 在 7 咚!!回合花 3 咚!!用 Stussy，那回合就出不了 Shiki。</div></div></div><div class="st o" data-i="3"><div class="bx"><div class="who">R<small>咚!!  · 血 Enel/对手 2 / 4</small></div><div>Shiki + Stussy + Linlin 清掉 Satori，Enel 掉到 2 血。</div></div></div><div class="st e" data-i="4"><div class="bx"><div class="who">E<small>咚!! 6 + 咚!!−X 4 · 血 Enel/对手 2 / 4</small></div><div>Lightning Dragon（咚!!−1）锁休息的 Stussy；Gamma（2 + 咚!!−1）Shiki 9000 → 4000，6000 打掉；Gum-Gum Lightning（2 + 咚!!−2）KO Linlin。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=615s" target="_blank" rel="noopener">10:15</a> Rocks 所有能 −力量值 / 加反击的角色一回合清光。</div></div></div><div class="st e" data-i="5"><div class="bx"><div class="who">E<small>咚!! 6 + 咚!!−X 2 · 血 Enel/对手 2 / 1</small></div><div>Killingham（5）咚!!−1：新出的 Linlin、Stussy 不能攻击；El Thor 咚!!−1 KO Gloriosa；7000 连打（seven train）+ 10000 Enel → Rocks 1 血。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=919s" target="_blank" rel="noopener">15:19</a> / <a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=983s" target="_blank" rel="noopener">16:23</a></div></div></div><div class="st o" data-i="6"><div class="bx"><div class="who">R<small>咚!!  · 血 Enel/对手 2 / 1</small></div><div>Shiki −3000 打 Enel SEC；Enel 两次用 Mamaragan【反击】+1000 抽 1 挡住。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1142s" target="_blank" rel="noopener">19:02</a> 反击还抽牌，几乎不亏。</div></div></div><div class="st e" data-i="7"><div class="bx"><div class="who">E<small>咚!! 6 + 咚!!−X 3 · 血 Enel/对手 2 / 0</small></div><div>Gamma ×2 + El Thor（+1000 给 Pudding）删除 Shiki；领航卡 4 张 + 1 张附加 Pudding 8000；10000 Enel SEC 斩杀。</div><div class="w"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1309s" target="_blank" rel="noopener">21:49</a></div></div></div></div></div><p class="src" style="margin:4px 0 0">牌桌说明：Enel 的咚!!，紫 = 活动、灰横置 = 休息、绿 = 已附加、空框 = 在咚!!卡组；卡片下方是当前力量值，右上绿色数字是附加的咚!!；红点是血；✕ = 被 KO 或离场。往下滑，牌桌跟着每一步变化。</p>
+  <div class="cond"><div class="ok"><h5>✓ 赢的条件</h5><ul><li>第 2 回合 Law 撕到 Newgate（Rocks 抽牌多，手牌常 7 张以上）。</li><li>一回合内清掉 Stussy（Lightning Dragon）、Shiki（Gamma）、Linlin（Gum-Gum）。</li><li>Killingham 锁 2 个攻击者，Mamaragan 当反击抽牌，自己 2 血也撑得住。</li></ul></div><div class="no"><h5>✗ 缺了就会输</h5><ul><li>Gamma Knife 没摸到：Shiki 9000 处理不了（julian：「Gamma 放假了」，先攻也输）。</li><li>让 Rocks 用 Stussy 锁住 Enel 主力又没有 Lightning Dragon：攻击次数不够。</li><li>回合结束手牌 9 张以上：Rocks 的 Boa Hancock 拆 4 张。</li></ul></div></div>
+
+</div></section>
+<section class="ch" id="cards"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z">北海参考构筑：50 张 + 10 张候补</span></h2><p class=src>以 HK 冠军 Ohm（14-2）的 50 张为底；候补按环境换入。其他人的牌表收在最下面。</p></div>
+
+  <p style="margin-bottom:14px"><span class="tag g">我们推测</span><b>冠军 50 张，−1 Varie、+1 Gamma Knife。</b>马来西亚赛区 Buggy 和 Rocks 最多，两个对局都要连续两张除去（<a href="#f2">TWO</a>、<a href="#f4">ROCKS</a>）；Mufasa、julian 输的局都说「没 Gamma」；METAHUB 4 张 Gamma 胜率 55.3%。还没实测。</p>
+  <div class="grid"><figure class="card sR" data-id="OP15-058"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" loading="lazy"><figcaption><b>Enel（领航卡）</b><code>OP15-058</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP12-071"><span class="cnt">×4</span><img src="cards/OP12-071.jpg" alt="Charlotte Pudding" loading="lazy"><figcaption><b>Charlotte Pudding</b><code>OP12-071</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-061"><span class="cnt">×4</span><img src="cards/OP15-061.jpg" alt="Ohm" loading="lazy"><figcaption><b>Ohm</b><code>OP15-061</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-067"><span class="cnt">×4</span><img src="cards/OP15-067.jpg" alt="Shura" loading="lazy"><figcaption><b>Shura</b><code>OP15-067</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-066"><span class="cnt">×3</span><img src="cards/OP15-066.jpg" alt="Satori" loading="lazy"><figcaption><b>Satori</b><code>OP15-066</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP12-063"><span class="cnt">×2</span><img src="cards/OP12-063.jpg" alt="Vinsmoke Reiju" loading="lazy"><figcaption><b>Vinsmoke Reiju</b><code>OP12-063</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="ST10-010"><span class="cnt">×2</span><img src="cards/ST10-010.jpg" alt="Trafalgar Law" loading="lazy"><figcaption><b>Trafalgar Law</b><code>ST10-010</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP10-067"><span class="cnt">×2</span><img src="cards/OP10-067.jpg" alt="Senor Pink" loading="lazy"><figcaption><b>Senor Pink</b><code>OP10-067</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-118"><span class="cnt">×4</span><img src="cards/OP15-118.jpg" alt="Enel（SEC）" loading="lazy"><figcaption><b>Enel（SEC）</b><code>OP15-118</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-060"><span class="cnt">×1</span><img src="cards/OP15-060.jpg" alt="Enel（SR）" loading="lazy"><figcaption><b>Enel（SR）</b><code>OP15-060</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-074"><span class="cnt">×3</span><img src="cards/OP15-074.jpg" alt="Varie" loading="lazy"><figcaption><b>Varie</b><code>OP15-074</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-075"><span class="cnt">×4</span><img src="cards/OP15-075.jpg" alt="El Thor" loading="lazy"><figcaption><b>El Thor</b><code>OP15-075</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-076"><span class="cnt">×4</span><img src="cards/OP15-076.jpg" alt="Lightning Beast Kiten" loading="lazy"><figcaption><b>Lightning Beast Kiten</b><code>OP15-076</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-077"><span class="cnt">×4</span><img src="cards/OP15-077.jpg" alt="Lightning Dragon" loading="lazy"><figcaption><b>Lightning Dragon</b><code>OP15-077</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP15-078"><span class="cnt">×4</span><img src="cards/OP15-078.jpg" alt="Mamaragan" loading="lazy"><figcaption><b>Mamaragan</b><code>OP15-078</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP13-076"><span class="cnt">×1</span><img src="cards/OP13-076.jpg" alt="Divine Departure" loading="lazy"><figcaption><b>Divine Departure</b><code>OP13-076</code><p class="desc"></p></figcaption></figure><figure class="card sR" data-id="OP05-077"><span class="cnt">×4</span><img src="cards/OP05-077.jpg" alt="Gamma Knife" loading="lazy"><figcaption><b>Gamma Knife</b><code>OP05-077</code><p class="desc"></p></figcaption></figure></div>
+  <h4 class="sub">候补 10 张</h4>
+  <div class="grid"><figure class="card sR" data-id="OP15-074"><span class="cnt">×1</span><img src="cards/OP15-074.jpg" alt="Varie" loading="lazy"><figcaption><b>Varie</b><code>OP15-074</code><p class="desc">第 4 张 Varie：对 BY Teach 多时放回</p></figcaption></figure><figure class="card sR" data-id="ST10-010"><span class="cnt">×1</span><img src="cards/ST10-010.jpg" alt="Trafalgar Law" loading="lazy"><figcaption><b>Trafalgar Law</b><code>ST10-010</code><p class="desc">第 3 张 Law：Buggy / Rocks 多时</p></figcaption></figure><figure class="card sR" data-id="OP15-066"><span class="cnt">×1</span><img src="cards/OP15-066.jpg" alt="Satori" loading="lazy"><figcaption><b>Satori</b><code>OP15-066</code><p class="desc">第 4 张 Satori：找牌更稳</p></figcaption></figure><figure class="card sR" data-id="OP13-076"><span class="cnt">×1</span><img src="cards/OP13-076.jpg" alt="Divine Departure" loading="lazy"><figcaption><b>Divine Departure</b><code>OP13-076</code><p class="desc">第 2 张 Divine Departure（METAHUB 58.1%）</p></figcaption></figure><figure class="card sR" data-id="OP09-072"><span class="cnt">×2</span><img src="cards/OP09-072.jpg" alt="Franky" loading="lazy"><figcaption><b>Franky</b><code>OP09-072</code><p class="desc">Franky：补手牌，对「饿死」打法</p></figcaption></figure><figure class="card sR" data-id="OP09-077"><span class="cnt">×1</span><img src="cards/OP09-077.jpg" alt="Gum-Gum Lightning" loading="lazy"><figcaption><b>Gum-Gum Lightning</b><code>OP09-077</code><p class="desc">Gum-Gum Lightning：KO 6000 以下（Linlin、6 费 Mihawk）</p></figcaption></figure><figure class="card sR" data-id="OP18-064"><span class="cnt">×2</span><img src="cards/OP18-064.jpg" alt="Saint Killingham" loading="lazy"><figcaption><b>Saint Killingham</b><code>OP18-064</code><p class="desc">Saint Killingham：Rocks / Gunko 多时，锁 2 个攻击者</p></figcaption></figure><figure class="card sR" data-id="OP07-064"><span class="cnt">×1</span><img src="cards/OP07-064.jpg" alt="Sanji" loading="lazy"><figcaption><b>Sanji</b><code>OP07-064</code><p class="desc">Sanji：后期 3 费【防御】</p></figcaption></figure></div>
+  <h4 class="sub">每张卡为什么放</h4>
+  <div class="tbl"><table><thead><tr><th></th><th>卡</th><th class="n">冠军</th><th class="n">常见范围</th><th>作用 / 为什么</th></tr></thead><tbody><tr><td><div class="minichain"><img src="cards/OP12-071.jpg" alt="Charlotte Pudding" data-id="OP12-071" loading="lazy"></div></td><td><b>Charlotte Pudding</b> <code>OP12-071</code></td><td class="n">4</td><td class="n">4（88%）</td><td>1 费身体 + 找事件。看顶 4 张拿 1 张事件（Enel 的事件有 24 张左右，几乎必中）。第 1 回合最佳。领航卡附加 4 张后也是 6000 攻击者。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-061.jpg" alt="Ohm" data-id="OP15-061" loading="lazy"></div></td><td><b>Ohm</b> <code>OP15-061</code></td><td class="n">4</td><td class="n">4（100%）</td><td>【攻击时】对手角色 −1000：配合 El Thor（KO 3000 以下）和 Gum-Gum Lightning，把 4000 变 3000 再 KO。登场时咚!!−1 抽 1。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-067.jpg" alt="Shura" data-id="OP15-067" loading="lazy"></div></td><td><b>Shura</b> <code>OP15-067</code></td><td class="n">4</td><td class="n">4（98%）</td><td>常驻【速攻】：领航卡附加 4 张后当回合就能 6000 攻击。斩杀回合多一个攻击者的关键。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-066.jpg" alt="Satori" data-id="OP15-066" loading="lazy"></div></td><td><b>Satori</b> <code>OP15-066</code></td><td class="n">3</td><td class="n">2–4</td><td>【攻击时】看顶 2 张放顶或底，帮你找 Gamma / Mamaragan。Rocks 玩家会特意用 Stussy 锁它（MY Coliseum R2 解说）。</td></tr><tr><td><div class="minichain"><img src="cards/OP12-063.jpg" alt="Vinsmoke Reiju" data-id="OP12-063" loading="lazy"></div></td><td><b>Vinsmoke Reiju</b> <code>OP12-063</code></td><td class="n">2</td><td class="n">0–4</td><td>4 费【防御】，废弃区 4 张以上事件后 7000、费用 9（躲费用除去）。这副卡组第 3–4 回合废弃区就有 4 张事件。对 BY Teach 会被 10 费 Teach 无效化。</td></tr><tr><td><div class="minichain"><img src="cards/ST10-010.jpg" alt="Trafalgar Law" data-id="ST10-010" loading="lazy"></div></td><td><b>Trafalgar Law</b> <code>ST10-010</code></td><td class="n">2</td><td class="n">1–4</td><td>4 费【防御】+ 对手手牌 7 张以上时废弃 2 张。Buggy / Rocks 手牌多，经常撕到 Alvida、Newgate。FPLFaww 说 Law 是这副卡组的 MVP。</td></tr><tr><td><div class="minichain"><img src="cards/OP10-067.jpg" alt="Senor Pink" data-id="OP10-067" loading="lazy"></div></td><td><b>Senor Pink</b> <code>OP10-067</code></td><td class="n">2</td><td class="n">1–2</td><td>从废弃区拿回 1 张 5 费以下紫色事件（Gamma Knife、Mamaragan 都行），再把 1 张咚!!设为活动。中期补弹药。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-118.jpg" alt="Enel（SEC）" data-id="OP15-118" loading="lazy"></div></td><td><b>Enel（SEC）</b> <code>OP15-118</code></td><td class="n">4</td><td class="n">3–4（87% 放 4）</td><td>6 费 8000+2000，不会被对手效果离场。登场时看顶 5 张拿 1 张，是这副卡组的收尾打手。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-060.jpg" alt="Enel（SR）" data-id="OP15-060" loading="lazy"></div></td><td><b>Enel（SR）</b> <code>OP15-060</code></td><td class="n">1</td><td class="n">0–1</td><td>同样不会被效果离场；【启动主要】咚!!−1 获得【防御】。METAHUB 胜率最高的选项（57.2%）。对 Rocks / Buggy 的 7000 连打很好用。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-074.jpg" alt="Varie" data-id="OP15-074" loading="lazy"></div></td><td><b>Varie</b> <code>OP15-074</code></td><td class="n">4</td><td class="n">3–4</td><td>抽 1 + 角色费用 +2：让 Law 躲 Gloriosa（看当前费用 5 以下），让 Enel 躲 BY Teach 的 Vasco Shot。【反击】Enel +2000。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"></div></td><td><b>El Thor</b> <code>OP15-075</code></td><td class="n">4</td><td class="n">4（100%）</td><td>KO 3000 以下：1–2 费小怪、被 Gamma −5000 之后的 7000。顺便 +1000 给攻击者。【反击】+2000。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-076.jpg" alt="Lightning Beast Kiten" data-id="OP15-076" loading="lazy"></div></td><td><b>Lightning Beast Kiten</b> <code>OP15-076</code></td><td class="n">4</td><td class="n">4（100%）</td><td>抽 1 + 对手 −1000：可以把 4000 压到 3000 给 El Thor，或把 7000 压到 6000 给 Lightning Dragon / Gum-Gum。【反击】+2000。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-077.jpg" alt="Lightning Dragon" data-id="OP15-077" loading="lazy"></div></td><td><b>Lightning Dragon</b> <code>OP15-077</code></td><td class="n">4</td><td class="n">4（95%）</td><td>抽 1 + 让对手休息状态的 6000 以下角色下回合起不来：攻击过的 Stussy、刚被你 Mamaragan 休息的【防御】。没有【反击】，一定在主要阶段用。</td></tr><tr><td><div class="minichain"><img src="cards/OP15-078.jpg" alt="Mamaragan" data-id="OP15-078" loading="lazy"></div></td><td><b>Mamaragan</b> <code>OP15-078</code></td><td class="n">4</td><td class="n">4（100%）</td><td>主要：休息对手 5000 以下（拆【防御】）+ 抽 1。反击：+1000 并抽 1，等于不亏手牌，是最该当反击用的一张。</td></tr><tr><td><div class="minichain"><img src="cards/OP13-076.jpg" alt="Divine Departure" data-id="OP13-076" loading="lazy"></div></td><td><b>Divine Departure</b> <code>OP13-076</code></td><td class="n">1</td><td class="n">0–2</td><td>斩杀回合的大除去（−8000），需要休息 5 张咚!!且已有附加咚!!。反击 +3000。大多 1 张。</td></tr><tr><td><div class="minichain"><img src="cards/OP05-077.jpg" alt="Gamma Knife" data-id="OP05-077" loading="lazy"></div></td><td><b>Gamma Knife</b> <code>OP05-077</code></td><td class="n">3</td><td class="n">3–4</td><td>2 费 + 咚!!−1：−5000。和 El Thor 组合把 7000 变 2000 再 KO；也能直接让 9000 Shiki 变 4000 被战斗打掉。对 Buggy / Rocks 的核心。</td></tr></tbody></table></div>
+  <details class="more"><summary>展开：其他 12 份上位牌表与 METAHUB 使用率</summary>
+  <div class="tbl" style="margin-top:10px"><table><thead><tr><th>玩家 / 成绩</th><th>角色（和冠军不同处）</th><th>事件</th><th>特点</th></tr></thead><tbody><tr><td><b>Ohm</b><br><span class="src">HK 冠军 14-2</span></td><td>Pudding 4 · Ohm 4 · Shura 4 · Satori 3 · Reiju 2 · Law 2 · Senor Pink 2 · Enel SEC 4 · Enel SR 1</td><td>Varie 4 · El Thor 4 · Kiten 4 · L.Dragon 4 · Mamaragan 4 · Divine Departure 1 · Gamma 3</td><td>标准型。21 张事件是 0 费。</td></tr><tr><td><b>Jet Sheng</b><br><span class="src">HK 亚军 12-3</span></td><td>Satori 4 · Law 3 · Franky 1 · Senor Pink 1（其余同冠军）</td><td>同冠军</td><td>多 1 Law、1 Satori，少 Reiju。</td></tr><tr><td><b>Yin</b><br><span class="src">HK Top 16 10-4</span></td><td>Satori 3 · Law 2 · Franky 1 · Reiju 2 · Senor Pink 2</td><td>Varie 4 · Gamma 3 · <b>没有 Divine Departure</b></td><td>Franky 补抽牌。</td></tr><tr><td><b>Tien Khai</b><br><span class="src">MY Top 16 8-3</span></td><td>Satori 4 · <b>Reiju 4</b> · Senor Pink 2 · Enel SR 1 · <b>没有 Law</b></td><td>Varie 3</td><td>最重【防御】的一份。</td></tr><tr><td><b>PBJOnePi</b><br><span class="src">MY Top 16 9-3</span></td><td>Satori 3 · Law 3 · Franky 2 · Senor Pink 2</td><td>Varie 3 · <b>Gum-Gum Lightning 1</b></td><td>对 Rocks 后攻 2-0。</td></tr><tr><td><b>Belgate</b><br><span class="src">大阪 CS Top 8 9-2</span></td><td>Satori 4 · Law 2 · Senor Pink 2</td><td>Varie 4 · <b>Gum-Gum Lightning 2</b></td><td>2 张 6000 以下 KO。</td></tr><tr><td><b>Zakki</b><br><span class="src">日本 3v3 冠军</span></td><td>Satori 3 · Law 3 · Franky 2 · Enel SR 1</td><td><b>Gamma 4</b></td><td>对 Buggy / Rocks 加重除去。</td></tr><tr><td><b>hcf777</b><br><span class="src">店赛 8-0</span></td><td>Law 3 · Franky 2 · Enel SR 1</td><td>Gamma 4 · 没有 Divine Departure</td><td></td></tr><tr><td><b>Pandorobou</b><br><span class="src">日本 SB 冠军（11/27）</span></td><td>Law 1 · Franky 1 · Reiju 2 · Senor Pink 2 · <b>Killingham 1</b></td><td>Varie 4</td><td></td></tr><tr><td><b>Mufasa</b><br><span class="src">Alicante 区域赛 Top 32</span></td><td>Satori 3 · Law 2 · Franky 1 · Reiju 2 · Senor Pink 1 · Killingham 1</td><td>Varie 3</td><td></td></tr><tr><td><b>Andrea Zanotti</b><br><span class="src">Alicante EGB Top 8 8-1</span></td><td>Satori 2 · <b>Holly 4 · Law 4</b> · Franky 1 · Senor Pink 1 · <b>Sanji 1</b> · Enel SEC 3</td><td>Varie 3 · 没有 Divine Departure</td><td>Holly 让 Ohm【双重攻击】。</td></tr><tr><td><b>Gabriele Di Bella</b><br><span class="src">Alicante EGB Top 16 8-1</span></td><td>Satori 2 · Holly 3 · Law 2 · Franky 2 · Senor Pink 1 · Sanji 1 · Enel SEC 4</td><td>Varie 3</td><td></td></tr></tbody></table></div>
+  <div class="tbl" style="max-width:560px;margin-top:14px"><table style="min-width:0"><thead><tr><th>卡</th><th class="n">常见张数</th><th class="n">放这个张数的比例</th></tr></thead><tbody><tr><td><b>Mamaragan</b> <code>OP15-078</code></td><td class="n">4</td><td class="n">100%</td></tr><tr><td><b>El Thor</b> <code>OP15-075</code></td><td class="n">4</td><td class="n">100%</td></tr><tr><td><b>Lightning Beast Kiten</b> <code>OP15-076</code></td><td class="n">4</td><td class="n">100%</td></tr><tr><td><b>Ohm</b> <code>OP15-061</code></td><td class="n">4</td><td class="n">100%</td></tr><tr><td><b>Shura</b> <code>OP15-067</code></td><td class="n">4</td><td class="n">98%</td></tr><tr><td><b>Lightning Dragon</b> <code>OP15-077</code></td><td class="n">4</td><td class="n">95%</td></tr><tr><td><b>Charlotte Pudding</b> <code>OP12-071</code></td><td class="n">4</td><td class="n">88%</td></tr><tr><td><b>Enel（SEC）</b> <code>OP15-118</code></td><td class="n">4</td><td class="n">87%</td></tr><tr><td><b>Divine Departure</b> <code>OP13-076</code></td><td class="n">1</td><td class="n">86%</td></tr><tr><td><b>Gamma Knife</b> <code>OP05-077</code></td><td class="n">3</td><td class="n">78%</td></tr><tr><td><b>Senor Pink</b> <code>OP10-067</code></td><td class="n">2</td><td class="n">68%</td></tr></tbody></table></div>
+  <div class="why-box" style="margin-top:14px">
+   <p><span class="tag f">事实</span>METAHUB 胜率最高的选择：1 张 Enel SR（17%，57.2%）、2 张 Divine Departure（3%，58.1%）、4 张 Gamma（3%，55.3%）。偏低：3 张 Holly（16%，47.6%）、4 张 Killingham（3%，41.9%）。</p>
+   <p><span class="tag g">我们推测</span>放的人少的选项样本小，差距可能只是运气。</p>
+  </div>
+  </details>
+</div></section>
+<section class="ch" id="res"><div class="in">
+  <div class="sh"><h2><span class="e">RESOURCES</span><span class="z">手牌与 0 费事件管理</span></h2><p class=src>整理自 MY / HK Coliseum 解说、ShandoraTCG 实况、METAHUB EB05 攻略（旧环境，只用来理解机制）和卡效。</p></div>
+
+  <div class="pair">
+   <div style="--c:var(--pp)"><h5>主要阶段用 vs 留着当反击</h5><ul>
+    <li><span class="tag f">事实</span><b>Lightning Dragon、Gamma Knife、Gum-Gum Lightning 没有【反击】</b>：只能主要阶段用，不要留在手里当反击。</li>
+    <li><span class="tag f">事实</span>Mamaragan 的【反击】是 +1000 再抽 1，<b>不亏手牌</b>。MY Coliseum R2 Enel 两次用它挡 Shiki 的攻击（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1142s" target="_blank" rel="noopener">19:02</a>）。</li>
+    <li><span class="tag f">事实</span>Varie / El Thor / Kiten 的【反击】只能加给「Enel」：领航卡是 Enel 所以没问题，但<b>不能救 1 费角色</b>。</li>
+    <li><span class="tag f">事实</span>Divine Departure 的【反击】+3000，但要再废弃 1 张。</li>
+    <li><span class="tag c">攻略</span>MY Coliseum R2 解说：Enel 留着 Mamaragan 不在小攻击上用，等对手先 −力量值再挡（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=326s" target="_blank" rel="noopener">5:26</a>）。</li>
+   </ul></div>
+   <div style="--c:var(--red)"><h5>受伤原则</h5><ul>
+    <li><span class="tag c">攻略</span>5 血领航卡，前期大部分攻击直接吃血，手牌留给自己回合打事件（METAHUB 攻略）。</li>
+    <li><span class="tag c">玩家</span>TOBA：斩杀前先用 1000 反击值的角色挡，<b>事件留到斩杀那一回合</b>。</li>
+    <li><span class="tag g">我们推测</span>对手有 Buggy 的 Hancock 或 Rocks 的 Hancock（手牌 9 张以上废弃 4 张）时，回合结束手牌压到 8 张以下。Enel SEC / SR 的「从手牌废弃 1 张」正好用来控手牌。</li>
+    <li><span class="tag g">我们推测</span>对 BY Teach 这类「饿死」打法，反过来要<b>保住手牌</b>：别用 Divine Departure 的废弃反击，多用 Mamaragan。</li>
+   </ul></div>
+  </div>
+  <h4 class="sub">攻击力量值怎么定</h4>
+  <div class="why-box">
+   <p><span class="tag c">攻略</span>METAHUB 旧环境统计：附加到 6000 的攻击 58% 打得进，7000 是 82%。所以<b>最后一张咚!!附加到攻击者上再打</b>，6000 → 7000 差很多。</p>
+   <p><span class="tag c">实况</span>ShandoraTCG：对手手牌的反击是 +4000 时，打 8000 没意义；「打 7000 逼它出两张 +2000」（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=551s" target="_blank" rel="noopener">9:11</a>）。对手没有 2000 反击值的牌时，改成 5000 + 7000 而不是 6000 + 6000（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=402s" target="_blank" rel="noopener">6:42</a>）。</p>
+   <p><span class="tag c">解说</span>MY Coliseum R2：Enel 用一连串 7000（「seven train」）逼 Rocks 每次出 2 张反击，手牌打空后再用 10000 的 Enel 收尾（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=983s" target="_blank" rel="noopener">16:23</a>）。</p>
+  </div>
+  <h4 class="sub">Divine Departure 的条件</h4>
+  <p><span class="tag f">事实</span>要<b>休息 5 张咚!!</b>，而且场上要有已附加的咚!!。MY Coliseum R1 Enel 抽到了 Divine Departure 却没咚!!用（<a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=843s" target="_blank" rel="noopener">14:03</a>）。<span class="tag g">我们推测</span>斩杀回合想用它：先把 4 张休息咚!!附加给角色（满足「已附加」），保留 5 张活动咚!!不要花在事件上，所以那回合只能打 1 张咚!!−1 事件。</p>
+
+</div></section>
+<section class="ch" id="mull"><div class="in">
+  <div class="sh"><h2><span class="e">MULLIGAN</span><span class="z">留牌与先后攻</span></h2><p class=src>综合强玩家战绩、METAHUB 先后攻胜率和攻略。</p></div>
+
+  <div class="pair">
+   <div style="--c:var(--pp)"><h5>留牌（重新抽取）</h5><ul>
+    <li><span class="tag c">攻略</span><b>要有 2 张 1 费身体</b>（Pudding、Ohm、Shura、Satori）。没有身体，领航卡附加的 4 张咚!!没地方放。</li>
+    <li><span class="tag g">我们推测</span>再要 1 张雷事件（最好 El Thor 或 Mamaragan）。Pudding 自己会找事件，算半张。</li>
+    <li><span class="tag g">我们推测</span>对 Buggy / Rocks：额外看重 Gamma Knife 或 Law。</li>
+    <li><span class="tag g">我们推测</span>不要：0–1 张 1 费 + 一堆 4–6 费的手。2 张 Enel 6 费在手也偏慢。</li>
+   </ul></div>
+   <div style="--c:var(--red)"><h5>先攻还是后攻</h5><ul>
+    <li><span class="tag f">事实</span>METAHUB：Enel 先攻 58.8%、后攻 43.3%；镜像先攻方 60%。</li>
+    <li><span class="tag c">解说观点</span>MY Coliseum R2 解说：「想赢 P Enel 就要拿到先攻」（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=174s" target="_blank" rel="noopener">2:54</a>）。Rocks 攻略 AcreageTCG 也把 P Enel 列为要先攻的对手。</li>
+    <li><span class="tag g">我们推测</span><b>所有对局都选先攻。</b>旧环境攻略说对 GY Robin 选后攻，但 OP-18 数据是先攻 46%、后攻 26%，改为先攻。</li>
+    <li><span class="tag f">事实</span>对 RP Luffy 后攻也有 70%，不用担心。</li>
+   </ul></div>
+  </div>
+  <div class="tbl" style="margin-top:22px"><table><thead><tr><th>回合</th><th>先攻</th><th>后攻</th></tr></thead><tbody>
+   <tr><td><b>第 1 回合</b></td><td>1 咚!!：Pudding（找事件）最好。Ohm / Satori 登场时咚!!−1 抽 1 也行，代价是第 2 回合少 1 张活动咚!!（领航卡补回的是休息状态）。</td><td>2 咚!!：两个 1 费都咚!!−1 抽牌（第 2 回合只剩 2 张活动咚!!，但雷事件 0 费，够用）。</td></tr>
+   <tr><td><b>第 2 回合</b></td><td>3 咚!!：先 1 费 + 雷事件，再启动领航卡，休息咚!!附加给 1 费攻击。</td><td>4 咚!!：同左；对手手牌 7 张以上就出 Law 撕 2 张。</td></tr>
+   <tr><td><b>第 3–4 回合</b></td><td colspan="2">每回合 6 咚!!：2–3 张雷事件除去 / 抽牌 → 领航卡 → 6000 攻击 2–3 次。第 4 回合左右出 Enel SEC（看顶 5 张）或 Reiju / Law 当【防御】。</td></tr>
+   <tr><td><b>第 5–6 回合</b></td><td colspan="2"><b>斩杀回合：</b>Mamaragan 休息【防御】、Gamma + El Thor 除去最大的角色、Lightning Dragon 让它起不来、Killingham 锁 2 个攻击者；Shura【速攻】+ 7000 连打 + 10000 Enel 收尾。</td></tr>
+   <tr><td><b>第 7 回合以后</b></td><td colspan="2"><span class="tag c">攻略</span>拖到这里胜率明显下降。<span class="tag g">我们推测</span>还打不完就先保血：Enel SR 的【防御】、Reiju、Law，等对手手牌少再推。</td></tr>
+  </tbody></table></div>
+</div></section>
+<section id="focus"><div class="in">
+  <div class="sh"><h2><span class="e">FOCUS</span><span class="z">6 个必学要点</span></h2><p class="src">截图来自 MY / HK Flame-Flame Fruit Coliseum 的直播录像（Atrocious TCG 英文解说）。点时间码可以跳到视频那一刻。</p></div>
+<article class="fp" id="f1">
+ <div class="fp-head"><span class="fp-no">顺序</span><div><h3>先打事件、再启动领航卡</h3><p class="from">卡效 + MY Coliseum 实况</p></div></div>
+ <p class="rule-line">咚!!−X 的事件和登场时抽牌一定在领航卡之前用，退回去的咚!!会被领航卡补回来。</p>
+ <div class="fp-body solo-dia"><div class="dia"><div class="dia-t">同一手牌，两种顺序（6 咚!!全活动开始）</div>
+ <div class="vsrow">
+  <div class="lane ok"><h5>✓ 事件 → 领航卡</h5><div class="chain"><img src="cards/OP15-078.jpg" alt="Mamaragan" data-id="OP15-078" loading="lazy"><i>→</i><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><i>→</i><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><i>→</i><img src="cards/OP15-061.jpg" alt="Ohm" data-id="OP15-061" loading="lazy"></div>
+   <p>Mamaragan（−2）、El Thor（−1）后剩 3 活动、咚!!卡组 3 张。领航卡补 1 活动 + 2 休息 → 4 活动 + 2 休息，6 张都在场。2 休息附加给 Ohm（4000），还剩 4 张活动可以附加 / 登场。</p></div>
+  <div class="lane no"><h5>✗ 领航卡 → 事件</h5><div class="chain"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><i>→</i><img src="cards/OP15-078.jpg" alt="Mamaragan" data-id="OP15-078" loading="lazy"><i>→</i><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><i>→</i><span class="x">×</span></div>
+   <p>先启动时咚!!卡组是空的，什么都补不到。之后 Mamaragan、El Thor 退掉 3 张咚!!，本回合只剩 3 张，而且领航卡这回合已经用过了。</p></div>
+ </div></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span>卡效：领航卡【回合1次】，补的数量受咚!!卡组剩几张限制；咚!!卡组只有 6 张。</p><p><span class="tag f">事实</span>MY Coliseum R1 <a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=162s" target="_blank" rel="noopener">2:42</a>：Enel 先 El Thor KO Van Augur、出 Shura 并咚!!−1 抽 1，再启动领航卡把 4 张休息咚!!附加给 Shura 打 7000。</p></div>
+ <p class="use"><b>HOW TO USE</b>每回合开始前心里过一遍「事件 → 登场 → 咚!!−1 → 领航卡 → 附加 → 攻击」。如果这回合只打得出 1 张事件，也要先打它再启动领航卡。</p>
+</article><article class="fp" id="f2">
+ <div class="fp-head"><span class="fp-no">TWO</span><div><h3>「每回合一次」的保护：用两张除去</h3><p class="from">HK Coliseum 第 4 轮 · P Enel 对 B Buggy · Enel 胜</p></div></div>
+ <p class="rule-line">对手的保护是每回合一次时，第一张除去用来逼出保护，第二张才是真的。</p>
+ <div class="fp-body"><figure class="shot"><img src="shots/hk-elthor.jpg" alt="Enel 这回合连续打出 Gamma Knife 和两张 El Thor。" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=600s" target="_blank" rel="noopener">10:00</a> Enel 这回合连续打出 Gamma Knife 和两张 El Thor。</figcaption></figure><div class="dia"><div class="dia-t">ENEL 6 咚!! 回合</div><ol class="steps">
+  <li class="step"><img src="cards/OP05-077.jpg" alt="Gamma Knife" data-id="OP05-077" loading="lazy"><div class="tx"><b>Gamma Knife（2 费 + 咚!!−1）</b><span class=num>Alvida <span class=o>7000</span><span class=n>2000</span></span><span>−5000，进入 El Thor 范围。</span></div></li>
+  <li class="step"><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><div class="tx"><b>El Thor #1</b><span class=num>KO → <span class=o>被保护</span></span><span>Crocodile &amp; Mihawk：Cross Guild 角色要因对手效果离场时，可改为从手牌废弃 1 张。【每回合 1 次】。</span></div></li>
+  <li class="step"><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><div class="tx"><b>El Thor #2</b><span class=num>Alvida <span class=k>KO</span></span><span>保护已经用掉，第二张直接 KO。</span></div></li>
+  <li class="step"><img src="cards/ST25-003.jpg" alt="Crocodile &amp; Mihawk" data-id="ST25-003" loading="lazy"><div class="tx"><b>对手的保护</b><span>Crocodile &amp; Mihawk (ST25-003)</span></div></li>
+ </ol></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span>HK R4 解说：Gamma Knife + 两张 El Thor 打掉 Alvida（<a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=600s" target="_blank" rel="noopener">10:00</a>）。之后 Enel 出 Law 撕掉第二张 Alvida（<a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=580s" target="_blank" rel="noopener">9:40</a>）。</p><p><span class="tag f">事实</span>Mufasa 唯一输 Buggy 的局写的是「没有 Gamma Knife」；HK R4 Buggy 方解说说 Enel 是靠「4 张看 3 次 + 1 张 Alvida」压垮的。</p><p><span class="tag g">我们推测</span>同样的道理适用于 Rocks 的 Kyo（己方角色要因对手效果离场时可改为废弃 2 张）：El Thor 打 Kyo 保护的角色，至少逼它掉 2 张手牌。</p></div>
+ <p class="use"><b>HOW TO USE</b>对 Buggy 准备除去时数「需要几张」：Croc &amp; Mihawk 在场就是 Gamma + El Thor + El Thor（或 + Gum-Gum）。凑不齐就先用 Kiten / Lightning Dragon 削弱，下回合一起打。</p>
+</article><article class="fp" id="f3">
+ <div class="fp-head"><span class="fp-no">LAW</span><div><h3>Law 撕手牌，Varie 让它躲开 Gloriosa</h3><p class="from">MY Coliseum 第 2 轮 · P Enel（后攻）对 B Rocks · Enel 胜</p></div></div>
+ <p class="rule-line">对手手牌 7 张以上时出 Law，撕掉它攒着的大牌；再用 Varie 把 Law 费用提到 6，Gloriosa 送不走。</p>
+ <div class="fp-body"><figure class="shot"><img src="shots/rocks-law.jpg" alt="Enel 的 Law 让 Rocks 废弃 2 张：Newgate 和「No Authority Left in the World」。" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=247s" target="_blank" rel="noopener">4:07</a> Enel 的 Law 让 Rocks 废弃 2 张：Newgate 和「No Authority Left in the World」。</figcaption></figure><div class="dia"><div class="dia-t">ENEL 第 2 回合（后攻，4 咚!!）</div><ol class="steps">
+  <li class="step"><img src="cards/ST10-010.jpg" alt="Trafalgar Law" data-id="ST10-010" loading="lazy"><div class="tx"><b>Law 登场，咚!!−1</b><span class=num>Rocks 手牌 <span class=o>8</span><span class=n>6</span></span><span>对手 7 张以上才有效；Rocks 每次领航卡攻击都抽 2，经常够。</span></div></li>
+  <li class="step"><img src="cards/OP17-040.jpg" alt="Edward.Newgate" data-id="OP17-040" loading="lazy"><div class="tx"><b>撕到 Newgate</b><span>不用花 Gamma Knife 就处理掉 Rocks 的 8000 核心。</span></div></li>
+  <li class="step"><img src="cards/OP15-074.jpg" alt="Varie" data-id="OP15-074" loading="lazy"><div class="tx"><b>Varie：Law 费用 +2</b><span class=num>Law 费用 <span class=o>4</span><span class=n>6</span></span><span>到对手下个结束阶段为止。</span></div></li>
+  <li class="step"><img src="cards/OP17-046.jpg" alt="Gloriosa" data-id="OP17-046" loading="lazy"><div class="tx"><b>Gloriosa 打不到</b><span>Gloriosa 只能把<b>当前</b>费用 5 以下送卡组底。注意 Stussy 登场时看的是<b>基础</b>费用，Varie 躲不了。</span></div></li>
+ </ol></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span>解说：「没用 Gamma 就处理掉 Newgate，非常好」（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=247s" target="_blank" rel="noopener">4:07</a>）；Varie 让 Law 躲 Gloriosa（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=282s" target="_blank" rel="noopener">4:42</a>）。</p><p><span class="tag f">事实</span>HK R4 Enel 对 Buggy，Law 也撕到了第二张 Alvida（<a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=580s" target="_blank" rel="noopener">9:40</a>）。FPLFaww：「Law 是 MVP」。</p></div>
+ <p class="use"><b>HOW TO USE</b>对手手牌 7 张以上时，Law 比任何除去都划算。数对手手牌：Rocks 领航卡攻击后、Buggy 用完 Alvida 抽 2 后最容易到 7 张。</p>
+</article><article class="fp" id="f4">
+ <div class="fp-head"><span class="fp-no">ROCKS</span><div><h3>对 Rocks：先清掉所有会减力量值的角色</h3><p class="from">MY Coliseum 第 2 轮 · Enel 对 B Rocks · Enel 胜</p></div></div>
+ <p class="rule-line">Rocks 能对付 Enel 的只有 Stussy（锁攻击）、Shiki 和 Linlin（−力量值 / +反击）。一回合把这三个全处理掉。</p>
+ <div class="fp-body"><figure class="shot"><img src="shots/rocks-gamma1.jpg" alt="Enel 一回合：Lightning Dragon 锁 Stussy、Gamma Knife 打 Shiki、Gum-Gum Lightning 打 Linlin。" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=615s" target="_blank" rel="noopener">10:15</a> Enel 一回合：Lightning Dragon 锁 Stussy、Gamma Knife 打 Shiki、Gum-Gum Lightning 打 Linlin。</figcaption></figure><div class="dia"><div class="dia-t">ENEL 6 咚!! 回合（Rocks 场上 Stussy、Shiki、Linlin）</div><ol class="steps">
+  <li class="step"><img src="cards/OP15-077.jpg" alt="Lightning Dragon" data-id="OP15-077" loading="lazy"><div class="tx"><b>Lightning Dragon → 休息的 Stussy</b><span class=num>Stussy <span class=n>下回合起不来</span></span><span>起不来就不能用【启动主要】（要把自己置为休息）。</span></div></li>
+  <li class="step"><img src="cards/OP05-077.jpg" alt="Gamma Knife" data-id="OP05-077" loading="lazy"><div class="tx"><b>Gamma Knife → Shiki</b><span class=num>Shiki <span class=o>9000</span><span class=n>4000</span></span><span>再用 6000 攻击打掉。</span></div></li>
+  <li class="step"><img src="cards/OP09-077.jpg" alt="Gum-Gum Lightning" data-id="OP09-077" loading="lazy"><div class="tx"><b>Gum-Gum Lightning → Linlin</b><span class=num>Linlin <span class=k>KO</span></span><span>KO 6000 以下（Linlin 先被压到 6000 以下）。</span></div></li>
+  <li class="step"><img src="cards/OP15-118.jpg" alt="Enel（SEC）" data-id="OP15-118" loading="lazy"><div class="tx"><b>Enel 不会被效果离场</b><span>Rocks 剩下的除去（Gloriosa、Rocks 事件）都碰不到 Enel，只能用 Stussy 锁。</span></div></li>
+ </ol></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span>解说：「Rocks 只有 Linlin 和 Shiki 能 −力量值，这回合 Enel 全清了」（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=615s" target="_blank" rel="noopener">10:15</a>）。<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=506s" target="_blank" rel="noopener">8:26</a>：Enel 方希望 Rocks 在 7 咚!!回合用 Stussy 的【启动主要】（花 3 咚!!），这样它出不了 Shiki。</p><p><span class="tag f">事实</span>收尾：两张 Gamma Knife + El Thor 打掉 10 费的 Shiki，10000 的 Enel SEC 打进最后一血（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1309s" target="_blank" rel="noopener">21:49</a>）。</p><p><span class="tag c">解说观点</span>「Rocks 对 Enel 本来是有利的」。METAHUB 44%，后攻 35%。</p></div>
+ <p class="use"><b>HOW TO USE</b>对 Rocks 先数它的「减力量值来源」还剩几个，优先处理 Stussy（Lightning Dragon）、Shiki（Gamma）、Linlin（Gum-Gum / Killingham）。熟悉 Rocks 的人会很清楚哪个回合它会出什么。</p>
+</article><article class="fp" id="f5">
+ <div class="fp-head"><span class="fp-no">LOCK</span><div><h3>Killingham 锁攻击 + 7000 连打</h3><p class="from">MY Coliseum 第 2 轮 · Enel 对 B Rocks · Enel 胜</p></div></div>
+ <p class="rule-line">不用除去也能让对手 2 个角色下回合不能攻击；被 KO 还能咚!!−1 从废弃区回来。</p>
+ <div class="fp-body"><figure class="shot"><img src="shots/rocks-killingham.jpg" alt="Saint Killingham 登场：Linlin（7000）和 Stussy（5000）不能攻击。" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=919s" target="_blank" rel="noopener">15:19</a> Saint Killingham 登场：Linlin（7000）和 Stussy（5000）不能攻击。</figcaption></figure><div class="dia"><div class="dia-t">ENEL 回合</div><ol class="steps">
+  <li class="step"><img src="cards/OP18-064.jpg" alt="Saint Killingham" data-id="OP18-064" loading="lazy"><div class="tx"><b>Killingham 登场，咚!!−1</b><span class=num><span class=n>Linlin 不能攻击</span><span class=n>Stussy 不能攻击</span></span><span>基础力量值 7000 以下 1 个 + 5000 以下 1 个，到对手下个结束阶段为止。</span></div></li>
+  <li class="step"><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><div class="tx"><b>El Thor KO Gloriosa</b><span>清掉【防御】。</span></div></li>
+  <li class="step"><img src="cards/OP15-061.jpg" alt="Ohm" data-id="OP15-061" loading="lazy"><div class="tx"><b>7000 连打（seven train）</b><span class=num>Rocks 手牌 <span class=o>7</span><span class=n>3</span></span><span>每次逼 Rocks 出 2 张反击。</span></div></li>
+  <li class="step"><img src="cards/OP15-118.jpg" alt="Enel（SEC）" data-id="OP15-118" loading="lazy"><div class="tx"><b>10000 Enel 收尾</b><span>对手手牌打空后再上。</span></div></li>
+ </ol></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=919s" target="_blank" rel="noopener">15:19</a> Killingham 锁 Linlin 和 Stussy；<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=983s" target="_blank" rel="noopener">16:23</a> 解说称之为「seven train」。</p><p><span class="tag c">实况</span>ShandoraTCG：「这张卡不该给 Enel 用」；他放 2 张，说 2 张够用因为 Enel 一直在洗牌找牌（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=11s" target="_blank" rel="noopener">0:11</a>）。</p><p><span class="tag f">事实</span>锁不了的：Shiki（9000）、Alvida / Croc &amp; Mihawk 以外 7000 以下都可以；Enel 镜像的 Enel（8000）锁不了。</p></div>
+ <p class="use"><b>HOW TO USE</b>对手场上有 2 个以上中型攻击者、你又想保血时出 Killingham，比用两张除去便宜。它被 KO 时记得咚!!−1 让它回来。</p>
+</article><article class="fp" id="f6">
+ <div class="fp-head"><span class="fp-no">TEACH</span><div><h3>对 BY Teach：别拖，Enel 用 Varie 躲 Vasco Shot</h3><p class="from">MY Coliseum 第 1 轮 · P Enel（后攻）对 BY Teach · Teach 胜</p></div></div>
+ <p class="rule-line">BY Teach 会用 10 费 Teach 每回合无效化 Enel，用「饿死」打法耗光你的手牌。要在它 10 咚!!之前打完。</p>
+ <div class="fp-body"><figure class="shot"><img src="shots/teach-varie.jpg" alt="Enel 用 Varie 把 Enel 费用提到 8，躲 Vasco Shot。" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=505s" target="_blank" rel="noopener">8:25</a> Enel 用 Varie 把 Enel 费用提到 8，躲 Vasco Shot。</figcaption></figure><div class="dia"><div class="dia-t">这局 Enel 为什么输</div><ol class="steps">
+  <li class="step"><img src="cards/OP15-074.jpg" alt="Varie" data-id="OP15-074" loading="lazy"><div class="tx"><b>Varie：Enel 费用 +2</b><span class=num>Enel 费用 <span class=o>6</span><span class=n>8</span></span><span>躲开费用范围的效果。</span></div></li>
+  <li class="step"><span class="ic">10 费
+Teach</span><div class="tx"><b>10 费 Teach 每回合无效化</b><span class=num>Enel / Reiju <span class=o>+2000</span><span class=n>无效</span></span><span>Enel 不能攻击，Reiju 失去 +2000。</span></div></li>
+  <li class="step"><img src="cards/OP13-076.jpg" alt="Divine Departure" data-id="OP13-076" loading="lazy"><div class="tx"><b>抽到 Divine Departure 却没咚!!</b><span>要休息 5 张咚!!。</span></div></li>
+  <li class="step"><span class="ic">12000
+×3</span><div class="tx"><b>对面三个 12000【防御】</b><span>Enel 攻击次数不够，Teach 稳住。</span></div></li>
+ </ol></div></div>
+ <div class="why-box"><p><span class="tag f">事实</span>解说：Teach 走「完全饿死」路线，让 Enel 手牌耗尽（<a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=311s" target="_blank" rel="noopener">5:11</a>）；10 费 Teach 无效化 Reiju 和领航卡（<a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=549s" target="_blank" rel="noopener">9:09</a>）；最后 Enel「没有攻击可以打了」。</p><p><span class="tag f">事实</span>julian（MY Coliseum）对 BY 系 0-2：「BY 的对局赢不了」。</p><p><span class="tag g">我们推测</span>这是「拖长就不舒服」的典型对局。对策是前 5 回合尽量打血，Teach 的 1 费小怪用 El Thor 清；手牌少用 Divine Departure 的废弃反击。</p></div>
+ <p class="use"><b>HOW TO USE</b>遇到 BY Teach / BY Spandam 这类黑黄卡组：第 3–5 回合全力打血，算好它 10 咚!!那一回合之前能不能打到 1–2 血。</p>
+</article>
+</div></section>
+<section class="ch" id="mu"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z">各对局：先后攻、留牌、关键回合、斩杀线</span></h2><p class=src>数据：METAHUB（Enel 视角）+ X 战报 + 强玩家结果。有录像的写了来源，其余标推测。</p></div>
+<article class="mu" id="mu-buggy"><div class="mu-h"><img src="cards/OP09-042.jpg" alt="Buggy（领航卡）" data-id="OP09-042" loading="lazy"><div><h3>P Enel 对 B Buggy <code>OP09-042</code></h3><p class="sub">五五开，先攻有利。强玩家里 gabriele 3-0、Mufasa 3-1、Yin 1-0、PBJ 1-0（后攻），Belgate 后攻 1-1。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>53.9%</b>（822 局）</span><span class="chip">先攻 <b>69%</b> / 后攻 <b>39%</b></span><span class="chip">X 战报 <b>≈31-38</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>2 个 1 费 + Gamma Knife 或 El Thor。有 Law 更好（Buggy 用 Alvida 抽 2 后手牌常 7 张以上）。</li></ul></div><div style="--c:var(--red)"><h5>威胁时间表</h5><ul><li><span class="tag f">事实</span>Buggy 5 咚!!（先攻）/ 6 咚!!（后攻）用领航卡出 9 费 Alvida，抽 2 再带出 8 费 Croc &amp; Mihawk：两个 7000，Croc &amp; Mihawk 每回合一次保护。</li><li><span class="tag f">事实</span>10 费 Buggy 把你 1 个角色放卡组底、Mr.4 放 2 个卡组底：<b>Enel 不会被对手效果离场</b>，只会损失 1 费小怪。</li><li><span class="tag f">事实</span>Boa Hancock：你手牌 9 张以上废弃 4 张。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag f">事实</span>Alvida 回合的下一回合：Gamma Knife + El Thor ×2 拿掉 Alvida（要点 <a href="#f2">TWO</a>）。</li><li><span class="tag f">事实</span>Law 撕掉手上的第二张 Alvida。</li><li><span class="tag f">事实</span>HK R4：Kiten −1000 削弱 6 费 Mihawk，让这个【防御】下回合起不来再推进。</li><li><span class="tag g">我们推测</span>Kiten −1000 让 7000 变 6000 后，Lightning Dragon 就能锁住休息状态的 Alvida。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>Buggy 是中速：第 3–4 回合它还在铺场，这时候用 6000 打脸最划算，逼它把 Cross Guild 事件当反击用。</li><li><span class="tag c">玩家</span>Buggy 玩家：「4 张看 3 次，只有 1 张 Alvida 就输了」——它的 Alvida 被你拆掉一次后很难再出第二次。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>Buggy 场上 7000 都处理掉或休息后：Mamaragan 休息剩下的【防御】→ Shura【速攻】6000 + 两个 7000 + 10000 Enel。Mr.1 会让 Buggy 的领航卡【防御不可】，那是它的斩杀回合，你在它 10 咚!!前就要打完。</p></article><article class="mu" id="mu-rocks"><div class="mu-h"><img src="cards/OP17-039.jpg" alt="Rocks.D.Xebec（领航卡）" data-id="OP17-039" loading="lazy"><div><h3>P Enel 对 B Rocks <code>OP17-039</code></h3><p class="sub">略劣。但强玩家打得好：Yin 2-0、PBJ 后攻 2-0、gabriele 1-1、julian 先攻 1-1；Rocks 玩家 JonatanMS8 赢 Enel 两次。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>44.2%</b>（1,165 局）</span><span class="chip">先攻 <b>52%</b> / 后攻 <b>35%</b></span><span class="chip">X 战报 <b>≈37-33</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>2 个 1 费 + Gamma Knife。Law 很高价值（撕 Newgate / Shiki）。Satori 会被 Stussy 锁，优先留 Ohm / Shura。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag f">事实</span>Stussy：登场时锁基础费用 6 以下（1 费小怪、Law），【启动主要】3 咚!!锁任何角色（包括 Enel）。<b>这是 Rocks 赢 Enel 的主要原因</b>（MY R2 解说）。</li><li><span class="tag f">事实</span>Shiki 9000：−3000 + 【速攻：角色】打你的小怪。Linlin：反击 +1000。</li><li><span class="tag f">事实</span>Gloriosa：当前费用 5 以下送卡组底（Law + Varie 可躲）。Kyo：角色被效果离场时改为废弃 2 张。</li><li><span class="tag f">事实</span>Boa Hancock：你手牌 9 张以上废弃 4 张。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag f">事实</span>第 2 回合 Law 撕 Newgate（要点 <a href="#f3">LAW</a>）。</li><li><span class="tag f">事实</span>Lightning Dragon 锁 Stussy、Gamma 打 Shiki、Gum-Gum 打 Linlin（要点 <a href="#f4">ROCKS</a>）。</li><li><span class="tag f">事实</span>Killingham 锁 Linlin + Stussy（要点 <a href="#f5">LOCK</a>）。</li><li><span class="tag f">事实</span>让 Rocks 在 7 咚!!回合用 Stussy【启动主要】→ 它出不了 Shiki。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag f">事实</span>「seven train」：一直打 7000，Rocks 每次要废弃 1 张（领航卡 / Newgate / Linlin 都要手牌）再加反击，手牌很快见底。</li><li><span class="tag g">我们推测</span>Rocks 是奇数曲线（3 Stussy、5 Linlin、7 Shiki），你先攻时它的 Stussy 只能锁你一个攻击者，抢节奏。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>双 Gamma Knife + El Thor 处理 Shiki，Lightning Dragon 锁 Stussy，Enel SEC 10000 打最后一血（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1309s" target="_blank" rel="noopener">21:49</a>）。Kyo 在场时 El Thor 会被换成废弃 2 张，算进对手手牌。</p><figure class="shot" style="max-width:620px"><img src="shots/rocks-gamma2.jpg" alt="Enel 两张 Gamma Knife + El Thor 删除 Shiki" loading="lazy"><figcaption><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1309s" target="_blank" rel="noopener">21:49</a> 两张 Gamma Knife + El Thor 删除 Shiki，下一下 10000 Enel 斩杀。</figcaption></figure></article><article class="mu" id="mu-gunko"><div class="mu-h"><div><h3>P Enel 对 PK Gunko <code>OP18-060</code></h3><p class="sub">有利。ShandoraTCG：「这个对局 Enel 大幅有利」。Gunko 玩家 Gavrielteo 赢 Enel 两次、RyanKai 输两次。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>58.0%</b>（1,232 局）</span><span class="chip">先攻 <b>66%</b> / 后攻 <b>48%</b></span><span class="chip">X 战报 <b>≈19-12</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>标准留牌即可。Killingham 价值高。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag c">实况</span>Gunko 没有防除去手段（只有 KO 时效果），Enel 的除去全部有效。</li><li><span class="tag c">实况</span>Gunko 会走「饿死」路线，也用 Killingham 锁你的攻击者，有的卡能给角色【速攻】。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag c">实况</span>预期对手要饿死你，所以<b>早点打脸</b>（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=227s" target="_blank" rel="noopener">3:47</a>）。</li><li><span class="tag c">实况</span>对手没有 2000 反击值的牌时打 5000 + 7000（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=402s" target="_blank" rel="noopener">6:42</a>）。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag f">事实</span>ShandoraTCG 的局第 6 回合就打完，El Thor KO 最后一个【防御】斩杀（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=583s" target="_blank" rel="noopener">9:43</a>）。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>手里留 El Thor / Mamaragan 处理对手最后的【防御】，再连打 7000（对方事件 +4000 时 8000 没意义）。</p></article><article class="mu" id="mu-rp"><div class="mu-h"><div><h3>P Enel 对 RP Luffy <code>ST10-002</code></h3><p class="sub">大优。Belgate 3-0、Yin、PBJ、gabriele 都赢；Mufasa 1-1。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>73.6%</b>（707 局）</span><span class="chip">先攻 <b>77%</b> / 后攻 <b>70%</b></span><span class="chip">X 战报 <b>≈35-11</b></span><span class="chip go">先后攻都行</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>标准。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag g">我们推测</span>它的除去碰不到 Enel 6 费；主要威胁是前期被打血太快。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag g">我们推测</span>El Thor / Kiten 清小怪保住自己的 1 费。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>正常赛跑就好，不需要冒险。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>正常 6000–7000 连打。</p></article><article class="mu" id="mu-law"><div class="mu-h"><div><h3>P Enel 对 R Law <code>OP14-001</code></h3><p class="sub">有利，但后攻接近五五。MY Coliseum 冠军 EdvanTeh（R Law）自己的战报写着 Top 16 赢了一副 P Enel（没写对手是谁）；Yin 赢 R Law。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>57.4%</b>（474 局）</span><span class="chip">先攻 <b>69%</b> / 后攻 <b>46%</b></span><span class="chip">X 战报 <b>≈14-12</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>标准，El Thor 多留。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag g">我们推测</span>红色速攻卡组，节奏比你快时 Enel 会被打到 1–2 血；留 Mamaragan 当反击。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag g">我们推测</span>El Thor 清它的小怪（3000 以下），Reiju / Law【防御】挡一回合。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>先攻时你的节奏更快，后攻要先防守一回合再反打。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>它血量少、反击少时直接 7000 ×3。</p></article><article class="mu" id="mu-rg"><div class="mu-h"><div><h3>P Enel 对 RG Luffy <code>OP13-001</code></h3><p class="sub">劣。禁限后 RG Luffy 少了 Bonney，但 X 战报仍是 5-14。MY Coliseum 的 KongRedrabbit 先攻两次赢 Enel；Belgate 先攻赢 RG Luffy，PBJ 先攻输。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>36.8%</b>（486 局）</span><span class="chip">先攻 <b>48%</b> / 后攻 <b>23%</b></span><span class="chip">X 战报 <b>≈5-14</b></span><span class="chip go">一定要先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>要能第 2 回合就开始 6000 攻击的手。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag g">我们推测</span>它的爆发回合比 Enel 的斩杀回合早，Enel 后攻几乎没机会（23%）。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag g">我们推测</span>留 Mamaragan / Varie / El Thor 当反击挡它的爆发回合，撑过去才有机会。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>这是 Enel 最该避开的对局之一。比赛里 RG Luffy 多时，考虑带别的卡组。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>撑过它的爆发后，用除去清场再打两回合。</p></article><article class="mu" id="mu-franky"><div class="mu-h"><div><h3>P Enel 对 GP Franky <code>OP18-021</code></h3><p class="sub">五五。大阪 CS 的 sikanoske 两次输给 Franky。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>53.3%</b>（642 局）</span><span class="chip">先攻 <b>56%</b> / 后攻 <b>50%</b></span><span class="chip">X 战报 <b>≈9-12</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>标准。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag g">我们推测</span>Franky 舞台多、角色少，<b>你的除去没目标</b>，El Thor / Gamma 会卡手。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag g">我们推测</span>雷事件多当抽牌和反击用，Kiten / Mamaragan 抽牌优先。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>纯赛跑：领航卡每回合 6000 + Shura【速攻】打脸。Killingham 锁它的 2 个攻击者很划算。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>它角色少，挡你攻击的【防御】也少；第 5 回合 4 次攻击就可能打完。</p></article><article class="mu" id="mu-robin"><div class="mu-h"><div><h3>P Enel 对 GY Robin <code>EB05-010</code></h3><p class="sub">劣。旧环境攻略建议选后攻，但 OP-18 数据先攻明显更好。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB <b>37.5%</b>（413 局）</span><span class="chip">先攻 <b>46%</b> / 后攻 <b>26%</b></span><span class="chip">X 战报 <b>≈3-4</b></span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>要快的手。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag c">攻略</span>Robin 角色被 KO 会让它得到好处，所以 KO 它的角色反而帮它。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag c">攻略</span>全力打领航卡，除去只用在挡你斩杀的【防御】上（Mamaragan 休息比 KO 好）。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>越拖越劣。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>Mamaragan 休息【防御】+ Lightning Dragon 让它起不来，打领航卡。</p></article><article class="mu" id="mu-teach"><div class="mu-h"><div><h3>P Enel 对 BY Teach / BY Spandam（黑黄） <code>OP18-079</code></h3><p class="sub">略劣。julian 对 BY 系 0-2（MY Coliseum 直播局后攻输 BY Teach）。</p></div></div>
+ <div class="chips"><span class="chip">BY Spandam：METAHUB <b>43.4%</b>（488 局）</span><span class="chip">先攻 45% / 后攻 39%</span><span class="chip">X 战报 <b>≈11-9</b></span><span class="chip">K Teach (OP09-081)：53.6%</span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>要能前 3 回合打血的手；Franky 帮补手牌。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag f">事实</span>BY Teach：10 费 Teach 每回合无效化 Enel 和 Reiju；Vasco Shot 打费用范围内的角色；领航卡转移攻击；最后三个 12000【防御】。</li><li><span class="tag f">事实</span>「完全饿死」打法：耗光你的手牌。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag f">事实</span>Varie 让 Enel 费用 8 躲 Vasco Shot（要点 <a href="#f6">TEACH</a>）。</li><li><span class="tag f">事实</span>El Thor KO Van Augur 等小怪（KO 时它会抽牌并 −3000 你的 Pudding）。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>10 咚!!之前要把它打到 1–2 血；之后 Enel 打不过三个 12000。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>它 10 咚!!前：Gamma + Kiten ×2 把大怪压下去，剩下的攻击全打脸。</p></article><article class="mu" id="mu-mirror"><div class="mu-h"><div><h3>P Enel 对 P Enel 镜像 <code>OP15-058</code></h3><p class="sub">先攻者有利。</p></div></div>
+ <div class="chips"><span class="chip">METAHUB 282 局</span><span class="chip"><b>先攻方 60%</b></span><span class="chip">X：HK Coliseum 决赛就是镜像</span><span class="chip go">选先攻</span></div>
+ <div class="grid4"><div style="--c:var(--pp)"><h5>留牌</h5><ul><li><span class="tag g">我们推测</span>要 1 费多。</li></ul></div><div style="--c:var(--red)"><h5>威胁</h5><ul><li><span class="tag f">事实</span>对手的 Enel 不会被效果离场，Killingham 也锁不了（8000）。</li></ul></div><div style="--c:var(--l-blue)"><h5>关键回合</h5><ul><li><span class="tag g">我们推测</span>El Thor 清对手的 1 费（附加了咚!!的那个最优先），让它的领航卡没地方附加。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li><span class="tag g">我们推测</span>谁先把对方 1 费清光谁就赢节奏。</li></ul></div></div>
+ <p class="lethal"><b class="k">LETHAL</b>你的 Enel 和对手的 Enel 都只能靠战斗打掉：Gamma −5000 后 6000 攻击打 Enel（10000 → 5000）。</p></article><h4 class="sub">其他对手（数据少，按 METAHUB）</h4><ul>
+ <li><b>RB Sabo（红黑）</b> <code>OP13-004</code>：60.6%（先攻 68% / 后攻 53%），annin 统计 58%。<span class="tag c">攻略</span>优先处理 Jaguar D. Saul。</li>
+ <li><b>G Luffy</b> <code>OP18-022</code>：54.7%，X 3-1，Yin 赢。</li>
+ <li><b>RG Luffy &amp; Ace</b> <code>ST30-001</code>：42.5%（先攻 56% / 后攻 31%），Mufasa 赢 1 局。</li>
+ <li><b>B All Sunday</b> <code>OP18-041</code>：45.5%（先攻 53% / 后攻 36%）。</li>
+ <li><b>P Kaido</b> <code>OP17-058</code>：40.8%（130 局）。<span class="tag c">攻略</span>Varie 费用 +2 能让 Enel 躲 10 费 Kaido 的范围。</li>
+ <li><b>BY Nami</b> <code>OP11-041</code> 29.6%（71 局）、<b>Y Enel</b> <code>OP05-098</code> 32.0%（50 局）：样本小但很劣；X 上也有人问怎么打 BY Nami。</li>
+ <li><b>R Karoo</b> <code>OP18-001</code> 65.4%、<b>K Imu</b> <code>OP13-079</code> 60.9%：有利。</li>
+</ul>
+</div></section>
+<section class="ch" id="log"><div class="in">
+  <div class="sh"><h2><span class="e">VIDEO LOG</span><span class="z">录像日志</span></h2><p class=src>12/1 用 YouTube 字幕读完。视频里说的是事实（某人这么说或这么打），我们的延伸判断在上面各节标「推测」。日文しゅーまい杯等对局录像没有字幕，部分是禁限前，未采用。</p></div>
+<h4 class="sub">MY Coliseum R1 · P Enel（后攻）对 BY Teach · Teach 胜 · <a href="https://www.youtube.com/watch?v=8scdHLxgJGI" target="_blank" rel="noopener">观看</a></h4><ol class="log"><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=162s" target="_blank" rel="noopener">2:42</a></div><div class="what"><p>El Thor KO Van Augur（它 KO 时抽 1 并给 Pudding −3000）；Shura 咚!!−1 抽 1，领航卡 4 张附加给 Shura 打 7000。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=311s" target="_blank" rel="noopener">5:11</a></div><div class="what"><p>Teach 改走「完全饿死」：让 Enel 手牌耗尽，1–2 回合内赢。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=373s" target="_blank" rel="noopener">6:13</a></div><div class="what"><p>裁判纠正：领航卡的休息咚!!在效果里附加，活动咚!!另外附加。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=505s" target="_blank" rel="noopener">8:25</a></div><div class="what"><p>Varie 让 Enel 费用 8，躲 Vasco Shot。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=549s" target="_blank" rel="noopener">9:09</a></div><div class="what"><p>10 费 Teach 无效化 Reiju 和领航卡；Law 撕 2 张。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=843s" target="_blank" rel="noopener">14:03</a></div><div class="what"><p>抽到 Divine Departure 但没咚!!；Gamma + Kiten ×2 把 12000 压到 4000 也不够攻击次数。Teach 三个 12000 稳住。</p></div></li></ol><h4 class="sub">MY Coliseum R2 · P Enel（后攻）对 B Rocks · Enel 胜 · <a href="https://www.youtube.com/watch?v=0C2F-JG4qkI" target="_blank" rel="noopener">观看</a></h4><ol class="log"><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=174s" target="_blank" rel="noopener">2:54</a></div><div class="what"><p>解说：想赢 Enel 就要拿先攻。Rocks 传统上对 Enel 有利。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=247s" target="_blank" rel="noopener">4:07</a></div><div class="what"><p>Law 撕 Newgate 和「No Authority Left in the World」。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=282s" target="_blank" rel="noopener">4:42</a></div><div class="what"><p>Varie 让 Law 费用 6，Gloriosa 送不走（Gloriosa 看当前费用，Stussy 看基础费用）。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=383s" target="_blank" rel="noopener">6:23</a></div><div class="what"><p>Stussy【启动主要】锁 Enel 不能攻击：Rocks 赢 Enel 的主要原因。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=615s" target="_blank" rel="noopener">10:15</a></div><div class="what"><p>Lightning Dragon 锁 Stussy、Gamma 打 Shiki、Gum-Gum 打 Linlin：清空所有减力量值角色。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=919s" target="_blank" rel="noopener">15:19</a></div><div class="what"><p>Killingham 锁 Linlin + Stussy；El Thor 清 Gloriosa。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=983s" target="_blank" rel="noopener">16:23</a></div><div class="what"><p>「seven train」：7000 连打耗光 Rocks 手牌。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1142s" target="_blank" rel="noopener">19:02</a></div><div class="what"><p>Mamaragan 反击 +1000 抽 1，挡 Shiki 两次，几乎不亏牌。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=1309s" target="_blank" rel="noopener">21:49</a></div><div class="what"><p>两张 Gamma + El Thor 删除 Shiki，Enel SEC 10000 斩杀。</p></div></li></ol><h4 class="sub">HK Coliseum R4 · P Enel 对 B Buggy · Enel 胜 · <a href="https://www.youtube.com/watch?v=Nco8McHJH6A" target="_blank" rel="noopener">观看</a></h4><ol class="log"><li><div class="when"><a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=580s" target="_blank" rel="noopener">9:40</a></div><div class="what"><p>Law 撕掉第二张 Alvida。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=600s" target="_blank" rel="noopener">10:00</a></div><div class="what"><p>Gamma Knife + 两张 El Thor 打穿 Croc &amp; Mihawk 的每回合一次保护，Alvida 离场。</p></div></li></ol><h4 class="sub">ShandoraTCG 实况 · P Enel 对 PK Gunko · Enel 胜 · <a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ" target="_blank" rel="noopener">观看</a></h4><ol class="log"><li><div class="when"><a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=11s" target="_blank" rel="noopener">0:11</a></div><div class="what"><p>Killingham 介绍：「不该给 Enel 用」。他放 2 Killingham、3 Holly、1 Senor Pink、3 Gamma。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=227s" target="_blank" rel="noopener">3:47</a></div><div class="what"><p>预期 Gunko 会饿死他，所以早点打脸。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=402s" target="_blank" rel="noopener">6:42</a></div><div class="what"><p>对手没 2000 反击值，改打 5000 + 7000。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=551s" target="_blank" rel="noopener">9:11</a></div><div class="what"><p>对手事件 +4000：8000 没意义，打 7000。</p></div></li><li><div class="when"><a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=583s" target="_blank" rel="noopener">9:43</a></div><div class="what"><p>El Thor KO 最后的【防御】，斩杀。认为这个对局 Enel 大幅有利。</p></div></li></ol>
+</div></section>
+<section class="ch" id="src"><div class="in">
+  <div class="sh"><h2><span class="e">SOURCES</span><span class="z">资料来源与限制</span></h2></div>
+<ul>
+ <li>牌表：onepiecetopdecks 日本 / 英文 EB05+OP18 页（含 HK Coliseum 冠军 Ohm 的牌表）、METAHUB 赛事页、X 上玩家公开的牌表图片。</li>
+ <li>天梯数据：METAHUB（optcgwebsim.com/meta/op15-058-enel），11/15–11/29，9,864 局，含禁限前约两周；卡片使用率 8,486 副。</li>
+ <li>攻略：METAHUB 的 EB05 环境 Enel 攻略（旧环境，只用来理解机制和打法原则）；annin（note.com，免费部分）。</li>
+ <li>视频：Atrocious TCG MY Coliseum R1（<a href="https://www.youtube.com/watch?v=8scdHLxgJGI&amp;t=0s" target="_blank" rel="noopener">8scdHLxgJGI</a>）、R2（<a href="https://www.youtube.com/watch?v=0C2F-JG4qkI&amp;t=0s" target="_blank" rel="noopener">0C2F-JG4qkI</a>）、HK Coliseum R4（<a href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=0s" target="_blank" rel="noopener">Nco8McHJH6A</a>）、ShandoraTCG（<a href="https://www.youtube.com/watch?v=rdtcUpPZMLQ&amp;t=0s" target="_blank" rel="noopener">rdtcUpPZMLQ</a>）。</li>
+ <li>战报：X 上玩家 11/27–12/01 的逐局帖约 320 局。</li>
+ <li>卡效：工作室卡片资料库（官方英文卡表原文），中文按官方繁中综合规则术语翻译。</li>
+ <li><b>限制：</b>METAHUB 是线上模拟器天梯，水平参差；X 战报有「爱报赢局」的偏差；R Law、RG Luffy、GY Robin、GP Franky 的对局没有找到带字幕的录像，打法部分多为推测。北海参考构筑未实测。</li>
+</ul>
+</div></section>
+</main>
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，视频截图取自公开的 YouTube 视频，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO · 内容整理于 2026.12.01</div></div></footer>
+<div class="lb" id="lb" hidden><div class="lb-in" role="dialog" aria-modal="true" aria-label="卡片详情"><button class="lb-x" type="button" aria-label="关闭">×</button><img id="lb-img" alt=""><div class="lb-tx"><b id="lb-n"></b><code id="lb-c"></code><p id="lb-e"></p></div></div></div>
+<script>
+window.__SIMS = {"A": [{"t": "E1", "who": "E", "life": [5, 5], "hand": [5, 6], "edon": "rddddd", "odon": [0, 0], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "new": 1}], "of": [], "eL": false, "oL": false, "atk": [], "note": ""}, {"t": "B1", "who": "O", "life": [5, 5], "hand": [5, 6], "edon": "rddddd", "odon": [0, 2], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}], "of": [{"k": "G1", "id": "OP09-056", "p": 2000, "new": 1}], "eL": false, "oL": false, "atk": [], "note": ""}, {"t": "E2", "who": "E", "life": [5, 3], "hand": [5, 8], "edon": "gggggd", "odon": [0, 2], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000, "new": 1}, {"k": "S1", "id": "OP15-067", "p": 7000, "dons": 4, "r": 1, "new": 1}], "of": [{"k": "G1", "id": "OP09-056", "p": 2000, "ko": 1}], "eL": true, "oL": false, "atk": ["S1", "EL"], "note": ""}, {"t": "B2", "who": "O", "life": [4, 3], "hand": [6, 7], "edon": "rrrrrr", "odon": [0, 4], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}], "of": [{"k": "M1", "id": "OP09-048", "p": 7000, "new": 1}], "eL": false, "oL": true, "atk": ["OL"], "note": ""}, {"t": "E3", "who": "E", "life": [4, 2], "hand": [5, 6], "edon": "gggggr", "odon": [0, 4], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 6000, "dons": 4, "r": 1}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "new": 1}], "of": [{"k": "M1", "id": "OP09-048", "p": 2000, "ko": 1}], "eL": true, "oL": false, "atk": ["O1", "EL"], "note": "Law：Buggy 废弃 2 张 · Gamma：Mihawk −5000"}, {"t": "B3", "who": "O", "life": [3, 2], "hand": [6, 6], "edon": "rrrrrr", "odon": [0, 6], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "new": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "new": 1}, {"k": "B1", "id": "ST25-002", "p": 6000, "new": 1}, {"k": "G2", "id": "OP09-056", "p": 2000, "new": 1}], "eL": false, "oL": true, "atk": ["OL"], "note": ""}, {"t": "E4", "who": "E", "life": [3, 1], "hand": [6, 3], "edon": "gggggg", "odon": [0, 6], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "r": 1}, {"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 6000, "dons": 1, "r": 1}, {"k": "S2", "id": "OP15-067", "p": 6000, "dons": 4, "r": 1, "new": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000}, {"k": "C1", "id": "ST25-003", "p": 7000}, {"k": "B1", "id": "ST25-002", "p": 1000, "r": 1}, {"k": "G2", "id": "OP09-056", "p": 2000, "ko": 1}], "eL": true, "oL": false, "atk": ["S2", "EL", "L1", "P1"], "note": "Gamma：Cabaji −5000 · Mamaragan：休息 Cabaji"}, {"t": "B4", "who": "O", "life": [3, 1], "hand": [6, 4], "edon": "rrrrrr", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}, {"k": "S2", "id": "OP15-067", "p": 2000}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "r": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "r": 1}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "A2", "id": "EB05-021", "p": 7000, "new": 1}, {"k": "M2", "id": "OP09-048", "p": 7000, "new": 1}, {"k": "R1", "id": "OP18-047", "p": 3000, "new": 1}], "eL": false, "oL": true, "atk": ["A1", "C1", "OL"], "note": "Mr.1：Buggy 领航卡【防御不可】"}, {"t": "E 防守", "who": "E", "life": [3, 1], "hand": [3, 4], "edon": "rrrrrr", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "ko": 1}, {"k": "S2", "id": "OP15-067", "p": 2000}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "r": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "r": 1}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "A2", "id": "EB05-021", "p": 7000}, {"k": "M2", "id": "OP09-048", "p": 7000}, {"k": "R1", "id": "OP18-047", "p": 3000}], "eL": false, "oL": true, "atk": [], "note": "Law 挡 Alvida · Varie + Kiten 挡 C&M · El Thor 挡领航卡"}, {"t": "E5", "who": "E", "life": [3, 0], "hand": [2, 2], "edon": "gggggg", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "O1", "id": "OP15-061", "p": 2000, "r": 1}, {"k": "S1", "id": "OP15-067", "p": 2000, "r": 1}, {"k": "S2", "id": "OP15-067", "p": 2000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "new": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000}, {"k": "C1", "id": "ST25-003", "p": 7000}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "A2", "id": "EB05-021", "p": 7000}, {"k": "M2", "id": "OP09-048", "p": 7000, "r": 1}, {"k": "R1", "id": "OP18-047", "p": 3000}], "eL": true, "oL": false, "atk": ["O1", "S1", "S2", "EL"], "note": "WIN"}], "B": [{"t": "B1", "who": "O", "life": [5, 5], "hand": [6, 5], "edon": "dddddd", "odon": [0, 1], "ef": [], "of": [{"k": "G1", "id": "OP09-056", "p": 2000, "new": 1}], "eL": false, "oL": false, "atk": [], "note": ""}, {"t": "E1", "who": "E", "life": [5, 5], "hand": [6, 5], "edon": "dddddd", "odon": [0, 1], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000, "new": 1}, {"k": "S1", "id": "OP15-067", "p": 2000, "new": 1}], "of": [{"k": "G1", "id": "OP09-056", "p": 2000}], "eL": false, "oL": false, "atk": [], "note": "两次咚!!−1 抽牌"}, {"t": "B2", "who": "O", "life": [5, 5], "hand": [6, 7], "edon": "dddddd", "odon": [0, 3], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}], "of": [{"k": "G1", "id": "OP09-056", "p": 2000}, {"k": "G2", "id": "OP09-056", "p": 2000, "new": 1}], "eL": false, "oL": false, "atk": [], "note": ""}, {"t": "E2", "who": "E", "life": [5, 3], "hand": [6, 9], "edon": "ggggga", "odon": [0, 3], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000, "r": 1}, {"k": "S1", "id": "OP15-067", "p": 7000, "dons": 4, "r": 1}, {"k": "P1", "id": "OP12-071", "p": 2000, "new": 1}], "of": [{"k": "G1", "id": "OP09-056", "p": 2000, "ko": 1}, {"k": "G2", "id": "OP09-056", "p": 2000, "ko": 1}], "eL": true, "oL": false, "atk": ["S1", "EL", "O1"], "note": ""}, {"t": "B3", "who": "O", "life": [4, 3], "hand": [7, 7], "edon": "rrrrrr", "odon": [0, 5], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "P1", "id": "OP12-071", "p": 2000}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "new": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "new": 1}, {"k": "B1", "id": "ST25-002", "p": 6000, "new": 1}], "eL": false, "oL": true, "atk": ["OL"], "note": "第 3 回合就 Alvida 全套"}, {"t": "E3", "who": "E", "life": [4, 2], "hand": [4, 4], "edon": "gggggr", "odon": [0, 5], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000}, {"k": "S1", "id": "OP15-067", "p": 6000, "dons": 4, "r": 1}, {"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "new": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000}, {"k": "C1", "id": "ST25-003", "p": 7000}, {"k": "B1", "id": "ST25-002", "p": 1000, "r": 1}], "eL": true, "oL": false, "atk": ["S1", "EL"], "note": "Law · Gamma · Mamaragan 三张同回合"}, {"t": "B4", "who": "O", "life": [2, 2], "hand": [5, 5], "edon": "rrrrrr", "odon": [0, 7], "ef": [{"k": "O1", "id": "OP15-061", "p": 2000, "ko": 1}, {"k": "S1", "id": "OP15-067", "p": 2000}, {"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "ko": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "r": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "r": 1}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "R4", "id": "OP18-051", "p": 3000, "new": 1}], "eL": false, "oL": true, "atk": ["A1", "C1"], "note": "Mr.4：Law、Ohm 送卡组底"}, {"t": "E4", "who": "E", "life": [2, 1], "hand": [3, 3], "edon": "gggggg", "odon": [0, 7], "ef": [{"k": "S1", "id": "OP15-067", "p": 2000, "r": 1}, {"k": "P1", "id": "OP12-071", "p": 2000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "new": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000}, {"k": "C1", "id": "ST25-003", "p": 7000}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "R4", "id": "OP18-051", "p": 3000}], "eL": true, "oL": false, "atk": ["S1", "P1", "EL"], "note": "攻击次数不够"}, {"t": "B5", "who": "O", "life": [0, 1], "hand": [2, 4], "edon": "rrrrrr", "odon": [0, 9], "ef": [{"k": "S1", "id": "OP15-067", "p": 2000, "ko": 1}, {"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "E1", "id": "OP15-118", "p": 10000, "lock": 1}], "of": [{"k": "A1", "id": "EB05-021", "p": 7000, "r": 1}, {"k": "C1", "id": "ST25-003", "p": 7000, "r": 1}, {"k": "B1", "id": "ST25-002", "p": 6000}, {"k": "R4", "id": "OP18-051", "p": 3000}, {"k": "R3", "id": "OP16-056", "p": 5000, "new": 1}, {"k": "BG", "id": "OP09-051", "p": 12000, "new": 1}], "eL": false, "oL": true, "atk": ["A1", "C1", "OL"], "note": "LOSE"}], "C": [{"t": "E1", "who": "E", "life": [5, 5], "hand": [null, null], "edon": "dddddd", "odon": [0, 3], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "new": 1}, {"k": "T1", "id": "OP15-066", "p": 2000, "lock": 1, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "new": 1}], "eL": false, "oL": false, "atk": [], "note": "Stussy 锁 Satori"}, {"t": "E2", "who": "E", "life": [5, 4], "hand": [null, null], "edon": "ggggga", "odon": [0, 4], "ef": [{"k": "P1", "id": "OP12-071", "p": 6000, "dons": 4, "r": 1}, {"k": "T1", "id": "OP15-066", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}], "eL": true, "oL": false, "atk": ["P1"], "note": "Law 撕：Newgate + No Authority · Varie：Law 费用 6"}, {"t": "R", "who": "O", "life": [5, 4], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 7], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "T1", "id": "OP15-066", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1}], "eL": false, "oL": false, "atk": [], "note": "Stussy【启动主要】锁 Enel 主力"}, {"t": "R", "who": "O", "life": [2, 4], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "T1", "id": "OP15-066", "p": 2000, "ko": 1}, {"k": "L1", "id": "ST10-010", "p": 5000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1}, {"k": "H1", "id": "OP17-048", "p": 9000, "new": 1}, {"k": "N1", "id": "OP17-049", "p": 7000, "new": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000, "new": 1}], "eL": false, "oL": true, "atk": ["H1", "N1", "OL"], "note": ""}, {"t": "E", "who": "E", "life": [2, 4], "hand": [null, null], "edon": "gggggg", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}, {"k": "E1", "id": "OP15-118", "p": 10000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1, "stay": 1}, {"k": "H1", "id": "OP17-048", "p": 4000, "ko": 1}, {"k": "N1", "id": "OP17-049", "p": 6000, "ko": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000}], "eL": true, "oL": false, "atk": [], "note": "L.Dragon → Stussy · Gamma → Shiki · Gum-Gum → Linlin"}, {"t": "E", "who": "E", "life": [2, 1], "hand": [null, null], "edon": "gggggg", "odon": [0, 9], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "r": 1}, {"k": "L1", "id": "ST10-010", "p": 5000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "r": 1}, {"k": "K1", "id": "OP18-064", "p": 6000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "lock": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000, "ko": 1}, {"k": "N2", "id": "OP17-049", "p": 7000, "lock": 1, "new": 1}], "eL": true, "oL": false, "atk": ["P1", "L1", "E1", "EL"], "note": "Killingham 锁 Linlin + Stussy · seven train"}, {"t": "R", "who": "O", "life": [2, 1], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 10], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}, {"k": "E1", "id": "OP15-118", "p": 10000}, {"k": "K1", "id": "OP18-064", "p": 6000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}, {"k": "N2", "id": "OP17-049", "p": 7000}, {"k": "H2", "id": "OP17-048", "p": 9000, "new": 1}], "eL": false, "oL": true, "atk": ["H2"], "note": "Mamaragan【反击】×2：+1000 并抽牌"}, {"t": "E", "who": "E", "life": [2, 0], "hand": [null, null], "edon": "gggggg", "odon": [0, 10], "ef": [{"k": "P1", "id": "OP12-071", "p": 8000, "dons": 5, "r": 1}, {"k": "L1", "id": "ST10-010", "p": 5000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "r": 1}, {"k": "K1", "id": "OP18-064", "p": 6000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}, {"k": "N2", "id": "OP17-049", "p": 7000}, {"k": "H2", "id": "OP17-048", "p": -1000, "ko": 1}], "eL": true, "oL": false, "atk": ["P1", "E1", "EL"], "note": "Gamma ×2 + El Thor 删除 Shiki · WIN"}]};
+
+(function(){
+  const SIMS = window.__SIMS || {};
+  document.querySelectorAll('.scrolly').forEach(box => {
+    const sim = SIMS[box.dataset.sim]; if(!sim) return;
+    const stage = box.querySelector('.stage');
+    const rows = {e: stage.querySelector('.me'), o: stage.querySelector('.opp')};
+    const ban = stage.querySelector('.banner'), tl = stage.querySelector('.tagline');
+    let prev = null;
+    function pips(el, n, pn){ el.replaceChildren(); for(let i=0;i<5;i++){ const d=document.createElement('i'); if(i>=n) d.className='off'; if(pn!=null && i>=n && i<pn) d.classList.add('lost'); el.append(d);} }
+    function field(el, list, atk){
+      const have = {}; el.querySelectorAll('.fc').forEach(c => have[c.dataset.k]=c);
+      const keep = new Set();
+      list.forEach(c => {
+        let n = have[c.k];
+        if(!n){ n=document.createElement('div'); n.className='fc'; n.dataset.k=c.k;
+          const im=document.createElement('img'); im.src='cards/'+c.id+'.jpg'; im.alt=''; im.dataset.id=c.id; n.append(im);
+          const pw=document.createElement('b'); pw.className='pw'; n.append(pw); }
+        n.querySelector('.pw').textContent = c.p>0 ? c.p : '—';
+        n.querySelectorAll('.dn,.tg').forEach(x=>x.remove());
+        if(c.dons){ const d=document.createElement('span'); d.className='dn'; d.textContent='+'+c.dons; n.append(d); }
+        if(c.lock||c.stay){ const t=document.createElement('i'); t.className='tg'; t.textContent=c.lock?'不能攻击':'起不来'; n.append(t); }
+        n.classList.toggle('rest', !!c.r); n.classList.toggle('ko', !!c.ko);
+        n.classList.remove('new','atk'); void n.offsetWidth;
+        if(c.new) n.classList.add('new'); if(atk.includes(c.k)) n.classList.add('atk');
+        el.append(n); keep.add(c.k);
+      });
+      Object.keys(have).forEach(k => { if(!keep.has(k)) have[k].remove(); });
+    }
+    function show(i){
+      const s = sim[i]; if(!s) return;
+      ['e','o'].forEach((sd,j) => {
+        const r = rows[sd];
+        pips(r.querySelector('.pips'), s.life[j], prev ? prev.life[j] : null);
+        const h = s.hand[j], hd = r.querySelector('.hand'); hd.replaceChildren();
+        if(h==null){ const b=document.createElement('b'); b.textContent='手牌 ?'; hd.append(b); }
+        else { for(let k=0;k<Math.min(h,10);k++) hd.append(document.createElement('i')); const b=document.createElement('b'); b.textContent=h; hd.append(b); }
+        const ld = r.querySelector('.ldr'); ld.classList.toggle('rest', sd==='e'? s.eL : s.oL);
+        ld.classList.remove('atk'); void ld.offsetWidth; if(s.atk.includes(sd==='e'?'EL':'OL')) ld.classList.add('atk');
+        field(r.querySelector('.field'), sd==='e'? s.ef : s.of, s.atk);
+      });
+      const dz = rows.e.querySelector('.dons'); dz.replaceChildren();
+      [...s.edon].forEach(c => { const d=document.createElement('i'); d.className=c; dz.append(d); });
+      rows.o.querySelector('.dcount').textContent = (s.odon[0]+s.odon[1]);
+      ban.className = 'banner' + (s.note==='WIN'?' win':s.note==='LOSE'?' lose':'');
+      ban.querySelector('b').textContent = s.t;
+      ban.querySelector('span').textContent = s.who==='E' ? 'Enel 的回合' : '对手的回合';
+      tl.textContent = (s.note==='WIN'||s.note==='LOSE') ? (s.note==='WIN'?'Enel 获胜':'Enel 落败') : (s.note||'');
+      prev = s;
+    }
+    const steps = [...box.querySelectorAll('.st')];
+    let cur = -1;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if(e.isIntersecting){ const i = +e.target.dataset.i; if(i!==cur){ cur=i; steps.forEach(x=>x.classList.toggle('on', +x.dataset.i===i)); show(i);} } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    steps.forEach(s => io.observe(s));
+    steps[0].classList.add('on'); cur = 0; show(0);
+  });
+})();
+
+const CARDS = [{"t": "E1", "who": "E", "life": [5, 5], "hand": [null, null], "edon": "dddddd", "odon": [0, 3], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "new": 1}, {"k": "T1", "id": "OP15-066", "p": 2000, "lock": 1, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "new": 1}], "eL": false, "oL": false, "atk": [], "note": "Stussy 锁 Satori"}, {"t": "E2", "who": "E", "life": [5, 4], "hand": [null, null], "edon": "ggggga", "odon": [0, 4], "ef": [{"k": "P1", "id": "OP12-071", "p": 6000, "dons": 4, "r": 1}, {"k": "T1", "id": "OP15-066", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}], "eL": true, "oL": false, "atk": ["P1"], "note": "Law 撕：Newgate + No Authority · Varie：Law 费用 6"}, {"t": "R", "who": "O", "life": [5, 4], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 7], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "T1", "id": "OP15-066", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1}], "eL": false, "oL": false, "atk": [], "note": "Stussy【启动主要】锁 Enel 主力"}, {"t": "R", "who": "O", "life": [2, 4], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "T1", "id": "OP15-066", "p": 2000, "ko": 1}, {"k": "L1", "id": "ST10-010", "p": 5000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1}, {"k": "H1", "id": "OP17-048", "p": 9000, "new": 1}, {"k": "N1", "id": "OP17-049", "p": 7000, "new": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000, "new": 1}], "eL": false, "oL": true, "atk": ["H1", "N1", "OL"], "note": ""}, {"t": "E", "who": "E", "life": [2, 4], "hand": [null, null], "edon": "gggggg", "odon": [0, 8], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}, {"k": "E1", "id": "OP15-118", "p": 10000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "r": 1, "stay": 1}, {"k": "H1", "id": "OP17-048", "p": 4000, "ko": 1}, {"k": "N1", "id": "OP17-049", "p": 6000, "ko": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000}], "eL": true, "oL": false, "atk": [], "note": "L.Dragon → Stussy · Gamma → Shiki · Gum-Gum → Linlin"}, {"t": "E", "who": "E", "life": [2, 1], "hand": [null, null], "edon": "gggggg", "odon": [0, 9], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000, "r": 1}, {"k": "L1", "id": "ST10-010", "p": 5000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "r": 1}, {"k": "K1", "id": "OP18-064", "p": 6000, "new": 1}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000, "lock": 1}, {"k": "Y1", "id": "OP17-046", "p": 1000, "ko": 1}, {"k": "N2", "id": "OP17-049", "p": 7000, "lock": 1, "new": 1}], "eL": true, "oL": false, "atk": ["P1", "L1", "E1", "EL"], "note": "Killingham 锁 Linlin + Stussy · seven train"}, {"t": "R", "who": "O", "life": [2, 1], "hand": [null, null], "edon": "rrrrrr", "odon": [0, 10], "ef": [{"k": "P1", "id": "OP12-071", "p": 2000}, {"k": "L1", "id": "ST10-010", "p": 5000}, {"k": "E1", "id": "OP15-118", "p": 10000}, {"k": "K1", "id": "OP18-064", "p": 6000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}, {"k": "N2", "id": "OP17-049", "p": 7000}, {"k": "H2", "id": "OP17-048", "p": 9000, "new": 1}], "eL": false, "oL": true, "atk": ["H2"], "note": "Mamaragan【反击】×2：+1000 并抽牌"}, {"t": "E", "who": "E", "life": [2, 0], "hand": [null, null], "edon": "gggggg", "odon": [0, 10], "ef": [{"k": "P1", "id": "OP12-071", "p": 8000, "dons": 5, "r": 1}, {"k": "L1", "id": "ST10-010", "p": 5000, "r": 1}, {"k": "E1", "id": "OP15-118", "p": 10000, "r": 1}, {"k": "K1", "id": "OP18-064", "p": 6000}], "of": [{"k": "U1", "id": "OP17-054", "p": 5000}, {"k": "N2", "id": "OP17-049", "p": 7000}, {"k": "H2", "id": "OP17-048", "p": -1000, "ko": 1}], "eL": true, "oL": false, "atk": ["P1", "E1", "EL"], "note": "Gamma ×2 + El Thor 删除 Shiki · WIN"}];
+(function(){
+  const lb=document.getElementById('lb'), im=document.getElementById('lb-img');
+  function open(id, src){const c=CARDS[id]; if(!c) return; im.src=src; im.alt=c[0];
+    document.getElementById('lb-n').textContent=c[0];
+    document.getElementById('lb-c').textContent=id+' · 费用 '+c[2]+' · 力量值 '+c[3]+(c[4]!=='-'?' · 反击值 +'+c[4]:'');
+    document.getElementById('lb-e').textContent=c[1]; lb.hidden=false;}
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.lb-x')||e.target===lb){lb.hidden=true;return;}
+    const img=e.target.closest('main img[data-id], .hero .side img[data-id], .card img');
+    if(!img) return; if(e.target.closest('.more summary')) return;
+    const id=img.dataset.id||img.closest('[data-id]')?.dataset.id; if(id){
+      const btn=e.target.closest('.nbs-more'); if(btn) return; e.preventDefault(); open(id, img.currentSrc||img.src);}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
+})();
+</script>
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
+</body>
+</html>
