@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>经典对局 Law 对 Rocks · 北海工作室</title>
+<meta name="description" content="天梯对局：R Law (OP14-001) 先攻胜 B Rocks (OP17-039)，11 个回合滚动牌桌动画（数字取自模拟器对局记录）、节奏要点与咚!! 账本。">
+<meta property="og:title" content="经典对局 Law 对 Rocks · 北海工作室">
+<meta property="og:description" content="天梯对局：R Law (OP14-001) 先攻胜 B Rocks (OP17-039)，11 个回合滚动牌桌动画（数字取自模拟器对局记录）、节奏要点与咚!! 账本。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: North Blue Studio match study. Hero, then FOCUS: six must-learn plays, each a big panel with
+   the real video frame beside a step diagram built from card images, arrows and power numbers.
+   Then compact per-video notes (centred VS block, deck traits in the same left/right order). */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e; --mark:#0b2545; --markbg:#eef2f6;
+  --good:#169a5a; --goodbg:#e7f6ee; --bad:#d7262e; --badbg:#fdecee;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.strip .ds{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;padding-block:40px 36px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(32px,5.6vw,56px);line-height:1.12;letter-spacing:.03em;margin:0;text-wrap:balance}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.lede{max-width:64ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.vert{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:20px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.idx a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.4}
+.idx a b{font-family:var(--f-en);font-size:26px;color:var(--red);font-weight:400;line-height:1}
+.idx a:hover{border-color:var(--ink)}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;padding:0 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;line-height:1.7}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.tag.c{color:var(--muted);background:var(--sea);border:1px solid var(--rule)}
+
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:4px}
+.sh h2 .e{font-family:var(--f-en);font-size:clamp(32px,5vw,46px);letter-spacing:.06em;line-height:.95;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:18px;font-weight:900;letter-spacing:.02em;text-wrap:balance}
+.src{font-size:12px;color:var(--muted);max-width:46ch}
+.src a{color:var(--red)}
+
+/* ---------- FOCUS panels ---------- */
+#focus{padding-block:52px 10px}
+.fp{border-top:3px solid var(--ink);padding-block:26px 40px;display:grid;gap:18px}
+.fp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.fp-no{font-family:var(--f-en);font-size:64px;line-height:.8;color:var(--red)}
+.fp-head h3{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3;text-wrap:balance}
+.fp-head .from{font-size:12px;color:var(--muted);margin-top:4px}
+.rule-line{font-size:16px;font-weight:700;background:var(--sea);border-left:5px solid var(--red);padding:10px 14px;max-width:72ch}
+.fp-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+figure.shot{margin:0;display:grid;gap:6px;min-width:0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+figure.shot figcaption{font-size:12px;color:var(--muted)}
+figure.shot figcaption a{color:var(--red);font-family:var(--f-mono);font-weight:700;text-decoration:none}
+
+/* step diagram */
+.dia{background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea);
+  border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:10px;min-width:0}
+.dia-t{font-family:var(--f-en);font-size:16px;letter-spacing:.14em;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:8px 0}
+.step+.step::before{content:"";position:absolute;left:30px;top:-6px;width:2px;height:14px;background:var(--red)}
+.step+.step::after{content:"";position:absolute;left:26px;top:4px;border:5px solid transparent;border-top-color:var(--red)}
+.step img{width:62px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 12px -8px rgba(0,0,0,.6);background:var(--panel);display:block}
+.step .ic{width:62px;aspect-ratio:63/88;border-radius:4px;border:2px dashed var(--muted);display:grid;place-items:center;font-family:var(--f-en);font-size:15px;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.1;padding:4px}
+.step .tx{display:grid;gap:2px;min-width:0}
+.step .tx b{font-size:14px;font-weight:900}
+.step .tx span{font-size:13px;color:var(--muted);line-height:1.6}
+.num{font-family:var(--f-mono);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.step .tx .num .o,.num .o{text-decoration:line-through;color:var(--muted)}
+.step .tx .num .n,.num .n{color:#fff;background:var(--red);padding:0 6px;border-radius:2px}
+.step .tx .num .k,.num .k{color:#fff;background:var(--good);padding:0 6px;border-radius:2px}
+.vsrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lane{border-radius:4px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.lane.ok{background:var(--goodbg);border:1px solid var(--good)}
+.lane.no{background:var(--badbg);border:1px solid var(--bad)}
+.lane h5{margin:0;font-size:13px;font-weight:900}
+.lane.ok h5{color:var(--good)}.lane.no h5{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain img{width:46px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+.chain i{font-style:normal;font-family:var(--f-en);color:var(--red);font-size:18px}
+.chain .x{width:46px;aspect-ratio:63/88;border:2px dashed var(--bad);border-radius:3px;display:grid;place-items:center;color:var(--bad);font-weight:900;font-size:20px}
+.lane p{font-size:12.5px;line-height:1.6}
+.don{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.don span{width:30px;height:42px;border-radius:3px;display:grid;place-items:center;font-family:var(--f-en);font-size:13px;color:#fff;background:var(--l-blue)}
+.don span.r{background:var(--muted);transform:rotate(90deg) translateX(-6px);margin:0 6px}
+.why-box{display:grid;gap:8px;max-width:76ch}
+.why-box p{font-size:14.5px}
+.use{background:var(--markbg);border-left:5px solid var(--mark);padding:12px 14px;font-size:14px}
+.use b{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--mark);margin-right:8px}
+
+/* ---------- per-video notes ---------- */
+section.ch{padding-block:48px 8px;border-top:1px solid var(--rule)}
+.vs{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,40px);margin:0 auto 24px;flex-wrap:wrap}
+.side{display:grid;justify-items:center;gap:6px;text-align:center}
+.side img{width:110px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.side b{font-size:16px;font-weight:900;line-height:1.2}
+.side code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.res{font-family:var(--f-en);font-size:14px;letter-spacing:.12em;padding:0 8px;color:#fff;display:inline-block}
+.res.w{background:var(--win)}.res.l{background:var(--loss)}
+.vsx{font-family:var(--f-en);font-size:42px;color:var(--red);letter-spacing:.05em}
+.solo{display:flex;gap:18px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.solo img{width:96px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.solo>div{flex:1;min-width:240px}
+h4.sub{font-size:15px;font-weight:900;margin:24px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h4.sub::before{content:"";width:14px;height:3px;background:var(--red)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{min-width:0;border-top:4px solid var(--c,var(--ink));background:var(--sea);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.pair h5{margin:0;font-size:14px;font-weight:900}
+ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px}
+ol.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.log>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.when{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;padding-top:3px}
+.when em{display:block;font-style:normal;color:var(--ink)}
+.what{display:grid;gap:5px;min-width:0;font-size:14px}
+.why{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding-left:10px}
+.why b{color:var(--ink)}
+.see{font-size:13px;margin-top:12px}
+.see a{color:var(--red);font-weight:700}
+.formark{margin-top:20px;margin-bottom:36px;background:var(--markbg);border-left:5px solid var(--mark);padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.formark h5{margin:0;font-family:var(--f-en);font-size:19px;letter-spacing:.1em;font-weight:400;color:var(--mark)}
+
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td b{white-space:nowrap}
+.fit{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+footer{padding-block:36px 48px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+@media (max-width:820px){
+  .fp-body{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vert{display:none}
+  .fp-no{font-size:48px}
+  .vsrow{grid-template-columns:1fr}
+  ol.log>li{grid-template-columns:1fr;gap:2px}
+  .side img{width:88px}
+  .vsx{font-size:30px}
+}
+
+/* ---------- additions for the matchup guide ---------- */
+html{scroll-behavior:smooth}
+body{margin:0}
+.strip .back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.hero .wall{position:absolute;z-index:0;top:-90px;right:-80px;width:min(64%,780px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
+.hero .wall img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);display:block}
+.hero .wall img:nth-child(5n+2),.hero .wall img:nth-child(5n+4){transform:translateY(38%)}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sea) 0,var(--sea) 40%,color-mix(in srgb,var(--sea) 72%,transparent) 58%,color-mix(in srgb,var(--sea) 20%,transparent) 80%)}
+.hero .in{z-index:2}
+.hero h1{max-width:16ch}
+.vs-hero{justify-content:flex-start;margin:4px 0 0}
+.vs-hero .side img{width:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--sea);border-top:4px solid var(--ink);padding:12px 14px;display:grid;gap:2px}
+.stat b{font-family:var(--f-en);font-size:44px;line-height:1;letter-spacing:.03em;font-weight:400}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.stat.good{border-top-color:var(--good)}.stat.good b{color:var(--good)}
+.stat.bad{border-top-color:var(--bad)}.stat.bad b{color:var(--bad)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red);padding:6px 0}
+.fp-body.solo-dia{grid-template-columns:minmax(0,1fr)}
+.lane .chain img{cursor:zoom-in}
+.step img{cursor:zoom-in}
+.side img{cursor:zoom-in}
+table.tl tr.hot td{background:var(--badbg)}
+table.tl td:first-child{white-space:nowrap}
+td code,th code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{margin:0;position:relative;display:grid;gap:6px;align-content:start;min-width:0}
+.card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px -12px rgba(0,0,0,.6);display:block;cursor:zoom-in;background:var(--sea)}
+.card figcaption{display:grid;gap:2px;min-width:0}
+.card figcaption b{font-size:13px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}
+.card figcaption code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.card .desc{font-size:12px;line-height:1.55;color:var(--muted)}
+.card.sR figcaption b{border-left:3px solid var(--l-blue);padding-left:6px}
+.card.sB figcaption b{border-left:3px solid var(--l-black);padding-left:6px}
+.cnt{position:absolute;top:6px;right:6px;z-index:1;font-family:var(--f-en);font-size:18px;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:2px;line-height:1.2}
+ol.chk{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14.5px;max-width:80ch}
+ol.chk b{font-weight:900}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.82);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb-in{position:relative;background:var(--panel);color:var(--ink);border-radius:8px;max-width:760px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;padding:18px}
+.lb-in img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px}
+.lb-tx{display:grid;gap:8px;align-content:start}
+.lb-tx b{font-size:18px;font-weight:900;line-height:1.3;padding-right:28px}
+.lb-tx code{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lb-tx p{font-size:14px;line-height:1.75}
+.lb-x{position:absolute;top:8px;right:10px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+@media (max-width:820px){.hero .wall{width:140%;right:-75%;top:-40px;opacity:.45}.hero .veil{background:linear-gradient(90deg,var(--sea) 0,color-mix(in srgb,var(--sea) 85%,transparent) 65%,transparent 100%)}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card figcaption b{font-size:11.5px}.card .desc{font-size:11px}.cnt{font-size:14px;top:4px;right:4px}}
+@media (max-width:560px){.lb-in{grid-template-columns:1fr}.lb-in img{max-width:260px;margin:0 auto}.stat b{font-size:36px}.vs-hero .side img{width:78px}}
+@media (max-width:700px){.grid .desc{display:none}}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;margin:8px 0 10px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea)}
+.side-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;align-items:center}
+.side-row.opp{border-bottom:1px dashed var(--rule)}
+.side-row .ldr{display:grid;justify-items:center;gap:4px;width:64px}
+.side-row .ldr img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;transition:transform .45s;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.side-row .ldr.rest img{transform:rotate(90deg) scale(.82)}
+.side-row .ldr.atk img{animation:lungeU .6s}
+.opp .ldr.atk img{animation:lungeD .6s}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--red);transition:background .4s,transform .4s}
+.pips i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.pips i.lost{animation:pop .7s}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.dons{display:flex;gap:3px;align-items:center}
+.dons i{width:14px;height:20px;border-radius:2px;background:var(--acc,var(--navy));transition:all .4s;display:block}
+.dons i.r{background:var(--muted);transform:rotate(90deg) scale(.85)}
+.dons i.g{background:var(--good)}
+.dons i.d{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.dcount{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.hand{display:flex;align-items:center;gap:0}
+.hand i{width:12px;height:17px;border-radius:2px;margin-left:-4px;background:linear-gradient(135deg,var(--navy),var(--acc,var(--navy)));border:1px solid var(--panel);transition:opacity .3s}
+.hand b{font-family:var(--f-mono);margin-left:6px;color:var(--ink)}
+.field{display:flex;flex-wrap:wrap;gap:8px;min-height:78px;align-items:center}
+.fc{position:relative;width:52px;transition:transform .45s,opacity .5s,filter .5s}
+.fc img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;display:block;box-shadow:0 4px 10px -6px rgba(0,0,0,.6);background:var(--panel)}
+.fc .pw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;white-space:nowrap}
+.fc .dn{position:absolute;right:-6px;top:-6px;font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--good);color:#fff;border-radius:99px;padding:0 5px}
+.fc .tg{position:absolute;left:-4px;top:30%;font-style:normal;font-size:9px;font-weight:900;background:var(--bad);color:#fff;padding:0 3px;border-radius:2px;white-space:nowrap}
+.fc.rest{transform:rotate(90deg) scale(.85);margin:0 10px}
+.fc.new{animation:enter .6s}
+.fc.ko{opacity:.25;filter:grayscale(1)}
+.fc.ko::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--bad)}
+.me .fc.atk{animation:lungeU .6s}
+.opp .fc.atk{animation:lungeD .6s}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--ink);color:var(--bg)}
+.banner b{font-family:var(--f-en);font-size:22px;letter-spacing:.08em;font-weight:400}
+.banner span{font-size:12px;text-align:right}
+.banner.win{background:var(--good)}.banner.lose{background:var(--bad)}
+.stage .tagline{font-size:12px;font-weight:700;padding:6px 12px;background:var(--accbg,var(--panel));color:var(--acc,var(--navy));min-height:30px;transition:opacity .3s}
+.steps2{display:grid;gap:0}
+.st{min-height:62vh;padding:18px 0;display:flex;align-items:center;opacity:.35;transition:opacity .3s}
+.st.on{opacity:1}
+.st .bx{border-left:4px solid var(--rule);padding:6px 0 6px 14px;display:grid;gap:6px;font-size:14px}
+.st.on .bx{border-left-color:var(--acc,var(--navy))}
+.st.o .bx{background:none}
+.st .who{font-family:var(--f-en);font-size:24px;letter-spacing:.06em;line-height:1}
+.st .who small{font-family:var(--f-zh);font-size:12px;color:var(--muted);margin-left:8px;letter-spacing:0}
+.st .w{color:var(--muted);font-size:13px;border-top:1px dashed var(--rule);padding-top:6px}
+.st .nums{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.st:last-child{min-height:48vh}
+@keyframes enter{from{transform:translateY(-16px) scale(.6);opacity:0}to{opacity:1}}
+@keyframes lungeU{40%{transform:translateY(-16px)}}
+@keyframes lungeD{40%{transform:translateY(16px)}}
+@keyframes pop{0%{transform:scale(1.8);background:var(--bad)}100%{transform:scale(1)}}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .stage{top:calc(env(safe-area-inset-top,0px) + 4px);z-index:3}
+  .side-row{padding:6px 8px;gap:8px}
+  .side-row .ldr{width:44px}.side-row .ldr img{width:38px}
+  .fc,.fc img{width:34px}
+  .fc.rest{margin:0 6px}
+  .field{min-height:58px;gap:6px}
+  .banner b{font-size:18px}
+  .st{min-height:70vh;align-items:flex-start;padding-top:24px}
+  .st .bx{background:var(--bg);padding:10px 12px;border:1px solid var(--rule);border-left-width:4px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc img,.ldr img,.dons i,.pips i{transition:none;animation:none!important}}
+
+.fc .tg.neg{background:var(--muted)}
+.st .hd{font-size:12px;color:var(--muted)}
+.st .hd b{color:var(--ink);font-weight:700}
+.st ul.ev{margin:0;padding-left:18px;display:grid;gap:2px}
+
+.tc{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--red);text-decoration:none;margin-left:2px;white-space:nowrap}
+.tp{display:grid;gap:18px;padding:22px 0;border-top:1px solid var(--rule)}
+.tp.has{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.tp h3{margin:0 0 8px;font-size:20px;font-weight:900;line-height:1.35}
+.tp h3 span{display:inline-block;font-size:11px;letter-spacing:.14em;color:#fff;background:var(--navy);padding:0 8px;margin-right:10px;vertical-align:4px}
+.tp p{margin:0 0 8px}
+.tp .data{font-size:13px;color:var(--muted)}
+.steps2 .ev{margin:0;padding-left:18px;display:grid;gap:4px}
+.st .why{font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:6px;margin:0}
+.st .why b{color:var(--ink)}
+.st .bx p{margin:0}
+.ldg{width:100%;border-collapse:collapse;font-size:13px}
+.ldg th,.ldg td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.ldg th{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.ldg td.n{font-family:var(--f-mono);white-space:nowrap}
+.ldg tr.r td:first-child{border-left:3px solid var(--c-me,var(--l-blue))}
+.ldg tr.b td:first-child{border-left:3px solid var(--c-op,var(--l-black))}
+.tbl{overflow-x:auto}
+.src-box{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.cards figure{margin:0;display:grid;gap:4px;cursor:zoom-in}
+.cards img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:5px;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+.cards figcaption{font-size:11px;line-height:1.35}
+.cards figcaption code{display:block;font-family:var(--f-mono);color:var(--muted);font-size:10px}
+.stage .field{min-height:78px}
+@media (max-width:820px){.tp.has{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}}
+.tag.f{}</style>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
+<style>.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}.nbs-foot a{color:#fff}</style>
+<script src="../../aa.js?v=4"></script>
+</head>
+<body>
+<header class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+  <span class="ds">2026.12.02</span>
+</div></header>
+<div class="hero" id="top">
+  <div class="wall" aria-hidden="true"><img src="cards/EB05-001.jpg" alt=""><img src="cards/OP17-048.jpg" alt=""><img src="cards/EB04-007.jpg" alt=""><img src="cards/OP17-040.jpg" alt=""><img src="cards/OP14-009.jpg" alt=""><img src="cards/OP17-118.jpg" alt=""><img src="cards/EB05-006.jpg" alt=""><img src="cards/OP14-013.jpg" alt=""><img src="cards/OP17-042.jpg" alt=""><img src="cards/PRB02-003.jpg" alt=""><img src="cards/OP17-045.jpg" alt=""><img src="cards/OP15-009.jpg" alt=""></div><div class="veil"></div>
+  <div class="in">
+  <div class="vert">航海日志 · 名勝負</div>
+  <div class="eyebrow">CLASSIC MATCH</div>
+  <h1>R Law 先攻，怎样每回合稳定打进 B Rocks 1 血</h1>
+  <div class="dateline"><time>2026.12.02</time><span>Diamond OPTCG 天梯实况 · OP-18 · OPTCGSim</span></div>
+  <div class="vs vs-hero"><div class="side"><img src="cards/OP14-001.jpg" alt="Trafalgar Law" data-id="OP14-001" loading="lazy"><b>R Law</b><code>OP14-001 · 先攻</code><span class="res w">WIN</span></div><div class="vsx">VS</div><div class="side"><img src="cards/OP17-039.jpg" alt="Rocks.D.Xebec" data-id="OP17-039" loading="lazy"><b>B Rocks</b><code>OP17-039 · 后攻</code><span class="res l">LOSE</span></div></div>
+  <p class="lede">11 个回合逐一还原成牌桌动画。模拟器对局：每个登场、攻击、力量值和反击都取自画面里的对局记录；手牌对照画面上的张数（L3、L6），中间回合按记录推算。</p>
+  <div class="legend"><span><span class="tag f">记录</span>模拟器对局记录 / 画面</span><span><span class="tag c">解说</span>Diamond 本人的实况解说</span><span><span class="tag g">推算</span>工作室推算或推论</span></div>
+  </div>
+</div><main>
+<section class="ch" id="tempo"><div class="in">
+  <div class="sh"><h2><span class="e">TEMPO</span><span class="z">这局的节奏从哪里来</span></h2><p class="src">每条都标了视频时间码，点开直接跳到那一刻。</p></div>
+  <article class="tp has"><div class="tp-tx"><h3><span>先后手</span>先攻的 Law：每个自己回合都稳定打进 1 血</h3><p>Rocks 的血：5 → 4（L2）→ 3（L3）→ 2（L4）→ 1（L5）→ 0（L6），Law 每回合都打进刚好 1 下。Law 自己只在 R2 被打进 1 下，之后 4 血一直守到 L5 自己用 Stussy 拿血。</p>
+  <p>节奏来自领航卡效果：每回合把刚登场、不能攻击的 <b>Bonney 7000</b> 和已经能攻击的 2000 / 0 身体（Bartolomeo、Luffy）<b>互换基础力量值</b>，等于每回合多一个 7000 攻击手，而且不用附加咚!!。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1846s" target="_blank" rel="noopener">30:46</a></p>
+  <p><span class="tag g">推算</span> 所以 Law 每回合的咚!! 几乎全花在登场：L3 Bonney 5，L4 2 + 5，L5 2 + 7，L6 1 + 9，没有一回合浪费。</p></div><figure class="shot"><img src="shots/t3-swap.jpg" alt="L3：Bartolomeo 换成 7000 打进，Rocks 3 血 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1846s" target="_blank" rel="noopener">30:46</a>" loading="lazy"><figcaption>L3：Bartolomeo 换成 7000 打进，Rocks 3 血 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1846s" target="_blank" rel="noopener">30:46</a></figcaption></figure></article><article class="tp"><div class="tp-tx"><h3><span>关键牌</span>Jewelry Bonney (EB05-001)：一张 3 个身体 + 持续 −1000</h3><p>【登场时】抽 2 + 免费登场 2 张 2000 以下：L3 一张 Bonney 出了 Koby、Lucky Roux（再抽 2）；L4 第二张 Bonney 又带出 Luffy（再挖 1 张）。</p>
+  <p>【启动主要】的 −1000 持续到<b>对手回合结束</b>：L3 打在 Kaido 上，L4 两张 Bonney 都打在 Newgate 上（8000 → 6000），L5 打在 Shiki 上。<span class="tag c">解说</span>「先减它，不给它白挡。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1826s" target="_blank" rel="noopener">30:26</a></p></div></article><article class="tp has"><div class="tp-tx"><h3><span>关键牌</span>L5 清场线：Bonney −1000 → Stussy −4000 → Zoro 9000</h3><p>Shiki 9000 → Bonney −1000 → <b>Stussy 用自己 1 血换 −4000</b> → 4000，<b>Zoro</b> 登场时 Rocks 场上有 8000 的 Newgate，所以拿到【速攻：角色】，9000 KO Shiki。2 + 7 = 9 咚!!。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2106s" target="_blank" rel="noopener">35:06</a></p>
+  <p>同回合再用换力量值让 Luffy 7000 打进（Rocks 1 血），领航卡逼 Kaido 挡死。<span class="tag c">解说</span>「Shiki 没了，我不知道它怎么赢。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2074s" target="_blank" rel="noopener">34:34</a></p>
+  <p class="data">另一篇视频研读里 Diamond 自己标过同一条线（LEADER +2 → RUSH → STUSSY → SHIKI −4 → ZORO 9K）：这局就是实战版。</p></div><figure class="shot"><img src="shots/t5-zoro.jpg" alt="L5：Zoro 9000 对 Shiki 4000 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2103s" target="_blank" rel="noopener">35:03</a>" loading="lazy"><figcaption>L5：Zoro 9000 对 Shiki 4000 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2103s" target="_blank" rel="noopener">35:03</a></figcaption></figure></article><article class="tp has"><div class="tp-tx"><h3><span>手牌</span>防守只保血不保角色：R4 放掉 Bonney</h3><p>R4 Shiki + Newgate 两下打同一张 Bonney，Law 只用 Lucky Roux 挡一下，不用手牌救。<span class="tag c">解说</span>「2 打 1，救不了……反正我下回合会揍它。我保持手牌多，打正常的局就好。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2019s" target="_blank" rel="noopener">33:39</a></p>
+  <p>结果 Rocks 两个 8 咚!! 以上的回合（R4、R5）都把攻击花在 Law 的角色上，Law 的血没动。Law 手牌 L6 时还有 4 张，Rocks 也是 4 张，但 Rocks 只剩 1 血。<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2258s" target="_blank" rel="noopener">37:38</a></p></div><figure class="shot"><img src="shots/t5-luffy.jpg" alt="L5 结束：Rocks 场上只剩 Newgate · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2138s" target="_blank" rel="noopener">35:38</a>" loading="lazy"><figcaption>L5 结束：Rocks 场上只剩 Newgate · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2138s" target="_blank" rel="noopener">35:38</a></figcaption></figure></article><article class="tp has"><div class="tp-tx"><h3><span>斩杀</span>最后一下：9 费 Law【速攻】</h3><p>L6 10 咚!!：领航卡 5000、Bonney +1 先打，逼 Rocks 弃 Buckin 和 10 费 Rocks 当反击；剩 9 咚!! 出 <b>Trafalgar Law (OP14-009)</b>【速攻】10000 打进。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2262s" target="_blank" rel="noopener">37:42</a></p>
+  <p><span class="tag c">解说</span> 他准备的后手：如果对手防住，就用 Stussy 自己拿血 +3000，把攻击做到 13000。<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2264s" target="_blank" rel="noopener">37:44</a></p></div><figure class="shot"><img src="shots/t6-law.jpg" alt="L6：9 费 Law 登场 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2258s" target="_blank" rel="noopener">37:38</a>" loading="lazy"><figcaption>L6：9 费 Law 登场 · <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2258s" target="_blank" rel="noopener">37:38</a></figcaption></figure></article>
+</div></section>
+<section class="ch" id="game"><div class="in">
+  <div class="sh"><h2><span class="e">REPLAY</span><span class="z">逐回合牌桌动画</span></h2><p class="src">往下滚，左边牌桌跟着变。手机上牌桌固定在上方。</p></div>
+  <div class="scrolly" data-sim="G" data-me="Law"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP17-039.jpg" alt="B Rocks" data-id="OP17-039"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Rocks</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP14-001.jpg" alt="R Law" data-id="OP14-001"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">R Law</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st e" data-i="0"><div class="bx"><div class="who">开局<small>血 Law 5 · Rocks 5 ｜ 手牌 5 · 5</small></div><span class="tag c">解说</span>「对手是 Rocks。我骰子输了……不对，是我选先攻。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1747s" target="_blank" rel="noopener">29:07</a>
+<p>上方 B Rocks，下方 R Law。模拟器画面，每个动作和数字都取自画面左侧的对局记录（标 <span class="tag f">记录</span>）。双方第 1 回合都没有登场。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1768s" target="_blank" rel="noopener">29:28</a></p></div></div><div class="st e" data-i="1"><div class="bx"><div class="who">LAW 2<small>血 Law 5 · Rocks 4 ｜ 手牌 5 · 7</small></div><ul class="ev">
+<li>领航卡 5000 打领航卡 → Rocks <b>4 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1781s" target="_blank" rel="noopener">29:41</a></li>
+<li><b>Luffy</b>（1）看顶 5 → 拿 <b>Jewelry Bonney</b>；<b>Bartolomeo</b>（2）。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1800s" target="_blank" rel="noopener">30:00</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「先出 Bartolomeo，留一个身体，免得 Luffy 被冻住。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1797s" target="_blank" rel="noopener">29:57</a> 两个 2000 身体是下回合领航卡效果「互换基础力量值」的材料。</p></div></div><div class="st o" data-i="2"><div class="bx"><div class="who">ROCKS 2<small>血 Law 4 · Rocks 4 ｜ 手牌 6 · 8</small></div><ul class="ev">
+<li>领航卡【攻击时】弃 Linlin，翻到 Wang Zhi → 抽 2；5000 打进 → Law <b>4 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1813s" target="_blank" rel="noopener">30:13</a></li>
+<li><b>Kaido</b>（4，6000【防御】）。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1821s" target="_blank" rel="noopener">30:21</a></li></ul></div></div><div class="st e" data-i="3"><div class="bx"><div class="who">LAW 3 ①<small>血 Law 4 · Rocks 4 ｜ 手牌 6 · 8</small></div><ul class="ev">
+<li><b>Jewelry Bonney</b>（5）抽 2 → 从手牌免费登场 <b>Koby</b> + <b>Lucky Roux</b>。Lucky Roux 弃 Zoro → 抽 2。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1828s" target="_blank" rel="noopener">30:28</a></li>
+<li>Bonney【启动主要】：<b>Kaido −1000</b> 到对手下个结束阶段。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1835s" target="_blank" rel="noopener">30:35</a> <span class="tag c">解说</span>「先减它，不给它白挡。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1826s" target="_blank" rel="noopener">30:26</a></li></ul>
+<p class="why">5 咚!! 换来 3 个角色 + 净抽 3 张。Bonney 的 −1000 一直持续到对手回合结束，所以它也是防守牌。</p></div></div><div class="st e" data-i="4"><div class="bx"><div class="who">LAW 3 ②<small>血 Law 4 · Rocks 3 ｜ 手牌 7 · 8</small></div><ul class="ev">
+<li>领航卡 5000 → Rocks 弃 <b>Buckin</b> 1000 挡下。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1837s" target="_blank" rel="noopener">30:37</a></li>
+<li>领航卡效果<b>互换基础力量值</b>：Bonney 7000 ↔ Bartolomeo 2000 → <b>Bartolomeo 7000</b> 打进 → Rocks <b>3 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1846s" target="_blank" rel="noopener">30:46</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「他已经 3 血了，局面非常好。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1839s" target="_blank" rel="noopener">30:39</a> Bonney 刚登场不能攻击，它的 7000 就借给已经能攻击的 2 费角色用。</p></div></div><div class="st o" data-i="5"><div class="bx"><div class="who">ROCKS 3<small>血 Law 4 · Rocks 3 ｜ 手牌 6 · 9</small></div><ul class="ev">
+<li>领航卡【攻击时】弃 Linlin，翻到 Gloriosa → 抽 2。Law 弃 <b>Cavendish</b> 1000 → 5000 对 6000，没打进。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1896s" target="_blank" rel="noopener">31:36</a></li>
+<li><b>Edward.Newgate</b>（6）抽 1。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1904s" target="_blank" rel="noopener">31:44</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「他无视我的场面，所以 Koby 用处不大。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1885s" target="_blank" rel="noopener">31:25</a> Rocks 两回合只打领航卡，没有处理 Law 场上 5 个角色。</p></div></div><div class="st e" data-i="6"><div class="bx"><div class="who">LAW 4 ①<small>血 Law 4 · Rocks 3 ｜ 手牌 6 · 9</small></div><ul class="ev">
+<li><b>Luffy</b> 攻击（Kaido −1000），0 对 5000，用来触发效果。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1928s" target="_blank" rel="noopener">32:08</a></li>
+<li><b>Bonney</b> 7000 打领航卡 → Newgate 弃 Linlin +3000（8000），没打进。Bonney 效果：<b>Newgate −1000</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1944s" target="_blank" rel="noopener">32:24</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「我把它减掉，它就挡不了 2000 的……我要连打三下 7000。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1918s" target="_blank" rel="noopener">31:58</a> 先用不重要的攻击把 Newgate【回合1次】的 +3000 逼出来。</p></div></div><div class="st e" data-i="7"><div class="bx"><div class="who">LAW 4 ②<small>血 Law 4 · Rocks 2 ｜ 手牌 6 · 8</small></div><ul class="ev">
+<li>领航卡效果：Bonney ↔ Bartolomeo → <b>Bartolomeo 7000</b> 打进 → Rocks <b>2 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1950s" target="_blank" rel="noopener">32:30</a></li>
+<li>领航卡附加 2 咚!! 7000 → Rocks 用 <b>There's No Authority</b> +2000 反击挡下。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1962s" target="_blank" rel="noopener">32:42</a></li></ul></div></div><div class="st e" data-i="8"><div class="bx"><div class="who">LAW 4 ③<small>血 Law 4 · Rocks 2 ｜ 手牌 8 · 8</small></div><ul class="ev">
+<li>场上满 5 个，废弃 Bartolomeo → <b>第二张 Bonney</b>（5）抽 2；再废弃旧 Luffy，从手牌登场新 <b>Luffy</b>，看顶 5 拿 Basil Hawkins。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1975s" target="_blank" rel="noopener">32:55</a></li>
+<li>第二张 Bonney 效果：<b>Newgate 再 −1000</b> → 6000，到 Rocks 回合结束。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1985s" target="_blank" rel="noopener">33:05</a></li></ul>
+<p class="why">咚!! 2 + 5 = 7 用满。用过的 1 费 / 2 费身体直接换掉：Luffy 再登场一次就是再挖一次牌。<span class="tag g">推算</span> 两张 Bonney 把 Newgate 压到 6000，Rocks 下回合用它打 7000 的 Bonney 就打不过。</p></div></div><div class="st o" data-i="9"><div class="bx"><div class="who">ROCKS 4 ①<small>血 Law 4 · Rocks 2 ｜ 手牌 8 · 8</small></div><ul class="ev">
+<li><b>Shiki</b>（7）攻击休息中的 Bonney，弃 Wang Zhi → <b>Bonney −3000</b>。Law 用 <b>Lucky Roux【防御】</b>挡，Lucky Roux 被 KO。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2016s" target="_blank" rel="noopener">33:36</a></li></ul></div></div><div class="st o" data-i="10"><div class="bx"><div class="who">ROCKS 4 ②<small>血 Law 4 · Rocks 2 ｜ 手牌 7 · 7</small></div><ul class="ev">
+<li>Newgate 6000 打 Bonney（4000）→ <b>KO</b>，Law 没有防。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2034s" target="_blank" rel="noopener">33:54</a></li>
+<li>领航卡附加 1 咚!! 6000，弃 Wang Zhi 翻到 Rocks → 抽 2。Law 弃 Jewelry Bonney (OP14-007) 2000 → 没打进，Law 仍 <b>4 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2052s" target="_blank" rel="noopener">34:12</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「2 打 1，救得了吗？救不了……反正我下回合会揍它。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2019s" target="_blank" rel="noopener">33:39</a>「我保持手牌多，打正常的局就好。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2031s" target="_blank" rel="noopener">33:51</a> 一张 Bonney 换掉 Rocks 一整回合的攻击，Law 不掉血、手牌只少 1 张。</p></div></div><div class="st e" data-i="11"><div class="bx"><div class="who">LAW 5 ①<small>血 Law 3 · Rocks 2 ｜ 手牌 7 · 7</small></div><ul class="ev">
+<li>Bonney：<b>Shiki −1000</b>（8000）。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2070s" target="_blank" rel="noopener">34:30</a></li>
+<li><b>Stussy</b>（2）【启动主要】把自己生命值最上方 1 张拿上手（Law <b>3 血</b>）→ <b>Shiki −4000</b>（4000）。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2088s" target="_blank" rel="noopener">34:48</a></li>
+<li><b>Roronoa Zoro</b>（7）领航卡 +2000 到对手回合结束；对手有 8000 以上（Newgate）→ 获得【速攻：角色】，9000 打休息中的 Shiki → <b>KO</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2106s" target="_blank" rel="noopener">35:06</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「是打脸还是清场？我觉得清掉场面就把这局锁住了，Shiki 没了它不知道怎么赢。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2071s" target="_blank" rel="noopener">34:31</a> 2 + 7 = 9 咚!! 一个不剩。</p></div></div><div class="st e" data-i="12"><div class="bx"><div class="who">LAW 5 ②<small>血 Law 3 · Rocks 1 ｜ 手牌 7 · 7</small></div><ul class="ev">
+<li>Bonney 7000 打领航卡 → Newgate 弃 Gloriosa +3000，没打进。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2115s" target="_blank" rel="noopener">35:15</a></li>
+<li>领航卡效果：Bonney ↔ <b>Luffy</b>（基础力量值 0）→ Luffy <b>7000</b>，攻击时 Kaido −1000 → 打进 → Rocks <b>1 血</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2124s" target="_blank" rel="noopener">35:24</a></li>
+<li>领航卡 7000（Zoro +2000）→ Rocks 只能用 <b>Kaido【防御】</b>挡，Kaido 被 KO。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2133s" target="_blank" rel="noopener">35:33</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「从这个局面它怎么赢？」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2122s" target="_blank" rel="noopener">35:22</a> 一回合：Shiki、Kaido 离场，Rocks 1 血，场上只剩 Newgate。</p></div></div><div class="st o" data-i="13"><div class="bx"><div class="who">ROCKS 5 ①<small>血 Law 3 · Rocks 1 ｜ 手牌 7 · 7</small></div><ul class="ev">
+<li><b>Rocks.D.Xebec (SEC)</b>（10）抽 1，从手牌免费登场 <b>Shiki</b>（7）+ <b>Kyo</b>（2）。Kyo 抽 1。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2190s" target="_blank" rel="noopener">36:30</a></li></ul></div></div><div class="st o" data-i="14"><div class="bx"><div class="who">ROCKS 5 ②<small>血 Law 3 · Rocks 1 ｜ 手牌 4 · 6</small></div><ul class="ev">
+<li>Shiki 打 Bonney，弃 Don Marlon → Zoro −3000。Law 弃 Basil Hawkins 1000 + Bartolomeo 2000 → Bonney 10000，没打进。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2205s" target="_blank" rel="noopener">36:45</a></li>
+<li>Newgate 8000 打 Zoro（6000）→ <b>KO</b>。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2215s" target="_blank" rel="noopener">36:55</a></li>
+<li>领航卡打 Bonney（弃 Streusen 翻到 Kyo 抽 2，Newgate 弃 Kyo +3000 = 8000）→ Law 弃 Stussy (EB05-006) 2000，没打进。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2230s" target="_blank" rel="noopener">37:10</a></li></ul>
+<p class="why">Rocks 10 咚!! 回合一下都没打 Law 的领航卡：Law 仍 3 血，Rocks 1 血。<span class="tag c">解说</span>「我能直接双 B 吗……还是直接杀它比较好。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2228s" target="_blank" rel="noopener">37:08</a></p></div></div><div class="st e" data-i="15"><div class="bx"><div class="who">LAW 6<small>血 Law 3 · Rocks 0 ｜ 手牌 4 · 4</small></div><ul class="ev">
+<li>领航卡 5000 → Rocks 弃 Buckin 挡；Bonney 附加 1 咚!! → Shiki【对手攻击时】−3000 → Rocks 弃 10 费 Rocks 当 2000 反击。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2255s" target="_blank" rel="noopener">37:35</a></li>
+<li><b>Trafalgar Law (OP14-009)</b>（9）【速攻】10000 打领航卡 → Rocks <b>0 血</b>，对手投降。<span class="tag f">记录</span> <a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2262s" target="_blank" rel="noopener">37:42</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「如果它不防这一下，我就用 Stussy 把自己血放出来，把攻击做到 13000。」<a class="tc" href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=2264s" target="_blank" rel="noopener">37:44</a> 先用领航卡和 Bonney 两下逼掉 Rocks 的反击，最后的 10000【速攻】它已经挡不了。</p></div></div></div></div>
+</div></section>
+<section class="ch" id="don"><div class="in">
+  <div class="sh"><h2><span class="e">DON!! LEDGER</span><span class="z">咚!! 账本</span></h2><p class="src">L = Law（先攻），R = Rocks（后攻）。血一栏是回合结束时 Law / Rocks。</p></div>
+  <div class="tbl"><table class="ldg"><thead><tr><th>回合</th><th>咚!!</th><th>咚!! 怎么花</th><th>打进</th><th>血 L / R</th></tr></thead><tbody><tr class="r"><td><b>L1</b></td><td class="n">1</td><td>—</td><td>—</td><td class="n">5 / 5</td></tr><tr class="b"><td><b>R1</b></td><td class="n">2</td><td>—</td><td>—</td><td class="n">5 / 5</td></tr><tr class="r"><td><b>L2</b></td><td class="n">3</td><td>Luffy (1) + Bartolomeo (2)</td><td>领航卡打进</td><td class="n">5 / 4</td></tr><tr class="b"><td><b>R2</b></td><td class="n">4</td><td>Kaido (4)</td><td>领航卡打进</td><td class="n">4 / 4</td></tr><tr class="r"><td><b>L3</b></td><td class="n">5</td><td>Bonney (5) → 免费 Koby + Lucky Roux；领航卡效果换力量值</td><td>Bartolomeo 7000 打进</td><td class="n">4 / 3</td></tr><tr class="b"><td><b>R3</b></td><td class="n">6</td><td>Newgate (6)</td><td>全被挡</td><td class="n">4 / 3</td></tr><tr class="r"><td><b>L4</b></td><td class="n">7</td><td>领航卡 +2；Bonney (5) → 免费 Luffy；换力量值</td><td>Bartolomeo 7000 打进</td><td class="n">4 / 2</td></tr><tr class="b"><td><b>R4</b></td><td class="n">8</td><td>Shiki (7)；领航卡 +1</td><td>KO Lucky Roux、Bonney</td><td class="n">4 / 2</td></tr><tr class="r"><td><b>L5</b></td><td class="n">9</td><td>Stussy (2) + Zoro (7)；换力量值</td><td>KO Shiki、Kaido；Luffy 7000 打进</td><td class="n">3 / 1</td></tr><tr class="b"><td><b>R5</b></td><td class="n">10</td><td>10 费 Rocks → 免费 Shiki + Kyo</td><td>KO Zoro</td><td class="n">3 / 1</td></tr><tr class="r"><td><b>L6</b></td><td class="n">10</td><td>Bonney +1；Law (9)</td><td>Law 10000 打进，对手投降</td><td class="n">胜</td></tr></tbody></table></div>
+</div></section>
+<section class="ch" id="cards"><div class="in">
+  <div class="sh"><h2><span class="e">KEY CARDS</span><span class="z">这局出现的关键牌</span></h2><p class="src">点卡看大图和卡效简写（以卡片资料库原文为准）。</p></div>
+  <div class="cards"><figure><img src="cards/OP14-001.jpg" alt="Trafalgar Law" data-id="OP14-001" loading="lazy"><figcaption>Trafalgar Law<code>OP14-001</code></figcaption></figure><figure><img src="cards/EB05-001.jpg" alt="Jewelry Bonney" data-id="EB05-001" loading="lazy"><figcaption>Jewelry Bonney<code>EB05-001</code></figcaption></figure><figure><img src="cards/OP14-013.jpg" alt="Monkey.D.Luffy" data-id="OP14-013" loading="lazy"><figcaption>Monkey.D.Luffy<code>OP14-013</code></figcaption></figure><figure><img src="cards/OP14-011.jpg" alt="Bartolomeo" data-id="OP14-011" loading="lazy"><figcaption>Bartolomeo<code>OP14-011</code></figcaption></figure><figure><img src="cards/OP15-009.jpg" alt="Koby" data-id="OP15-009" loading="lazy"><figcaption>Koby<code>OP15-009</code></figcaption></figure><figure><img src="cards/PRB02-003.jpg" alt="Lucky.Roux" data-id="PRB02-003" loading="lazy"><figcaption>Lucky.Roux<code>PRB02-003</code></figcaption></figure><figure><img src="cards/EB05-006.jpg" alt="Miss Buckingham Stussy" data-id="EB05-006" loading="lazy"><figcaption>Miss Buckingham Stussy<code>EB05-006</code></figcaption></figure><figure><img src="cards/EB04-007.jpg" alt="Roronoa Zoro" data-id="EB04-007" loading="lazy"><figcaption>Roronoa Zoro<code>EB04-007</code></figcaption></figure><figure><img src="cards/OP14-009.jpg" alt="Trafalgar Law" data-id="OP14-009" loading="lazy"><figcaption>Trafalgar Law<code>OP14-009</code></figcaption></figure><figure><img src="cards/OP17-039.jpg" alt="Rocks.D.Xebec" data-id="OP17-039" loading="lazy"><figcaption>Rocks.D.Xebec<code>OP17-039</code></figcaption></figure><figure><img src="cards/OP17-042.jpg" alt="Kaido" data-id="OP17-042" loading="lazy"><figcaption>Kaido<code>OP17-042</code></figcaption></figure><figure><img src="cards/OP17-040.jpg" alt="Edward.Newgate" data-id="OP17-040" loading="lazy"><figcaption>Edward.Newgate<code>OP17-040</code></figcaption></figure><figure><img src="cards/OP17-048.jpg" alt="Shiki" data-id="OP17-048" loading="lazy"><figcaption>Shiki<code>OP17-048</code></figcaption></figure><figure><img src="cards/OP17-118.jpg" alt="Rocks.D.Xebec" data-id="OP17-118" loading="lazy"><figcaption>Rocks.D.Xebec<code>OP17-118</code></figcaption></figure><figure><img src="cards/OP17-045.jpg" alt="Kyo" data-id="OP17-045" loading="lazy"><figcaption>Kyo<code>OP17-045</code></figcaption></figure><figure><img src="cards/OP17-055.jpg" alt="There's No Authority…" data-id="OP17-055" loading="lazy"><figcaption>There's No Authority…<code>OP17-055</code></figcaption></figure></div>
+</div></section>
+<section class="ch" id="src"><div class="in">
+  <div class="sh"><h2><span class="e">SOURCE</span><span class="z">来源与可信度</span></h2></div>
+  <div class="src-box"><p>录像：<a href="https://www.youtube.com/watch?v=Pzks9H_G7pU&amp;t=1747s" target="_blank" rel="noopener">Let Him Cook: OP18 Red Law | Ranked Commentary #15</a> 第 4 局（Diamond OPTCG，2026.12.01 上传，OPTCGSim 天梯）。OP-18 环境。</p><p>为什么选这局：没找到亚洲禁限后 R Law 对 B Rocks 的大赛录像；日本天竜杯那两局是日本环境，不算当前格式。这局是高分天梯玩家实况，模拟器把每个动作和数字都写在对局记录里，比俯拍实体桌更准。</p><p>可信度：登场、攻击、力量值、反击、血量全部来自对局记录（标「记录」）。手牌：L3、L6 对照画面张数，其余按记录推算，误差可能 ±1。对手是天梯玩家，不是大赛选手：它 R4、R5 选择打角色而不是打脸，这个选择本身值得商榷。</p><p>注意：这局 Law 用的 Zoro 是 EB04-007（登场时领航卡 +2000，条件【速攻：角色】），不是 OP14-015。Bartolomeo 卡图暂缺，用占位图。</p></div>
+</div></section>
+</main><footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，视频截图取自公开的 YouTube 视频，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../index.html">成果目录 · Home</a> · <a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+<div class="lb" id="lb" hidden><div class="lb-in" role="dialog" aria-modal="true" aria-label="卡片详情"><button class="lb-x" type="button" aria-label="关闭">×</button><img id="lb-img" alt=""><div class="lb-tx"><b id="lb-n"></b><code id="lb-c"></code><p id="lb-e"></p></div></div></div>
+<script>
+window.__SIMS = {"G":[{"t":"开局","who":"E","life":[5,5],"hand":[5,5],"edon":"dddddddddd","odon":"dddddddddd","ef":[],"of":[],"eL":0,"oL":0,"atk":[],"note":"Law 先攻"},{"t":"LAW 2","who":"E","life":[5,4],"hand":[5,7],"edon":"rrrddddddd","odon":"dddddddddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c2","id":"OP14-011","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[],"eL":1,"oL":0,"atk":["EL"],"note":"3 咚!!：领航卡打进 + Luffy + Bartolomeo"},{"t":"ROCKS 2","who":"O","life":[4,4],"hand":[6,8],"edon":"rrrddddddd","odon":"rrrrdddddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":1,"atk":["OL"],"note":"4 咚!!：领航卡打进，Kaido【防御】"},{"t":"LAW 3 ①","who":"E","life":[4,4],"hand":[6,8],"edon":"rrrrrddddd","odon":"rrrrdddddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":1,"atk":[],"note":"5 咚!!：Jewelry Bonney 一张出 3 个身体"},{"t":"LAW 3 ②","who":"E","life":[4,3],"hand":[7,8],"edon":"rrrrrddddd","odon":"rrrrdddddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"EB05-001","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["EL","c2"],"note":"领航卡效果：Bartolomeo 变 7000 打进"},{"t":"ROCKS 3","who":"O","life":[4,3],"hand":[6,9],"edon":"rrrrrddddd","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":8000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":1,"atk":["OL"],"note":"6 咚!!：Newgate；领航卡被 Cavendish 挡"},{"t":"LAW 4 ①","who":"E","life":[4,3],"hand":[6,9],"edon":"ggrrrrrddd","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"EB05-001","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":1,"atk":["c1","c4"],"note":"7 咚!!：Luffy、Bonney 逼掉 Newgate 的 +3000"},{"t":"LAW 4 ②","who":"E","life":[4,2],"hand":[6,8],"edon":"ggrrrrrddd","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP14-013","p":0,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c2","id":"OP14-011","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"EB05-001","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["c2","EL"],"note":"再换一次：Bartolomeo 7000 打进；领航卡 +2 被 No Authority 挡"},{"t":"LAW 4 ③","who":"E","life":[4,2],"hand":[8,8],"edon":"rrrrrrrddd","odon":"rrrrrrdddd","ef":[{"k":"c4","id":"EB05-001","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c9","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":[],"note":"第二张 Bonney：再出 Luffy、再减 Newgate"},{"t":"ROCKS 4 ①","who":"O","life":[4,2],"hand":[8,8],"edon":"rrrrrrrddd","odon":"grrrrrrrdd","ef":[{"k":"c4","id":"EB05-001","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"PRB02-003","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c8","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":0,"atk":["c10"],"note":"8 咚!!：Shiki【速攻：角色】打 Bonney，Lucky Roux 挡掉"},{"t":"ROCKS 4 ②","who":"O","life":[4,2],"hand":[7,7],"edon":"rrrrrrrddd","odon":"grrrrrrrdd","ef":[{"k":"c4","id":"EB05-001","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["c7","OL"],"note":"Newgate KO Bonney；领航卡被 2000 反击挡"},{"t":"LAW 5 ①","who":"E","life":[3,2],"hand":[7,7],"edon":"rrrrrrrrrd","odon":"grrrrrrrdd","ef":[{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-006","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c12","id":"EB04-007","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP17-040","p":8000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP17-048","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":1,"atk":["c12"],"note":"9 咚!!：Bonney −1000、Stussy 用自己 1 血 −4000、Zoro 9000 KO Shiki"},{"t":"LAW 5 ②","who":"E","life":[3,1],"hand":[7,7],"edon":"rrrrrrrrrd","odon":"grrrrrrrdd","ef":[{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":0,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-006","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"EB04-007","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c3","id":"OP17-042","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c7","id":"OP17-040","p":8000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP17-048","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":1,"oL":1,"atk":["c8","c9","EL"],"note":"Bonney 逼掉 Newgate，Luffy 换成 7000 打进"},{"t":"ROCKS 5 ①","who":"O","life":[3,1],"hand":[7,7],"edon":"rrrrrrrrrd","odon":"rrrrrrrrrr","ef":[{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-006","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"EB04-007","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c7","id":"OP17-040","p":8000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c14","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c15","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":0,"atk":[],"note":"10 咚!!：10 费 Rocks → Shiki + Kyo"},{"t":"ROCKS 5 ②","who":"O","life":[3,1],"hand":[4,6],"edon":"rrrrrrrrrd","odon":"rrrrrrrrrr","ef":[{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-006","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"EB04-007","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"of":[{"k":"c7","id":"OP17-040","p":8000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"OP17-048","p":9000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["c14","c7","OL"],"note":"三下全打角色：只换掉 Zoro"},{"t":"LAW 6","who":"E","life":[3,0],"hand":[4,4],"edon":"grrrrrrrrr","odon":"rrrrrrrrrr","ef":[{"k":"c5","id":"OP15-009","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-001","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP14-013","p":0,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-006","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP14-009","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c7","id":"OP17-040","p":8000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"OP17-048","p":9000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["EL","c8","c16"],"note":"WIN"}]};
+window.__CARDS = {"OP14-001": ["Trafalgar Law", "领航卡。【启动主要】【回合1次】选己方 2 个《超新星》或《红心海贼团》角色，本回合互换基础力量值。"], "OP17-039": ["Rocks.D.Xebec", "领航卡。【攻击时】可弃 1：公开卡组顶 1 张，是《洛克斯海贼团》就抽 2。"], "OP14-013": ["Monkey.D.Luffy", "【登场时】看顶 5 拿 1 张《超新星》。【攻击时】对手 1 个角色本回合 −1000。基础力量值 0。"], "OP14-011": ["Bartolomeo", "【咚!!×2】获得【防御】。反击值 2000。"], "EB05-001": ["Jewelry Bonney", "【登场时】领航卡是《超新星》：抽 2，从手牌登场最多 2 张力量值 2000 以下的角色。【启动主要】【回合1次】对手 1 个力量值 6000 以上的领航卡或角色 −1000，到对手下个结束阶段为止。"], "OP15-009": ["Koby", "己方基础力量值 7000 以下的角色要被对手效果离场时，可改为领航卡本回合 −2000。"], "PRB02-003": ["Lucky.Roux", "【防御】。【登场时】可弃 1 张力量值 6000 以上的角色：抽 2。"], "EB05-006": ["Miss Buckingham Stussy", "【启动主要】【回合1次】可把生命值区最上方 1 张加入手牌：1 个角色 +3000 或 −4000（本回合）。"], "EB04-007": ["Roronoa Zoro", "【登场时】领航卡 +2000 到对手下个结束阶段为止。【启动主要】【回合1次】对手有 8000 以上角色时，本回合获得【速攻：角色】。"], "OP14-009": ["Trafalgar Law", "【速攻】。【对手攻击时】【回合1次】可弃 2：本次战斗互换领航卡与 1 个角色的基础力量值。"], "OP14-010": ["Basil Hawkins", "反击值 1000。【KO时】看顶 5 登场 1 张力量值 2000 以下的《超新星》。"], "OP14-004": ["Cavendish", "反击值 1000。力量值 5000 以上时获得【速攻】。"], "OP14-007": ["Jewelry Bonney", "反击值 2000，无效果。"], "OP17-042": ["Kaido", "【防御】。【登场时】可公开 3 张《洛克斯海贼团》：对手 1 个角色 −3000。"], "OP17-040": ["Edward.Newgate", "【登场时】抽 1。【回合1次】领航卡攻击或被攻击时可弃 1：本次战斗 +3000。"], "OP17-048": ["Shiki", "【速攻：角色】。【攻击时】／【对手攻击时】【回合1次】可弃 1 张《洛克斯海贼团》：对手 1 个角色 −3000。"], "OP17-118": ["Rocks.D.Xebec", "【登场时】抽 1，从手牌登场最多 2 张不同名、合计费用 9 以下的《洛克斯海贼团》。"], "OP17-045": ["Kyo", "己方角色要被对手效果离场时，可改为弃 2 张手牌。【登场时】抽 1。"], "OP17-055": ["There's No Authority…", "【主要】休息 1 咚!!：Rocks 本回合【防御不可】。【反击】+2000。"], "OP08-051": ["Buckin", "反击值 1000。"], "OP17-041": ["Wang Zhi", "【防御】。【登场时】可弃 1：对手基础费用 1 的角色全部放卡组底。"], "OP17-049": ["Charlotte Linlin", "【登场时】对手选：你抽 2 或它弃 2。"], "OP17-046": ["Gloriosa", "【防御】。【登场时】费用 5 以下角色放卡组底。"]};
+
+(function(){
+  const SIMS = window.__SIMS || {};
+  document.querySelectorAll('.scrolly').forEach(box => {
+    const sim = SIMS[box.dataset.sim]; if(!sim) return;
+    const me = box.dataset.me || '我';
+    const stage = box.querySelector('.stage');
+    const rows = {e: stage.querySelector('.me'), o: stage.querySelector('.opp')};
+    const ban = stage.querySelector('.banner'), tl = stage.querySelector('.tagline');
+    let prev = null;
+    function pips(el, n, pn){ el.replaceChildren(); for(let i=0;i<5;i++){ const d=document.createElement('i'); if(i>=n) d.className='off'; if(pn!=null && i>=n && i<pn) d.classList.add('lost'); el.append(d);} }
+    function field(el, list, atk){
+      const have = {}; el.querySelectorAll('.fc').forEach(c => have[c.dataset.k]=c);
+      const keep = new Set();
+      list.forEach(c => {
+        let n = have[c.k];
+        if(!n){ n=document.createElement('div'); n.className='fc'; n.dataset.k=c.k;
+          const im=document.createElement('img'); im.src='cards/'+c.id+'.jpg'; im.alt=''; im.dataset.id=c.id; n.append(im);
+          const pw=document.createElement('b'); pw.className='pw'; n.append(pw); }
+        n.querySelector('.pw').textContent = c.p>0 ? c.p : '—';
+        n.querySelectorAll('.dn,.tg').forEach(x=>x.remove());
+        if(c.dons){ const d=document.createElement('span'); d.className='dn'; d.textContent='+'+c.dons; n.append(d); }
+        if(c.lock||c.neg){ const t=document.createElement('i'); t.className='tg'+(c.neg?' neg':''); t.textContent=c.lock?'不能攻击':'无效'; n.append(t); }
+        n.classList.toggle('rest', !!c.r); n.classList.toggle('ko', !!c.ko);
+        n.classList.remove('new','atk'); void n.offsetWidth;
+        if(c.new) n.classList.add('new'); if(atk.includes(c.k)) n.classList.add('atk');
+        el.append(n); keep.add(c.k);
+      });
+      Object.keys(have).forEach(k => { if(!keep.has(k)) have[k].remove(); });
+    }
+    function show(i){
+      const s = sim[i]; if(!s) return;
+      ['e','o'].forEach((sd,j) => {
+        const r = rows[sd];
+        pips(r.querySelector('.pips'), s.life[j], prev ? prev.life[j] : null);
+        const h = s.hand[j], hd = r.querySelector('.hand'); hd.replaceChildren();
+        for(let k=0;k<Math.min(h,10);k++) hd.append(document.createElement('i'));
+        const b=document.createElement('b'); b.textContent=h; hd.append(b);
+        const ld = r.querySelector('.ldr'); ld.classList.toggle('rest', sd==='e'? s.eL : s.oL);
+        ld.classList.remove('atk'); void ld.offsetWidth; if(s.atk.includes(sd==='e'?'EL':'OL')) ld.classList.add('atk');
+        field(r.querySelector('.field'), sd==='e'? s.ef : s.of, s.atk);
+        const dz = r.querySelector('.dons'); dz.replaceChildren();
+        [...(sd==='e'? s.edon : s.odon)].forEach(c => { const d=document.createElement('i'); d.className=c; dz.append(d); });
+      });
+      ban.className = 'banner' + (s.note==='WIN'?' win':s.note==='LOSE'?' lose':'');
+      ban.querySelector('b').textContent = s.t;
+      ban.querySelector('span').textContent = s.who==='E' ? me+' 的回合' : 'Rocks 的回合';
+      tl.textContent = s.note==='WIN' ? me+' 获胜' : s.note==='LOSE' ? me+' 落败' : (s.note||'');
+      prev = s;
+    }
+    const steps = [...box.querySelectorAll('.st')];
+    let cur = -1;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if(e.isIntersecting){ const i = +e.target.dataset.i; if(i!==cur){ cur=i; steps.forEach(x=>x.classList.toggle('on', +x.dataset.i===i)); show(i);} } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    steps.forEach(s => io.observe(s));
+    steps[0].classList.add('on'); cur = 0; show(0);
+  });
+})();
+
+(function(){const C=window.__CARDS||{};const lb=document.getElementById('lb');if(!lb)return;
+function open(id){const c=C[id];if(!c)return;document.getElementById('lb-img').src='cards/'+id+'.jpg';document.getElementById('lb-n').textContent=c[0];document.getElementById('lb-c').textContent=id;document.getElementById('lb-e').textContent=c[1]||'';lb.hidden=false;}
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-id]');if(im&&!lb.contains(im)){open(im.dataset.id);return;}if(e.target===lb||e.target.closest('.lb-x'))lb.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});})();
+</script>
+</body>
+</html>

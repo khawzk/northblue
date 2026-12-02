@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>经典对局 Enel 对 Buggy · 北海工作室</title>
+<meta name="description" content="HK Coliseum 第 4 轮：P Enel (OP15-058) 先攻胜 B Buggy (OP09-042)，13 个回合滚动牌桌动画、节奏要点与咚!! 账本。">
+<meta property="og:title" content="经典对局 Enel 对 Buggy · 北海工作室">
+<meta property="og:description" content="HK Coliseum 第 4 轮：P Enel (OP15-058) 先攻胜 B Buggy (OP09-042)，13 个回合滚动牌桌动画、节奏要点与咚!! 账本。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: North Blue Studio match study. Hero, then FOCUS: six must-learn plays, each a big panel with
+   the real video frame beside a step diagram built from card images, arrows and power numbers.
+   Then compact per-video notes (centred VS block, deck traits in the same left/right order). */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e; --mark:#0b2545; --markbg:#eef2f6;
+  --good:#169a5a; --goodbg:#e7f6ee; --bad:#d7262e; --badbg:#fdecee;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.strip .ds{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;padding-block:40px 36px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(32px,5.6vw,56px);line-height:1.12;letter-spacing:.03em;margin:0;text-wrap:balance}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.lede{max-width:64ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.vert{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:20px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.idx a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.4}
+.idx a b{font-family:var(--f-en);font-size:26px;color:var(--red);font-weight:400;line-height:1}
+.idx a:hover{border-color:var(--ink)}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;padding:0 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;line-height:1.7}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.tag.c{color:var(--muted);background:var(--sea);border:1px solid var(--rule)}
+
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:4px}
+.sh h2 .e{font-family:var(--f-en);font-size:clamp(32px,5vw,46px);letter-spacing:.06em;line-height:.95;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:18px;font-weight:900;letter-spacing:.02em;text-wrap:balance}
+.src{font-size:12px;color:var(--muted);max-width:46ch}
+.src a{color:var(--red)}
+
+/* ---------- FOCUS panels ---------- */
+#focus{padding-block:52px 10px}
+.fp{border-top:3px solid var(--ink);padding-block:26px 40px;display:grid;gap:18px}
+.fp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.fp-no{font-family:var(--f-en);font-size:64px;line-height:.8;color:var(--red)}
+.fp-head h3{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3;text-wrap:balance}
+.fp-head .from{font-size:12px;color:var(--muted);margin-top:4px}
+.rule-line{font-size:16px;font-weight:700;background:var(--sea);border-left:5px solid var(--red);padding:10px 14px;max-width:72ch}
+.fp-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+figure.shot{margin:0;display:grid;gap:6px;min-width:0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+figure.shot figcaption{font-size:12px;color:var(--muted)}
+figure.shot figcaption a{color:var(--red);font-family:var(--f-mono);font-weight:700;text-decoration:none}
+
+/* step diagram */
+.dia{background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea);
+  border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:10px;min-width:0}
+.dia-t{font-family:var(--f-en);font-size:16px;letter-spacing:.14em;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:8px 0}
+.step+.step::before{content:"";position:absolute;left:30px;top:-6px;width:2px;height:14px;background:var(--red)}
+.step+.step::after{content:"";position:absolute;left:26px;top:4px;border:5px solid transparent;border-top-color:var(--red)}
+.step img{width:62px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 12px -8px rgba(0,0,0,.6);background:var(--panel);display:block}
+.step .ic{width:62px;aspect-ratio:63/88;border-radius:4px;border:2px dashed var(--muted);display:grid;place-items:center;font-family:var(--f-en);font-size:15px;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.1;padding:4px}
+.step .tx{display:grid;gap:2px;min-width:0}
+.step .tx b{font-size:14px;font-weight:900}
+.step .tx span{font-size:13px;color:var(--muted);line-height:1.6}
+.num{font-family:var(--f-mono);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.step .tx .num .o,.num .o{text-decoration:line-through;color:var(--muted)}
+.step .tx .num .n,.num .n{color:#fff;background:var(--red);padding:0 6px;border-radius:2px}
+.step .tx .num .k,.num .k{color:#fff;background:var(--good);padding:0 6px;border-radius:2px}
+.vsrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lane{border-radius:4px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.lane.ok{background:var(--goodbg);border:1px solid var(--good)}
+.lane.no{background:var(--badbg);border:1px solid var(--bad)}
+.lane h5{margin:0;font-size:13px;font-weight:900}
+.lane.ok h5{color:var(--good)}.lane.no h5{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain img{width:46px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+.chain i{font-style:normal;font-family:var(--f-en);color:var(--red);font-size:18px}
+.chain .x{width:46px;aspect-ratio:63/88;border:2px dashed var(--bad);border-radius:3px;display:grid;place-items:center;color:var(--bad);font-weight:900;font-size:20px}
+.lane p{font-size:12.5px;line-height:1.6}
+.don{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.don span{width:30px;height:42px;border-radius:3px;display:grid;place-items:center;font-family:var(--f-en);font-size:13px;color:#fff;background:var(--l-blue)}
+.don span.r{background:var(--muted);transform:rotate(90deg) translateX(-6px);margin:0 6px}
+.why-box{display:grid;gap:8px;max-width:76ch}
+.why-box p{font-size:14.5px}
+.use{background:var(--markbg);border-left:5px solid var(--mark);padding:12px 14px;font-size:14px}
+.use b{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--mark);margin-right:8px}
+
+/* ---------- per-video notes ---------- */
+section.ch{padding-block:48px 8px;border-top:1px solid var(--rule)}
+.vs{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,40px);margin:0 auto 24px;flex-wrap:wrap}
+.side{display:grid;justify-items:center;gap:6px;text-align:center}
+.side img{width:110px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.side b{font-size:16px;font-weight:900;line-height:1.2}
+.side code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.res{font-family:var(--f-en);font-size:14px;letter-spacing:.12em;padding:0 8px;color:#fff;display:inline-block}
+.res.w{background:var(--win)}.res.l{background:var(--loss)}
+.vsx{font-family:var(--f-en);font-size:42px;color:var(--red);letter-spacing:.05em}
+.solo{display:flex;gap:18px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.solo img{width:96px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.solo>div{flex:1;min-width:240px}
+h4.sub{font-size:15px;font-weight:900;margin:24px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h4.sub::before{content:"";width:14px;height:3px;background:var(--red)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{min-width:0;border-top:4px solid var(--c,var(--ink));background:var(--sea);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.pair h5{margin:0;font-size:14px;font-weight:900}
+ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px}
+ol.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.log>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.when{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;padding-top:3px}
+.when em{display:block;font-style:normal;color:var(--ink)}
+.what{display:grid;gap:5px;min-width:0;font-size:14px}
+.why{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding-left:10px}
+.why b{color:var(--ink)}
+.see{font-size:13px;margin-top:12px}
+.see a{color:var(--red);font-weight:700}
+.formark{margin-top:20px;margin-bottom:36px;background:var(--markbg);border-left:5px solid var(--mark);padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.formark h5{margin:0;font-family:var(--f-en);font-size:19px;letter-spacing:.1em;font-weight:400;color:var(--mark)}
+
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td b{white-space:nowrap}
+.fit{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+footer{padding-block:36px 48px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+@media (max-width:820px){
+  .fp-body{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vert{display:none}
+  .fp-no{font-size:48px}
+  .vsrow{grid-template-columns:1fr}
+  ol.log>li{grid-template-columns:1fr;gap:2px}
+  .side img{width:88px}
+  .vsx{font-size:30px}
+}
+
+/* ---------- additions for the matchup guide ---------- */
+html{scroll-behavior:smooth}
+body{margin:0}
+.strip .back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.hero .wall{position:absolute;z-index:0;top:-90px;right:-80px;width:min(64%,780px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
+.hero .wall img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);display:block}
+.hero .wall img:nth-child(5n+2),.hero .wall img:nth-child(5n+4){transform:translateY(38%)}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sea) 0,var(--sea) 40%,color-mix(in srgb,var(--sea) 72%,transparent) 58%,color-mix(in srgb,var(--sea) 20%,transparent) 80%)}
+.hero .in{z-index:2}
+.hero h1{max-width:16ch}
+.vs-hero{justify-content:flex-start;margin:4px 0 0}
+.vs-hero .side img{width:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--sea);border-top:4px solid var(--ink);padding:12px 14px;display:grid;gap:2px}
+.stat b{font-family:var(--f-en);font-size:44px;line-height:1;letter-spacing:.03em;font-weight:400}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.stat.good{border-top-color:var(--good)}.stat.good b{color:var(--good)}
+.stat.bad{border-top-color:var(--bad)}.stat.bad b{color:var(--bad)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red);padding:6px 0}
+.fp-body.solo-dia{grid-template-columns:minmax(0,1fr)}
+.lane .chain img{cursor:zoom-in}
+.step img{cursor:zoom-in}
+.side img{cursor:zoom-in}
+table.tl tr.hot td{background:var(--badbg)}
+table.tl td:first-child{white-space:nowrap}
+td code,th code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{margin:0;position:relative;display:grid;gap:6px;align-content:start;min-width:0}
+.card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px -12px rgba(0,0,0,.6);display:block;cursor:zoom-in;background:var(--sea)}
+.card figcaption{display:grid;gap:2px;min-width:0}
+.card figcaption b{font-size:13px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}
+.card figcaption code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.card .desc{font-size:12px;line-height:1.55;color:var(--muted)}
+.card.sR figcaption b{border-left:3px solid var(--l-blue);padding-left:6px}
+.card.sB figcaption b{border-left:3px solid var(--l-black);padding-left:6px}
+.cnt{position:absolute;top:6px;right:6px;z-index:1;font-family:var(--f-en);font-size:18px;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:2px;line-height:1.2}
+ol.chk{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14.5px;max-width:80ch}
+ol.chk b{font-weight:900}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.82);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb-in{position:relative;background:var(--panel);color:var(--ink);border-radius:8px;max-width:760px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;padding:18px}
+.lb-in img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px}
+.lb-tx{display:grid;gap:8px;align-content:start}
+.lb-tx b{font-size:18px;font-weight:900;line-height:1.3;padding-right:28px}
+.lb-tx code{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lb-tx p{font-size:14px;line-height:1.75}
+.lb-x{position:absolute;top:8px;right:10px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+@media (max-width:820px){.hero .wall{width:140%;right:-75%;top:-40px;opacity:.45}.hero .veil{background:linear-gradient(90deg,var(--sea) 0,color-mix(in srgb,var(--sea) 85%,transparent) 65%,transparent 100%)}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card figcaption b{font-size:11.5px}.card .desc{font-size:11px}.cnt{font-size:14px;top:4px;right:4px}}
+@media (max-width:560px){.lb-in{grid-template-columns:1fr}.lb-in img{max-width:260px;margin:0 auto}.stat b{font-size:36px}.vs-hero .side img{width:78px}}
+@media (max-width:700px){.grid .desc{display:none}}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;margin:8px 0 10px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea)}
+.side-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;align-items:center}
+.side-row.opp{border-bottom:1px dashed var(--rule)}
+.side-row .ldr{display:grid;justify-items:center;gap:4px;width:64px}
+.side-row .ldr img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;transition:transform .45s;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.side-row .ldr.rest img{transform:rotate(90deg) scale(.82)}
+.side-row .ldr.atk img{animation:lungeU .6s}
+.opp .ldr.atk img{animation:lungeD .6s}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--red);transition:background .4s,transform .4s}
+.pips i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.pips i.lost{animation:pop .7s}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.dons{display:flex;gap:3px;align-items:center}
+.dons i{width:14px;height:20px;border-radius:2px;background:var(--acc,var(--navy));transition:all .4s;display:block}
+.dons i.r{background:var(--muted);transform:rotate(90deg) scale(.85)}
+.dons i.g{background:var(--good)}
+.dons i.d{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.dcount{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.hand{display:flex;align-items:center;gap:0}
+.hand i{width:12px;height:17px;border-radius:2px;margin-left:-4px;background:linear-gradient(135deg,var(--navy),var(--acc,var(--navy)));border:1px solid var(--panel);transition:opacity .3s}
+.hand b{font-family:var(--f-mono);margin-left:6px;color:var(--ink)}
+.field{display:flex;flex-wrap:wrap;gap:8px;min-height:78px;align-items:center}
+.fc{position:relative;width:52px;transition:transform .45s,opacity .5s,filter .5s}
+.fc img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;display:block;box-shadow:0 4px 10px -6px rgba(0,0,0,.6);background:var(--panel)}
+.fc .pw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;white-space:nowrap}
+.fc .dn{position:absolute;right:-6px;top:-6px;font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--good);color:#fff;border-radius:99px;padding:0 5px}
+.fc .tg{position:absolute;left:-4px;top:30%;font-style:normal;font-size:9px;font-weight:900;background:var(--bad);color:#fff;padding:0 3px;border-radius:2px;white-space:nowrap}
+.fc.rest{transform:rotate(90deg) scale(.85);margin:0 10px}
+.fc.new{animation:enter .6s}
+.fc.ko{opacity:.25;filter:grayscale(1)}
+.fc.ko::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--bad)}
+.me .fc.atk{animation:lungeU .6s}
+.opp .fc.atk{animation:lungeD .6s}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--ink);color:var(--bg)}
+.banner b{font-family:var(--f-en);font-size:22px;letter-spacing:.08em;font-weight:400}
+.banner span{font-size:12px;text-align:right}
+.banner.win{background:var(--good)}.banner.lose{background:var(--bad)}
+.stage .tagline{font-size:12px;font-weight:700;padding:6px 12px;background:var(--accbg,var(--panel));color:var(--acc,var(--navy));min-height:30px;transition:opacity .3s}
+.steps2{display:grid;gap:0}
+.st{min-height:62vh;padding:18px 0;display:flex;align-items:center;opacity:.35;transition:opacity .3s}
+.st.on{opacity:1}
+.st .bx{border-left:4px solid var(--rule);padding:6px 0 6px 14px;display:grid;gap:6px;font-size:14px}
+.st.on .bx{border-left-color:var(--acc,var(--navy))}
+.st.o .bx{background:none}
+.st .who{font-family:var(--f-en);font-size:24px;letter-spacing:.06em;line-height:1}
+.st .who small{font-family:var(--f-zh);font-size:12px;color:var(--muted);margin-left:8px;letter-spacing:0}
+.st .w{color:var(--muted);font-size:13px;border-top:1px dashed var(--rule);padding-top:6px}
+.st .nums{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.st:last-child{min-height:48vh}
+@keyframes enter{from{transform:translateY(-16px) scale(.6);opacity:0}to{opacity:1}}
+@keyframes lungeU{40%{transform:translateY(-16px)}}
+@keyframes lungeD{40%{transform:translateY(16px)}}
+@keyframes pop{0%{transform:scale(1.8);background:var(--bad)}100%{transform:scale(1)}}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .stage{top:calc(env(safe-area-inset-top,0px) + 4px);z-index:3}
+  .side-row{padding:6px 8px;gap:8px}
+  .side-row .ldr{width:44px}.side-row .ldr img{width:38px}
+  .fc,.fc img{width:34px}
+  .fc.rest{margin:0 6px}
+  .field{min-height:58px;gap:6px}
+  .banner b{font-size:18px}
+  .st{min-height:70vh;align-items:flex-start;padding-top:24px}
+  .st .bx{background:var(--bg);padding:10px 12px;border:1px solid var(--rule);border-left-width:4px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc img,.ldr img,.dons i,.pips i{transition:none;animation:none!important}}
+
+.fc .tg.neg{background:var(--muted)}
+.st .hd{font-size:12px;color:var(--muted)}
+.st .hd b{color:var(--ink);font-weight:700}
+.st ul.ev{margin:0;padding-left:18px;display:grid;gap:2px}
+
+.tc{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--red);text-decoration:none;margin-left:2px;white-space:nowrap}
+.tp{display:grid;gap:18px;padding:22px 0;border-top:1px solid var(--rule)}
+.tp.has{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.tp h3{margin:0 0 8px;font-size:20px;font-weight:900;line-height:1.35}
+.tp h3 span{display:inline-block;font-size:11px;letter-spacing:.14em;color:#fff;background:var(--navy);padding:0 8px;margin-right:10px;vertical-align:4px}
+.tp p{margin:0 0 8px}
+.tp .data{font-size:13px;color:var(--muted)}
+.steps2 .ev{margin:0;padding-left:18px;display:grid;gap:4px}
+.st .why{font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:6px;margin:0}
+.st .why b{color:var(--ink)}
+.st .bx p{margin:0}
+.ldg{width:100%;border-collapse:collapse;font-size:13px}
+.ldg th,.ldg td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.ldg th{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.ldg td.n{font-family:var(--f-mono);white-space:nowrap}
+.ldg tr.r td:first-child{border-left:3px solid var(--c-me,var(--l-blue))}
+.ldg tr.b td:first-child{border-left:3px solid var(--c-op,var(--l-black))}
+.tbl{overflow-x:auto}
+.src-box{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.cards figure{margin:0;display:grid;gap:4px;cursor:zoom-in}
+.cards img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:5px;box-shadow:0 6px 14px -10px rgba(0,0,0,.6)}
+.cards figcaption{font-size:11px;line-height:1.35}
+.cards figcaption code{display:block;font-family:var(--f-mono);color:var(--muted);font-size:10px}
+.stage .field{min-height:78px}
+@media (max-width:820px){.tp.has{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}}
+</style>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
+<style>.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}.nbs-foot a{color:#fff}</style>
+<script src="../../aa.js?v=4"></script>
+</head>
+<body>
+<header class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+  <span class="ds">2026.12.02</span>
+</div></header>
+<div class="hero" id="top">
+  <div class="wall" aria-hidden="true"><img src="cards/OP15-118.jpg" alt=""><img src="cards/EB05-021.jpg" alt=""><img src="cards/OP15-075.jpg" alt=""><img src="cards/ST25-003.jpg" alt=""><img src="cards/OP05-077.jpg" alt=""><img src="cards/OP09-048.jpg" alt=""><img src="cards/ST10-010.jpg" alt=""><img src="cards/OP15-077.jpg" alt=""><img src="cards/OP09-051.jpg" alt=""><img src="cards/OP15-076.jpg" alt=""><img src="cards/OP10-067.jpg" alt=""><img src="cards/OP15-061.jpg" alt=""><img src="cards/OP16-056.jpg" alt=""><img src="cards/OP15-067.jpg" alt=""><img src="cards/OP09-072.jpg" alt=""></div><div class="veil"></div>
+  <div class="in">
+  <div class="vert">航海日志 · 名勝負</div>
+  <div class="eyebrow">CLASSIC MATCH</div>
+  <h1>P Enel 先攻，怎样一回合拆掉 B Buggy 的 Alvida</h1>
+  <div class="dateline"><time>2026.12.02</time><span>HK Flame-Flame Fruit Coliseum 第 4 轮 · OP-18 · Bandai Cardfest</span></div>
+  <div class="vs vs-hero"><div class="side"><img src="cards/OP15-058.jpg" alt="Enel" data-id="OP15-058" loading="lazy"><b>P Enel</b><code>OP15-058 · 先攻</code><span class="res w">WIN</span></div><div class="vsx">VS</div><div class="side"><img src="cards/OP09-042.jpg" alt="Buggy" data-id="OP09-042" loading="lazy"><b>B Buggy</b><code>OP09-042 · 后攻</code><span class="res l">LOSE</span></div></div>
+  <p class="lede">13 个回合逐一还原成牌桌动画。血量对照录像画面，咚!! 按回合数，手牌按抽牌 / 弃牌推算，并对上解说给的数字（E4 Buggy 约 5 张、E5 4 张、B6 0 张）。</p>
+  <div class="legend"><span><span class="tag f">画面</span>录像里看得到的</span><span><span class="tag c">解说</span>Atrocious TCG 的解说</span><span><span class="tag g">推算</span>工作室推算或推论</span></div>
+  </div>
+</div><main>
+<section class="ch" id="tempo"><div class="in">
+  <div class="sh"><h2><span class="e">TEMPO</span><span class="z">这局的节奏从哪里来</span></h2><p class="src">每条都标了视频时间码，点开直接跳到那一刻。</p></div>
+  <article class="tp"><div class="tp-tx"><h3><span>先后手</span>Enel 先攻：Buggy 的 B2 是空回合，Enel 一路 2 下 6000</h3><p>Buggy 后攻是偶数曲线：B2 只有 4 咚!!，出不了 Alvida，这局也没有 4 费 Buggy 去作弊登场 Mihawk，只能领航卡 9000 打一下。<span class="tag c">解说</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=236s" target="_blank" rel="noopener">3:56</a></p>
+  <p>Enel 这边 E2、E3 都是「领航卡 / 1 费角色 + 领航卡效果 4 张咚!!」两下 6000，B3 Alvida 出场时 Buggy 已经 3 血。<span class="tag c">解说</span>「先攻赢下双方都想抢的第一个曲线。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1395s" target="_blank" rel="noopener">23:15</a></p>
+  <p class="data"><span class="tag g">推算</span> P Enel 的「咚!!−1」不是成本：退回咚!!卡组的咚!!，领航卡效果同回合就拿回 5 张。所以 E3 能先用 Ohm / Satori / Franky / Varie 把咚!! 全部换成抽牌，最后再开领航卡效果攻击。</p></div></article><article class="tp has"><div class="tp-tx"><h3><span>关键牌</span>两张 El Thor：第一张拆保护，第二张才是真的</h3><p><b>E4</b>：Gamma Knife 把 Alvida 打到 2000 → El Thor #1 逼 Buggy 用掉 Croc &amp; Mihawk「每回合一次」的保护（弃手牌）→ El Thor #2 KO。Law 同时让 Buggy 弃 2，撕掉手里第二张 Alvida。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=609s" target="_blank" rel="noopener">10:09</a></p>
+  <p><span class="tag c">解说</span>「Enel 是少数一回合能多次除去的卡组；每回合一次的保护在大多数对局都有用，这局不行。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1419s" target="_blank" rel="noopener">23:39</a></p>
+  <p><span class="tag g">推算</span> 对 Buggy 时，同一回合手里只有 1 张除去就先别打 Croc &amp; Mihawk 保护的对象，等凑到 2 张（Gamma Knife + El Thor ×2）一起打。</p></div><figure class="shot"><img src="shots/e4-elthor.jpg" alt="E4 解说放大 Enel 领航卡效果，Buggy 场上 Alvida、Croc &amp; Mihawk · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=612s" target="_blank" rel="noopener">10:12</a>" loading="lazy"><figcaption>E4 解说放大 Enel 领航卡效果，Buggy 场上 Alvida、Croc &amp; Mihawk · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=612s" target="_blank" rel="noopener">10:12</a></figcaption></figure></article><article class="tp has"><div class="tp-tx"><h3><span>关键牌</span>Kiten + Lightning Dragon：不 KO Mihawk，锁它的下一回合</h3><p><b>E5</b> Enel 有 SEC Enel 和 Mamaragan，但没有去打 Buggy 最后 2 血，而是用 Kiten −1000 + Lightning Dragon 让 Mihawk 起不来。<span class="tag c">解说</span>「现在去赢还太早，先把【防御】处理掉。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=859s" target="_blank" rel="noopener">14:19</a></p>
+  <p><b>E6</b> 再用 Senor Pink 从废弃区拿回 Lightning Dragon，同一张 Mihawk 又锁一回合。Buggy B5、B6 都少了一个【防御】和一个攻击手。</p></div><figure class="shot"><img src="shots/e5-dragon.jpg" alt="E5 Lightning Dragon（解说放大卡效）· <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=860s" target="_blank" rel="noopener">14:20</a>" loading="lazy"><figcaption>E5 Lightning Dragon（解说放大卡效）· <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=860s" target="_blank" rel="noopener">14:20</a></figcaption></figure></article><article class="tp has"><div class="tp-tx"><h3><span>手牌</span>Buggy 的手牌一路被拆：8 → 3 → 0</h3><p>E4 一回合：Law 弃 2、El Thor 逼保护弃牌、四下攻击吃掉 3 张 2000 反击。<span class="tag c">解说</span>「Buggy 手牌只剩 5 张……两张 Alvida 都没了，没有回收。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=663s" target="_blank" rel="noopener">11:03</a></p>
+  <p>B4 Buggy 拿 Alvida + Mihawk 清掉 Enel 三个角色，但 <span class="tag g">推算</span> 那三个都是已经抽完牌的 1 费 / 4 费，Enel 不亏手牌。B6 Buggy 把 Enel 打到 0 血，自己也打到 0 手牌；Enel 反而从 5 血拿了 5 张牌进手。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1358s" target="_blank" rel="noopener">22:38</a></p></div><figure class="shot"><img src="shots/b4-clear.jpg" alt="B4 Buggy 清场后：Enel 场上只剩 Shura、Law · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=800s" target="_blank" rel="noopener">13:20</a>" loading="lazy"><figcaption>B4 Buggy 清场后：Enel 场上只剩 Shura、Law · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=800s" target="_blank" rel="noopener">13:20</a></figcaption></figure></article><article class="tp has"><div class="tp-tx"><h3><span>斩杀</span>0 手牌的 Buggy：只要打进 2 下</h3><p>B6 Buggy 场上 5 个大怪，Enel 0 血，看起来 Buggy 赢面更大。但 Buggy 用领航卡出 Mihawk 和 10 费 Buggy 时把手牌全弃完了：E7 Enel 只要领航卡 + Senor Pink 两下打进就赢。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1366s" target="_blank" rel="noopener">22:46</a></p>
+  <p><span class="tag g">推算</span> 打 Buggy 时，「Buggy 手牌几张」比「Buggy 场上几个 7000」更决定能不能斩杀；Enel 前面每回合都在拆手牌，最后一回合的数字反而简单。</p></div><figure class="shot"><img src="shots/b6-zero.jpg" alt="B6：Enel 0 血、Buggy 1 血 · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1352s" target="_blank" rel="noopener">22:32</a>" loading="lazy"><figcaption>B6：Enel 0 血、Buggy 1 血 · <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1352s" target="_blank" rel="noopener">22:32</a></figcaption></figure></article>
+</div></section>
+<section class="ch" id="game"><div class="in">
+  <div class="sh"><h2><span class="e">REPLAY</span><span class="z">逐回合牌桌动画</span></h2><p class="src">往下滚，左边牌桌跟着变。手机上牌桌固定在上方。</p></div>
+  <div class="scrolly" data-sim="G" data-me="Enel"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP09-042.jpg" alt="B Buggy" data-id="OP09-042"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Buggy</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP15-058.jpg" alt="P Enel" data-id="OP15-058"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">P Enel</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st e" data-i="0"><div class="bx"><div class="who">开局<small>血 Enel 5 · Buggy 5 ｜ 手牌 5 · 5</small></div><span class="tag c">解说</span>「这局基本是骰子之争，Enel 先攻，已经是优势。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=143s" target="_blank" rel="noopener">2:23</a>
+<p>上方 Buggy，下方 Enel。P Enel 的咚!!卡组只有 6 张，所以下方最多 6 格；它的「咚!!−1」是把咚!! 退回咚!!卡组，再用领航卡效果一次拿回 5 张。</p></div></div><div class="st e" data-i="1"><div class="bx"><div class="who">ENEL 1<small>血 Enel 5 · Buggy 5 ｜ 手牌 5 · 5</small></div><p><span class="tag c">解说</span> Ohm 登场，咚!!−1 抽 1 张。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=150s" target="_blank" rel="noopener">2:30</a> 先攻 1 咚!! 换一个 1 费身体 + 1 张牌，不亏手牌。</p></div></div><div class="st o" data-i="2"><div class="bx"><div class="who">BUGGY 1<small>血 Enel 5 · Buggy 5 ｜ 手牌 5 · 6</small></div><ul class="ev">
+<li><b>Mr.3 (Galdino)</b> 看顶 4 → 拿 <b>Alvida</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=160s" target="_blank" rel="noopener">2:40</a></li>
+<li><b>Cross Guild</b> 事件看顶 4 → 拿 <b>10 费 Buggy</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=170s" target="_blank" rel="noopener">2:50</a></li></ul></div></div><div class="st e" data-i="3"><div class="bx"><div class="who">ENEL 2<small>血 Enel 5 · Buggy 4 ｜ 手牌 6 · 6</small></div><ul class="ev">
+<li>领航卡附加 1 咚!!，6000 打领航卡 → Buggy <b>4 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=300s" target="_blank" rel="noopener">5:00</a> Buggy 生命值区 4 张）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=169s" target="_blank" rel="noopener">2:49</a></li>
+<li>Lightning Dragon 咚!!−1 抽 1 过牌。领航卡【启动主要】从咚!!卡组拿 1 活动 + 4 休息，<b>4 张休息咚!! 附加给 Ohm</b> → 6000 打领航卡，Buggy 用 2000 反击挡。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=207s" target="_blank" rel="noopener">3:27</a></li>
+<li>剩下那 1 张活动咚!! 出 <b>Shura</b>，咚!!−1 抽 1。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=215s" target="_blank" rel="noopener">3:35</a></li></ul>
+<p class="why">先攻第 2 回合就有两下 6000：P Enel 的领航卡效果等于每回合多 4 张咚!! 给一个 1 费角色。「咚!!−1 抽牌」的咚!! 会回到咚!!卡组，下一次领航卡效果再拿出来，所以过牌几乎不花节奏。</p></div></div><div class="st o" data-i="4"><div class="bx"><div class="who">BUGGY 2<small>血 Enel 4 · Buggy 4 ｜ 手牌 7 · 7</small></div><ul class="ev">
+<li><span class="tag c">解说</span>「这是 Buggy 最难受的一回合：后攻偶数曲线 4 咚!! 出不了 9 费 Alvida，也没有 4 费 Buggy 去作弊登场 Mihawk。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=236s" target="_blank" rel="noopener">3:56</a></li>
+<li>4 咚!! 全给领航卡，9000 打领航卡 → Enel <b>4 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=300s" target="_blank" rel="noopener">5:00</a>）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=272s" target="_blank" rel="noopener">4:32</a></li></ul>
+<p class="why">后攻 Buggy 的第一个大回合是 B3（6 咚!! = 领航卡效果 5 + 1），这回合只能打一下。Enel 先攻把这一回合变成白给。</p></div></div><div class="st e" data-i="5"><div class="bx"><div class="who">ENEL 3<small>血 Enel 4 · Buggy 3 ｜ 手牌 8 · 7</small></div><ul class="ev">
+<li>第二张 <b>Ohm</b> 登场抽 1。先打掉 <b>Galdino</b>，领航卡 5000 打领航卡逼 1 张反击。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=325s" target="_blank" rel="noopener">5:25</a></li>
+<li><b>Satori</b> 抽 1，<b>Franky</b> 咚!!−2 弃 1 抽 2，<b>Varie</b> 抽 1：咚!! 全部用来过牌。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=353s" target="_blank" rel="noopener">5:53</a></li>
+<li>咚!! 用完后再开领航卡效果：<b>4 张休息咚!! 给 Shura</b>，6000 打领航卡 → Buggy <b>3 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=445s" target="_blank" rel="noopener">7:25</a>）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=389s" target="_blank" rel="noopener">6:29</a></li></ul>
+<p class="why"><b>顺序是关键</b>：先把场上的咚!! 用「咚!!−1 / −2」全部退回咚!!卡组换牌，最后才开领航卡效果拿回 5 张。同一回合咚!! 被用了两次。<span class="tag c">解说</span>「手里没有 6 费 Enel，几乎都是事件。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=406s" target="_blank" rel="noopener">6:46</a> 所以这回合只挖牌、不急着除去，把除去留到 Alvida 出场之后。</p></div></div><div class="st o" data-i="6"><div class="bx"><div class="who">BUGGY 3<small>血 Enel 3 · Buggy 3 ｜ 手牌 9 · 8</small></div><ul class="ev">
+<li>领航卡 5000 打领航卡 → Enel <b>3 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=445s" target="_blank" rel="noopener">7:25</a>）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=436s" target="_blank" rel="noopener">7:16</a></li>
+<li>1 费 <b>Galdino</b> 看顶 4 → 拿 <b>Crocodile &amp; Mihawk</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=443s" target="_blank" rel="noopener">7:23</a></li>
+<li>领航卡效果（弃 Mihawk）→ <b>Alvida</b> 抽 2 → 从手牌登场 <b>Croc &amp; Mihawk</b> 抽 2 弃 1（弃掉 4 费 Galdino）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=467s" target="_blank" rel="noopener">7:47</a></li></ul>
+<p class="why"><span class="tag c">解说</span> 解说比较了 Croc &amp; Mihawk 和 6 费 Mihawk：前者有「每回合一次」的 KO 保护，正好用来护 Alvida。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=497s" target="_blank" rel="noopener">8:17</a> 这个保护是 Enel 下回合要先拆的东西。</p></div></div><div class="st e" data-i="7"><div class="bx"><div class="who">ENEL 4 ①<small>血 Enel 3 · Buggy 3 ｜ 手牌 9 · 5</small></div><ul class="ev">
+<li>Satori【攻击时】前先看顶 2。<b>Gamma Knife</b> 咚!!−1：<b>Alvida −5000</b>（7000 → 2000）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=565s" target="_blank" rel="noopener">9:25</a></li>
+<li><b>Trafalgar Law</b> 咚!!−1：Buggy 手牌 7 张以上 → 弃 2，弃掉的是<b>第二张 Alvida</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=580s" target="_blank" rel="noopener">9:40</a></li>
+<li><b>El Thor #1</b>：KO Alvida → Buggy 用 Croc &amp; Mihawk 的保护，<b>改为弃手牌</b>。</li>
+<li><b>El Thor #2</b>：保护本回合已经用过 → <b>KO Alvida</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=609s" target="_blank" rel="noopener">10:09</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「第二张 El Thor 保证 KO，绕过 Croc &amp; Mihawk 的每回合一次保护。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=609s" target="_blank" rel="noopener">10:09</a> 一回合打掉 2 张 Alvida（一张在场、一张在手）+ 保护用的手牌。<span class="tag g">推算</span> 场上原本 5 个角色，Law 登场时按规则废弃 1 个 Ohm（画面只能看出 Enel 场上仍是 5 张）。</p></div></div><div class="st e" data-i="8"><div class="bx"><div class="who">ENEL 4 ②<small>血 Enel 3 · Buggy 2 ｜ 手牌 6 · 3</small></div><ul class="ev">
+<li>两张 El Thor 的 +1000 都给 Satori → 4000 打领航卡，Buggy 拿血 → <b>2 血</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=642s" target="_blank" rel="noopener">10:42</a></li>
+<li>领航卡 5000 → Buggy 用 Emoji 2000 反击；Franky 5000 → 再一张 2000；Ohm 6000 → Buggy 弃 Emoji 守在 2 血。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=708s" target="_blank" rel="noopener">11:48</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「Buggy 手牌越来越少，两张 Alvida 都离开了卡组，Buggy 没有回收。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=663s" target="_blank" rel="noopener">11:03</a> <span class="tag g">推算</span> Buggy 手牌 8 → 约 3：Law 2 张 + 保护 1 张 + 反击 3 张。</p></div></div><div class="st o" data-i="9"><div class="bx"><div class="who">BUGGY 4 ①<small>血 Enel 3 · Buggy 2 ｜ 手牌 6 · 3</small></div><ul class="ev">
+<li>领航卡效果（弃 Buggy）→ <b>第三张 Alvida</b> 抽 2 → 从手牌登场 <b>Dracule Mihawk</b>（7000【防御】）抽 2 弃 1。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=731s" target="_blank" rel="noopener">12:11</a></li></ul></div></div><div class="st o" data-i="10"><div class="bx"><div class="who">BUGGY 4 ②<small>血 Enel 3 · Buggy 2 ｜ 手牌 6 · 4</small></div><ul class="ev">
+<li>领航卡 5000 打 <b>Ohm</b> → KO。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=769s" target="_blank" rel="noopener">12:49</a></li>
+<li>剩 3 咚!! 给 1 费 Galdino → 5000 打 <b>Satori</b> → KO。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=790s" target="_blank" rel="noopener">13:10</a></li>
+<li>Croc &amp; Mihawk 7000 打 <b>Franky</b> → KO。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=799s" target="_blank" rel="noopener">13:19</a></li></ul>
+<p class="why">Buggy 选择清场而不是打血（Enel 停在 3 血）。<span class="tag g">推算</span> 对 Enel 这个交换不亏：这三个 1 费 / 4 费角色的【登场时】抽牌早就拿到了，剩下的身体本来就只是领航卡效果的「挂咚!! 位置」。</p></div></div><div class="st e" data-i="11"><div class="bx"><div class="who">ENEL 5<small>血 Enel 3 · Buggy 1 ｜ 手牌 6 · 4</small></div><ul class="ev">
+<li><b>Enel (SEC)</b> 登场，看顶 5 拿 <b>Mamaragan</b>，弃 Gamma Knife。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=808s" target="_blank" rel="noopener">13:28</a></li>
+<li><b>Lightning Beast Kiten</b> −1000 打在 <b>Mihawk</b> 上，让这个【防御】休息，再用 <b>Lightning Dragon</b> 让它下次重置起不来。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=850s" target="_blank" rel="noopener">14:10</a></li>
+<li>领航卡效果拿回咚!!：Law 5000 打领航卡（Buggy 1000 反击）；领航卡 5000 → Buggy <b>1 血</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=914s" target="_blank" rel="noopener">15:14</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「现在去赢还太早，先把【防御】处理掉。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=859s" target="_blank" rel="noopener">14:19</a> Enel 的除去这回合打的是 Buggy <b>下回合的防守</b>：Mihawk 起不来，B5 Buggy 就少一个【防御】又少一个攻击手。</p></div></div><div class="st o" data-i="12"><div class="bx"><div class="who">BUGGY 5<small>血 Enel 2 · Buggy 1 ｜ 手牌 5 · 5</small></div><ul class="ev">
+<li>领航卡效果（弃 Galdino）→ 第二张 <b>Croc &amp; Mihawk</b>，抽 2 弃 1。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=978s" target="_blank" rel="noopener">16:18</a></li>
+<li>领航卡 5000 → Enel 用 <b>Varie</b> 2000 反击。<b>Alvida</b>【攻击时】<b>无效化 SEC Enel</b>，7000 → Enel <b>2 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1090s" target="_blank" rel="noopener">18:10</a>）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1045s" target="_blank" rel="noopener">17:25</a></li>
+<li>剩 4 咚!!：<b>4 费 Galdino</b> 进废弃区抽 2，<b>SEC Enel 下回合不能攻击</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1055s" target="_blank" rel="noopener">17:35</a></li></ul>
+<p class="why"><span class="tag c">解说</span> 解说算过：用领航卡出 6 费 Mihawk 会把手牌打到 1 张，所以选 Galdino 抽 2 + 锁 Enel。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1013s" target="_blank" rel="noopener">16:53</a> <span class="tag g">推算</span> Law 在这回合离场（<span class="tag f">画面</span> 18:10 时 Enel 场上只剩 SEC Enel）。</p></div></div><div class="st e" data-i="13"><div class="bx"><div class="who">ENEL 6<small>血 Enel 2 · Buggy 1 ｜ 手牌 6 · 3</small></div><ul class="ev">
+<li><b>Shura</b> 登场抽 1。<b>Senor Pink</b> 咚!!−1 → 废弃区的 <b>Lightning Dragon</b> 回手，1 张咚!! 变活动。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1170s" target="_blank" rel="noopener">19:30</a></li>
+<li>领航卡 6000 → Buggy 用 2000 反击（vanilla Buggy）。<b>Kiten −1000 + Lightning Dragon</b> 再锁 Mihawk 一回合。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1193s" target="_blank" rel="noopener">19:53</a></li>
+<li>领航卡效果 4 张给 Shura → 6000 → Buggy 再用 2000，守在 <b>1 血</b>。<b>Pudding</b> 找到 1 张事件。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1240s" target="_blank" rel="noopener">20:40</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「后期 Enel 的分攻数字一直不好看。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1119s" target="_blank" rel="noopener">18:39</a> SEC Enel 被锁、Senor Pink 刚登场，只有两下 6000，打不穿 1 血的 Buggy。但 Buggy 的手牌又少了 2 张。</p></div></div><div class="st o" data-i="14"><div class="bx"><div class="who">BUGGY 6 ①<small>血 Enel 0 · Buggy 1 ｜ 手牌 6 · 2</small></div><ul class="ev">
+<li>领航卡效果（弃 Boa）→ 第二张 <b>Mihawk</b>，抽 2 弃 1（弃 Mr.4）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1296s" target="_blank" rel="noopener">21:36</a></li>
+<li><b>Alvida</b> 无效化 SEC Enel → Enel 用 <b>Divine Departure</b> +3000 反击。下一下打进 → <b>1 血</b>，Croc &amp; Mihawk → <b>0 血</b>（<span class="tag f">画面</span> <a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1352s" target="_blank" rel="noopener">22:32</a>）。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1330s" target="_blank" rel="noopener">22:10</a></li></ul></div></div><div class="st o" data-i="15"><div class="bx"><div class="who">BUGGY 6 ②<small>血 Enel 0 · Buggy 1 ｜ 手牌 6 · 0</small></div><ul class="ev">
+<li>领航卡效果 → <b>10 费 Buggy</b>，【登场时】把 <b>SEC Enel</b> 放到卡组底。Buggy <b>手牌 0</b>。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1349s" target="_blank" rel="noopener">22:29</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「Enel 把血打完拿了很多资源进手里，Buggy 却是 0 手牌。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1358s" target="_blank" rel="noopener">22:38</a> Buggy 场上 5 个大怪，但它这回合把所有反击牌都用完了：Enel 下回合只要打进 2 下。<span class="tag g">推算</span> 场上满 5 张，登场新角色时按规则各废弃 1 张（Galdino、被锁的 Mihawk），画面看不清具体是哪张。</p></div></div><div class="st e" data-i="16"><div class="bx"><div class="who">ENEL 7<small>血 Enel 0 · Buggy 0 ｜ 手牌 6 · 0</small></div><ul class="ev">
+<li>加力量值给 <b>Pudding</b>，领航卡 5000 打领航卡 → 打进；剩下的攻击给 <b>Senor Pink</b> → Enel 胜。<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1366s" target="_blank" rel="noopener">22:46</a></li></ul>
+<p class="why"><span class="tag c">解说</span>「0 手牌、再被拿走最后 2 血，所以 Enel 在这个环境这么危险。」<a class="tc" href="https://www.youtube.com/watch?v=Nco8McHJH6A&amp;t=1381s" target="_blank" rel="noopener">23:01</a></p></div></div></div></div>
+</div></section>
+<section class="ch" id="don"><div class="in">
+  <div class="sh"><h2><span class="e">DON!! LEDGER</span><span class="z">咚!! 账本</span></h2><p class="src">E = Enel（先攻），B = Buggy（后攻）。Enel 的「6 + 5」= 场上咚!! + 领航卡效果再拿出的 5 张。血一栏是回合结束时 Enel / Buggy。</p></div>
+  <div class="tbl"><table class="ldg"><thead><tr><th>回合</th><th>咚!!</th><th>咚!! 怎么花</th><th>打进</th><th>血 E / B</th></tr></thead><tbody><tr class="r"><td><b>E1</b></td><td class="n">1</td><td>Ohm (1，咚!!−1 抽 1)</td><td>—</td><td class="n">5 / 5</td></tr><tr class="b"><td><b>B1</b></td><td class="n">2</td><td>Galdino (1) + Cross Guild (1)：找 Alvida、10 费 Buggy</td><td>—</td><td class="n">5 / 5</td></tr><tr class="r"><td><b>E2</b></td><td class="n">3 + 5</td><td>领航卡 +1；Lightning Dragon −1；领航卡效果 4 → Ohm；Shura (1)</td><td>领航卡 6000 打进</td><td class="n">5 / 4</td></tr><tr class="b"><td><b>B2</b></td><td class="n">4</td><td>领航卡 +4（出不了 Alvida）</td><td>9000 打进</td><td class="n">4 / 4</td></tr><tr class="r"><td><b>E3</b></td><td class="n">5 + 5</td><td>Ohm、Satori、Franky、Varie 全用来抽牌 → 领航卡效果 4 → Shura</td><td>Shura 6000 打进</td><td class="n">4 / 3</td></tr><tr class="b"><td><b>B3</b></td><td class="n">6</td><td>Galdino (1) + 领航卡 (5) → Alvida → Croc &amp; Mihawk</td><td>领航卡打进</td><td class="n">3 / 3</td></tr><tr class="r"><td><b>E4</b></td><td class="n">6 + 5</td><td>Gamma Knife −1、Law −1、El Thor −1 ×2、领航卡效果</td><td>KO Alvida；Satori 打进</td><td class="n">3 / 2</td></tr><tr class="b"><td><b>B4</b></td><td class="n">8</td><td>领航卡 (5) → Alvida → Mihawk；Galdino +3</td><td>KO Ohm、Satori、Franky</td><td class="n">3 / 2</td></tr><tr class="r"><td><b>E5</b></td><td class="n">6 + 5</td><td>SEC Enel −1、Kiten −1、Lightning Dragon −1、领航卡效果</td><td>锁 Mihawk；领航卡打进</td><td class="n">3 / 1</td></tr><tr class="b"><td><b>B5</b></td><td class="n">10</td><td>领航卡 (5) → Croc &amp; Mihawk；4 费 Galdino (4)；攻击 +1</td><td>Alvida 打进</td><td class="n">2 / 1</td></tr><tr class="r"><td><b>E6</b></td><td class="n">6 + 5</td><td>Shura −1、Senor Pink −1、Lightning Dragon −1、Kiten −1、Pudding</td><td>全被 2000 反击挡</td><td class="n">2 / 1</td></tr><tr class="b"><td><b>B6</b></td><td class="n">10</td><td>领航卡 (5) → Mihawk；领航卡 (5) → 10 费 Buggy</td><td>打进 2 下</td><td class="n">0 / 1</td></tr><tr class="r"><td><b>E7</b></td><td class="n">6</td><td>加力量值 + 攻击</td><td>打进</td><td class="n">胜</td></tr></tbody></table></div>
+</div></section>
+<section class="ch" id="cards"><div class="in">
+  <div class="sh"><h2><span class="e">KEY CARDS</span><span class="z">这局出现的关键牌</span></h2><p class="src">点卡看大图和卡效简写（以卡片资料库原文为准）。</p></div>
+  <div class="cards"><figure><img src="cards/OP15-058.jpg" alt="Enel" data-id="OP15-058" loading="lazy"><figcaption>Enel<code>OP15-058</code></figcaption></figure><figure><img src="cards/OP15-061.jpg" alt="Ohm" data-id="OP15-061" loading="lazy"><figcaption>Ohm<code>OP15-061</code></figcaption></figure><figure><img src="cards/OP15-066.jpg" alt="Satori" data-id="OP15-066" loading="lazy"><figcaption>Satori<code>OP15-066</code></figcaption></figure><figure><img src="cards/OP15-067.jpg" alt="Shura" data-id="OP15-067" loading="lazy"><figcaption>Shura<code>OP15-067</code></figcaption></figure><figure><img src="cards/OP09-072.jpg" alt="Franky" data-id="OP09-072" loading="lazy"><figcaption>Franky<code>OP09-072</code></figcaption></figure><figure><img src="cards/ST10-010.jpg" alt="Trafalgar Law" data-id="ST10-010" loading="lazy"><figcaption>Trafalgar Law<code>ST10-010</code></figcaption></figure><figure><img src="cards/OP15-118.jpg" alt="Enel (SEC)" data-id="OP15-118" loading="lazy"><figcaption>Enel (SEC)<code>OP15-118</code></figcaption></figure><figure><img src="cards/OP10-067.jpg" alt="Senor Pink" data-id="OP10-067" loading="lazy"><figcaption>Senor Pink<code>OP10-067</code></figcaption></figure><figure><img src="cards/OP05-077.jpg" alt="Gamma Knife" data-id="OP05-077" loading="lazy"><figcaption>Gamma Knife<code>OP05-077</code></figcaption></figure><figure><img src="cards/OP15-075.jpg" alt="El Thor" data-id="OP15-075" loading="lazy"><figcaption>El Thor<code>OP15-075</code></figcaption></figure><figure><img src="cards/OP15-076.jpg" alt="Lightning Beast Kiten" data-id="OP15-076" loading="lazy"><figcaption>Lightning Beast Kiten<code>OP15-076</code></figcaption></figure><figure><img src="cards/OP15-077.jpg" alt="Lightning Dragon" data-id="OP15-077" loading="lazy"><figcaption>Lightning Dragon<code>OP15-077</code></figcaption></figure><figure><img src="cards/OP15-078.jpg" alt="Mamaragan" data-id="OP15-078" loading="lazy"><figcaption>Mamaragan<code>OP15-078</code></figcaption></figure><figure><img src="cards/OP13-076.jpg" alt="Divine Departure" data-id="OP13-076" loading="lazy"><figcaption>Divine Departure<code>OP13-076</code></figcaption></figure><figure><img src="cards/OP09-042.jpg" alt="Buggy" data-id="OP09-042" loading="lazy"><figcaption>Buggy<code>OP09-042</code></figcaption></figure><figure><img src="cards/EB05-021.jpg" alt="Alvida" data-id="EB05-021" loading="lazy"><figcaption>Alvida<code>EB05-021</code></figcaption></figure><figure><img src="cards/ST25-003.jpg" alt="Crocodile & Mihawk" data-id="ST25-003" loading="lazy"><figcaption>Crocodile & Mihawk<code>ST25-003</code></figcaption></figure><figure><img src="cards/OP09-048.jpg" alt="Dracule Mihawk" data-id="OP09-048" loading="lazy"><figcaption>Dracule Mihawk<code>OP09-048</code></figcaption></figure><figure><img src="cards/OP09-056.jpg" alt="Mr.3 (Galdino)" data-id="OP09-056" loading="lazy"><figcaption>Mr.3 (Galdino)<code>OP09-056</code></figcaption></figure><figure><img src="cards/OP16-056.jpg" alt="Mr.3 (Galdino)" data-id="OP16-056" loading="lazy"><figcaption>Mr.3 (Galdino)<code>OP16-056</code></figcaption></figure><figure><img src="cards/OP09-051.jpg" alt="Buggy" data-id="OP09-051" loading="lazy"><figcaption>Buggy<code>OP09-051</code></figcaption></figure></div>
+</div></section>
+<section class="ch" id="src"><div class="in">
+  <div class="sh"><h2><span class="e">SOURCE</span><span class="z">来源与可信度</span></h2></div>
+  <div class="src-box"><p>录像：<a href="https://www.youtube.com/watch?v=Nco8McHJH6A" target="_blank" rel="noopener">[OP18] Round 4 of Hong Kong Flame-Flame Fruit Coliseum · Buggy vs. P Enel</a>（Atrocious TCG 英文解说，俯拍实体牌桌）。OP-18 环境，11/28 亚洲禁限后。</p><p>血量：3:00、5:00、7:25、16:40、18:10、21:40、22:32 截图核对双方生命值区张数，其余回合按解说「拿血」的时间点推。场面：卡名来自解说 + 画面放大辨认。</p><p>手牌：画面看不到，按开局 5 张、每回合抽 1、拿血、登场、反击、弃牌逐步推算，对上解说的几个数字；其他回合误差可能 ±1。</p><p>Enel 咚!!：咚!!卡组 6 张，「咚!!−1」会把咚!! 退回咚!!卡组，账本里写的是每回合实际动用的咚!!。场满 5 张时谁被废弃，画面看不清，已标「推算」。</p><p>同一局的另一篇整理：视频研读 12/01 要点 1、2。</p></div>
+</div></section>
+</main><footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，视频截图取自公开的 YouTube 视频，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../index.html">成果目录 · Home</a> · <a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO</div></div></footer>
+<div class="lb" id="lb" hidden><div class="lb-in" role="dialog" aria-modal="true" aria-label="卡片详情"><button class="lb-x" type="button" aria-label="关闭">×</button><img id="lb-img" alt=""><div class="lb-tx"><b id="lb-n"></b><code id="lb-c"></code><p id="lb-e"></p></div></div></div>
+<script>
+window.__SIMS = {"G":[{"t":"开局","who":"E","life":[5,5],"hand":[5,5],"edon":"dddddd","odon":"dddddddddd","ef":[],"of":[],"eL":0,"oL":0,"atk":[],"note":"Enel 赢骰子，先攻"},{"t":"ENEL 1","who":"E","life":[5,5],"hand":[5,5],"edon":"dddddd","odon":"dddddddddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[],"eL":0,"oL":0,"atk":[],"note":"1 咚!!：Ohm 登场抽 1"},{"t":"BUGGY 1","who":"O","life":[5,5],"hand":[5,6],"edon":"dddddd","odon":"rrdddddddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c2","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":[],"note":"2 咚!!：Galdino 找到 Alvida，Cross Guild 找到 10 费 Buggy"},{"t":"ENEL 2","who":"E","life":[5,4],"hand":[6,6],"edon":"gggggr","odon":"rrdddddddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c2","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":0,"atk":["EL","c1"],"note":"领航卡 +1 打进；领航卡效果 4 张给 Ohm 再打 6000"},{"t":"BUGGY 2","who":"O","life":[4,4],"hand":[7,7],"edon":"gggggr","odon":"ggggdddddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c2","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["OL"],"note":"4 咚!!：偶数曲线，出不了 Alvida"},{"t":"ENEL 3","who":"E","life":[4,3],"hand":[8,7],"edon":"ggggga","odon":"ggggdddddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP15-067","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c5","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c6","id":"OP09-072","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c2","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":1,"oL":1,"atk":["EL","c3"],"note":"5 咚!!：清 Galdino，Satori + Franky 挖牌，Shura 6000 打进"},{"t":"BUGGY 3","who":"O","life":[3,3],"hand":[9,8],"edon":"ggggga","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP15-061","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP15-067","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP09-072","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c8","id":"EB05-021","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":1,"atk":["OL"],"note":"6 咚!!：领航卡 → Alvida → Croc & Mihawk"},{"t":"ENEL 4 ①","who":"E","life":[3,3],"hand":[9,5],"edon":"rrrraa","odon":"rrrrrrdddd","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP09-072","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"ST10-010","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-021","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":[],"note":"Gamma Knife → Law 撕 2 张 → 两张 El Thor"},{"t":"ENEL 4 ②","who":"E","life":[3,2],"hand":[6,3],"edon":"grrrrr","odon":"rrrrrrdddd","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":1,"dons":1,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-066","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP09-072","p":5000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"ST10-010","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"EB05-021","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["c5","EL","c6","c4"],"note":"四下攻击：Buggy 2 血，手牌 3 张"},{"t":"BUGGY 4 ①","who":"O","life":[3,2],"hand":[6,3],"edon":"grrrrr","odon":"gggrrrrrdd","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":1,"dons":1,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-066","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP09-072","p":5000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"ST10-010","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c12","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":0,"atk":[],"note":"8 咚!!：第三张 Alvida → Mihawk"},{"t":"BUGGY 4 ②","who":"O","life":[3,2],"hand":[6,4],"edon":"grrrrr","odon":"gggrrrrrdd","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-061","p":2000,"r":1,"dons":1,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c5","id":"OP15-066","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c6","id":"OP09-072","p":5000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c10","id":"ST10-010","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":1,"dons":3,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["OL","c7","c9"],"note":"清掉 Ohm、Satori、Franky"},{"t":"ENEL 5","who":"E","life":[3,1],"hand":[6,4],"edon":"rrrrrr","odon":"gggrrrrrdd","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"ST10-010","p":5000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP15-118","p":8000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":1,"dons":3,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP09-048","p":7000,"r":1,"dons":0,"lock":1,"neg":0,"new":0}],"eL":1,"oL":1,"atk":["c10","EL"],"note":"SEC Enel；Kiten + Lightning Dragon 锁住 Mihawk；Buggy 1 血"},{"t":"BUGGY 5","who":"O","life":[2,1],"hand":[5,5],"edon":"rrrrrr","odon":"rrrrrrrrrr","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"ST10-010","p":5000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c13","id":"OP15-118","p":8000,"r":0,"dons":0,"lock":0,"neg":1,"new":0}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP09-048","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":1,"oL":1,"atk":["OL","c11"],"note":"10 咚!!：Croc & Mihawk；Alvida 无效化 SEC Enel；4 费 Galdino 锁攻击"},{"t":"ENEL 6","who":"E","life":[2,1],"hand":[6,3],"edon":"ggggrr","odon":"rrrrrrrrrr","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP15-118","p":8000,"r":0,"dons":0,"lock":1,"neg":0,"new":0},{"k":"c15","id":"OP15-067","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":1},{"k":"c16","id":"OP10-067","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c17","id":"OP12-071","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c7","id":"OP09-056","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP09-048","p":7000,"r":1,"dons":0,"lock":1,"neg":0,"new":0},{"k":"c14","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":1,"atk":["EL","c15"],"note":"Senor Pink 拿回 Lightning Dragon，再锁 Mihawk；两下 6000 被 2000 反击挡"},{"t":"BUGGY 6 ①","who":"O","life":[0,1],"hand":[6,2],"edon":"ggggrr","odon":"rrrrrrrrrr","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP15-118","p":8000,"r":0,"dons":0,"lock":0,"neg":1,"new":0},{"k":"c15","id":"OP15-067","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP10-067","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c17","id":"OP12-071","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c9","id":"ST25-003","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":1,"neg":0,"new":0},{"k":"c14","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c18","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["c11","c9"],"note":"Mihawk；Alvida、Croc & Mihawk 把 Enel 打到 0 血"},{"t":"BUGGY 6 ②","who":"O","life":[0,1],"hand":[6,0],"edon":"ggggrr","odon":"rrrrrrrrrr","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP15-118","p":8000,"r":0,"dons":0,"lock":0,"neg":1,"new":0,"ko":1},{"k":"c15","id":"OP15-067","p":2000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP10-067","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c17","id":"OP12-071","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c9","id":"ST25-003","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c18","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c19","id":"OP09-051","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":[],"note":"10 费 Buggy 把 SEC Enel 放卡组底，Buggy 手牌 0"},{"t":"ENEL 7","who":"E","life":[0,0],"hand":[6,0],"edon":"rrrrrr","odon":"rrrrrrrrrr","ef":[{"k":"c3","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP10-067","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c17","id":"OP12-071","p":4000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c9","id":"ST25-003","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c11","id":"EB05-021","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"ST25-003","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c18","id":"OP09-048","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c19","id":"OP09-051","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":0,"atk":["c17","EL","c16"],"note":"WIN"}]};
+window.__CARDS = {"OP15-058": ["Enel", "领航卡。咚!!卡组 6 张。【启动主要】【回合1次】第 2 回合起：从咚!!卡组放 1 张活动 + 最多 4 张休息咚!!，再把最多 4 张休息咚!!附加给 1 个角色。"], "OP09-042": ["Buggy", "领航卡。【启动主要】休息 5 咚!!、废弃 1 张手牌：从手牌登场 1 张《Cross Guild》角色。"], "OP15-061": ["Ohm", "【登场时】咚!!−1：抽 1。【攻击时】咚!! 6 张以下：对手 1 个角色 −1000。"], "OP15-066": ["Satori", "【登场时】咚!!−1：抽 1。【攻击时】咚!! 6 张以下：看卡组顶 2 张排序。"], "OP15-067": ["Shura", "咚!! 6 张以下时有【速攻】。【登场时】咚!!−1：抽 1。"], "OP09-072": ["Franky", "【防御】。【登场时】咚!!−2，可弃 1：抽 2。"], "ST10-010": ["Trafalgar Law", "【防御】。【登场时】咚!!−1：对手手牌 7 张以上 → 对手弃 2。"], "OP15-118": ["Enel (SEC)", "咚!! 6 张以下：不会因对手效果离场、+2000。【登场时】咚!!−1：看顶 5 拿 1，之后弃 1。"], "OP15-060": ["Enel (SR)", "咚!! 6 张以下：不会因对手效果离场、+2000。【启动主要】咚!!−1：获得【防御】，弃 1。"], "OP10-067": ["Senor Pink", "【登场时】咚!!−1：废弃区 1 张费用 5 以下紫色事件回手，再把 1 张咚!! 变活动。"], "OP12-071": ["Charlotte Pudding", "【登场时】看顶 4 张，拿 1 张 Sanji 或事件。"], "OP05-077": ["Gamma Knife", "【主要】咚!!−1：对手 1 个角色本回合 −5000。"], "OP15-075": ["El Thor", "【主要】咚!!−1：己方 +1000，再 KO 对手 1 个力量值 3000 以下的角色。【反击】Enel +2000。"], "OP15-076": ["Lightning Beast Kiten", "【主要】咚!!−1：抽 1，对手 1 个角色本回合 −1000。【反击】Enel +2000。"], "OP15-077": ["Lightning Dragon", "【主要】咚!!−1：抽 1，对手 1 个力量值 6000 以下的休息角色下次重置不变活动。"], "OP15-078": ["Mamaragan", "【主要】咚!!−2：抽 1，对手 1 个力量值 5000 以下角色休息。【反击】+1000。"], "OP15-074": ["Varie", "【主要】咚!!−1：抽 1，己方 1 个角色费用 +2。【反击】Enel +2000。"], "OP13-076": ["Divine Departure", "【主要】休息 5 咚!!：对手 1 个角色 −8000。【反击】可弃 1：+3000。"], "OP09-056": ["Mr.3 (Galdino)", "【登场时】看顶 4 张，拿 1 张《Cross Guild》或《巴洛克工作社》。"], "OP09-057": ["Cross Guild", "看卡组顶 4 张，拿 1 张《Cross Guild》。"], "EB05-021": ["Alvida", "【登场时】抽 2，从手牌登场费用 8 以下《Cross Guild》，之后本回合不能登场角色。【攻击时】本回合无效化对手 1 个角色的效果。"], "ST25-003": ["Crocodile & Mihawk", "【登场时】抽 2 弃 1，登场费用 4 以下《Cross Guild》。【每回合一次】己方角色要被 KO 时可改为弃手牌。"], "OP09-048": ["Dracule Mihawk", "【防御】。【登场时】抽 2 弃 1。"], "OP16-056": ["Mr.3 (Galdino)", "本卡进废弃区：抽 2，对手 1 个角色下回合不能攻击。"], "EB05-028": ["Boa Hancock", "【登场时】对手手牌 9 张以上：对手废弃 4 张。"], "OP09-051": ["Buggy", "【登场时】对手 1 个角色放到卡组底。"], "OP18-051": ["Mr.4 & Miss.MerryChristmas", "【登场时】放卡组底。"]};
+
+(function(){
+  const SIMS = window.__SIMS || {};
+  document.querySelectorAll('.scrolly').forEach(box => {
+    const sim = SIMS[box.dataset.sim]; if(!sim) return;
+    const me = box.dataset.me || '我';
+    const stage = box.querySelector('.stage');
+    const rows = {e: stage.querySelector('.me'), o: stage.querySelector('.opp')};
+    const ban = stage.querySelector('.banner'), tl = stage.querySelector('.tagline');
+    let prev = null;
+    function pips(el, n, pn){ el.replaceChildren(); for(let i=0;i<5;i++){ const d=document.createElement('i'); if(i>=n) d.className='off'; if(pn!=null && i>=n && i<pn) d.classList.add('lost'); el.append(d);} }
+    function field(el, list, atk){
+      const have = {}; el.querySelectorAll('.fc').forEach(c => have[c.dataset.k]=c);
+      const keep = new Set();
+      list.forEach(c => {
+        let n = have[c.k];
+        if(!n){ n=document.createElement('div'); n.className='fc'; n.dataset.k=c.k;
+          const im=document.createElement('img'); im.src='cards/'+c.id+'.jpg'; im.alt=''; im.dataset.id=c.id; n.append(im);
+          const pw=document.createElement('b'); pw.className='pw'; n.append(pw); }
+        n.querySelector('.pw').textContent = c.p>0 ? c.p : '—';
+        n.querySelectorAll('.dn,.tg').forEach(x=>x.remove());
+        if(c.dons){ const d=document.createElement('span'); d.className='dn'; d.textContent='+'+c.dons; n.append(d); }
+        if(c.lock||c.neg){ const t=document.createElement('i'); t.className='tg'+(c.neg?' neg':''); t.textContent=c.lock?'不能攻击':'无效'; n.append(t); }
+        n.classList.toggle('rest', !!c.r); n.classList.toggle('ko', !!c.ko);
+        n.classList.remove('new','atk'); void n.offsetWidth;
+        if(c.new) n.classList.add('new'); if(atk.includes(c.k)) n.classList.add('atk');
+        el.append(n); keep.add(c.k);
+      });
+      Object.keys(have).forEach(k => { if(!keep.has(k)) have[k].remove(); });
+    }
+    function show(i){
+      const s = sim[i]; if(!s) return;
+      ['e','o'].forEach((sd,j) => {
+        const r = rows[sd];
+        pips(r.querySelector('.pips'), s.life[j], prev ? prev.life[j] : null);
+        const h = s.hand[j], hd = r.querySelector('.hand'); hd.replaceChildren();
+        for(let k=0;k<Math.min(h,10);k++) hd.append(document.createElement('i'));
+        const b=document.createElement('b'); b.textContent=h; hd.append(b);
+        const ld = r.querySelector('.ldr'); ld.classList.toggle('rest', sd==='e'? s.eL : s.oL);
+        ld.classList.remove('atk'); void ld.offsetWidth; if(s.atk.includes(sd==='e'?'EL':'OL')) ld.classList.add('atk');
+        field(r.querySelector('.field'), sd==='e'? s.ef : s.of, s.atk);
+        const dz = r.querySelector('.dons'); dz.replaceChildren();
+        [...(sd==='e'? s.edon : s.odon)].forEach(c => { const d=document.createElement('i'); d.className=c; dz.append(d); });
+      });
+      ban.className = 'banner' + (s.note==='WIN'?' win':s.note==='LOSE'?' lose':'');
+      ban.querySelector('b').textContent = s.t;
+      ban.querySelector('span').textContent = s.who==='E' ? me+' 的回合' : 'Buggy 的回合';
+      tl.textContent = s.note==='WIN' ? me+' 获胜' : s.note==='LOSE' ? me+' 落败' : (s.note||'');
+      prev = s;
+    }
+    const steps = [...box.querySelectorAll('.st')];
+    let cur = -1;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if(e.isIntersecting){ const i = +e.target.dataset.i; if(i!==cur){ cur=i; steps.forEach(x=>x.classList.toggle('on', +x.dataset.i===i)); show(i);} } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    steps.forEach(s => io.observe(s));
+    steps[0].classList.add('on'); cur = 0; show(0);
+  });
+})();
+
+(function(){const C=window.__CARDS||{};const lb=document.getElementById('lb');if(!lb)return;
+function open(id){const c=C[id];if(!c)return;document.getElementById('lb-img').src='cards/'+id+'.jpg';document.getElementById('lb-n').textContent=c[0];document.getElementById('lb-c').textContent=id;document.getElementById('lb-e').textContent=c[1]||'';lb.hidden=false;}
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-id]');if(im&&!lb.contains(im)){open(im.dataset.id);return;}if(e.target===lb||e.target.closest('.lb-x'))lb.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});})();
+</script>
+</body>
+</html>
