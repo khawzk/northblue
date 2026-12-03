@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BY Spandam 攻略 · 北海工作室</title>
+<meta name="description" content="BY Spandam（OP18-079）攻略：怎样赢、P Enel 和 B Rocks 怎样打赢它。逐回合牌桌推演、参考构筑、各对局。">
+<meta property="og:title" content="BY Spandam 攻略 · 北海工作室">
+<meta property="og:description" content="Spandam 怎么靠回血和触发器拖到 10 咚!!，以及 P Enel、B Rocks 怎样打赢它。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.nbs-foot{margin-top:48px;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#dfe6ee;font:12px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.nbs-foot .w{max-width:1120px;margin:0 auto;display:grid;gap:6px}.nbs-foot a{color:#fff}</style>
+<script src="../../aa.js?v=11"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: North Blue Studio match study. Hero, then FOCUS: six must-learn plays, each a big panel with
+   the real video frame beside a step diagram built from card images, arrows and power numbers.
+   Then compact per-video notes (centred VS block, deck traits in the same left/right order). */
+:root{
+  --bg:#ffffff; --sea:#f3f5f8; --panel:#ffffff; --ink:#0f1720; --muted:#5d6977; --rule:#dfe3e8;
+  --red:#c8102e; --navy:#0b2545; --chart:rgba(11,37,69,.07);
+  --l-red:#d7262e; --l-green:#169a5a; --l-blue:#1f62b0; --l-purple:#7a3fa0; --l-black:#2b2b2b; --l-yellow:#e2b40f;
+  --fact:#1f62b0; --factbg:#e8f0fa; --guess:#a8650a; --guessbg:#fff3df; --win:#169a5a; --loss:#d7262e; --mark:#0b2545; --markbg:#eef2f6;
+  --good:#169a5a; --goodbg:#e7f6ee; --bad:#d7262e; --badbg:#fdecee;
+  --f-en:"Bebas Neue","Arial Narrow",Impact,sans-serif;
+  --f-zh:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Hiragino Sans",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a111c; --sea:#0e1726; --panel:#111c2d; --ink:#e8edf3; --muted:#97a3b3; --rule:#233149;
+  --red:#ff4d5e; --navy:#9cc3ee; --chart:rgba(156,195,238,.07); --l-black:#9aa3ad;
+  --fact:#8db8f0; --factbg:#14243a; --guess:#f0b357; --guessbg:#2f230f; --win:#4cc786; --loss:#ff6b6b; --mark:#9cc3ee; --markbg:#13213a;
+  --good:#4cc786; --goodbg:#10291c; --bad:#ff6b6b; --badbg:#331418; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-zh);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;line-height:1;text-decoration:none}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:var(--f-zh);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.strip .ds{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule)}
+.hero .in{position:relative;padding-block:40px 36px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:56px;height:2px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(32px,5.6vw,56px);line-height:1.12;letter-spacing:.03em;margin:0;text-wrap:balance}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dateline time{font-family:var(--f-mono);font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);padding:2px 10px}
+.dateline span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.lede{max-width:64ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.vert{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:20px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--muted)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.idx a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--rule);padding:8px 10px;font-size:13px;font-weight:700;line-height:1.4}
+.idx a b{font-family:var(--f-en);font-size:26px;color:var(--red);font-weight:400;line-height:1}
+.idx a:hover{border-color:var(--ink)}
+
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;padding:0 7px;margin-right:6px;vertical-align:2px;white-space:nowrap;line-height:1.7}
+.tag.f{color:var(--fact);background:var(--factbg)}
+.tag.g{color:var(--guess);background:var(--guessbg)}
+.tag.c{color:var(--muted);background:var(--sea);border:1px solid var(--rule)}
+
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.sh h2{margin:0;display:grid;gap:4px}
+.sh h2 .e{font-family:var(--f-en);font-size:clamp(32px,5vw,46px);letter-spacing:.06em;line-height:.95;font-weight:400}
+.sh h2 .e::first-letter{color:var(--red)}
+.sh h2 .z{font-size:18px;font-weight:900;letter-spacing:.02em;text-wrap:balance}
+.src{font-size:12px;color:var(--muted);max-width:46ch}
+.src a{color:var(--red)}
+
+/* ---------- FOCUS panels ---------- */
+#focus{padding-block:52px 10px}
+.fp{border-top:3px solid var(--ink);padding-block:26px 40px;display:grid;gap:18px}
+.fp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.fp-no{font-family:var(--f-en);font-size:64px;line-height:.8;color:var(--red)}
+.fp-head h3{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3;text-wrap:balance}
+.fp-head .from{font-size:12px;color:var(--muted);margin-top:4px}
+.rule-line{font-size:16px;font-weight:700;background:var(--sea);border-left:5px solid var(--red);padding:10px 14px;max-width:72ch}
+.fp-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+figure.shot{margin:0;display:grid;gap:6px;min-width:0}
+figure.shot img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+figure.shot figcaption{font-size:12px;color:var(--muted)}
+figure.shot figcaption a{color:var(--red);font-family:var(--f-mono);font-weight:700;text-decoration:none}
+
+/* step diagram */
+.dia{background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea);
+  border:1px solid var(--rule);border-radius:6px;padding:14px;display:grid;gap:10px;min-width:0}
+.dia-t{font-family:var(--f-en);font-size:16px;letter-spacing:.14em;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:8px 0}
+.step+.step::before{content:"";position:absolute;left:30px;top:-6px;width:2px;height:14px;background:var(--red)}
+.step+.step::after{content:"";position:absolute;left:26px;top:4px;border:5px solid transparent;border-top-color:var(--red)}
+.step img{width:62px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 12px -8px rgba(0,0,0,.6);background:var(--panel);display:block}
+.step .ic{width:62px;aspect-ratio:63/88;border-radius:4px;border:2px dashed var(--muted);display:grid;place-items:center;font-family:var(--f-en);font-size:15px;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.1;padding:4px}
+.step .tx{display:grid;gap:2px;min-width:0}
+.step .tx b{font-size:14px;font-weight:900}
+.step .tx span{font-size:13px;color:var(--muted);line-height:1.6}
+.num{font-family:var(--f-mono);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.step .tx .num .o,.num .o{text-decoration:line-through;color:var(--muted)}
+.step .tx .num .n,.num .n{color:#fff;background:var(--red);padding:0 6px;border-radius:2px}
+.step .tx .num .k,.num .k{color:#fff;background:var(--good);padding:0 6px;border-radius:2px}
+.vsrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lane{border-radius:4px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.lane.ok{background:var(--goodbg);border:1px solid var(--good)}
+.lane.no{background:var(--badbg);border:1px solid var(--bad)}
+.lane h5{margin:0;font-size:13px;font-weight:900}
+.lane.ok h5{color:var(--good)}.lane.no h5{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain img{width:46px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;box-shadow:0 4px 8px -6px rgba(0,0,0,.6)}
+.chain i{font-style:normal;font-family:var(--f-en);color:var(--red);font-size:18px}
+.chain .x{width:46px;aspect-ratio:63/88;border:2px dashed var(--bad);border-radius:3px;display:grid;place-items:center;color:var(--bad);font-weight:900;font-size:20px}
+.lane p{font-size:12.5px;line-height:1.6}
+.don{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.don span{width:30px;height:42px;border-radius:3px;display:grid;place-items:center;font-family:var(--f-en);font-size:13px;color:#fff;background:var(--l-blue)}
+.don span.r{background:var(--muted);transform:rotate(90deg) translateX(-6px);margin:0 6px}
+.why-box{display:grid;gap:8px;max-width:76ch}
+.why-box p{font-size:14.5px}
+.use{background:var(--markbg);border-left:5px solid var(--mark);padding:12px 14px;font-size:14px}
+.use b{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--mark);margin-right:8px}
+
+/* ---------- per-video notes ---------- */
+section.ch{padding-block:48px 8px;border-top:1px solid var(--rule)}
+.vs{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,40px);margin:0 auto 24px;flex-wrap:wrap}
+.side{display:grid;justify-items:center;gap:6px;text-align:center}
+.side img{width:110px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.side b{font-size:16px;font-weight:900;line-height:1.2}
+.side code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.res{font-family:var(--f-en);font-size:14px;letter-spacing:.12em;padding:0 8px;color:#fff;display:inline-block}
+.res.w{background:var(--win)}.res.l{background:var(--loss)}
+.vsx{font-family:var(--f-en);font-size:42px;color:var(--red);letter-spacing:.05em}
+.solo{display:flex;gap:18px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.solo img{width:96px;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+.solo>div{flex:1;min-width:240px}
+h4.sub{font-size:15px;font-weight:900;margin:24px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h4.sub::before{content:"";width:14px;height:3px;background:var(--red)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{min-width:0;border-top:4px solid var(--c,var(--ink));background:var(--sea);padding:12px 14px;display:grid;gap:6px;align-content:start}
+.pair h5{margin:0;font-size:14px;font-weight:900}
+ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px}
+ol.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.log>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.when{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;padding-top:3px}
+.when em{display:block;font-style:normal;color:var(--ink)}
+.what{display:grid;gap:5px;min-width:0;font-size:14px}
+.why{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding-left:10px}
+.why b{color:var(--ink)}
+.see{font-size:13px;margin-top:12px}
+.see a{color:var(--red);font-weight:700}
+.formark{margin-top:20px;margin-bottom:36px;background:var(--markbg);border-left:5px solid var(--mark);padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.formark h5{margin:0;font-family:var(--f-en);font-size:19px;letter-spacing:.1em;font-weight:400;color:var(--mark)}
+
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;white-space:nowrap}
+td b{white-space:nowrap}
+.fit{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+footer{padding-block:36px 48px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+
+@media (max-width:820px){
+  .fp-body{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .vert{display:none}
+  .fp-no{font-size:48px}
+  .vsrow{grid-template-columns:1fr}
+  ol.log>li{grid-template-columns:1fr;gap:2px}
+  .side img{width:88px}
+  .vsx{font-size:30px}
+}
+
+/* ---------- additions for the matchup guide ---------- */
+html{scroll-behavior:smooth}
+body{margin:0}
+.strip .back{font-size:13px;font-weight:700;text-decoration:none;border:1px solid currentColor;padding:3px 10px;border-radius:2px;white-space:nowrap}
+.hero .wall{position:absolute;z-index:0;top:-90px;right:-80px;width:min(64%,780px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
+.hero .wall img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);display:block}
+.hero .wall img:nth-child(5n+2),.hero .wall img:nth-child(5n+4){transform:translateY(38%)}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sea) 0,var(--sea) 40%,color-mix(in srgb,var(--sea) 72%,transparent) 58%,color-mix(in srgb,var(--sea) 20%,transparent) 80%)}
+.hero .in{z-index:2}
+.hero h1{max-width:16ch}
+.vs-hero{justify-content:flex-start;margin:4px 0 0}
+.vs-hero .side img{width:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--sea);border-top:4px solid var(--ink);padding:12px 14px;display:grid;gap:2px}
+.stat b{font-family:var(--f-en);font-size:44px;line-height:1;letter-spacing:.03em;font-weight:400}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.stat.good{border-top-color:var(--good)}.stat.good b{color:var(--good)}
+.stat.bad{border-top-color:var(--bad)}.stat.bad b{color:var(--bad)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--red);padding:6px 0}
+.fp-body.solo-dia{grid-template-columns:minmax(0,1fr)}
+.lane .chain img{cursor:zoom-in}
+.step img{cursor:zoom-in}
+.side img{cursor:zoom-in}
+table.tl tr.hot td{background:var(--badbg)}
+table.tl td:first-child{white-space:nowrap}
+td code,th code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{margin:0;position:relative;display:grid;gap:6px;align-content:start;min-width:0}
+.card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px -12px rgba(0,0,0,.6);display:block;cursor:zoom-in;background:var(--sea)}
+.card figcaption{display:grid;gap:2px;min-width:0}
+.card figcaption b{font-size:13px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}
+.card figcaption code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.card .desc{font-size:12px;line-height:1.55;color:var(--muted)}
+.card.sR figcaption b{border-left:3px solid var(--l-blue);padding-left:6px}
+.card.sB figcaption b{border-left:3px solid var(--l-black);padding-left:6px}
+.cnt{position:absolute;top:6px;right:6px;z-index:1;font-family:var(--f-en);font-size:18px;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:2px;line-height:1.2}
+ol.chk{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:14.5px;max-width:80ch}
+ol.chk b{font-weight:900}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,10,18,.82);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb-in{position:relative;background:var(--panel);color:var(--ink);border-radius:8px;max-width:760px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;padding:18px}
+.lb-in img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px}
+.lb-tx{display:grid;gap:8px;align-content:start}
+.lb-tx b{font-size:18px;font-weight:900;line-height:1.3;padding-right:28px}
+.lb-tx code{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lb-tx p{font-size:14px;line-height:1.75}
+.lb-x{position:absolute;top:8px;right:10px;border:0;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+@media (max-width:820px){.hero .wall{width:140%;right:-75%;top:-40px;opacity:.45}.hero .veil{background:linear-gradient(90deg,var(--sea) 0,color-mix(in srgb,var(--sea) 85%,transparent) 65%,transparent 100%)}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card figcaption b{font-size:11.5px}.card .desc{font-size:11px}.cnt{font-size:14px;top:4px;right:4px}}
+@media (max-width:560px){.lb-in{grid-template-columns:1fr}.lb-in img{max-width:260px;margin:0 auto}.stat b{font-size:36px}.vs-hero .side img{width:78px}}
+@media (max-width:700px){.grid .desc{display:none}}
+:root{--pp:#7a3fa0;--ppbg:#f3ecf8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pp:#c39be0;--ppbg:#251a33}}
+:root[data-theme="dark"]{--pp:#c39be0;--ppbg:#251a33}
+.eyebrow{color:var(--pp)}.eyebrow::after{background:var(--pp)}
+.sh h2 .e::first-letter{color:var(--pp)}
+.idx a b{color:var(--pp)}
+.rule-line{border-left-color:var(--pp)}
+.don span{background:var(--pp)}
+.don span.g{background:var(--good);width:auto;padding:0 6px}
+.verdict{display:inline-block;font-weight:900;font-size:12px;padding:0 8px;border-radius:2px;color:#fff;white-space:nowrap}
+.verdict.v1{background:var(--good)}.verdict.v2{background:#5c8f3a}.verdict.v3{background:var(--muted)}.verdict.v4{background:#c0661b}.verdict.v5{background:var(--bad)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.mu{border-top:3px solid var(--ink);padding-block:22px 30px;display:grid;gap:14px}
+.mu-h{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mu-h img{width:70px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);cursor:zoom-in}
+.mu-h h3{margin:0;font-size:22px;font-weight:900;line-height:1.25}
+.mu-h h3 code{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500}
+.mu-h .sub{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--sea);border:1px solid var(--rule);padding:4px 10px;font-size:13px;line-height:1.5}
+.chip b{font-family:var(--f-mono)}
+.chip.go{border-color:var(--pp);background:var(--ppbg);font-weight:900}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid4>div{background:var(--sea);border-top:3px solid var(--c,var(--ink));padding:10px 14px;display:grid;gap:6px;align-content:start;min-width:0}
+.grid4 h5{margin:0;font-size:13.5px;font-weight:900}
+.grid4 ul{font-size:13.5px}
+.lethal{background:var(--ppbg);border-left:5px solid var(--pp);padding:10px 14px;font-size:14px}
+.lethal b.k{font-family:var(--f-en);font-size:17px;letter-spacing:.1em;font-weight:400;color:var(--pp);margin-right:8px}
+.fitrow td:first-child{font-weight:900}
+.minichain{display:flex;gap:4px;flex-wrap:wrap}
+.minichain img{width:40px;aspect-ratio:63/88;object-fit:contain;border-radius:3px;cursor:zoom-in}
+@media (max-width:820px){.grid4{grid-template-columns:1fr}}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;margin:8px 0 10px}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:
+  linear-gradient(var(--chart) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/24px 24px,var(--sea)}
+.side-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;align-items:center}
+.side-row.opp{border-bottom:1px dashed var(--rule)}
+.side-row .ldr{display:grid;justify-items:center;gap:4px;width:64px}
+.side-row .ldr img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;transition:transform .45s;box-shadow:0 4px 10px -6px rgba(0,0,0,.6)}
+.side-row .ldr.rest img{transform:rotate(90deg) scale(.82)}
+.side-row .ldr.atk img{animation:lungeU .6s}
+.opp .ldr.atk img{animation:lungeD .6s}
+.pips{display:flex;gap:3px}
+.pips i{width:9px;height:9px;border-radius:50%;background:var(--red);transition:background .4s,transform .4s}
+.pips i.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.pips i.lost{animation:pop .7s}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.dons{display:flex;gap:3px;align-items:center}
+.dons i{width:14px;height:20px;border-radius:2px;background:var(--acc,var(--navy));transition:all .4s;display:block}
+.dons i.r{background:var(--muted);transform:rotate(90deg) scale(.85)}
+.dons i.g{background:var(--good)}
+.dons i.d{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.dcount{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.hand{display:flex;align-items:center;gap:0}
+.hand i{width:12px;height:17px;border-radius:2px;margin-left:-4px;background:linear-gradient(135deg,var(--navy),var(--acc,var(--navy)));border:1px solid var(--panel);transition:opacity .3s}
+.hand b{font-family:var(--f-mono);margin-left:6px;color:var(--ink)}
+.field{display:flex;flex-wrap:wrap;gap:8px;min-height:78px;align-items:center}
+.fc{position:relative;width:52px;transition:transform .45s,opacity .5s,filter .5s}
+.fc img{width:52px;aspect-ratio:63/88;object-fit:contain;border-radius:4px;display:block;box-shadow:0 4px 10px -6px rgba(0,0,0,.6);background:var(--panel)}
+.fc .pw{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--ink);color:var(--bg);padding:0 4px;border-radius:2px;white-space:nowrap}
+.fc .dn{position:absolute;right:-6px;top:-6px;font-family:var(--f-mono);font-size:10px;font-weight:700;background:var(--good);color:#fff;border-radius:99px;padding:0 5px}
+.fc .tg{position:absolute;left:-4px;top:30%;font-style:normal;font-size:9px;font-weight:900;background:var(--bad);color:#fff;padding:0 3px;border-radius:2px;white-space:nowrap}
+.fc.rest{transform:rotate(90deg) scale(.85);margin:0 10px}
+.fc.new{animation:enter .6s}
+.fc.ko{opacity:.25;filter:grayscale(1)}
+.fc.ko::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--bad)}
+.me .fc.atk{animation:lungeU .6s}
+.opp .fc.atk{animation:lungeD .6s}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--ink);color:var(--bg)}
+.banner b{font-family:var(--f-en);font-size:22px;letter-spacing:.08em;font-weight:400}
+.banner span{font-size:12px;text-align:right}
+.banner.win{background:var(--good)}.banner.lose{background:var(--bad)}
+.stage .tagline{font-size:12px;font-weight:700;padding:6px 12px;background:var(--accbg,var(--panel));color:var(--acc,var(--navy));min-height:30px;transition:opacity .3s}
+.steps2{display:grid;gap:0}
+.st{min-height:62vh;padding:18px 0;display:flex;align-items:center;opacity:.35;transition:opacity .3s}
+.st.on{opacity:1}
+.st .bx{border-left:4px solid var(--rule);padding:6px 0 6px 14px;display:grid;gap:6px;font-size:14px}
+.st.on .bx{border-left-color:var(--acc,var(--navy))}
+.st.o .bx{background:none}
+.st .who{font-family:var(--f-en);font-size:24px;letter-spacing:.06em;line-height:1}
+.st .who small{font-family:var(--f-zh);font-size:12px;color:var(--muted);margin-left:8px;letter-spacing:0}
+.st .w{color:var(--muted);font-size:13px;border-top:1px dashed var(--rule);padding-top:6px}
+.st .nums{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.st:last-child{min-height:48vh}
+@keyframes enter{from{transform:translateY(-16px) scale(.6);opacity:0}to{opacity:1}}
+@keyframes lungeU{40%{transform:translateY(-16px)}}
+@keyframes lungeD{40%{transform:translateY(16px)}}
+@keyframes pop{0%{transform:scale(1.8);background:var(--bad)}100%{transform:scale(1)}}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .stage{top:calc(env(safe-area-inset-top,0px) + 4px);z-index:3}
+  .side-row{padding:6px 8px;gap:8px}
+  .side-row .ldr{width:44px}.side-row .ldr img{width:38px}
+  .fc,.fc img{width:34px}
+  .fc.rest{margin:0 6px}
+  .field{min-height:58px;gap:6px}
+  .banner b{font-size:18px}
+  .st{min-height:70vh;align-items:flex-start;padding-top:24px}
+  .st .bx{background:var(--bg);padding:10px 12px;border:1px solid var(--rule);border-left-width:4px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc img,.ldr img,.dons i,.pips i{transition:none;animation:none!important}}
+
+.fc .tg.neg{background:var(--muted)}
+.st .hd{font-size:12px;color:var(--muted)}
+.st .hd b{color:var(--ink);font-weight:700}
+.st ul.ev{margin:0;padding-left:18px;display:grid;gap:2px}
+
+.scrolly{--acc:var(--pp);--accbg:var(--ppbg)}
+.st .w{font-size:12.5px;color:var(--ink);border-left:3px solid var(--pp);padding:4px 8px;margin-top:6px;background:var(--ppbg)}
+
+table.sim{min-width:860px}
+table.sim td{font-size:13.5px}
+table.sim td.t{white-space:nowrap;font-weight:900}
+table.sim tr.b td{background:var(--sea)}
+table.sim td.lf{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+table.sim td .w{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;border-left:3px solid var(--pp);padding-left:8px}
+.cond{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cond>div{padding:10px 14px;display:grid;gap:6px;align-content:start}
+.cond .ok{background:var(--goodbg);border-top:3px solid var(--good)}
+.cond .no{background:var(--badbg);border-top:3px solid var(--bad)}
+.cond h5{margin:0;font-size:14px;font-weight:900}
+.assume{font-size:13px;color:var(--muted);background:var(--sea);border:1px dashed var(--rule);padding:8px 12px;margin-bottom:10px}
+@media (max-width:820px){.cond{grid-template-columns:1fr}}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}.avi img{width:170%;max-width:none;height:auto;transform:translate(0,12%)}.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--pp);transform:scale(1.08)}.js-tabs>.tabp{display:none}.js-tabs>.tabp.on{display:block}.js-tabs>.mu.tabp.on,.js-tabs>.fp.tabp.on{display:grid}
+
+.chk{counter-reset:k;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.chk>li{counter-increment:k;position:relative;padding:10px 14px 10px 46px;background:var(--sea);border-left:4px solid var(--pp)}
+.chk>li::before{content:counter(k);position:absolute;left:12px;top:9px;font:400 22px/1 var(--f-en);color:var(--pp)}
+.chk>li b:first-child{display:block;font-size:15.5px}
+.tl{font-size:13px;color:var(--muted)}
+.st .bx p{margin:0 0 6px}.st .ev{margin:0;padding-left:18px;display:grid;gap:3px}
+.st .why{font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:6px;margin:6px 0 0}
+.st .why b{color:var(--ink)}
+.ldg{width:100%;border-collapse:collapse;font-size:13px}.ldg th,.ldg td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.ldg th{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}.ldg td.n{font-family:var(--f-mono);white-space:nowrap}
+.sbx-intro{margin:0 0 12px;font-size:14px}
+.tabp>.sbx-intro b{color:var(--pp)}
+.diff td:nth-child(3),.diff td:nth-child(4){font-family:var(--f-mono);text-align:right;white-space:nowrap}
+.norec{display:inline-block;background:var(--bad);color:#fff;font-weight:900;padding:2px 10px;margin:6px 0}
+:root{--pp:#a07a00;--ppbg:#fbf4dc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pp:#e2b93b;--ppbg:#2b2612}}
+:root[data-theme="dark"]{--pp:#e2b93b;--ppbg:#2b2612}
+
+.mc{position:relative;display:inline-block}.mc b{position:absolute;right:2px;bottom:2px;background:var(--ink);color:var(--paper,#fff);font-size:10px;padding:0 4px}
+.minichain{display:flex;flex-wrap:wrap;gap:6px}.minichain img{width:58px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="strip"><div class="in">
+  <a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+  <a class="back" href="../../index.html">← 首页</a>
+</div></header>
+<div class="hero" id="top">
+  <div class="wall" aria-hidden="true"><img src="cards/OP18-100.jpg" alt=""><img src="cards/OP18-113.jpg" alt=""><img src="cards/OP18-117.jpg" alt=""><img src="cards/OP18-099.jpg" alt=""><img src="cards/OP17-112.jpg" alt=""><img src="cards/OP18-103.jpg" alt=""></div>
+  <div class="veil"></div>
+  <div class="in">
+  <div class="vert">航海日志 · 構築研究</div>
+  <div class="eyebrow">DECK GUIDE</div>
+  <h1>BY Spandam 攻略</h1>
+  <div class="vs vs-hero"><div class="side"><img src="cards/OP18-079.jpg" alt="Spandam（领航卡）" data-id="OP18-079" loading="lazy"><b>Spandam（领航卡）</b><code>OP18-079</code></div></div>
+  <div class="dateline"><time>2026.12.03</time><span>OP-18 新领航卡 · 回血 + 触发器</span></div>
+  <p class="lede">每回合回血、把 CP 卡塞进生命，每打进 1 血都可能翻出放卡组底的触发器，最后用 Buster Call 或 Linlin 收尾。这页讲 Spandam 怎么赢，以及 P Enel、B Rocks 怎么打赢它。</p>
+  <nav class="idx" aria-label="目录"><a href="#verdict"><b>VERDICT</b>结论</a><a href="#vsmeta"><b>VS META</b>对环境</a><a href="#sim"><b>SANDBOX</b>推演</a><a href="#cards"><b>DECKLIST</b>牌表</a><a href="#mu"><b>MATCHUPS</b>对局</a></nav>
+  </div>
+</div>
+<main>
+<section class="ch" id="verdict"><div class="in">
+  <div class="sh"><h2><span class="e">VERDICT</span><span class="z">结论：Spandam 怎样赢、怎样打赢它</span></h2></div>
+<div class="stats">
+    <div class="stat"><b>52.1%</b><span>METAHUB 天梯 13,312 局，出场第 6 多</span></div>
+    <div class="stat good"><b>55.7%</b><span>Spandam 后攻的局</span></div>
+    <div class="stat bad"><b>46.3%</b><span>Spandam 先攻的局</span></div>
+    <div class="stat"><b>14.2</b><span>平均回合数（双方合计），环境里最长的卡组之一</span></div>
+  </div>
+  <ol class="chk">
+   <li><b>Spandam 怎么赢：血比你多、手牌比你多，拖到 10 咚!!。</b>领航卡每回合 2 张咚!!回 1 血，Kalifa / Kaku 再把 1 张 CP 卡面朝上放进生命，一回合能 +2 血。每打进 1 血都可能翻到触发器：Kaku / Jabra / Lucci 把你一个 8 费以下角色放卡组底，Kalifa 休息，Fukurou KO 或休息。</li>
+   <li><b>它的三条斩杀路线</b>：大怪 + 回血慢慢磨；10 费 Charlotte Linlin 让所有有【触发器】的 4000 角色（Pudding、Fukurou、Ahiru、Sweet 3 Generals）变 8000；Buster Call 废弃自己全部生命、清场、登场 5 个 7000 的 Vice Admiral。</li>
+   <li><b>打它的第一条：先用角色打，领航卡最后打。</b>大多数触发器只能指定角色，只有 Kalifa 能休息领航卡。生命最上面是面朝上的 CP 卡时，让会被送走的小怪先打，打完再被放卡组底不少一下攻击。</li>
+   <li><b>第二条：带不会被效果除去的怪。</b>P Enel 的 Enel SEC / SR「不会因对手的效果离场」，B Rocks 有 Kyo（改为废弃 2 张手牌）和 10 费 Xebec（不在 8 费以下的范围）。这些都能扛过 Buster Call。</li>
+   <li><b>第三条：手牌压住它。</b>Spandam 回血要废弃 1 张 CP，Kalifa / Kaku 还要从手牌放 1 张进生命；P Enel 的 Law（对手 7 张以上撕 2）、B Rocks 的 Charlotte Linlin（撕 2 或让你抽 2）都很痛。</li>
+   <li><b>Spandam 先攻只有 46%。</b>对手猜拳赢了一般选后攻，P Enel 例外：METAHUB 里 Enel 先攻 46%、后攻 42%，都不好打，Enel 还是选先攻抢节奏。B Rocks 后攻 63%、先攻 55%，<b>Rocks 选后攻</b>。</li>
+  </ol>
+  <p class="src" style="margin-top:12px">Spandam 好打：RG Luffy（77%）、GP Franky（64%）、RP Luffy（62%）。难打：B Buggy（24%）、B Rocks（41%）、PK Gunko（44%）。各对局见 <a href="#mu">MATCHUPS</a>。</p>
+</div></section>
+<!-- vsmeta:start -->
+<section class="ch" id="vsmeta"><div class="in">
+<style>
+html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!important}
+.nbv{--t-bg:#fff;--t-ink:#0f1720;--t-mut:#5d6977;--t-rule:#dfe3e8;--fav:#0f8a50;--unf:#c62a35;--evn:#5d6977;--favt:rgba(15,138,80,.07);--unft:rgba(198,42,53,.07);--evnt:rgba(93,105,119,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}}
+:root[data-theme="dark"] .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}
+.nbv{color:var(--t-ink)}
+.nbv .vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 26px;align-items:stretch}
+.nbv .hb{position:relative;aspect-ratio:2;border-radius:10px;overflow:hidden;border:1px solid var(--t-rule)}
+.nbv .hb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,18,30,.55) 0%,rgba(10,18,30,0) 45%)}
+.nbv .hn{position:absolute;z-index:2;left:16px;bottom:12px;color:#fff}
+.nbv .hn b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.nbv .hn i{font:normal 11px "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+.nbv .vst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nbv .vst>div{border:1px solid var(--t-rule);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--t-bg)}
+.nbv .vst>div>span{font-size:11px;color:var(--t-mut);letter-spacing:.1em}
+.nbv .vst b{font:400 32px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.nbv .vst small{font-size:11px;color:var(--t-mut)}
+.nbv .vbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+.nbv .vbar h3{margin:0;font-size:16px;font-weight:900}
+.nbv .vchips{display:flex;gap:6px;flex-wrap:wrap}
+.nbv .vchips>span{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.nbv .fav{color:var(--fav)}.nbv .unf{color:var(--unf)}.nbv .evn{color:var(--evn)}
+.nbv .vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.nbv .vg li{position:relative;border-radius:10px;overflow:hidden;min-width:0;border:1px solid var(--t-rule);background:linear-gradient(180deg,var(--t-bg) 55%,var(--evnt) 100%),var(--t-bg);transition:box-shadow .2s,transform .2s}
+.nbv .vg li.fav{background:linear-gradient(180deg,var(--t-bg) 50%,var(--favt) 100%),var(--t-bg)}
+.nbv .vg li.unf{background:linear-gradient(180deg,var(--t-bg) 50%,var(--unft) 100%),var(--t-bg)}
+.nbv .vg li:hover{box-shadow:0 10px 22px -14px rgba(11,37,69,.45);transform:translateY(-2px)}
+.nbv .ban{position:relative;aspect-ratio:1.6;overflow:hidden;border-bottom:3px solid var(--t-rule)}
+.nbv li.fav .ban{border-bottom-color:var(--fav)}.nbv li.unf .ban{border-bottom-color:var(--unf)}
+.nbv .ban img{transition:scale .5s ease}.nbv .vg li:hover .ban img{scale:1.05}
+.nbv .vb{padding:8px 10px 10px}
+.nbv .vb b{display:block;color:var(--t-ink);font-size:13.5px;font-weight:900;line-height:1.3}
+.nbv .vb b i{font:normal 10px "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut);margin-left:5px;font-weight:400}
+.nbv .vp{display:block;font:400 32px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin-top:4px}
+.nbv .vn{display:block;font-size:11px;color:var(--t-mut)}
+.nbv .vs{display:block;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut)}
+.nbv .vfoot{font-size:12px;color:var(--t-mut);margin:12px 0 0}
+@media (max-width:900px){.nbv .vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.nbv .vh{grid-template-columns:1fr;gap:8px}.nbv .vst{gap:6px}.nbv .vst b{font-size:26px}.nbv .vst>div{padding:8px 12px}
+ .nbv .vg{gap:6px}.nbv .vb{padding:5px 6px 8px}.nbv .vb b{font-size:11.5px}.nbv .vb b i{display:none}.nbv .vp{font-size:25px}.nbv .vs{font-size:9.5px}.nbv .vn{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.nbv .ban img,.nbv .vg li{transition:none}}
+</style>
+<div class="sh"><h2><span class="e">VS META</span><span class="z"><span class="zh">对环境前 15 名</span><span class="en">Against the 15 most played</span></span></h2></div>
+<div class="nbv"><div class="vh"><div class="hb" data-crop="125" data-ar="2" data-cy="32" data-max="170" data-f="30,22"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-079.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-079.jpg'" alt="BY Spandam" loading="lazy"><div class="hn"><b>BY Spandam</b><i>OP18-079</i></div></div><div class="vst"><div><span class="zh">胜率</span><span class="en">Win rate</span><b>52.1%</b><small>±0.8</small></div><div><span class="zh">对局数</span><span class="en">Games</span><b>13,312</b><small><span class="zh">天梯</span><span class="en">ladder</span></small></div><div><span class="zh">先攻</span><span class="en">Going 1st</span><b>46.3%</b><small>5,193 <span class="zh">局</span><span class="en">games</span></small></div><div><span class="zh">后攻</span><span class="en">Going 2nd</span><b>55.7%</b><small>8,106 <span class="zh">局</span><span class="en">games</span></small></div></div></div><div class="vbar"><h3><span class="zh">BY Spandam 对环境出场最多的 15 个领航卡</span><span class="en">BY Spandam vs the 15 most-played leaders</span></h3><div class="vchips"><span class="fav">8 <span class="zh">优势</span><span class="en">favored</span></span><span class="evn">2 <span class="zh">均势</span><span class="en">even</span></span><span class="unf">5 <span class="zh">劣势</span><span class="en">unfavored</span></span></div></div><ul class="vg"><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="33,39"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-060.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-060.jpg'" alt="" loading="lazy"></div><div class="vb"><b>PK Gunko<i>OP18-060</i></b><span class="vp unf">44.0%</span><span class="vn">1,626 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 35% · <span class="zh">后</span><span class="en">2nd</span> 51%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP17-039.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP17-039.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Rocks<i>OP17-039</i></b><span class="vp unf">41.0%</span><span class="vn">1,373 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 37% · <span class="zh">后</span><span class="en">2nd</span> 45%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="57,32"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-042.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-042.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Buggy<i>OP09-042</i></b><span class="vp unf">23.7%</span><span class="vn">1,019 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 22% · <span class="zh">后</span><span class="en">2nd</span> 24%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-021.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-021.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GP Franky<i>OP18-021</i></b><span class="vp fav">63.9%</span><span class="vn">1,057 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 57% · <span class="zh">后</span><span class="en">2nd</span> 70%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,19"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST10-002.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST10-002.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RP Luffy<i>ST10-002</i></b><span class="vp fav">62.1%</span><span class="vn">902 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 54% · <span class="zh">后</span><span class="en">2nd</span> 66%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP15-058.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP15-058.jpg'" alt="" loading="lazy"></div><div class="vb"><b>P Enel<i>OP15-058</i></b><span class="vp fav">54.8%</span><span class="vn">663 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 58% · <span class="zh">后</span><span class="en">2nd</span> 54%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,29"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP14-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP14-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>R Law<i>OP14-001</i></b><span class="vp fav">54.8%</span><span class="vn">660 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 46% · <span class="zh">后</span><span class="en">2nd</span> 57%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="37,33"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy<i>OP13-001</i></b><span class="vp fav">76.6%</span><span class="vn">547 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 72% · <span class="zh">后</span><span class="en">2nd</span> 79%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="45,17"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/EB05-010.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/EB05-010.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GY Robin<i>EB05-010</i></b><span class="vp unf">42.0%</span><span class="vn">541 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 35% · <span class="zh">后</span><span class="en">2nd</span> 47%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="38,24"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-041.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-041.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Ms. All Sunday<i>OP18-041</i></b><span class="vp fav">58.0%</span><span class="vn">445 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 54% · <span class="zh">后</span><span class="en">2nd</span> 60%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="52,31"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-022.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-022.jpg'" alt="" loading="lazy"></div><div class="vb"><b>G Luffy<i>OP18-022</i></b><span class="vp fav">75.8%</span><span class="vn">451 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 75% · <span class="zh">后</span><span class="en">2nd</span> 76%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="26,28"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-004.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-004.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RK Sabo<i>OP13-004</i></b><span class="vp unf">36.0%</span><span class="vn">392 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 34% · <span class="zh">后</span><span class="en">2nd</span> 38%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="20,18"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST30-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST30-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy & Ace<i>ST30-001</i></b><span class="vp fav">78.8%</span><span class="vn">311 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 73% · <span class="zh">后</span><span class="en">2nd</span> 83%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="21,23"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RU Karoo<i>OP18-001</i></b><span class="vp evn">44.8%</span><span class="vn">248 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 39% · <span class="zh">后</span><span class="en">2nd</span> 47%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="50,26"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-081.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-081.jpg'" alt="" loading="lazy"></div><div class="vb"><b>K Teach<i>OP09-081</i></b><span class="vp evn">49.7%</span><span class="vn">195 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 49% · <span class="zh">后</span><span class="en">2nd</span> 51%</span></div></li></ul><p class="vfoot"><span class="zh">METAHUB 天梯 11/15–12/02，BY Spandam 视角。误差范围整段在 50% 以上才算优势，整段在 50% 以下才算劣势。</span><span class="en">METAHUB ladder 2026-11-15 to 2026-12-02, from BY Spandam's side. Favored or unfavored only when the margin of error stays clear of 50%.</span></p></div>
+</div></section>
+<!-- vsmeta:end -->
+
+<section class="ch" id="sim"><div class="in">
+  <div class="sh"><h2><span class="e">SANDBOX</span><span class="z">沙盘推演：点头像切换</span></h2><p class=src>往下滚，牌桌跟着变。手机上牌桌固定在上方。</p></div>
+<p class="sbx-intro">两局手写推演：每一步的手牌、咚!!、血和场面都按卡效算过。Spandam 的打法照 わっぽん 3 连胜牌表和 METAHUB 上位牌表。</p><div class="otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="simA"><span class="avi"><img src="cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel 先攻</span></button><button type="button" role="tab" data-t="simB"><span class="avi"><img src="cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks 后攻</span></button><button type="button" role="tab" data-t="simM"><span class="avi"><img src="cards/OP18-079.jpg" alt="" loading="lazy"></span><span>10 咚!!菜单</span></button></div><div class="tabp" id="simA"><h4 class="sub">P Enel 先攻打赢 BY Spandam：Enel SEC 扛过触发器和 Buster Call</h4><div class="scrolly" data-sim="A" data-me="P Enel" data-op="Spandam"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP18-079.jpg" alt="BY Spandam" data-id="OP18-079"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">BY Spandam</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP15-058.jpg" alt="P Enel" data-id="OP15-058"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">P Enel</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st e" data-i="0"><div class="bx"><div class="who">Enel 第1回合<small>血 P Enel 5 · Spandam 4 ｜ 手牌 5 · 5</small></div><p>Satori 登场，咚!!−1 抽 1。</p><p class="why">先攻第 1 回合只有 1 张咚!!，出 1 费再咚!!−1 抽牌，手牌不减。</p></div></div><div class="st o" data-i="1"><div class="bx"><div class="who">Spandam 第1回合<small>血 P Enel 4 · Spandam 4 ｜ 手牌 6 · 6</small></div><p>Spandam 出 Lilith、Blueno 各看 4 张，拿到 Kalifa 和 Kaku。领航卡 5000 打 Enel，Enel 吃下。</p><p class="why">Spandam 前两回合几乎都在挖牌：1 费换 1 张，手牌不掉。</p></div></div><div class="st e" data-i="2"><div class="bx"><div class="who">Enel 第2回合<small>血 P Enel 4 · Spandam 3 ｜ 手牌 6 · 6</small></div><p>Shura、Ohm 登场各咚!!−1 抽 1；领航卡补咚!!，4 张附加给 Shura（6000，【速攻】）；El Thor 咚!!−1 KO Blueno。</p><ul class="ev"><li>Shura 6000 先打：Spandam 吃下，剩 3 血，翻到 Kalifa【触发器】：抽 1，把还没攻击的 Ohm 置为休息。</li><li>领航卡 6000 再打：Spandam 用 Spandam（反击值 2000）挡下。</li></ul><p class="why"><b>先用角色打，领航卡最后打。</b>Spandam 的触发器大多只能指定角色：Kaku / Jabra / Lucci 放卡组底、Fukurou KO，只有 Kalifa 能休息领航卡。</p></div></div><div class="st o" data-i="3"><div class="bx"><div class="who">Spandam 第2回合<small>血 P Enel 3 · Spandam 3 ｜ 手牌 6 · 8</small></div><p>Pudding 登场，废弃 Iron Body Empty Tree 抽 3。剩 1 张咚!!附加给领航卡 6000 打 Enel，Enel 吃下剩 3 血。</p><p class="why">Spandam 的手牌在这里冲到 8 张。它不急着打血，靠手牌和触发器拖到 10 咚!!。</p></div></div><div class="st e" data-i="4"><div class="bx"><div class="who">Enel 第3回合<small>血 P Enel 3 · Spandam 2 ｜ 手牌 6 · 8</small></div><p>Enel SEC 登场，咚!!−1 看 5 张拿 El Thor；领航卡把 4 张咚!!附加给 Shura；El Thor +1000、KO Lilith。</p><ul class="ev"><li>Shura 7000 先打：Spandam 剩 2 血，翻到 Kaku【触发器】：抽 1，把还没攻击的 Ohm 放到卡组底。</li><li>领航卡 5000 打：Spandam 出 1 张反击值 1000 挡下。</li></ul><p class="why"><b>Enel SEC 不会因对手的效果离场</b>：Kaku / Jabra / Lucci 放卡组底、Fukurou KO、Buster Call 废弃都动不了它。对 Spandam，Enel SEC 是第一优先。</p></div></div><div class="st o" data-i="5"><div class="bx"><div class="who">Spandam 第3回合<small>血 P Enel 3 · Spandam 3 ｜ 手牌 6 · 8</small></div><p>后攻第 3 回合 6 咚!!，Kalifa 登场：抽 1，再把手上的 Lucci 面朝上放到生命值区最上面（回到 3 血）。</p><p class="why">面朝上的 CP 卡等于在说：打这一下会触发 Lucci，把你一个还没攻击的角色放卡组底。</p></div></div><div class="st e" data-i="6"><div class="bx"><div class="who">Enel 第4回合<small>血 P Enel 3 · Spandam 3 ｜ 手牌 6 · 6</small></div><p>Law 登场咚!!−1：Spandam 手牌 8 张（7 张以上），废弃 2 张。Kiten、Varie 咚!!−1 各抽 1，领航卡补咚!!：Shura 6000，Enel SEC 12000。</p></div></div><div class="st e" data-i="7"><div class="bx"><div class="who">Enel 第4回合 · 攻击<small>血 P Enel 3 · Spandam 2 ｜ 手牌 6 · 7</small></div><p>生命值区最上面是面朝上的 Lucci，所以 Shura 先打。</p><ul class="ev"><li>Shura 6000：Spandam 剩 2 血，Lucci【触发器】抽 1，把还没攻击的 Law 放到卡组底（Enel SEC 选不了）。</li><li>Enel SEC 12000：Spandam 不挡，剩 1 血。</li><li>领航卡 6000：Spandam 出 2000 挡下。</li></ul><p class="why">如果 Enel SEC 先打，Lucci 就会把还没攻击的 Shura 送走，少打一下。<b>看到面朝上的 CP，让会被送走的角色先打。</b></p></div></div><div class="st e" data-i="8"><div class="bx"><div class="who">Enel 第4回合 · 结束<small>血 P Enel 3 · Spandam 1 ｜ 手牌 6 · 7</small></div><p>Enel SEC 打进、领航卡被挡。Spandam 1 血、7 张手牌；Enel 3 血。</p></div></div><div class="st o" data-i="9"><div class="bx"><div class="who">Spandam 第4回合<small>血 P Enel 2 · Spandam 3 ｜ 手牌 7 · 6</small></div><p>领航卡【启动主要】：2 张咚!! + 领航卡休息、废弃 1 张 CP，回 1 血；第二张 Kalifa 把 Jabra 面朝上放进生命，回到 3 血。旧的 Kalifa 7000 打 Enel，Enel 吃下剩 2 血。</p><p class="why">这就是 Spandam 的节奏：每回合 2 张咚!!回 1 血，再用 Kalifa / Kaku 放 1 张 CP 进生命，一回合 +2 血。Enel 每回合至少要打进 3 下才追得上。</p></div></div><div class="st e" data-i="10"><div class="bx"><div class="who">Enel 第5回合<small>血 P Enel 2 · Spandam 2 ｜ 手牌 7 · 7</small></div><p>免费事件把咚!!退回去，领航卡再补 4 张给 Shura（6000），剩下的给领航卡。</p><ul class="ev"><li>Shura 6000 先打：Spandam 剩 2 血，Jabra【触发器】抽 1，把刚登场、还没攻击的 Satori 放卡组底。</li><li>Enel SEC 10000：Spandam 不挡，剩 1 血。</li><li>领航卡 7000：Spandam 用 2000 + 1000 挡下。</li></ul><p class="why">Spandam 又回到 1 血，但它手上还有 6 张，下回合就是 10 咚!!。</p></div></div><div class="st e" data-i="11"><div class="bx"><div class="who">Enel 第5回合 · 结束<small>血 P Enel 2 · Spandam 1 ｜ 手牌 7 · 6</small></div><p>Enel 2 血、7 张手牌，场上 Shura、Enel SEC。Spandam 1 血、6 张手牌，下回合 10 咚!!。</p></div></div><div class="st o" data-i="12"><div class="bx"><div class="who">Spandam 第5回合<small>血 P Enel 2 · Spandam 0 ｜ 手牌 7 · 6</small></div><p>10 咚!!：Buster Call，废弃自己全部生命（1 → 0），废弃场上所有角色。</p><ul class="ev"><li>Spandam 自己的 Pudding、两张 Kalifa，Enel 的 Shura 都进废弃区。</li><li><b>Enel SEC 留在场上</b>：它不会因对手的效果离场。</li></ul><p class="why">Buster Call 是 Spandam 最后的斩杀手段：清场、自己 0 血，换 5 个 7000。</p></div></div><div class="st o" data-i="13"><div class="bx"><div class="who">Spandam 第5回合 · 5 个中将<small>血 P Enel 1 · Spandam 0 ｜ 手牌 8 · 6</small></div><p>从卡组登场 5 个 Vice Admiral（各 7000）：Onigumo【防御不可】、Strawberry【消失】、Doberman【双重攻击】、Momonga【速攻】、Yamakaji【防御】。</p><ul class="ev"><li>Momonga 7000【速攻】打 Enel：Enel 吃下，剩 1 血。</li></ul><p class="why">下回合 Spandam 有 Onigumo、Doberman 双重攻击、Strawberry 三下，Enel 只剩 1 血，<b>这回合必须打完</b>。</p></div></div><div class="st e" data-i="14"><div class="bx"><div class="who">Enel 第6回合<small>血 P Enel 1 · Spandam 0 ｜ 手牌 5 · 6</small></div><p>Spandam 0 血，只要打进 1 下。挡路的是 Yamakaji【防御】7000。</p><ul class="ev"><li>Gamma Knife 咚!!−1：Yamakaji −5000 → 2000。</li><li>Mamaragan 咚!!−2：抽 1，把力量值 5000 以下的 Yamakaji 置为休息，它挡不了了。</li><li>Shura 登场咚!!−1 抽 1，领航卡补咚!!，4 张给 Shura（6000，【速攻】）。</li></ul><p class="why">0 血的 Spandam 只剩手牌反击。要逼它每一下都出 2–3 张。</p></div></div><div class="st e" data-i="15"><div class="bx"><div class="who">Enel 第6回合 · 斩杀<small>血 P Enel 1 · Spandam 0 ｜ 手牌 5 · 2</small></div><p>Enel SEC 10000 先打：Spandam 用 4 张（2000 + 2000 + Iron Body +3000，再废弃 1 张）挡下。Shura 6000 再打，Spandam 手上只剩 1000，挡不住。</p><p class="why"><b>Enel 赢。</b>整局 Spandam 的触发器送走了 Ohm、Law、Satori，但每一次都是还没攻击的小怪；Enel SEC 从第 3 回合站到最后。</p></div></div></div></div></div><div class="tabp" id="simB"><h4 class="sub">B Rocks 后攻打赢 BY Spandam：Kyo 吃掉除去，Xebec【防御不可】收尾</h4><div class="scrolly" data-sim="B" data-me="B Rocks" data-op="Spandam"><div class="stage" aria-label="牌桌动画"><div class="side-row opp"><div class="ldr"><img src="cards/OP18-079.jpg" alt="BY Spandam" data-id="OP18-079"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">BY Spandam</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div><div class="banner"><b></b><span></span></div><div class="tagline"></div><div class="side-row me"><div class="ldr"><img src="cards/OP17-039.jpg" alt="B Rocks" data-id="OP17-039"><div class="pips"></div></div><div><div class="meta"><b style="color:var(--ink)">B Rocks</b><span class="dons"></span><span class="hand"></span></div><div class="field"></div></div></div></div><div class="steps2"><div class="st o" data-i="0"><div class="bx"><div class="who">Spandam 第1回合<small>血 B Rocks 5 · Spandam 4 ｜ 手牌 5 · 5</small></div><p>Spandam 先攻，Lilith 看 4 张拿 Kalifa。</p></div></div><div class="st e" data-i="1"><div class="bx"><div class="who">Rocks 第1回合<small>血 B Rocks 5 · Spandam 3 ｜ 手牌 7 · 6</small></div><p>Kyo 登场抽 1。领航卡 5000 打：【攻击时】废弃 1 张，翻到 Rocks Pirates，抽 2。Spandam 吃下剩 3 血。</p><p class="why"><b>Kyo 是这个对局的核心。</b>「己方角色要因对手的效果离场时，可以改为从手牌废弃 2 张」——Kaku / Jabra / Lucci 放卡组底、Fukurou KO、Buster Call 废弃，全都能用 2 张手牌换掉。</p></div></div><div class="st o" data-i="2"><div class="bx"><div class="who">Spandam 第2回合<small>血 B Rocks 4 · Spandam 3 ｜ 手牌 8 · 8</small></div><p>Pudding 废弃 1 张有【触发器】的卡抽 3。领航卡 5000 打 Rocks，Rocks 吃下剩 4 血。</p></div></div><div class="st e" data-i="3"><div class="bx"><div class="who">Rocks 第2回合<small>血 B Rocks 4 · Spandam 3 ｜ 手牌 7 · 7</small></div><p>Captain John 登场。领航卡打，Spandam 用 1000 挡下。回合结束前 John【启动主要】自己休息：抽 1、废弃 1。</p><p class="why">John 是休息状态时，Spandam 只能攻击 John（6000）。Spandam 的 1 费、Pudding 都打不过它，整个前中盘几乎打不出血。</p></div></div><div class="st o" data-i="4"><div class="bx"><div class="who">Spandam 第3回合<small>血 B Rocks 4 · Spandam 4 ｜ 手牌 7 · 8</small></div><p>领航卡回 1 血（4 血），第二张 Pudding 再抽 3。John 横着，只能打 John，这回合不打。</p></div></div><div class="st e" data-i="5"><div class="bx"><div class="who">Rocks 第3回合<small>血 B Rocks 4 · Spandam 4 ｜ 手牌 6 · 6</small></div><p>Charlotte Linlin 登场，由 Spandam 选：Rocks 抽 2，或 Spandam 废弃 2。Spandam 手牌 8 张，选废弃 2。</p><p class="why">Spandam 靠手牌撑到 10 咚!!，Linlin 不管它选哪边都赚。</p></div></div><div class="st e" data-i="6"><div class="bx"><div class="who">Rocks 第3回合 · 攻击<small>血 B Rocks 4 · Spandam 3 ｜ 手牌 6 · 7</small></div><p>领航卡 6000 打，翻 Rocks Pirates 抽 2。Spandam 吃下剩 3 血，翻到 Fukurou【触发器】：KO Linlin。</p><ul class="ev"><li>Kyo：改为从手牌废弃 2 张，Linlin 留在场上。</li><li>John 6000 再打：Spandam 出 2000 挡下。John 打完是休息状态，继续锁住 Spandam 的攻击。</li></ul><p class="why">用 2 张手牌换 1 个 5 费 7000，Rocks 手牌多（领航卡命中就抽 2），这个交换划算。</p></div></div><div class="st o" data-i="7"><div class="bx"><div class="who">Spandam 第4回合<small>血 B Rocks 4 · Spandam 4 ｜ 手牌 6 · 4</small></div><p>7 咚!!：Kaku 登场，把 Jabra 面朝上放到生命值区最上面（4 血）。John 横着，这回合还是不打。</p><p class="why">Spandam 这几回合在补血，但场上没有能打过 John 的怪，Rocks 不掉血。</p></div></div><div class="st e" data-i="8"><div class="bx"><div class="who">Rocks 第4回合<small>血 B Rocks 4 · Spandam 4 ｜ 手牌 5 · 4</small></div><p>Shiki 登场（【速攻：角色】）打 Kaku：【攻击时】废弃 1 张 Rocks Pirates，Kaku −3000 → 6000，Shiki 9000 KO 掉它。</p></div></div><div class="st e" data-i="9"><div class="bx"><div class="who">Rocks 第4回合 · 攻击<small>血 B Rocks 4 · Spandam 3 ｜ 手牌 3 · 5</small></div><p>Shiki 已经打完，领航卡再去打面朝上的 Jabra：Spandam 剩 3 血，Jabra【触发器】抽 1，要把 Shiki 放卡组底 → Kyo 废弃 2 张保住。</p><ul class="ev"><li>Linlin 7000：Spandam 出 2000 挡下。</li><li>John 6000：Spandam 吃下剩 2 血。</li></ul><p class="why"><b>面朝上的 CP 留给领航卡或已经打完的角色去吃。</b></p></div></div><div class="st o" data-i="10"><div class="bx"><div class="who">Spandam 第5回合<small>血 B Rocks 4 · Spandam 4 ｜ 手牌 3 · 3</small></div><p>领航卡回 1 血，再出一张 Kaku 把 1 张 CP 放到生命值区最下面：回到 4 血，手牌只剩 3。</p></div></div><div class="st e" data-i="11"><div class="bx"><div class="who">Rocks 第5回合<small>血 B Rocks 4 · Spandam 2 ｜ 手牌 3 · 4</small></div><p>10 咚!!：Rocks.D.Xebec 登场抽 1。12000、费用 10，Kaku / Jabra / Lucci 的放卡组底（费用 8 以下）都碰不到它。</p><ul class="ev"><li>Shiki 9000 打：Spandam 吃下剩 3 血。</li><li>Linlin 7000：Spandam 吃下剩 2 血。</li><li>John 6000：Spandam 出 2000 挡下。</li></ul><p class="why">Rocks 这回合不出新的小怪，留下 Xebec 等下回合【防御不可】。</p></div></div><div class="st o" data-i="12"><div class="bx"><div class="who">Spandam 第6回合<small>血 B Rocks 4 · Spandam 0 ｜ 手牌 1 · 3</small></div><p>Spandam 2 血，翻盘只能靠 Buster Call：废弃自己全部生命（0 血），废弃所有角色。</p><ul class="ev"><li>Rocks 用 Kyo 废弃 2 张手牌保住 Xebec；John、Linlin、Kyo 进废弃区。</li></ul><p class="why">这就是 Spandam 对 Rocks 难打的原因：Kyo 让 Buster Call 清不掉 Xebec。</p></div></div><div class="st o" data-i="13"><div class="bx"><div class="who">Spandam 第6回合 · 中将<small>血 B Rocks 3 · Spandam 0 ｜ 手牌 2 · 3</small></div><p>5 个 Vice Admiral 登场，Momonga【速攻】7000 打 Rocks，Rocks 吃下剩 3 血。Yamakaji【防御】等着挡 Xebec。</p></div></div><div class="st e" data-i="14"><div class="bx"><div class="who">Rocks 第6回合 · 斩杀<small>血 B Rocks 3 · Spandam 0 ｜ 手牌 1 · 0</small></div><p>Rocks 的 0 费事件 There's No Authority…：休息 1 张咚!!，Xebec 本回合【防御不可】。剩 9 张咚!!全附加给 Xebec（21000）。</p><ul class="ev"><li>Xebec 21000【防御不可】打 0 血的 Spandam：Yamakaji 挡不了，3 张手牌加起来也不够。</li></ul><p class="why"><b>Rocks 赢。</b>Kyo 吃掉 Fukurou、Jabra、Buster Call 三次除去；John 让 Spandam 前五回合打不出血；10 费 Xebec 不在触发器范围内。</p></div></div></div></div></div><div class="tabp" id="simM"><h4 class="sub">Spandam 大回合能做什么</h4><div class="tbl"><table class="ldg diff"><thead><tr><th>10 咚!!回合（或 8–9 咚!!）</th><th>做什么</th><th>咚!!</th><th>血</th></tr></thead><tbody>
+<tr><td><b>Kalifa + 回血</b></td><td>抽 1，CP 卡面朝上进生命，领航卡回 1 血</td><td>8</td><td>+2</td></tr>
+<tr><td><b>Kaku + 回血</b></td><td>9000 的身体，CP 卡进生命，回 1 血</td><td>9</td><td>+2</td></tr>
+<tr><td><b>Teach + 回血</b></td><td>看 3 张挑 1 张进生命，10000，回 1 血</td><td>10</td><td>+2</td></tr>
+<tr><td><b>Sweet 3 Generals + 回血</b></td><td>抽 1、回 1 血、对手两个角色 −3000，再回 1 血</td><td>10</td><td>+2</td></tr>
+<tr><td><b>Kingdom Come + 回血</b></td><td>KO 任意 1 个角色，先降到 1 血再回血</td><td>8</td><td>—</td></tr>
+<tr><td><b>Charlotte Linlin</b></td><td>4000 的触发器角色全变 8000，抽 1，回血或拿走对手 1 血</td><td>10</td><td>+1 / 对手 −1</td></tr>
+<tr><td><b>Buster Call</b></td><td>自己 0 血，清场，5 个 Vice Admiral（Momonga【速攻】）</td><td>10</td><td>归 0</td></tr>
+</tbody></table></div>
+<p class="src">先开领航卡回血，再出 Kalifa / Kaku 放 CP 卡（わっぽん 的顺序）。</p></div></div>
+</div></section>
+<section class="ch" id="cards"><div class="in">
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z">参考构筑：50 张 + 10 张候补</span></h2><p class=src>わっぽん 12/2 标准战 3 连胜。其他上位牌表收在最下面。</p></div>
+<p style="margin-bottom:14px">用 わっぽん（12/2 标准战 3 连胜）的 50 张：4 Pudding + 4 Lilith 挖牌，5 个 Vice Admiral 各 1 张配 1 张 Buster Call，再加 1 张 Charlotte Linlin、1 张 Kingdom Come、1 张 Black Vortex。全卡组 43 张有【触发器】，反击值 1000 ×20、2000 ×12。</p>
+  <div class="grid"><figure class="card sR" data-id="OP18-079"><img src="cards/OP18-079.jpg" alt="Spandam（领航卡）" loading="lazy"><figcaption><b>Spandam（领航卡）</b><code>OP18-079</code><p class="desc">【启动主要】可以将 2 张咚!!和本领航卡置为休息状态，并从手牌废弃 1 张特征含「CP」的卡：把卡组顶最多 1 张加到生命值区最上面。</p></figcaption></figure><figure class="card sR" data-id="OP17-109"><span class="cnt">×4</span><img src="cards/OP17-109.jpg" alt="Charlotte Pudding" loading="lazy"><figcaption><b>Charlotte Pudding</b><code>OP17-109</code><p class="desc">【登场时】可以从手牌废弃 1 张有【触发器】的卡：抽 3 张卡片。【触发器】查看卡组顶 5 张，公开最多 1 张 Big Mom Pirates 卡加入手牌。</p></figcaption></figure><figure class="card sR" data-id="OP13-113"><span class="cnt">×4</span><img src="cards/OP13-113.jpg" alt="Lilith" loading="lazy"><figcaption><b>Lilith</b><code>OP13-113</code><p class="desc">【登场时】查看卡组顶 4 张，公开最多 1 张 Lilith 以外、有【触发器】的卡加入手牌，其余放回卡组底。【触发器】发动本卡的【登场时】效果。</p></figcaption></figure><figure class="card sR" data-id="OP18-110"><span class="cnt">×2</span><img src="cards/OP18-110.jpg" alt="Blueno" loading="lazy"><figcaption><b>Blueno</b><code>OP18-110</code><p class="desc">【登场时】查看卡组顶 4 张，公开最多 1 张 Blueno 以外、特征含「CP」的卡加入手牌，其余放回卡组底。【触发器】抽 1 张，KO 对手最多 1 个费用 2 以下的角色。</p></figcaption></figure><figure class="card sR" data-id="OP18-105"><span class="cnt">×4</span><img src="cards/OP18-105.jpg" alt="Spandam" loading="lazy"><figcaption><b>Spandam</b><code>OP18-105</code><p class="desc">【触发器】领航卡特征含「CP」时：从手牌公开最多 1 张 Spandam 以外、特征含「CP」的卡，发动那张卡的【触发器】。</p></figcaption></figure><figure class="card sR" data-id="EB05-051"><span class="cnt">×2</span><img src="cards/EB05-051.jpg" alt="Ahiru" loading="lazy"><figcaption><b>Ahiru</b><code>EB05-051</code><p class="desc">【登场时】对手最多 1 个费用不超过双方生命值合计的角色置为休息状态。【触发器】登场本卡。</p></figcaption></figure><figure class="card sR" data-id="OP18-109"><span class="cnt">×3</span><img src="cards/OP18-109.jpg" alt="Fukurou" loading="lazy"><figcaption><b>Fukurou</b><code>OP18-109</code><p class="desc">【防御】【触发器】领航卡特征含「CP」时：KO 或休息对手最多 1 个费用 6 以下的角色。</p></figcaption></figure><figure class="card sR" data-id="OP17-114"><span class="cnt">×4</span><img src="cards/OP17-114.jpg" alt="Sweet 3 Generals" loading="lazy"><figcaption><b>Sweet 3 Generals</b><code>OP17-114</code><p class="desc">【己方回合】【登场时】可以将 2 张咚!!置为休息状态：抽 1 张，卡组顶 1 张加到生命值区最上面，之后对手最多 2 个角色本回合力量值 −3000。【触发器】登场本卡。</p></figcaption></figure><figure class="card sR" data-id="OP18-100"><span class="cnt">×4</span><img src="cards/OP18-100.jpg" alt="Kalifa" loading="lazy"><figcaption><b>Kalifa</b><code>OP18-100</code><p class="desc">【登场时】抽 1 张，之后从手牌把最多 1 张特征含「CP」的卡面朝上加到生命值区的最上面或最下面。【触发器】领航卡特征含「CP」时：抽 1 张，对手领航卡或最多 1 个角色置为休息状态。</p></figcaption></figure><figure class="card sR" data-id="OP18-103"><span class="cnt">×3</span><img src="cards/OP18-103.jpg" alt="Jabra" loading="lazy"><figcaption><b>Jabra</b><code>OP18-103</code><p class="desc">【KO时】卡组顶最多 1 张加到生命值区最上面，之后把对手生命值区最上面 1 张废弃。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。</p></figcaption></figure><figure class="card sR" data-id="OP18-099"><span class="cnt">×4</span><img src="cards/OP18-099.jpg" alt="Kaku" loading="lazy"><figcaption><b>Kaku</b><code>OP18-099</code><p class="desc">【登场时】从手牌把最多 1 张特征含「CP」的卡面朝上加到生命值区的最上面或最下面。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。</p></figcaption></figure><figure class="card sR" data-id="OP18-098"><span class="cnt">×1</span><img src="cards/OP18-098.jpg" alt="Onigumo" loading="lazy"><figcaption><b>Onigumo</b><code>OP18-098</code><p class="desc">【防御不可】（Vice Admiral）</p></figcaption></figure><figure class="card sR" data-id="OP18-104"><span class="cnt">×1</span><img src="cards/OP18-104.jpg" alt="Strawberry" loading="lazy"><figcaption><b>Strawberry</b><code>OP18-104</code><p class="desc">【消失】（Vice Admiral）</p></figcaption></figure><figure class="card sR" data-id="OP18-106"><span class="cnt">×1</span><img src="cards/OP18-106.jpg" alt="Doberman" loading="lazy"><figcaption><b>Doberman</b><code>OP18-106</code><p class="desc">【双重攻击】（Vice Admiral）</p></figcaption></figure><figure class="card sR" data-id="OP18-111"><span class="cnt">×1</span><img src="cards/OP18-111.jpg" alt="Momonga" loading="lazy"><figcaption><b>Momonga</b><code>OP18-111</code><p class="desc">【速攻】（Vice Admiral）</p></figcaption></figure><figure class="card sR" data-id="OP18-112"><span class="cnt">×1</span><img src="cards/OP18-112.jpg" alt="Yamakaji" loading="lazy"><figcaption><b>Yamakaji</b><code>OP18-112</code><p class="desc">【防御】（Vice Admiral）</p></figcaption></figure><figure class="card sR" data-id="OP16-119"><span class="cnt">×2</span><img src="cards/OP16-119.jpg" alt="Marshall.D.Teach" loading="lazy"><figcaption><b>Marshall.D.Teach</b><code>OP16-119</code><p class="desc">【登场时】查看卡组顶 3 张，最多 1 张加到生命值区最上面，其余放回卡组底。【触发器】本回合无效化对手最多 1 个角色的效果，之后 KO 对手最多 1 个费用 5 以下的角色。</p></figcaption></figure><figure class="card sR" data-id="OP18-113"><span class="cnt">×4</span><img src="cards/OP18-113.jpg" alt="Rob Lucci" loading="lazy"><figcaption><b>Rob Lucci</b><code>OP18-113</code><p class="desc">【登场时】/【KO时】把对手生命值区最上面最多 1 张废弃。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。</p></figcaption></figure><figure class="card sR" data-id="OP17-112"><span class="cnt">×1</span><img src="cards/OP17-112.jpg" alt="Charlotte Linlin" loading="lazy"><figcaption><b>Charlotte Linlin</b><code>OP17-112</code><p class="desc">【己方回合】己方所有有【触发器】、基础力量值 4000 的角色，基础力量值变为 8000。【登场时】抽 1 张，之后选一：卡组顶 1 张加到生命值区最上面；或把对手生命值区最上面 1 张加入对手手牌。</p></figcaption></figure><figure class="card sR" data-id="EB01-059"><span class="cnt">×1</span><img src="cards/EB01-059.jpg" alt="Kingdom Come" loading="lazy"><figcaption><b>Kingdom Come</b><code>EB01-059</code><p class="desc">【主要】KO 对手最多 1 个角色，之后废弃己方生命值区最上面的卡，直到剩 1 张。【触发器】KO 对手最多 1 个费用不超过双方生命值合计的角色。</p></figcaption></figure><figure class="card sR" data-id="OP09-097"><span class="cnt">×1</span><img src="cards/OP09-097.jpg" alt="Black Vortex" loading="lazy"><figcaption><b>Black Vortex</b><code>OP09-097</code><p class="desc">【反击】本回合无效化对手领航卡或最多 1 个角色的效果，并让它力量值 −4000。【触发器】本回合无效化对手领航卡或最多 1 个角色的效果。</p></figcaption></figure><figure class="card sR" data-id="OP18-116"><span class="cnt">×1</span><img src="cards/OP18-116.jpg" alt="Iron Body Empty Tree" loading="lazy"><figcaption><b>Iron Body Empty Tree</b><code>OP18-116</code><p class="desc">【反击】可以从手牌废弃 1 张：己方领航卡或最多 1 个角色在这场战斗中力量值 +3000。【触发器】领航卡特征含「CP」时：对手最多 1 个角色置为休息状态。</p></figcaption></figure><figure class="card sR" data-id="OP18-117"><span class="cnt">×1</span><img src="cards/OP18-117.jpg" alt="Buster Call" loading="lazy"><figcaption><b>Buster Call</b><code>OP18-117</code><p class="desc">【主要】可以废弃己方全部生命值卡：领航卡是 Spandam 时，废弃所有角色，之后从卡组或废弃区登场最多 5 张卡名不同的 Vice Admiral 角色卡，再洗卡组。</p></figcaption></figure></div>
+  <details class="more" style="margin-top:12px"><summary>文字牌表（可复制）</summary><pre class="decktext">1xOP18-079
+4xOP17-109
+4xOP13-113
+2xOP18-110
+4xOP18-105
+2xEB05-051
+3xOP18-109
+4xOP17-114
+4xOP18-100
+3xOP18-103
+4xOP18-099
+1xOP18-098
+1xOP18-104
+1xOP18-106
+1xOP18-111
+1xOP18-112
+2xOP16-119
+4xOP18-113
+1xOP17-112
+1xEB01-059
+1xOP09-097
+1xOP18-116
+1xOP18-117</pre></details>
+  <h4 class="sub" style="margin-top:24px">候补 10 张</h4>
+  <div class="grid"><figure class="card sR" data-id="OP16-119"><span class="cnt">×2</span><img src="cards/OP16-119.jpg" alt="Marshall.D.Teach" loading="lazy"><figcaption><b>Marshall.D.Teach</b><code>OP16-119</code><p class="desc">+2 到 4 张。METAHUB 一半的 Spandam 投 4 张；触发器无效化 + KO 5 费以下，对 RP Luffy、PK Gunko 更好用。</p></figcaption></figure><figure class="card sR" data-id="EB04-058"><span class="cnt">×2</span><img src="cards/EB04-058.jpg" alt="Borsalino" loading="lazy"><figcaption><b>Borsalino</b><code>EB04-058</code><p class="desc">2 血以下登场回 1 血的【防御】。Chaki 的冠军表投 4。对 B Buggy、R Law 这种快攻多放。</p></figcaption></figure><figure class="card sR" data-id="OP18-115"><span class="cnt">×2</span><img src="cards/OP18-115.jpg" alt="Ten Finger Pistol" loading="lazy"><figcaption><b>Ten Finger Pistol</b><code>OP18-115</code><p class="desc">KO 5 费以下，触发器放卡组底 7 费以下。对 PK Gunko、GP Franky 加。</p></figcaption></figure><figure class="card sR" data-id="OP12-112"><span class="cnt">×2</span><img src="cards/OP12-112.jpg" alt="Baby 5" loading="lazy"><figcaption><b>Baby 5</b><code>OP12-112</code><p class="desc">触发器抽 2，反击值 2000。METAHUB 胜率最高的表投 4。</p></figcaption></figure><figure class="card sR" data-id="OP18-117"><span class="cnt">×1</span><img src="cards/OP18-117.jpg" alt="Buster Call" loading="lazy"><figcaption><b>Buster Call</b><code>OP18-117</code><p class="desc">第二张 Buster Call。METAHUB 36% 的表投 2 张，对盘面大的卡组（GP Franky）加。</p></figcaption></figure><figure class="card sR" data-id="OP18-116"><span class="cnt">×1</span><img src="cards/OP18-116.jpg" alt="Iron Body Empty Tree" loading="lazy"><figcaption><b>Iron Body Empty Tree</b><code>OP18-116</code><p class="desc">第二张 Iron Body Empty Tree：+3000 反击，触发器休息对手角色。</p></figcaption></figure></div>
+  <h4 class="sub" style="margin-top:24px">和其他上位牌表差在哪</h4>
+  <div class="tbl"><table class="ldg"><thead><tr><th>卡</th><th>わっぽん</th><th>其他表</th><th>为什么</th></tr></thead><tbody>
+  <tr><td>Lilith</td><td class="n">4</td><td class="n">0（多数）</td><td>找有【触发器】的卡给 Pudding 废弃、给 Spandam 复制；METAHUB 只有 15% 的表投。</td></tr>
+  <tr><td>Charlotte Linlin</td><td class="n">1</td><td class="n">0–1</td><td>让 Pudding、Fukurou、Ahiru、Sweet 3 Generals 变 8000，是 Buster Call 以外的第二条 10 咚!!路线。</td></tr>
+  <tr><td>Teach OP16-119</td><td class="n">2</td><td class="n">3–4</td><td>わっぽん 用 Kingdom Come、Black Vortex 代替两张 Teach 做除去。</td></tr>
+  <tr><td>Borsalino</td><td class="n">0</td><td class="n">2–4</td><td>2 血以下才回血。わっぽん 用 Sweet 3 Generals 回血。</td></tr>
+  </tbody></table></div>
+  <details class="more" style="margin-top:18px"><summary>其他牌表（参考）</summary><h4 class="sub">Chaki · FS 冠军 · 11/29（日本）</h4><div class="minichain"><span class="mc"><img src="cards/OP18-105.jpg" alt="Spandam" data-id="OP18-105" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-110.jpg" alt="Blueno" data-id="OP18-110" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP17-109.jpg" alt="Charlotte Pudding" data-id="OP17-109" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/EB04-058.jpg" alt="Borsalino" data-id="EB04-058" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-109.jpg" alt="Fukurou" data-id="OP18-109" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP17-114.jpg" alt="Sweet 3 Generals" data-id="OP17-114" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-100.jpg" alt="Kalifa" data-id="OP18-100" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-103.jpg" alt="Jabra" data-id="OP18-103" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-098.jpg" alt="Onigumo" data-id="OP18-098" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-099.jpg" alt="Kaku" data-id="OP18-099" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP18-104.jpg" alt="Strawberry" data-id="OP18-104" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-106.jpg" alt="Doberman" data-id="OP18-106" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-111.jpg" alt="Momonga" data-id="OP18-111" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-112.jpg" alt="Yamakaji" data-id="OP18-112" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP16-119.jpg" alt="Marshall.D.Teach" data-id="OP16-119" loading="lazy"><b>×3</b></span><span class="mc"><img src="cards/OP18-113.jpg" alt="Rob Lucci" data-id="OP18-113" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-116.jpg" alt="Iron Body Empty Tree" data-id="OP18-116" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP18-117.jpg" alt="Buster Call" data-id="OP18-117" loading="lazy"><b>×2</b></span></div><h4 class="sub">METAHUB 胜率最高的表（360 局 55%）</h4><div class="minichain"><span class="mc"><img src="cards/OP18-116.jpg" alt="Iron Body Empty Tree" data-id="OP18-116" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP18-105.jpg" alt="Spandam" data-id="OP18-105" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-110.jpg" alt="Blueno" data-id="OP18-110" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/EB05-051.jpg" alt="Ahiru" data-id="EB05-051" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP17-109.jpg" alt="Charlotte Pudding" data-id="OP17-109" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP12-112.jpg" alt="Baby 5" data-id="OP12-112" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-109.jpg" alt="Fukurou" data-id="OP18-109" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP17-114.jpg" alt="Sweet 3 Generals" data-id="OP17-114" loading="lazy"><b>×3</b></span><span class="mc"><img src="cards/OP18-100.jpg" alt="Kalifa" data-id="OP18-100" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-103.jpg" alt="Jabra" data-id="OP18-103" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/OP18-098.jpg" alt="Onigumo" data-id="OP18-098" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-099.jpg" alt="Kaku" data-id="OP18-099" loading="lazy"><b>×3</b></span><span class="mc"><img src="cards/OP18-104.jpg" alt="Strawberry" data-id="OP18-104" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-106.jpg" alt="Doberman" data-id="OP18-106" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-111.jpg" alt="Momonga" data-id="OP18-111" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-112.jpg" alt="Yamakaji" data-id="OP18-112" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP16-119.jpg" alt="Marshall.D.Teach" data-id="OP16-119" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-113.jpg" alt="Rob Lucci" data-id="OP18-113" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP17-112.jpg" alt="Charlotte Linlin" data-id="OP17-112" loading="lazy"><b>×1</b></span><span class="mc"><img src="cards/OP18-117.jpg" alt="Buster Call" data-id="OP18-117" loading="lazy"><b>×2</b></span></div><h4 class="sub">METAHUB 无中将版（330 局 57%）</h4><div class="minichain"><span class="mc"><img src="cards/OP18-116.jpg" alt="Iron Body Empty Tree" data-id="OP18-116" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-105.jpg" alt="Spandam" data-id="OP18-105" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-110.jpg" alt="Blueno" data-id="OP18-110" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP17-109.jpg" alt="Charlotte Pudding" data-id="OP17-109" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP12-112.jpg" alt="Baby 5" data-id="OP12-112" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-115.jpg" alt="Ten Finger Pistol" data-id="OP18-115" loading="lazy"><b>×2</b></span><span class="mc"><img src="cards/EB04-058.jpg" alt="Borsalino" data-id="EB04-058" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-109.jpg" alt="Fukurou" data-id="OP18-109" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-100.jpg" alt="Kalifa" data-id="OP18-100" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-103.jpg" alt="Jabra" data-id="OP18-103" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-099.jpg" alt="Kaku" data-id="OP18-099" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP16-119.jpg" alt="Marshall.D.Teach" data-id="OP16-119" loading="lazy"><b>×4</b></span><span class="mc"><img src="cards/OP18-113.jpg" alt="Rob Lucci" data-id="OP18-113" loading="lazy"><b>×4</b></span></div></details>
+</div></section>
+<section class="ch" id="mu"><div class="in">
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z">各对局：点头像切换</span></h2><p class=src>数据：METAHUB（Spandam 视角）+ 强玩家战报。</p></div>
+<div class="otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-enel"><span class="avi"><img src="cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-rocks"><span class="avi"><img src="cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-buggy"><span class="avi"><img src="cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-rg"><span class="avi"><img src="cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-law"><span class="avi"><img src="cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-gunko"><span class="avi"><img src="cards/OP18-060.jpg" alt="" loading="lazy"></span><span>PK Gunko</span></button><button type="button" role="tab" data-t="mu-franky"><span class="avi"><img src="cards/OP18-021.jpg" alt="" loading="lazy"></span><span>GP Franky</span></button><button type="button" role="tab" data-t="mu-rp"><span class="avi"><img src="cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button></div><article class="mu tabp" id="mu-enel"><div class="mu-h"><img src="cards/OP15-058.jpg" alt="Enel（领航卡）" data-id="OP15-058" loading="lazy"><div><h3>BY Spandam 对 P Enel <code>OP15-058</code></h3><p class="sub">Spandam 略有利。Enel 那边要在第 5–6 回合打完，Enel SEC 是关键。</p></div></div><div class="chips"><span class="chip">METAHUB Spandam <b>54.8%</b>（663 局）</span><span class="chip">Enel 先攻 <b>46%</b> / 后攻 <b>42%</b>（Enel 视角）</span><span class="chip">HK Day 1：Ohm 的 Enel 输给 Spandam</span></div><div class="grid4"><div style="--c:var(--pp)"><h5>Enel 怎么打</h5><ul><li>猜拳赢了先攻：两边都不好打，先攻至少能抢第 2–3 回合的血。</li><li>第 3 回合一定出 Enel SEC：Kaku / Jabra / Lucci、Fukurou KO、Buster Call 都动不了它。</li><li>面朝上的 CP 卡用 1 费小怪先打，Enel SEC 和领航卡后打。</li><li>Law 留到 Spandam 手牌 7 张以上再出（它常常 8–9 张）。</li></ul></div><div style="--c:var(--red)"><h5>Spandam 的威胁</h5><ul><li>Kalifa【触发器】能休息领航卡或 Enel SEC：打不动的 Enel 也能被横掉一回合。</li><li>Buster Call 后的 Yamakaji【防御】7000：Gamma Knife −5000 再 Mamaragan 休息，或 Lightning Dragon 不让它起来。</li></ul></div><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>Kalifa 的触发器优先休息 Enel SEC，别浪费在小怪上。</li><li>Buster Call 清不掉 Enel SEC，出之前确认下回合挡得住它。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li>Enel 每回合要打进 3 下才追得上 Spandam 回 2 血。</li><li>见 <a href="#simA">SANDBOX 第一局</a>。</li></ul></div></div></article><article class="mu tabp" id="mu-rocks"><div class="mu-h"><img src="cards/OP17-039.jpg" alt="Rocks.D.Xebec（领航卡）" data-id="OP17-039" loading="lazy"><div><h3>BY Spandam 对 B Rocks <code>OP17-039</code></h3><p class="sub">Spandam 不利。Rocks 后攻赢 63%，比先攻还好。</p></div></div><div class="chips"><span class="chip">METAHUB Spandam <b>41.0%</b>（1,373 局）</span><span class="chip go">Rocks 后攻 <b>63%</b> / 先攻 <b>55%</b>（Rocks 视角）</span><span class="chip">twtgary 的 Rocks 赢 Spandam；Gianluca（Spandam）输 Rocks</span></div><div class="grid4"><div style="--c:var(--l-blue)"><h5>Rocks 怎么打</h5><ul><li>猜拳赢了选后攻（63%）。</li><li>Kyo 早出：Spandam 每个除去触发器都能改成废弃 2 张手牌。Rocks 领航卡命中就抽 2，手牌够付。</li><li>Captain John 休息状态锁住 Spandam 的攻击：它的 1 费和 Pudding 打不过 6000。</li><li>Charlotte Linlin 撕 2：Spandam 手牌多，几乎都会选废弃。</li><li>10 费 Xebec 不在 Kaku / Jabra / Lucci 的 8 费以下范围；Buster Call 来了也能用 Kyo 保住，下回合 0 费事件给【防御不可】收尾。</li></ul></div><div style="--c:var(--red)"><h5>Spandam 的威胁</h5><ul><li>Lucci【登场时】直接废弃 Rocks 1 血，不触发也不进手。</li><li>Buster Call 后 5 个 7000：Onigumo【防御不可】、Doberman【双重攻击】，Rocks 要留 2 张反击。</li></ul></div><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>第二张【防御不可】（Rocks 的 0 费事件）出现前别把生命全扔掉；Buster Call 后自己 0 血。</li><li>10 费 Xebec 不在触发器范围，Kalifa 只能休息它一回合。</li></ul></div><div style="--c:var(--good)"><h5>节奏</h5><ul><li>Spandam 前五回合几乎打不出血，Rocks 每回合只要稳定打进 2 下。</li><li>见 <a href="#simB">SANDBOX 第二局</a>。</li></ul></div></div></article><article class="mu tabp" id="mu-buggy"><div class="mu-h"><img src="cards/OP09-042.jpg" alt="Buggy（领航卡）" data-id="OP09-042" loading="lazy"><div><h3>BY Spandam 对 B Buggy <code>OP09-042</code></h3><p class="sub">最差的对局（24%），先后攻都打不过。</p></div></div><div class="chips"><span class="chip bad">METAHUB Spandam <b>23.6%</b>（1,019 局）</span><span class="chip">Spandam 先攻 22% / 后攻 24%</span><span class="chip">Gianluca（Spandam）Alicante 对 Buggy 1-3</span></div><div class="grid4"><div style="--c:var(--red)"><h5>为什么难打</h5><ul><li>Buggy 的 10 费 Buggy 放卡组底没有费用限制，Kaku / Lucci 都会被送走。</li><li>Croc &amp; Mihawk 每回合一次保护，触发器的除去被吃掉。</li><li>Alvida 无效化。</li></ul></div><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>わっぽん：逼 Croc &amp; Mihawk 每次保护都付手牌。</li></ul></div></div></article><article class="mu tabp" id="mu-rg"><div class="mu-h"><img src="cards/OP13-001.jpg" alt="Monkey.D.Luffy（领航卡）" data-id="OP13-001" loading="lazy"><div><h3>BY Spandam 对 RG Luffy <code>OP13-001</code></h3><p class="sub">Spandam 最好打的对局之一（77%）。</p></div></div><div class="chips"><span class="chip good">METAHUB Spandam <b>76.6%</b>（547 局）</span></div><div class="grid4"><div style="--c:var(--good)"><h5>为什么好打</h5><ul><li>RG Luffy 要一口气冲完血，Spandam 每回合回血，它冲不完。</li></ul></div><div style="--c:var(--red)"><h5>要小心</h5><ul><li>9 费 Luffy（OP18-118）会锁住 Yamakaji，Buster Call 之后别指望它挡。</li></ul></div></div></article><article class="mu tabp" id="mu-law"><div class="mu-h"><img src="cards/OP14-001.jpg" alt="Trafalgar Law" data-id="OP14-001" loading="lazy"><div><h3>BY Spandam 对 R Law <code>OP14-001</code></h3><p class="sub">Spandam 略有利（55%），但 Law 先攻时要小心。</p></div></div><div class="chips"><span class="chip">METAHUB Spandam <b>54.8%</b>（660 局）</span><span class="chip">Spandam 先攻 46% / 后攻 57%</span><span class="chip">EdvanTeh 的 Law 赢 Spandam</span></div><div class="grid4"><div style="--c:var(--red)"><h5>要小心</h5><ul><li>Law 第 3 回合 Bonney 抽 2 + 两个小怪、Cavendish【速攻】，第 4 回合 Zoro 8000【速攻】，想在第 6 回合前打完。</li><li>Koby：Law 的 7000 以下角色要被除去时，改为领航卡 −2000。</li></ul></div><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>前期回血别省：Law 是快攻，拖过第 6 回合就是 Spandam 的局。</li><li>触发器先拿掉【速攻】的怪。</li></ul></div></div></article><article class="mu tabp" id="mu-gunko"><div class="mu-h"><img src="cards/OP18-060.jpg" alt="Saint Gunko（领航卡）" data-id="OP18-060" loading="lazy"><div><h3>BY Spandam 对 PK Gunko <code>OP18-060</code></h3><p class="sub">Spandam 略不利（44%）。</p></div></div><div class="chips"><span class="chip">METAHUB Spandam <b>44.0%</b>（1,626 局）</span><span class="chip">BrianLaw8 的 Gunko 赢 Spandam 两次</span></div><div class="grid4"><div style="--c:var(--red)"><h5>为什么难打</h5><ul><li>Gunko 的怪 KO 后能从废弃区再登场，触发器的 KO 不划算；要用放卡组底的（Kaku / Jabra / Lucci）。</li></ul></div><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>わっぽん：用 Strawberry【消失】打，Gunko 拿不到生命卡。</li></ul></div></div></article><article class="mu tabp" id="mu-franky"><div class="mu-h"><img src="cards/OP18-021.jpg" alt="Franky（领航卡）" data-id="OP18-021" loading="lazy"><div><h3>BY Spandam 对 GP Franky <code>OP18-021</code></h3><p class="sub">Spandam 有利（64%）。</p></div></div><div class="chips"><span class="chip good">METAHUB Spandam <b>63.9%</b>（1,057 局）</span></div><div class="grid4"><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>Buster Call 清不掉舞台卡，出之前想好下回合挡不挡得住。</li></ul></div></div></article><article class="mu tabp" id="mu-rp"><div class="mu-h"><img src="cards/ST10-002.jpg" alt="Monkey.D.Luffy（领航卡）" data-id="ST10-002" loading="lazy"><div><h3>BY Spandam 对 RP Luffy <code>ST10-002</code></h3><p class="sub">Spandam 有利（62%）。</p></div></div><div class="chips"><span class="chip good">METAHUB Spandam <b>62.1%</b>（902 局）</span></div><div class="grid4"><div style="--c:var(--l-yellow)"><h5>Spandam 怎么打</h5><ul><li>Black Vortex 用在 RP Luffy 的领航卡上：无效化效果再 −4000。</li></ul></div></div></article></div>
+</div></section>
+<section class="ch" id="log"><div class="in">
+  <div class="sh"><h2><span class="e">SOURCES</span><span class="z">资料</span></h2></div>
+<details class="more"><summary>资料来源</summary><div class="src-box">
+<p>METAHUB（optcgwebsim）OP-18 天梯：Spandam 13,312 局，对各领航卡的先后攻数据，2026-12-02 抓取。</p>
+<p>わっぽん（@no3b21）note「標準戦 3 連勝」免费部分，12/2：牌表、先后攻咚!!表、10 咚!!菜单、各对局要点。</p>
+<p>Chaki 11/29 FS 冠军牌表；X 上 Spandam 4-1 的战报（pokekai11400、hinodemalucci）、onepiecesaicard 11/29 标准战冠军、Yamamori Cup 季军。</p>
+<p>强玩家战报：HK Coliseum Day 1 Ohm（P Enel）输 BY Spandam；BrianLaw8（PK Gunko）赢 Spandam 两次；twtgary（B Rocks）、EdvanTeh（R Law）赢 Spandam；Alicante Gianluca Di Clemente（Spandam）对 B Buggy 1-3。</p>
+<p>annin（note）的 R Law 对 B Rocks 免费文章：Law 方的先攻爆发路线（这里用在 R Law 对局）。</p>
+</div></details>
+</div></section>
+</main>
+<footer class="nbs-foot"><div class="w"><div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，视频截图取自公开的 YouTube 视频，仅用于介绍和评论。</div><div lang="en">North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.</div><div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO · 内容整理于 2026.12.03</div></div></footer>
+<div class="lb" id="lb" hidden><div class="lb-in" role="dialog" aria-modal="true" aria-label="卡片详情"><button class="lb-x" type="button" aria-label="关闭">×</button><img id="lb-img" alt=""><div class="lb-tx"><b id="lb-n"></b><code id="lb-c"></code><p id="lb-e"></p></div></div></div>
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
+<script>
+window.__SIMS = {"A":[{"t":"Enel 第1回合","who":"E","life":[5,4],"hand":[5,5],"edon":"dddddd","odon":"","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[],"eL":0,"oL":0,"atk":[],"note":"1 费咚!!−1 抽牌"},{"t":"Spandam 第1回合","who":"O","life":[4,4],"hand":[6,6],"edon":"dddddd","odon":"rrdddddddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c2","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c3","id":"OP18-110","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["OL"],"note":"Lilith + Blueno 挖牌"},{"t":"Enel 第2回合","who":"E","life":[4,3],"hand":[6,6],"edon":"ggggdd","odon":"rrdddddddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":1},{"k":"c5","id":"OP15-061","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c2","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP18-110","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":0,"oL":0,"atk":["c4"],"note":"Shura 速攻 6000"},{"t":"Spandam 第2回合","who":"O","life":[3,3],"hand":[6,8],"edon":"ggggdd","odon":"grrrdddddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP15-061","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c2","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["OL"],"note":"Pudding 抽 3"},{"t":"Enel 第3回合","who":"E","life":[3,2],"hand":[6,8],"edon":"ggggrr","odon":"grrrdddddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":7000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c2","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":0,"atk":["c4","EL"],"note":"Enel SEC 上场"},{"t":"Spandam 第3回合","who":"O","life":[3,3],"hand":[6,8],"edon":"ggggrr","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":7000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":[],"note":"Kalifa：Lucci 面朝上进生命"},{"t":"Enel 第4回合","who":"E","life":[3,3],"hand":[6,6],"edon":"gggggg","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":0,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":12000,"r":0,"dons":2,"lock":0,"neg":0,"new":0},{"k":"c9","id":"ST10-010","p":5000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":[],"note":"Law 撕 2 张"},{"t":"Enel 第4回合 · 攻击","who":"E","life":[3,2],"hand":[6,7],"edon":"gggggg","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":12000,"r":0,"dons":2,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c4"],"note":"小怪先吃 Lucci"},{"t":"Enel 第4回合 · 结束","who":"E","life":[3,1],"hand":[6,7],"edon":"gggggg","odon":"rrrrrrdddd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":12000,"r":1,"dons":2,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":0,"atk":["c7","EL"],"note":"Spandam 剩 1 血"},{"t":"Spandam 第4回合","who":"O","life":[2,3],"hand":[7,6],"edon":"gggggg","odon":"rrrrrrrrdd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":1,"atk":["c8"],"note":"回血 + Kalifa = 8 咚!!"},{"t":"Enel 第5回合","who":"E","life":[2,2],"hand":[7,7],"edon":"gggggg","odon":"rrrrrrrrdd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c4"],"note":"Shura 先吃 Jabra"},{"t":"Enel 第5回合 · 结束","who":"E","life":[2,1],"hand":[7,6],"edon":"gggggg","odon":"rrrrrrrrdd","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":6000,"r":1,"dons":4,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c7","EL"],"note":"Spandam 1 血"},{"t":"Spandam 第5回合","who":"O","life":[2,0],"hand":[7,6],"edon":"gggggg","odon":"rrrrrrrrrr","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP15-067","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c6","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c8","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c10","id":"OP18-100","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":0,"oL":0,"atk":[],"note":"Buster Call"},{"t":"Spandam 第5回合 · 5 个中将","who":"O","life":[1,0],"hand":[8,6],"edon":"gggggg","odon":"rrrrrrrrrr","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c12","id":"OP18-098","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c13","id":"OP18-104","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c14","id":"OP18-106","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c15","id":"OP18-111","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c16","id":"OP18-112","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["c15"],"note":"Momonga 速攻"},{"t":"Enel 第6回合","who":"E","life":[1,0],"hand":[5,6],"edon":"gggggg","odon":"rrrrrrrrrr","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c17","id":"OP15-067","p":6000,"r":0,"dons":4,"lock":0,"neg":0,"new":1}],"of":[{"k":"c12","id":"OP18-098","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP18-104","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"OP18-106","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP18-111","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP18-112","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":[],"note":"Gamma + Mamaragan 拆【防御】"},{"t":"Enel 第6回合 · 斩杀","who":"E","life":[1,0],"hand":[5,2],"edon":"gggggg","odon":"rrrrrrrrrr","ef":[{"k":"c1","id":"OP15-066","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP15-118","p":10000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c17","id":"OP15-067","p":6000,"r":0,"dons":4,"lock":0,"neg":0,"new":0}],"of":[{"k":"c12","id":"OP18-098","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP18-104","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"OP18-106","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP18-111","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c16","id":"OP18-112","p":2000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c7","c17"],"note":"WIN"}],"B":[{"t":"Spandam 第1回合","who":"O","life":[5,4],"hand":[5,5],"edon":"","odon":"rddddddddd","ef":[],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":[],"note":"Lilith"},{"t":"Rocks 第1回合","who":"E","life":[5,3],"hand":[7,6],"edon":"rrdddddddd","odon":"rddddddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["EL"],"note":"Kyo + 领航卡打血"},{"t":"Spandam 第2回合","who":"O","life":[4,3],"hand":[8,8],"edon":"rrdddddddd","odon":"rrrddddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["OL"],"note":"Pudding 抽 3"},{"t":"Rocks 第2回合","who":"E","life":[4,3],"hand":[7,7],"edon":"rrrrdddddd","odon":"rrrddddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["EL"],"note":"Captain John 锁攻击"},{"t":"Spandam 第3回合","who":"O","life":[4,4],"hand":[7,8],"edon":"rrrrdddddd","odon":"rrrrrddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":1,"atk":[],"note":"回血 + Pudding"},{"t":"Rocks 第3回合","who":"E","life":[4,4],"hand":[6,6],"edon":"grrrrrdddd","odon":"rrrrrddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":[],"note":"Linlin：撕 2"},{"t":"Rocks 第3回合 · 攻击","who":"E","life":[4,3],"hand":[6,7],"edon":"grrrrrdddd","odon":"rrrrrddddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["EL","c4"],"note":"Kyo 吃掉 Fukurou"},{"t":"Spandam 第4回合","who":"O","life":[4,4],"hand":[6,4],"edon":"grrrrrdddd","odon":"rrrrrrrddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP18-099","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":[],"note":"Kaku：Jabra 进生命"},{"t":"Rocks 第4回合","who":"E","life":[4,4],"hand":[5,4],"edon":"ggrrrrrrdd","odon":"rrrrrrrddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c7","id":"OP18-099","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":0,"oL":0,"atk":["c8"],"note":"Shiki KO Kaku"},{"t":"Rocks 第4回合 · 攻击","who":"E","life":[4,3],"hand":[3,5],"edon":"ggrrrrrrdd","odon":"rrrrrrrddd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":1,"oL":0,"atk":["EL","c6","c4"],"note":"领航卡最后打"},{"t":"Spandam 第5回合","who":"O","life":[4,4],"hand":[3,3],"edon":"ggrrrrrrdd","odon":"rrrrrrrrrd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP17-048","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP18-099","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":1,"atk":[],"note":"回血 + Kaku = 9 咚!!"},{"t":"Rocks 第5回合","who":"E","life":[4,2],"hand":[3,4],"edon":"rrrrrrrrrr","odon":"rrrrrrrrrd","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c6","id":"OP17-049","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c8","id":"OP17-048","p":9000,"r":1,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c10","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c9","id":"OP18-099","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c8","c6","c4"],"note":"10 费 Xebec"},{"t":"Spandam 第6回合","who":"O","life":[4,0],"hand":[1,3],"edon":"rrrrrrrrrr","odon":"rrrrrrrrrr","ef":[{"k":"c2","id":"OP17-045","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c4","id":"OP17-044","p":6000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c6","id":"OP17-049","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c8","id":"OP17-048","p":9000,"r":1,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c10","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c1","id":"OP13-113","p":2000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c3","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c5","id":"OP17-109","p":4000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1},{"k":"c9","id":"OP18-099","p":9000,"r":0,"dons":0,"lock":0,"neg":0,"new":0,"ko":1}],"eL":0,"oL":0,"atk":[],"note":"Buster Call"},{"t":"Spandam 第6回合 · 中将","who":"O","life":[3,0],"hand":[2,3],"edon":"rrrrrrrrrr","odon":"rrrrrrrrrr","ef":[{"k":"c10","id":"OP17-118","p":12000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"of":[{"k":"c11","id":"OP18-098","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c12","id":"OP18-104","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c13","id":"OP18-106","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c14","id":"OP18-111","p":7000,"r":1,"dons":0,"lock":0,"neg":0,"new":1},{"k":"c15","id":"OP18-112","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":1}],"eL":0,"oL":0,"atk":["c14"],"note":"Momonga 打 1 血"},{"t":"Rocks 第6回合 · 斩杀","who":"E","life":[3,0],"hand":[1,0],"edon":"gggggggggr","odon":"rrrrrrrrrr","ef":[{"k":"c10","id":"OP17-118","p":21000,"r":0,"dons":9,"lock":0,"neg":0,"new":0}],"of":[{"k":"c11","id":"OP18-098","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c12","id":"OP18-104","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c13","id":"OP18-106","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c14","id":"OP18-111","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0},{"k":"c15","id":"OP18-112","p":7000,"r":0,"dons":0,"lock":0,"neg":0,"new":0}],"eL":0,"oL":0,"atk":["c10"],"note":"WIN"}]};
+(function(){
+  const SIMS = window.__SIMS || {};
+  document.querySelectorAll('.scrolly').forEach(box => {
+    const sim = SIMS[box.dataset.sim]; if(!sim) return;
+    const me = box.dataset.me || '我';
+    const stage = box.querySelector('.stage');
+    const rows = {e: stage.querySelector('.me'), o: stage.querySelector('.opp')};
+    const ban = stage.querySelector('.banner'), tl = stage.querySelector('.tagline');
+    let prev = null;
+    function pips(el, n, pn){ el.replaceChildren(); for(let i=0;i<Math.max(5,n,pn||0);i++){ const d=document.createElement('i'); if(i>=n) d.className='off'; if(pn!=null && i>=n && i<pn) d.classList.add('lost'); el.append(d);} }
+    function field(el, list, atk){
+      const have = {}; el.querySelectorAll('.fc').forEach(c => have[c.dataset.k]=c);
+      const keep = new Set();
+      list.forEach(c => {
+        let n = have[c.k];
+        if(!n){ n=document.createElement('div'); n.className='fc'; n.dataset.k=c.k;
+          const im=document.createElement('img'); im.src='cards/'+c.id+'.jpg'; im.alt=''; im.dataset.id=c.id; n.append(im);
+          const pw=document.createElement('b'); pw.className='pw'; n.append(pw); }
+        n.querySelector('.pw').textContent = c.p>0 ? c.p : '—';
+        n.querySelectorAll('.dn,.tg').forEach(x=>x.remove());
+        if(c.dons){ const d=document.createElement('span'); d.className='dn'; d.textContent='+'+c.dons; n.append(d); }
+        if(c.lock||c.neg){ const t=document.createElement('i'); t.className='tg'+(c.neg?' neg':''); t.textContent=c.lock?'不能攻击':'无效'; n.append(t); }
+        n.classList.toggle('rest', !!c.r); n.classList.toggle('ko', !!c.ko);
+        n.classList.remove('new','atk'); void n.offsetWidth;
+        if(c.new) n.classList.add('new'); if(atk.includes(c.k)) n.classList.add('atk');
+        el.append(n); keep.add(c.k);
+      });
+      Object.keys(have).forEach(k => { if(!keep.has(k)) have[k].remove(); });
+    }
+    function show(i){
+      const s = sim[i]; if(!s) return;
+      ['e','o'].forEach((sd,j) => {
+        const r = rows[sd];
+        pips(r.querySelector('.pips'), s.life[j], prev ? prev.life[j] : null);
+        const h = s.hand[j], hd = r.querySelector('.hand'); hd.replaceChildren();
+        for(let k=0;k<Math.min(h,10);k++) hd.append(document.createElement('i'));
+        const b=document.createElement('b'); b.textContent=h; hd.append(b);
+        const ld = r.querySelector('.ldr'); ld.classList.toggle('rest', sd==='e'? s.eL : s.oL);
+        ld.classList.remove('atk'); void ld.offsetWidth; if(s.atk.includes(sd==='e'?'EL':'OL')) ld.classList.add('atk');
+        field(r.querySelector('.field'), sd==='e'? s.ef : s.of, s.atk);
+        const dz = r.querySelector('.dons'); dz.replaceChildren();
+        [...(sd==='e'? s.edon : s.odon)].forEach(c => { const d=document.createElement('i'); d.className=c; dz.append(d); });
+      });
+      ban.className = 'banner' + (s.note==='WIN'?' win':s.note==='LOSE'?' lose':'');
+      ban.querySelector('b').textContent = s.t;
+      ban.querySelector('span').textContent = s.who==='E' ? me+' 的回合' : (box.dataset.op||'对手')+' 的回合';
+      tl.textContent = s.note==='WIN' ? me+' 获胜' : s.note==='LOSE' ? me+' 落败' : (s.note||'');
+      prev = s;
+    }
+    const steps = [...box.querySelectorAll('.st')];
+    let cur = -1;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if(e.isIntersecting){ const i = +e.target.dataset.i; if(i!==cur){ cur=i; steps.forEach(x=>x.classList.toggle('on', +x.dataset.i===i)); show(i);} } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    steps.forEach(s => io.observe(s));
+    steps[0].classList.add('on'); cur = 0; show(0);
+  });
+})();
+
+
+const CARDS = {"OP18-079": ["Spandam（领航卡）", "【启动主要】可以将 2 张咚!!和本领航卡置为休息状态，并从手牌废弃 1 张特征含「CP」的卡：把卡组顶最多 1 张加到生命值区最上面。", "4 血", "5000", "-"], "OP18-105": ["Spandam", "【触发器】领航卡特征含「CP」时：从手牌公开最多 1 张 Spandam 以外、特征含「CP」的卡，发动那张卡的【触发器】。", "1", "1000", "2000"], "OP18-110": ["Blueno", "【登场时】查看卡组顶 4 张，公开最多 1 张 Blueno 以外、特征含「CP」的卡加入手牌，其余放回卡组底。【触发器】抽 1 张，KO 对手最多 1 个费用 2 以下的角色。", "1", "2000", "1000"], "OP13-113": ["Lilith", "【登场时】查看卡组顶 4 张，公开最多 1 张 Lilith 以外、有【触发器】的卡加入手牌，其余放回卡组底。【触发器】发动本卡的【登场时】效果。", "1", "2000", "1000"], "OP17-109": ["Charlotte Pudding", "【登场时】可以从手牌废弃 1 张有【触发器】的卡：抽 3 张卡片。【触发器】查看卡组顶 5 张，公开最多 1 张 Big Mom Pirates 卡加入手牌。", "3", "4000", "1000"], "EB05-051": ["Ahiru", "【登场时】对手最多 1 个费用不超过双方生命值合计的角色置为休息状态。【触发器】登场本卡。", "3", "4000", "1000"], "OP18-109": ["Fukurou", "【防御】【触发器】领航卡特征含「CP」时：KO 或休息对手最多 1 个费用 6 以下的角色。", "5", "4000", "2000"], "OP17-114": ["Sweet 3 Generals", "【己方回合】【登场时】可以将 2 张咚!!置为休息状态：抽 1 张，卡组顶 1 张加到生命值区最上面，之后对手最多 2 个角色本回合力量值 −3000。【触发器】登场本卡。", "6", "4000", "1000"], "OP18-100": ["Kalifa", "【登场时】抽 1 张，之后从手牌把最多 1 张特征含「CP」的卡面朝上加到生命值区的最上面或最下面。【触发器】领航卡特征含「CP」时：抽 1 张，对手领航卡或最多 1 个角色置为休息状态。", "6", "7000", "1000"], "OP18-103": ["Jabra", "【KO时】卡组顶最多 1 张加到生命值区最上面，之后把对手生命值区最上面 1 张废弃。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。", "6", "8000", "-"], "OP18-099": ["Kaku", "【登场时】从手牌把最多 1 张特征含「CP」的卡面朝上加到生命值区的最上面或最下面。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。", "7", "9000", "-"], "OP18-113": ["Rob Lucci", "【登场时】/【KO时】把对手生命值区最上面最多 1 张废弃。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 8 以下的角色放到持有者卡组底。", "8", "10000", "-"], "OP16-119": ["Marshall.D.Teach", "【登场时】查看卡组顶 3 张，最多 1 张加到生命值区最上面，其余放回卡组底。【触发器】本回合无效化对手最多 1 个角色的效果，之后 KO 对手最多 1 个费用 5 以下的角色。", "8", "10000", "-"], "OP17-112": ["Charlotte Linlin", "【己方回合】己方所有有【触发器】、基础力量值 4000 的角色，基础力量值变为 8000。【登场时】抽 1 张，之后选一：卡组顶 1 张加到生命值区最上面；或把对手生命值区最上面 1 张加入对手手牌。", "10", "12000", "-"], "OP18-098": ["Onigumo", "【防御不可】（Vice Admiral）", "7", "7000", "2000"], "OP18-104": ["Strawberry", "【消失】（Vice Admiral）", "7", "7000", "2000"], "OP18-106": ["Doberman", "【双重攻击】（Vice Admiral）", "7", "7000", "2000"], "OP18-111": ["Momonga", "【速攻】（Vice Admiral）", "7", "7000", "2000"], "OP18-112": ["Yamakaji", "【防御】（Vice Admiral）", "7", "7000", "2000"], "EB01-059": ["Kingdom Come", "【主要】KO 对手最多 1 个角色，之后废弃己方生命值区最上面的卡，直到剩 1 张。【触发器】KO 对手最多 1 个费用不超过双方生命值合计的角色。", "6", "-", "-"], "OP09-097": ["Black Vortex", "【反击】本回合无效化对手领航卡或最多 1 个角色的效果，并让它力量值 −4000。【触发器】本回合无效化对手领航卡或最多 1 个角色的效果。", "2", "-", "-"], "OP18-116": ["Iron Body Empty Tree", "【反击】可以从手牌废弃 1 张：己方领航卡或最多 1 个角色在这场战斗中力量值 +3000。【触发器】领航卡特征含「CP」时：对手最多 1 个角色置为休息状态。", "0", "-", "-"], "OP18-117": ["Buster Call", "【主要】可以废弃己方全部生命值卡：领航卡是 Spandam 时，废弃所有角色，之后从卡组或废弃区登场最多 5 张卡名不同的 Vice Admiral 角色卡，再洗卡组。", "10", "-", "-"], "EB04-058": ["Borsalino", "【防御】【登场时】己方生命值 2 张以下时，卡组顶最多 1 张加到生命值区最上面。", "5", "6000", "1000"], "OP18-115": ["Ten Finger Pistol", "【主要】KO 对手最多 1 个费用 5 以下的角色。【触发器】领航卡特征含「CP」时：抽 1 张，把最多 1 个费用 7 以下的角色放到持有者卡组底。", "4", "-", "-"], "OP12-112": ["Baby 5", "【触发器】领航卡是多色时：抽 2 张卡片。", "4", "5000", "2000"], "OP18-108": ["Funkfreed", "【登场时】可以从手牌废弃 1 张特征含「CP」的卡：抽 2 张。", "1", "-", "1000"], "OP18-101": ["Kumadori", "【KO时】从手牌把最多 1 张 CP 卡面朝上加到生命值区。【触发器】KO 或休息对手最多 1 个费用 6 以下的角色。", "4", "6000", "-"], "OP15-058": ["Enel（领航卡）", "本游戏规则下，己方咚!!卡组为 6 张。【启动主要】【回合1次】如果是己方第 2 个回合以后：从咚!!卡组把最多 1 张咚!!以活动状态放到场上，再把最多 4 张以休息状态放到场上。之后，给己方 1 个角色附加最多 4 张休息状态的咚!!。", "5 血", "5000", "-"], "OP15-061": ["Ohm", "【登场时】咚!!−1：抽 1 张卡片。【攻击时】如果己方场上的咚!!在 6 张以下，本回合对手最多 1 个角色力量值 −1000。", "1", "2000", "1000"], "OP15-066": ["Satori", "【登场时】咚!!−1：抽 1 张卡片。【攻击时】如果己方场上的咚!!在 6 张以下，查看卡组顶 2 张，以任意顺序放回卡组顶或卡组底。", "1", "2000", "1000"], "OP15-067": ["Shura", "如果己方场上的咚!!在 6 张以下，本角色获得【速攻】。【登场时】咚!!−1：抽 1 张卡片。", "1", "2000", "1000"], "OP15-118": ["Enel（SEC）", "如果己方场上的咚!!在 6 张以下，本角色不会因对手的效果离场，力量值 +2000。【登场时】咚!!−1：查看卡组顶 5 张，最多 1 张加入手牌，其余以任意顺序放到卡组底，之后从手牌废弃 1 张。", "6", "10000", "-"], "OP15-060": ["Enel（SR）", "如果己方场上的咚!!在 6 张以下，本角色不会因对手的效果离场，力量值 +2000。【启动主要】咚!!−1：到对手下个结束阶段为止，本角色获得【防御】。之后，从手牌废弃 1 张。", "6", "8000", "-"], "OP15-074": ["Varie", "【主要】咚!!−1：如果己方领航卡是[Enel]，抽 1 张卡片。之后，己方最多 1 个角色到对手下个结束阶段为止费用 +2。【反击】本次战斗中，己方最多 1 张[Enel]力量值 +2000。", "0", "-", "-"], "OP15-075": ["El Thor", "【主要】咚!!−1：如果己方领航卡是[Enel]，本回合己方领航卡或最多 1 个角色力量值 +1000。之后，KO 对手最多 1 个力量值 3000 以下的角色。【反击】本次战斗中，己方最多 1 张[Enel]力量值 +2000。", "0", "-", "-"], "OP15-076": ["Lightning Beast Kiten", "【主要】咚!!−1：如果己方领航卡是[Enel]，抽 1 张卡片。之后，本回合对手最多 1 个角色力量值 −1000。【反击】本次战斗中，己方最多 1 张[Enel]力量值 +2000。", "0", "-", "-"], "OP15-078": ["Mamaragan", "【主要】咚!!−2：抽 1 张卡片。之后，将对手最多 1 个力量值 5000 以下的角色置为休息状态。【反击】本次战斗中，己方领航卡或最多 1 个角色力量值 +1000。之后，如果己方场上的咚!!在 6 张以下，抽 1 张卡片。", "0", "-", "-"], "OP05-077": ["Gamma Knife", "【主要】咚!!−1：本回合对手最多 1 个角色力量值 −5000。【触发器】从咚!!卡组把最多 1 张咚!!以活动状态放到场上。", "2", "-", "-"], "ST10-010": ["Trafalgar Law", "【防御】【登场时】咚!!−1：如果对手手牌在 7 张以上，对手从手牌废弃 2 张。", "4", "5000", "-"], "OP17-039": ["Rocks.D.Xebec（领航卡）", "【攻击时】可以从手牌废弃 1 张：公开卡组顶 1 张，如果特征含「Rocks Pirates」，抽 2 张卡片。", "5 血", "5000", "-"], "OP17-045": ["Kyo", "己方角色要因对手的效果离场时，可以改为从手牌废弃 2 张。【登场时】抽 1 张卡片。", "2", "4000", "-"], "OP17-044": ["Captain John", "领航卡特征含「Rocks Pirates」且本角色是休息状态时，对手只能攻击 [Captain John]。【启动主要】可以将本角色置为休息状态：抽 1 张、从手牌废弃 1 张。", "4", "6000", "-"], "OP17-049": ["Charlotte Linlin", "【登场时】由对手选一：你抽 2 张卡片；或对手从手牌废弃 2 张。【对方攻击时】【每回合 1 次】可以从手牌废弃 1 张：己方领航卡或最多 1 个角色在这场战斗中力量值 +1000。", "5", "7000", "-"], "OP17-048": ["Shiki", "【速攻：角色】【攻击时】／【对方攻击时】【每回合 1 次】可以从手牌废弃 1 张特征含「Rocks Pirates」的卡：对手最多 1 个角色本回合力量值 −3000。", "7", "9000", "-"], "OP17-118": ["Rocks.D.Xebec", "己方场上只有没有反击值的角色时，手牌中的本卡有 +2000 反击值。【登场时】抽 1 张卡片，从手牌登场最多 2 张卡名不同、费用合计 9 以下的 Rocks Pirates 卡。", "10", "12000", "-"], "OP17-055": ["There's No Authority in the World That Lasts Forever!!!", "【主要】可以将 1 张咚!!置为休息状态：己方最多 1 张 [Rocks.D.Xebec] 本回合获得【防御不可】。【反击】特征含「Rocks Pirates」的己方领航卡或最多 1 个角色在这场战斗中力量值 +2000。", "0", "-", "-"], "OP17-050": ["Streusen", "【登场时】查看卡组顶 2 张，按任意顺序放回卡组顶或底部。之后抽 1 张卡片。", "1", "2000", "-"], "OP17-040": ["Edward.Newgate", "【登场时】抽 1 张卡片。【每回合 1 次】特征含「Rocks Pirates」的己方领航卡攻击或被攻击时，可以从手牌废弃 1 张：领航卡在这场战斗中力量值 +3000。", "6", "8000", "-"], "OP09-042": ["Buggy（领航卡）", "【启动主要】可以将 5 张咚!!置为休息状态并从手牌废弃 1 张：从手牌登场最多 1 张 Cross Guild 角色卡（没有费用限制）。", "5 血", "5000", "-"], "OP14-001": ["Trafalgar Law", "领航卡。【启动主要】【回合1次】选己方 2 个《超新星》或《红心海贼团》角色，本回合互换基础力量值。", "", "-", "-"], "OP13-001": ["Monkey.D.Luffy（领航卡）", "", "", "5000", "-"], "OP18-060": ["Saint Gunko（领航卡）", "", "", "5000", "-"], "OP18-021": ["Franky（领航卡）", "", "", "5000", "-"], "ST10-002": ["Monkey.D.Luffy（领航卡）", "", "", "5000", "-"]};
+(function(){
+  const lb=document.getElementById('lb'), im=document.getElementById('lb-img');
+  function open(id, src){const c=CARDS[id]; if(!c) return; im.src=src; im.alt=c[0];
+    document.getElementById('lb-n').textContent=c[0];
+    document.getElementById('lb-c').textContent=id+' · 费用 '+c[2]+' · 力量值 '+c[3]+(c[4]!=='-'?' · 反击值 +'+c[4]:'');
+    document.getElementById('lb-e').textContent=c[1]; lb.hidden=false;}
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.lb-x')||e.target===lb){lb.hidden=true;return;}
+    const img=e.target.closest('main img[data-id], .hero .side img[data-id], .card img');
+    if(!img) return; if(e.target.closest('.more summary')) return;
+    const id=img.dataset.id||img.closest('[data-id]')?.dataset.id; if(id){
+      const btn=e.target.closest('.nbs-more'); if(btn) return; e.preventDefault(); open(id, img.currentSrc||img.src);}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
+})();
+</script>
+<script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script src="../../wtblink.js?v=1"></script>
+<script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
+</body>
+</html>
