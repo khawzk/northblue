@@ -15,9 +15,31 @@
     img.onerror = function(){ img.onerror = null; img.src = src; };   // 异画图打不开就退回原版
     img.src = BASE + map[m[1]] + ".jpg";
   }
+
+  /* 头像/横幅裁切：按角色脸的位置裁（fx, fy = 脸在卡图上的位置，百分比，按实际显示的异画版）。
+     容器：.avi .thumb .lthumb（正方形）或 [data-crop]（data-crop=放大倍数%，data-ar=容器宽高比）。 */
+  var FOCUS = {"EB05-010":[72,28],"OP01-003":[48,32],"OP05-002":[52,26],"OP05-077":[50,25],"OP09-042":[50,22],"OP09-081":[45,30],
+    "OP10-003":[42,30],"OP12-061":[53,30],"OP13-001":[48,30],"OP13-004":[35,22],"OP13-079":[42,32],"OP14-001":[48,32],"OP15-058":[55,22],
+    "OP15-074":[45,16],"OP16-022":[50,15],"OP16-079":[47,13],"OP17-020":[40,30],"OP17-039":[55,30],"OP17-058":[40,28],"OP18-001":[40,20],
+    "OP18-021":[55,33],"OP18-022":[35,22],"OP18-041":[50,36],"OP18-060":[22,34],"OP18-064":[45,30],"OP18-079":[38,18],"ST07-001":[42,35],
+    "ST10-002":[45,25],"ST10-010":[45,44],"ST30-001":[22,17]};
+  var RE2 = /((?:[A-Z]{1,5}\d{0,2})-\d{3})(?:_p\d+)?\.jpg/;
+  function crop(img){
+    var box = img.parentElement; if (!box || !box.matches(".avi,.thumb,.lthumb,[data-crop]")) return;
+    var m = (img.getAttribute("src") || "").match(RE2); var f = (m && FOCUS[m[1]]) || [50, 25];
+    var z = parseFloat(box.getAttribute("data-crop")) || 300, ar = parseFloat(box.getAttribute("data-ar")) || 1;
+    var ih = z * 88 / 63 * ar;                      // 图高，按容器高的百分比
+    var L = Math.min(0, Math.max(100 - z, 50 - f[0] / 100 * z));
+    var cy = parseFloat(box.getAttribute("data-cy")) || 50;
+    var T = Math.min(0, Math.max(100 - ih, cy - f[1] / 100 * ih));
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    box.style.overflow = "hidden";
+    img.style.cssText += ";position:absolute;max-width:none;height:auto;width:" + z + "%;left:" + L + "%;top:" + T + "%;transform:none;object-fit:fill";
+  }
+  window.NBcrop = crop;
   function scan(root){
-    if (root.tagName === "IMG") swap(root);
-    if (root.querySelectorAll) root.querySelectorAll("img").forEach(swap);
+    if (root.tagName === "IMG") { swap(root); crop(root); }
+    if (root.querySelectorAll) root.querySelectorAll("img").forEach(function(i){ swap(i); crop(i); });
   }
   new MutationObserver(function(ms){
     ms.forEach(function(m){
