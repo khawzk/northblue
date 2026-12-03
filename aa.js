@@ -26,7 +26,8 @@
   var RE2 = /((?:[A-Z]{1,5}\d{0,2})-\d{3})(?:_p\d+)?\.jpg/;
   function crop(img){
     var box = img.parentElement; if (!box || !box.matches(".avi,.thumb,.lthumb,[data-crop]")) return;
-    var m = (img.getAttribute("src") || "").match(RE2); var f = (m && FOCUS[m[1]]) || [50, 25];
+    var m = (img.getAttribute("src") || "").match(RE2), fa = box.getAttribute("data-f");
+    var f = fa ? fa.split(",").map(Number) : ((m && FOCUS[m[1]]) || [50, 25]);
     var z = parseFloat(box.getAttribute("data-crop")) || 300, ar = parseFloat(box.getAttribute("data-ar")) || 1;
     var ih = z * 88 / 63 * ar;                      // 图高，按容器高的百分比
     var L = Math.min(0, Math.max(100 - z, 50 - f[0] / 100 * z));

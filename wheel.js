@@ -3,26 +3,26 @@
    原来的按钮和点击切换逻辑不变，只改排布。箭头、键盘左右、手机左右滑都能转。 */
 (function () {
   var css =
-    ".whl{--sz:min(460px,calc(100vw - 48px));--av:58px;position:relative;width:var(--sz);height:var(--sz);margin:6px auto 18px;user-select:none;touch-action:pan-y}" +
-    ".whl::before{content:'';position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle,rgba(11,37,69,0) 55%,rgba(11,37,69,.10) 56%,rgba(11,37,69,0) 72%);border:1px dashed rgba(11,37,69,.18)}" +
-    ".whl .ring{position:absolute;inset:0;transform:rotate(var(--rot));transition:transform .7s cubic-bezier(.2,.8,.2,1)}" +
+    ".whlw{display:flex;align-items:center;gap:20px;margin:4px 0 14px}" +
+    ".whl{--sz:176px;--av:32px;position:relative;flex:none;width:var(--sz);height:var(--sz);user-select:none;touch-action:pan-y;outline:none}" +
+    ".whl::before{content:'';position:absolute;inset:9%;border-radius:50%;border:1px solid var(--rule,#dfe3e8)}" +
+    ".whl .ring{position:absolute;inset:0;transform:rotate(var(--rot));transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
     ".whl .ring button{position:absolute!important;left:50%;top:50%;width:var(--av)!important;margin:0;padding:0;border:0;background:none;cursor:pointer;" +
-    "transform:translate(-50%,-50%) rotate(var(--a)) translate(calc(var(--sz) * .41)) rotate(calc(-1 * (var(--a) + var(--rot))));transition:transform .7s cubic-bezier(.2,.8,.2,1)}" +
+    "transform:translate(-50%,-50%) rotate(var(--a)) translate(calc(var(--sz) * .41)) rotate(calc(-1 * (var(--a) + var(--rot))));transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
     ".whl .ring button>span:not(.avi){display:none}" +
-    ".whl .ring .avi{width:var(--av)!important;height:var(--av)!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .3s,border-color .3s,filter .3s;filter:saturate(.75) brightness(.92)}" +
-    ".whl .ring button:hover .avi{filter:none;transform:scale(1.08)}" +
-    ".whl .ring button.on .avi{filter:none;transform:scale(1.32);border-color:var(--pp,#c8102e)!important;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 22px -6px rgba(0,0,0,.6)}" +
-    ".whl .hub{position:absolute;left:50%;top:47%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;" +
-    "box-shadow:0 0 0 6px #fff,0 0 0 8px var(--pp,#c8102e),0 22px 40px -18px rgba(0,0,0,.7);background:#0d1828}" +
-    ".whl .hub img{transition:scale .7s ease,opacity .25s}.whl .hub.sw img{opacity:.2;scale:1.12}" +
-    ".whl .hub::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,14,24,.92) 0%,rgba(8,14,24,.35) 32%,rgba(8,14,24,0) 55%),radial-gradient(circle,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%)}" +
-    ".whl .hub b{position:absolute;z-index:2;left:8%;right:8%;bottom:13%;text-align:center;color:#fff;font:900 clamp(15px,4.4vw,21px)/1.25 'Noto Sans SC',system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.7)}" +
-    ".whl .hub i{position:absolute;z-index:2;left:0;right:0;bottom:7%;text-align:center;color:rgba(255,255,255,.7);font:normal 10px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em}" +
-    ".whl .nav{position:absolute;bottom:2%;width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,37,69,.25);background:#fff;color:#0b2545;font:700 20px/1 system-ui;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}" +
-    ".whl .nav:hover{background:#0b2545;color:#fff}.whl .prev{left:2%}.whl .next{right:2%}" +
-    "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .whl .hub{box-shadow:0 0 0 6px #0a111c,0 0 0 8px var(--pp,#ff4d5e),0 22px 40px -18px rgba(0,0,0,.7)}:root:not([data-theme=light]) .whl .nav{background:#111c2d;color:#e8edf3}:root:not([data-theme=light]) .whl::before{border-color:rgba(156,195,238,.2)}}" +
-    "@media (max-width:560px){.whl{--av:44px}}" +
-    "@media (prefers-reduced-motion:reduce){.whl .ring,.whl .ring button,.whl .hub img{transition:none}}";
+    ".whl .ring .avi{width:var(--av)!important;height:var(--av)!important;border-width:1.5px!important;font-size:12px!important;box-shadow:none;transition:transform .25s,border-color .25s,opacity .25s;opacity:.7}" +
+    ".whl .ring button:hover .avi{opacity:1}" +
+    ".whl .ring button.on .avi{opacity:1;transform:scale(1.15);border-color:var(--pp,#c8102e)!important}" +
+    ".whl .hub{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:1.5px solid var(--pp,#c8102e);background:var(--sea,#f3f5f8)}" +
+    ".whl .hub img{transition:opacity .2s}.whl .hub.sw img{opacity:.3}" +
+    ".whli{min-width:0}" +
+    ".whli i{display:block;font:normal 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--muted,#5d6977);letter-spacing:.08em}" +
+    ".whli b{display:block;font-size:18px;font-weight:900;line-height:1.3;margin:2px 0 8px}" +
+    ".whli span{display:flex;align-items:center;gap:6px;font:11px 'JetBrains Mono',ui-monospace,monospace;color:var(--muted,#5d6977)}" +
+    ".whli button{width:28px;height:28px;border-radius:50%;border:1px solid var(--rule,#dfe3e8);background:transparent;color:inherit;font:700 15px/1 system-ui;cursor:pointer;display:grid;place-items:center;color:var(--ink,#0f1720)}" +
+    ".whli button:hover{border-color:currentColor}" +
+    "@media (max-width:560px){.whl{--sz:150px;--av:28px}.whlw{gap:14px}.whli b{font-size:16px}}" +
+    "@media (prefers-reduced-motion:reduce){.whl .ring,.whl .ring button{transition:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function build(tabs) {
@@ -31,15 +31,20 @@
     var whl = document.createElement("div"); whl.className = "whl";
     var ring = document.createElement("div"); ring.className = "ring";
     var hub = document.createElement("div"); hub.className = "hub";
-    var himg = document.createElement("img"); himg.alt = ""; hub.setAttribute("data-crop", "175"); hub.setAttribute("data-cy", "40");
+    var himg = document.createElement("img"); himg.alt = ""; hub.setAttribute("data-crop", "260"); hub.setAttribute("data-cy", "50");
     var hb = document.createElement("b"), hi = document.createElement("i");
-    hub.append(himg, hb, hi);
+    hub.append(himg);
+    var wrap = document.createElement("div"); wrap.className = "whlw";
+    var info = document.createElement("div"); info.className = "whli";
+    var ctr = document.createElement("span"), pos = document.createElement("em"); pos.style.fontStyle = "normal";
     var prev = document.createElement("button"), next = document.createElement("button");
-    prev.type = next.type = "button"; prev.className = "nav prev"; next.className = "nav next";
+    prev.type = next.type = "button"; 
     prev.textContent = "‹"; next.textContent = "›"; prev.setAttribute("aria-label", "上一个"); next.setAttribute("aria-label", "下一个");
     btns.forEach(function (b, k) { b.style.setProperty("--a", (k * 360 / n) + "deg"); ring.appendChild(b); });
-    whl.append(ring, hub, prev, next);
-    tabs.appendChild(whl);
+    whl.append(ring, hub);
+    ctr.append(prev, pos, next); info.append(hi, hb, ctr);
+    wrap.append(whl, info);
+    tabs.appendChild(wrap);
     tabs.style.overflow = "visible"; tabs.style.display = "block";
     var cur = -1, turns = 0;
     function sel(k, fromClick) {
@@ -57,8 +62,8 @@
         hb.textContent = lab ? lab.textContent : "";
         var m = (im && im.getAttribute("src") || "").match(/([A-Z]{1,5}\d{0,2}-\d{3})/); hi.textContent = m ? m[1] : "";
         hub.classList.remove("sw");
-      }, cur < 0 ? 0 : 180);
-      cur = k;
+      }, cur < 0 ? 0 : 120);
+      cur = k; pos.textContent = (k + 1) + " / " + n;
       if (!fromClick) b.click();
     }
     btns.forEach(function (b, k) { b.addEventListener("click", function () { if (k !== cur) sel(k, true); }); });
