@@ -19,6 +19,7 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | B Rocks 对 B Buggy 对局攻略 | [guides/rocks-vs-buggy/](https://khawzk.github.io/northblue/guides/rocks-vs-buggy/) | OP17-039 对 OP09-042；43 局战绩、先后攻、上位牌表与副卡、必学要点、威胁时间表、斩杀线 |
 | P Enel (OP15-058) 完全攻略 | [guides/p-enel/](https://khawzk.github.io/northblue/guides/p-enel/) | 梯队内；HK 冠军构筑、12 份牌表对照、咚!!循环、对 Buggy / Rocks 逐回合沙盘推演、各对局打法 |
 | BY Spandam (OP18-079) 攻略 | [guides/by-spandam/](https://khawzk.github.io/northblue/guides/by-spandam/) | 回血 + 触发器的长局卡组；怎样赢、P Enel 和 B Rocks 怎样打赢它（逐回合牌桌推演）、牌表、各对局 |
+| R Law (OP14-001) 攻略 | [guides/r-law/](https://khawzk.github.io/northblue/guides/r-law/) | MY Coliseum 冠军构筑；先攻爆发路线、Coliseum 与天梯对 B Rocks 的差距、P Enel 和 B Rocks 怎样打赢它（逐回合牌桌推演）、各对局 |
 | 经典对局：B Rocks 对 B Buggy | [matches/hk-coliseum-r2-rocks-buggy/](https://khawzk.github.io/northblue/matches/hk-coliseum-r2-rocks-buggy/) | HK Coliseum R2，滚动牌桌动画、节奏要点、咚!! 账本 |
 | 经典对局：P Enel 对 B Buggy | [matches/hk-coliseum-r4-enel-buggy/](https://khawzk.github.io/northblue/matches/hk-coliseum-r4-enel-buggy/) | HK Coliseum R4，滚动牌桌动画、节奏要点、咚!! 账本 |
 | 经典对局：R Law 对 B Rocks | [matches/ranked-law-rocks/](https://khawzk.github.io/northblue/matches/ranked-law-rocks/) | 天梯对局，数字取自模拟器对局记录 |
