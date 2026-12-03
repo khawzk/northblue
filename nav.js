@@ -10,6 +10,7 @@
     "details.nbfold{margin:28px 0 0;border-top:1px solid var(--nbt-rule)}details.nbfold>summary{cursor:pointer;list-style:none;padding:14px 0 4px;font:700 14px/1.4 'Noto Sans SC',system-ui,sans-serif;color:var(--nbt-mut)}details.nbfold>summary::-webkit-details-marker{display:none}details.nbfold>summary::before{content:'＋ ';color:var(--nbt-hi)}details.nbfold[open]>summary::before{content:'－ '}details.nbfold>summary:hover{color:var(--nbt-ink)}";
   var s0 = document.createElement("style"); s0.textContent = V; document.head.appendChild(s0);
 
+  if (document.body && document.body.hasAttribute("data-notoc")) return; // 首页不要侧边目录（Mark 12/03）
   if (/\/lists\//.test(location.pathname)) return; // 牌表页已有自己的卡组导航条
   var heads = [];
   document.querySelectorAll("section[id]").forEach(function (s) {

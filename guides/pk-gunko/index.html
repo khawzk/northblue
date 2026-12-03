@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=4"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -113,6 +121,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -352,17 +361,78 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols">
-    <div class="box f">
+  <div class="vlead">
+      <p><span class="zh">第二梯队，上限高。强在「场面打不掉」——角色卡被 K.O. 会回来，而且回来时还抽 2 张；对 RG Luffy、RP Luffy、B Rocks 这种靠场面和领航卡打的卡组压力很大。弱在两件事：① 没有抗移除，B Buggy 的 Mr.4 & Miss.MerryChristmas、Alvida 的无效化、10 费 Buggy 的「放到卡组底」都能绕过复活；② 4 生命值，被 R Law 这类快攻先打掉节奏就很难回。</span><span class="en">tier 2 with a high ceiling. Its edge is a board that won't die: K.O.'d bodies come back and draw 2 on the way, which crushes decks that fight on board or with their leader (RG Luffy, RP Luffy, B Rocks). Two weak spots: (1) no protection, so B Buggy's Mr.4 &amp; Miss.MerryChristmas, Alvida's negation and the 10-cost Buggy's bottom-deck all skip the recursion; (2) 4 Life, so fast decks like R Law can run it over.</span></p>
+      <p><span class="zh">值得认真练，但先打 20 局模拟器 + 2 个店赛再决定要不要带去 CS / EGB。起点用香港 Coliseum Top 16 的 Arlen 版（亚洲现行环境），再按下面「北海参考版」换 4 张。</span><span class="en">worth real practice, but play 20 sim games and two shop events before bringing it to a CS or EGB. Start from Arlen's HK Coliseum Top 16 list (current Asian format) and swap the four cards in our build below.</span></p>
+  </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
       <p><span class="zh">香港 Coliseum（11/28–29，1,118 人）：BrianLaw8 瑞士轮第 4 名进 Top 8，Arlen 进 Top 16（在 Top 16 输给 Gunko 同门）。马来西亚 Coliseum 的上位名单里没看到 Gunko。日本 11/28–30 有至少 7 个店赛 / Flash 冠军用 Gunko。onepiecetopdecks 收录 14 份上位牌表（日本库 5 份含香港 Arlen，英文库 9 份）。</span><span class="en">Hong Kong Coliseum (11/28–29, 1,118 players): BrianLaw8 finished 4th after Swiss and made Top 8; Arlen made Top 16 (lost the Gunko mirror there). No Gunko in the Malaysia Coliseum top lists we have. At least 7 Japanese shop or flash events from 11/28–30 were won with it. onepiecetopdecks has 14 top lists (5 in the JP database including Arlen's HK list, 9 in the EN one).</span></p>
       <p><span class="zh">X 上 11/28 后找到 89 局：合计 55-34。但 Gunko 玩家自己写的战报是 46-10，对手写的是 9-24。真实胜率应该在两者之间——英文模拟器 ladder（METAHUB，11/8–22）统计 Gunko 对其他领航卡 49%，是那边出场最多的领航卡。</span><span class="en">89 games on X since 11/28: 55-34. But Gunko players' own posts are 46-10 while opponents' posts are 9-24, so the true rate sits in between. The English sim ladder (METAHUB, 11/8–22) has Gunko at 49% against other leaders and as its most played leader.</span></p>
-    </div>
-    <div class="box g">
-      <p><span class="zh">强度：第二梯队，上限高。强在「场面打不掉」——角色卡被 K.O. 会回来，而且回来时还抽 2 张；对 RG Luffy、RP Luffy、B Rocks 这种靠场面和领航卡打的卡组压力很大。弱在两件事：① 没有抗移除，B Buggy 的 Mr.4 & Miss.MerryChristmas、Alvida 的无效化、10 费 Buggy 的「放到卡组底」都能绕过复活；② 4 生命值，被 R Law 这类快攻先打掉节奏就很难回。</span><span class="en">Strength: tier 2 with a high ceiling. Its edge is a board that won't die: K.O.'d bodies come back and draw 2 on the way, which crushes decks that fight on board or with their leader (RG Luffy, RP Luffy, B Rocks). Two weak spots: (1) no protection, so B Buggy's Mr.4 &amp; Miss.MerryChristmas, Alvida's negation and the 10-cost Buggy's bottom-deck all skip the recursion; (2) 4 Life, so fast decks like R Law can run it over.</span></p>
-      <p><span class="zh">建议：值得认真练，但先打 20 局模拟器 + 2 个店赛再决定要不要带去 CS / EGB。起点用香港 Coliseum Top 16 的 Arlen 版（亚洲现行环境），再按下面「北海参考版」换 4 张。</span><span class="en">Advice: worth real practice, but play 20 sim games and two shop events before bringing it to a CS or EGB. Start from Arlen's HK Coliseum Top 16 list (current Asian format) and swap the four cards in our build below.</span></p>
-    </div>
-  </div>
+  </div></details>
 </div></section>
+<!-- vsmeta:start -->
+<section class="block" id="vsmeta"><div class="in">
+<style>
+html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!important}
+.nbv{--t-bg:#fff;--t-ink:#0f1720;--t-mut:#5d6977;--t-rule:#dfe3e8;--fav:#0f8a50;--unf:#c62a35;--evn:#5d6977;--favt:rgba(15,138,80,.07);--unft:rgba(198,42,53,.07);--evnt:rgba(93,105,119,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}}
+:root[data-theme="dark"] .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}
+.nbv{color:var(--t-ink)}
+.nbv .vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 26px;align-items:stretch}
+.nbv .hb{position:relative;aspect-ratio:2;border-radius:10px;overflow:hidden;border:1px solid var(--t-rule)}
+.nbv .hb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,18,30,.55) 0%,rgba(10,18,30,0) 45%)}
+.nbv .hn{position:absolute;z-index:2;left:16px;bottom:12px;color:#fff}
+.nbv .hn b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.nbv .hn i{font:normal 11px "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+.nbv .vst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nbv .vst>div{border:1px solid var(--t-rule);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--t-bg)}
+.nbv .vst>div>span{font-size:11px;color:var(--t-mut);letter-spacing:.1em}
+.nbv .vst b{font:400 32px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.nbv .vst small{font-size:11px;color:var(--t-mut)}
+.nbv .vbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+.nbv .vbar h3{margin:0;font-size:16px;font-weight:900}
+.nbv .vchips{display:flex;gap:6px;flex-wrap:wrap}
+.nbv .vchips>span{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.nbv .fav{color:var(--fav)}.nbv .unf{color:var(--unf)}.nbv .evn{color:var(--evn)}
+.nbv .vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.nbv .vg li{position:relative;border-radius:10px;overflow:hidden;min-width:0;border:1px solid var(--t-rule);background:linear-gradient(180deg,var(--t-bg) 55%,var(--evnt) 100%),var(--t-bg);transition:box-shadow .2s,transform .2s}
+.nbv .vg li.fav{background:linear-gradient(180deg,var(--t-bg) 50%,var(--favt) 100%),var(--t-bg)}
+.nbv .vg li.unf{background:linear-gradient(180deg,var(--t-bg) 50%,var(--unft) 100%),var(--t-bg)}
+.nbv .vg li:hover{box-shadow:0 10px 22px -14px rgba(11,37,69,.45);transform:translateY(-2px)}
+.nbv .ban{position:relative;aspect-ratio:1.6;overflow:hidden;border-bottom:3px solid var(--t-rule)}
+.nbv li.fav .ban{border-bottom-color:var(--fav)}.nbv li.unf .ban{border-bottom-color:var(--unf)}
+.nbv .ban img{transition:scale .5s ease}.nbv .vg li:hover .ban img{scale:1.05}
+.nbv .vb{padding:8px 10px 10px}
+.nbv .vb b{display:block;color:var(--t-ink);font-size:13.5px;font-weight:900;line-height:1.3}
+.nbv .vb b i{font:normal 10px "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut);margin-left:5px;font-weight:400}
+.nbv .vp{display:block;font:400 32px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin-top:4px}
+.nbv .vn{display:block;font-size:11px;color:var(--t-mut)}
+.nbv .vs{display:block;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut)}
+.nbv .vfoot{font-size:12px;color:var(--t-mut);margin:12px 0 0}
+@media (max-width:900px){.nbv .vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.nbv .vh{grid-template-columns:1fr;gap:8px}.nbv .vst{gap:6px}.nbv .vst b{font-size:26px}.nbv .vst>div{padding:8px 12px}
+ .nbv .vg{gap:6px}.nbv .vb{padding:5px 6px 8px}.nbv .vb b{font-size:11.5px}.nbv .vb b i{display:none}.nbv .vp{font-size:25px}.nbv .vs{font-size:9.5px}.nbv .vn{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.nbv .ban img,.nbv .vg li{transition:none}}
+</style>
+<div class="sh"><h2><span class="e">VS META</span><span class="z"><span class="zh">对环境前 15 名</span><span class="en">Against the 15 most played</span></span></h2></div>
+<div class="nbv"><div class="vh"><div class="hb" data-crop="125" data-ar="2" data-cy="32" data-max="170" data-f="33,39"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-060.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-060.jpg'" alt="PK Gunko" loading="lazy"><div class="hn"><b>PK Gunko</b><i>OP18-060</i></div></div><div class="vst"><div><span class="zh">胜率</span><span class="en">Win rate</span><b>48.9%</b><small>±0.6</small></div><div><span class="zh">对局数</span><span class="en">Games</span><b>29,134</b><small><span class="zh">天梯</span><span class="en">ladder</span></small></div><div><span class="zh">先攻</span><span class="en">Going 1st</span><b>47.2%</b><small>13,948 <span class="zh">局</span><span class="en">games</span></small></div><div><span class="zh">后攻</span><span class="en">Going 2nd</span><b>50.4%</b><small>15,171 <span class="zh">局</span><span class="en">games</span></small></div></div></div><div class="vbar"><h3><span class="zh">PK Gunko 对环境出场最多的 15 个领航卡</span><span class="en">PK Gunko vs the 15 most-played leaders</span></h3><div class="vchips"><span class="fav">5 <span class="zh">优势</span><span class="en">favored</span></span><span class="evn">2 <span class="zh">均势</span><span class="en">even</span></span><span class="unf">8 <span class="zh">劣势</span><span class="en">unfavored</span></span></div></div><ul class="vg"><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP17-039.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP17-039.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Rocks<i>OP17-039</i></b><span class="vp fav">56.0%</span><span class="vn">3,114 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 53% · <span class="zh">后</span><span class="en">2nd</span> 60%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="57,32"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-042.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-042.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Buggy<i>OP09-042</i></b><span class="vp unf">40.6%</span><span class="vn">2,438 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 48% · <span class="zh">后</span><span class="en">2nd</span> 34%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-021.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-021.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GP Franky<i>OP18-021</i></b><span class="vp evn">52.0%</span><span class="vn">1,928 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 47% · <span class="zh">后</span><span class="en">2nd</span> 57%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,19"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST10-002.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST10-002.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RP Luffy<i>ST10-002</i></b><span class="vp unf">36.5%</span><span class="vn">1,882 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 37% · <span class="zh">后</span><span class="en">2nd</span> 36%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,22"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-079.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-079.jpg'" alt="" loading="lazy"></div><div class="vb"><b>YB Spandam<i>OP18-079</i></b><span class="vp fav">56.0%</span><span class="vn">1,626 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 49% · <span class="zh">后</span><span class="en">2nd</span> 65%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP15-058.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP15-058.jpg'" alt="" loading="lazy"></div><div class="vb"><b>P Enel<i>OP15-058</i></b><span class="vp unf">42.0%</span><span class="vn">1,469 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 52% · <span class="zh">后</span><span class="en">2nd</span> 34%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,29"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP14-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP14-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>R Law<i>OP14-001</i></b><span class="vp unf">45.5%</span><span class="vn">1,403 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 53% · <span class="zh">后</span><span class="en">2nd</span> 42%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="37,33"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy<i>OP13-001</i></b><span class="vp unf">34.1%</span><span class="vn">1,294 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 33% · <span class="zh">后</span><span class="en">2nd</span> 35%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="45,17"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/EB05-010.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/EB05-010.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GY Robin<i>EB05-010</i></b><span class="vp evn">50.5%</span><span class="vn">1,298 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 47% · <span class="zh">后</span><span class="en">2nd</span> 53%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="38,24"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-041.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-041.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Ms. All Sunday<i>OP18-041</i></b><span class="vp unf">45.4%</span><span class="vn">963 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 46% · <span class="zh">后</span><span class="en">2nd</span> 45%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="52,31"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-022.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-022.jpg'" alt="" loading="lazy"></div><div class="vb"><b>G Luffy<i>OP18-022</i></b><span class="vp unf">39.8%</span><span class="vn">915 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 36% · <span class="zh">后</span><span class="en">2nd</span> 45%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="26,28"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-004.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-004.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RK Sabo<i>OP13-004</i></b><span class="vp fav">53.3%</span><span class="vn">928 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 46% · <span class="zh">后</span><span class="en">2nd</span> 61%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="20,18"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST30-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST30-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy & Ace<i>ST30-001</i></b><span class="vp unf">41.0%</span><span class="vn">658 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 31% · <span class="zh">后</span><span class="en">2nd</span> 50%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="21,23"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RU Karoo<i>OP18-001</i></b><span class="vp fav">57.0%</span><span class="vn">553 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 47% · <span class="zh">后</span><span class="en">2nd</span> 65%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="50,26"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-081.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-081.jpg'" alt="" loading="lazy"></div><div class="vb"><b>K Teach<i>OP09-081</i></b><span class="vp fav">62.4%</span><span class="vn">410 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 62% · <span class="zh">后</span><span class="en">2nd</span> 63%</span></div></li></ul><p class="vfoot"><span class="zh">METAHUB 天梯 11/15–12/02，PK Gunko 视角。误差范围整段在 50% 以上才算优势，整段在 50% 以下才算劣势。</span><span class="en">METAHUB ladder 2026-11-15 to 2026-12-02, from PK Gunko's side. Favored or unfavored only when the margin of error stays clear of 50%.</span></p></div>
+</div></section>
+<!-- vsmeta:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
@@ -568,68 +638,59 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">各对局：互动与节奏</span><span class="en">Each matchup: interaction and tempo</span></span></h2><p class="note"><span class="zh">战绩是 11/28 后已知对局（Gunko 视角）。「互动」写双方的关键卡怎么碰；「节奏」写这局大概几回合、谁主动。有录像的标了来源。</span><span class="en">Records are known games since 11/28 (Gunko side). "Interaction" is how the key cards collide; "Tempo" is how long and who drives. Video-backed points name the source.</span></p></div>
-  <div class="mus">
-    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score w">11-8</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP18-021.jpg" alt="" loading="lazy"></span><span>GP Franky</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP18-079.jpg" alt="" loading="lazy"></span><span>BY Spandam</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-8"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-9"><span class="avi"><img src="../../cards/EB05-010.jpg" alt="" loading="lazy"></span><span>GY Robin</span></button><button type="button" role="tab" data-t="mu-10"><span class="avi"><img src="../../cards/OP18-060.jpg" alt="" loading="lazy"></span><span>同门Mirror</span></button></div>
+<article class="mu tabp" id="mu-1" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score w">11-8</span></div>
       <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">ladder 统计远低于五成；日本自己的战报 10-4、对手战报 1-4</span><span class="en">well under 50% on the ladder; JP own posts 10-4, opponents' 1-4</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">Buggy 的 Alvida 会无效化你的角色卡，被无效的 Killingham / Shamrock 被 K.O. 就回不来；10 费 Buggy 和 Mr.4 &amp; Miss.MerryChristmas 是「放到卡组底」，直接绕过复活（日本 ZOKUCHI 录像：「Mr.4 一张把我 5、6 费全拿走，我们没有抗移除」）。你的回答是紫色 Killingham 锁 Alvida（基础 7000 以下），Lightning Dragon 冻住休息状态的 Alvida。</span><span class="en">Buggy's Alvida negates your bodies, so a negated Killingham or Shamrock stays dead when K.O.'d; the 10-cost Buggy and Mr.4 &amp; Miss.MerryChristmas bottom-deck, skipping recursion entirely (ZOKUCHI JP video: "Mr.4 took my 5- and 6-costs, and we have no protection"). Your answers: purple Killingham locks Alvida (7000 base or less) and Lightning Dragon freezes a rested Alvida.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">Buggy 用领航卡免费出 Cross Guild 角色卡，节奏比你快一拍。先攻时你第 4 回合 Shamrock 能抢回主动；后攻容易被打到 2 生命值。CoolKidTCG（Buggy 视角）：「模拟器上 Buggy 后攻很难打，Gunko 一直出紫色 Killingham 锁 Alvida」。</span><span class="en">Buggy's leader drops Cross Guild bodies for free and is a beat faster. Going first, your turn-4 Shamrock takes the initiative back; going second you often fall to 2 Life. CoolKidTCG (Buggy side): "on the sim Buggy going second is really hard when Gunko keeps locking Alvida with purple Killingham".</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score w">6-1</span></div>
+<article class="mu tabp" id="mu-2" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score w">6-1</span></div>
       <p class="rt"><b><span class="zh">先后攻皆可</span><span class="en">Either seat</span></b> · <span class="zh">亚洲数据好；ladder 统计远低于五成，结论分歧</span><span class="en">Good in Asia; well under 50% on the ladder, so mixed</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">HK Coliseum 第 5 轮（Atrocious TCG 解说）：Luffy 的连段是 4 费 Luffy → Sanji → 5 费 Luffy；Gunko 用 Sommers（基础 4 费以下）和 Marcus Mars（5 费以下）按费用 K.O.，Luffy 没有保护效果，「身体留不过回合就很难打」。小心 Luffy 的攻击时效果会把你的【防御】置为休息状态。</span><span class="en">HK Coliseum round 5 (Atrocious TCG): Luffy's combo is 4-cost Luffy into Sanji into 5-cost Luffy; Gunko K.O.'d them by cost with Sommers (base 4 or less) and Marcus Mars (5 or less). Luffy has no protection, so "if its bodies don't survive it struggles". Watch the Luffy attack effect that rests your Blocker.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">短局，约 5 回合。Luffy 会在第 5 回合全押；那局 Gunko 只剩 1 生命值，靠 3 张 2000 反击值加「我叫人了」刚好挡住，反手赢。要点：留够反击，不要为了打脸把手牌用光。</span><span class="en">Short, about 5 turns. Luffy goes all-in around turn 5; in that game Gunko was at 1 Life and survived on three 2000 counters plus I'll Make the Call, then won. Key: keep counters; don't empty your hand to race.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/ST10-002.jpg" alt="" loading="lazy"><span class="nm">RP Luffy<small>ST10-002</small></span></span><span class="score w">4-0</span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/ST10-002.jpg" alt="" loading="lazy"><span class="nm">RP Luffy<small>ST10-002</small></span></span><span class="score w">4-0</span></div>
       <p class="rt"><b><span class="zh">先攻</span><span class="en">Go first</span></b> · <span class="zh">HK Coliseum Top 64 两位 Gunko 都赢</span><span class="en">Both HK Gunko players won it in Top 64</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">RP Luffy 靠场面和领航卡打，你的复活场面会吃掉它的攻击；紫色 Killingham 一次锁两张（7000 和 5000 以下）正好针对它的中型身体。</span><span class="en">RP Luffy fights on board and with its leader; your recurring board soaks its attacks, and purple Killingham's two locks (7000 and 5000 or less) hit its mid-size bodies.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">中速。前 3 回合守好生命值，第 4 回合 Shamrock 之后主动权在你。</span><span class="en">mid-paced. Protect Life for three turns; after the turn-4 Shamrock you drive.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score">4-4</span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-blue)"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score">4-4</span></div>
       <p class="rt"><b><span class="zh">后攻可</span><span class="en">Second is fine</span></b> · <span class="zh">ladder 略高于五成</span><span class="en">slightly above 50% on the ladder</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">哔哩哔哩「肥羊」解说：Rocks 基本解不掉 Gunko 的场——你被打掉就废 1–2 张复活，还在对手回合抽 2，「等于丢 1 张手牌换回 1 个怪」。Rocks 能用的只有 Stussy 锁和 Hancock 吹掉 5 费以下；METAHUB：紫色 Killingham 通常锁 Charlotte Linlin，Sommers K.O. Stussy。他们的 Hancock 会先处理掉你的 1 费 Gunko。</span><span class="en">Bilibili commentator 肥羊: Rocks basically can't clear Gunko's board; each K.O. costs you 1–2 cards to revive and draws 2 on their turn, "one card for one monster back". Its outs are Stussy locks and Hancock removing 5-costs or less. METAHUB: purple Killingham usually locks Charlotte Linlin and Sommers K.O.s Stussy. Their Hancock will target your 1-cost Gunko early.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">中长局。那局 Gunko 后攻用 Yamato「4 跳 7」第 4 回合就出 Shamrock，下回合直接 10 咚!!，比 Rocks 多一费，之后两张 11000【防御】守住。日本 EGB 也有人连输 Rocks 两局，原因是起手事故。</span><span class="en">Mid-to-long. In that game Gunko went second, used Yamato to jump 4 to 7 DON for a turn-4 Shamrock, hit 10 DON a turn ahead of Rocks, then walled with two 11000 Blockers. A JP EGB player lost twice to Rocks, both from bad opening hands.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score w">4-3</span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score w">4-3</span></div>
       <p class="rt"><b><span class="zh">先后攻皆可</span><span class="en">Either seat</span></b></p>
       <p class="adj"><b><span class="zh">待补</span><span class="en">TBD</span></b><span class="zh">对 GP Franky 的打法待补：Franky 版本刚成熟，各卡组的对策还在变，1–2 周后按新战报重写。（2026.12.03）</span><span class="en">Plan vs GP Franky to be rewritten: the Franky build has just settled and answers are still changing; we will rewrite it in 1–2 weeks from new results. (2026.12.03)</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-black);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/OP18-079.jpg" alt="" loading="lazy"><span class="nm">BY Spandam<small>OP18-079</small></span></span><span class="score l">3-4</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-black);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/OP18-079.jpg" alt="" loading="lazy"><span class="nm">BY Spandam<small>OP18-079</small></span></span><span class="score l">3-4</span></div>
       <p class="rt"><b><span class="zh">选后攻</span><span class="en">Go second</span></b> · <span class="zh">METAHUB 统计；大阪 CS 两局都输</span><span class="en">per METAHUB; lost both Osaka CS games</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">Hashtag EMB：投 Zoro（OP17-095）后「对 Spandam 直接有利」——被效果移出场时改为把废弃区 3 张放到卡组底；Lightning Dragon 能冻住 Kumadori。Spandam 还能用领航卡加生命值，拖长局。</span><span class="en">Hashtag EMB: with Zoro (OP17-095) "Spandam becomes favoured", since removal turns into putting 3 trash cards on the bottom; Lightning Dragon freezes Kumadori. Spandam's leader adds Life, which drags games out.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">长局。如果你的环境 Spandam 多，北海版拿掉 2 张 Lightning Dragon 换 2 张 Zoro（OP17-095）。</span><span class="en">Long. If Spandam is common locally, swap our 2 Lightning Dragon for 2 Zoro (OP17-095).</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score w">3-2</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score w">3-2</span></div>
       <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">METAHUB 统计</span><span class="en">per METAHUB</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">P Enel（香港 Coliseum 冠军）投 24 张事件卡，其中 21 张 0 费，多是置为休息状态 / 不能重置这类控制。你的身体是从废弃区回来的，被休息不等于被打掉；要注意的是 Sleeptids 只有 3000，容易被 5000 以下的效果休息掉，【防御】就没了。</span><span class="en">P Enel (HK Coliseum champion) runs 24 Events, 21 of them free, mostly rest or don't-refresh control. Your bodies come back from trash, and being rested isn't being removed; but Sleeptids is only 3000 and easy to rest with 5000-or-less effects, which turns off your Blockers.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">Enel 在控你的咚!!和场面，你要尽早把场铺宽，让他一回合控不完。</span><span class="en">Enel taxes your DON and board; go wide early so they can't control everything in one turn.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score l">2-4</span></div>
+<article class="mu tabp" id="mu-8" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score l">2-4</span></div>
       <p class="rt"><b><span class="zh">选先攻</span><span class="en">Go first</span></b> · <span class="zh">马来西亚 Coliseum 冠军卡组</span><span class="en">Malaysia Coliseum winning deck</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">R Law 冠军版投 4 Jewelry Bonney、3 Newgate、4 Rakuyo，是红色快攻。你的 4 生命值是弱点，前 3 回合 1 费 Gunko + Sleeptids 的【防御】最重要；Marcus Mars 可以 K.O. Bonney 这类 5 费以下身体。</span><span class="en">the R Law winning list runs 4 Jewelry Bonney, 3 Newgate and 4 Rakuyo: red aggro. Your 4 Life is the weak spot, so the early 1-cost Gunko plus Sleeptids Blockers matter most; Marcus Mars can K.O. 5-cost-or-less bodies like Bonney.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">短局。拖过第 5 回合、场上有 2 个以上【防御】就是你的；拖不过就输。</span><span class="en">Short. Survive past turn 5 with two or more Blockers and it's yours; otherwise you lose.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/EB05-010.jpg" alt="" loading="lazy"><span class="nm">GY Robin<small>EB05-010</small></span></span><span class="score l">2-5</span></div>
+<article class="mu tabp" id="mu-9" style="--c1:var(--l-green);--c2:var(--l-yellow)"><div class="top"><span class="lead2"><img src="cards/EB05-010.jpg" alt="" loading="lazy"><span class="nm">GY Robin<small>EB05-010</small></span></span><span class="score l">2-5</span></div>
       <p class="rt"><b><span class="zh">样本偏</span><span class="en">Skewed sample</span></b> · <span class="zh">5 败都输给同一位强玩家</span><span class="en">all 5 losses to one strong player</span></p>
       <h5>INTERACTION</h5>
-      <p><span class="zh">事实：日本 GY Robin 强玩家 @Saitoooou__K 11/29–30 连赢 Gunko 5 局；HK Coliseum 的 BrianLaw8 赢过 GY Robin。原因还没找到录像，待查。北海 GY Robin 攻略也记录 GY Robin 对 PK Gunko 5-1（GY 视角）。</span><span class="en">Fact: JP GY Robin specialist @Saitoooou__K beat Gunko 5 times on 11/29–30; BrianLaw8 beat GY Robin at the HK Coliseum. No video yet, so the reason is unknown. Our GY Robin guide also has GY Robin 5-1 vs PK Gunko.</span></p>
+      <p><span class="zh">日本 GY Robin 强玩家 @Saitoooou__K 11/29–30 连赢 Gunko 5 局；HK Coliseum 的 BrianLaw8 赢过 GY Robin。原因还没找到录像，待查。北海 GY Robin 攻略也记录 GY Robin 对 PK Gunko 5-1（GY 视角）。</span><span class="en">JP GY Robin specialist @Saitoooou__K beat Gunko 5 times on 11/29–30; BrianLaw8 beat GY Robin at the HK Coliseum. No video yet, so the reason is unknown. Our GY Robin guide also has GY Robin 5-1 vs PK Gunko.</span></p>
       <h5>TEMPO</h5>
       <p><span class="zh">待查。先把它当劣势对局。</span><span class="en">Unknown; treat it as unfavourable for now.</span></p></article>
-
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm"><span class="zh">同门</span><span class="en">Mirror</span><small>OP18-060</small></span></span><span class="score l">4-7</span></div>
+<article class="mu tabp" id="mu-10" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm"><span class="zh">同门</span><span class="en">Mirror</span><small>OP18-060</small></span></span><span class="score l">4-7</span></div>
       <p class="rt"><b><span class="zh">选后攻</span><span class="en">Go second</span></b> · <span class="zh">日本玩家经验</span><span class="en">JP player experience</span></p>
       <h5>INTERACTION</h5>
       <p><span class="zh">比谁的大身体多：「Shamrock 比 10 费 Gunko 强，大型卡张数差了就输」。Lightning Dragon 能冻住对手的 6000 身体，Hashtag EMB 说这是它最有用的地方。</span><span class="en">It's about who has more big bodies: "Shamrock beats the 10-cost Gunko; fall behind on big cards and you lose." Lightning Dragon freezes their 6000 bodies, its best use per Hashtag EMB.</span></p>
@@ -763,6 +824,12 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../wtblink.js?v=1"></script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>

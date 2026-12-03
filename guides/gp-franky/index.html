@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GP Franky (OP18-021) 攻略 · 北海工作室</title>
-<meta name="description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、五份上位牌表对照、卡位理由、起手节奏与对局思路。">
+<meta name="description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、七份上位牌表对照、卡位理由、起手节奏与对局思路。">
 <meta property="og:title" content="GP Franky (OP18-021) 攻略 · 北海工作室">
-<meta property="og:description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、五份上位牌表对照、卡位理由、起手节奏与对局思路。">
+<meta property="og:description" content="GP Franky (OP18-021) 卡组攻略：11/28 后战绩、七份上位牌表对照、卡位理由、起手节奏与对局思路。">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=4"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -114,6 +122,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .tag.p{color:var(--muted);background:var(--sea);outline:1px dashed var(--muted);outline-offset:-1px}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -300,27 +309,82 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols" style="margin-bottom:28px">
-    <div class="box f">
-      <p><span class="zh">大赛和天梯差很远：MetaHub 天梯 17,974 局只有 47.7%（D 级，先攻 43.0% / 后攻 51.6%）；但 OP-18 大赛进前八 6 次、1 冠，仅次于 B Buggy。12/02 日本又拿两个冠军（5-0、6-0 的 14 船版本），12/01 美国 Egman 41 人赛前八占 3 席。</span><span class="en">Events and ladder disagree: 47.7% over 17,974 MetaHub ladder games (tier D; 43.0% first / 51.6% second), yet 6 OP-18 top-8s and 1 win, second only to B Buggy. Two more Japanese wins on 12/02 (5-0, and 6-0 with 14 ships); 3 of the top 8 at a 41-player Egman event on 12/01.</span></p>
-      <p><span class="zh">打 B Buggy 天梯 63.1%，强玩家公开战报 13-2。</span><span class="en">vs B Buggy: 63.1% on the ladder, 13-2 in strong players’ posted games.</span></p>
-    </div>
-    <div class="box g">
+  <div class="vlead">
       <p><span class="zh">版本已经成熟（12–16 船、Sanji &amp; Pudding / Mamaragan 的打法都有冠军背书）。预计 1–2 周内风评完全转向，有望成为使用人数最多的卡组。</span><span class="en">The build has settled (12–16 ships, Sanji &amp; Pudding / Mamaragan lines all have wins). We expect opinion to flip within 1–2 weeks and the deck may become the most played.</span></p>
-      <p><span class="zh">其他卡组会开始针对它调整，所以下面 MATCHUPS 的打法先标「待补」，等新战报再重写。</span><span class="en">Other decks will adapt to it, so the MATCHUPS plans below are marked TBD until new results come in.</span></p>
-    </div>
-  </div>
-  <div class="cols">
-    <div class="box f">
-      <p><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
-      <p><span class="zh">Ninja1k 打了 5 局 B Buggy 全胜，几乎都是后攻。SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">Ninja1k went 5-0 against B Buggy, almost all going second. SKYE says the worst matchup is RP Luffy.</span></p>
-    </div>
-    <div class="box g">
       <p><span class="zh">亚洲和日本人数最多的是 B Buggy，GP Franky 正好吃这个对局，是目前少数「上限有大赛成绩背书」的反制卡组。</span><span class="en">B Buggy is the most-played deck in Asia and Japan, and this deck beats it. It is one of the few counter-picks with a major-event result behind it.</span></p>
       <p><span class="zh">亚洲大赛建议直接用 SKYE 的 16 船版本（下面 A），它是在亚洲 Coliseum 的场面里打出来的。船抽太多、没有角色卡可以登场是这副牌唯一的稳定性问题，12 船版本是对这个问题的另一种答案。</span><span class="en">For Asian events, start from SKYE's 16-ship list (A below): it was tested in an Asian Coliseum field. Drawing too many ships and no Characters is its one consistency problem; the 12-ship lists are the other answer to that.</span></p>
-    </div>
+      <p><span class="zh">其他卡组会开始针对它调整，所以下面 MATCHUPS 的打法先标「待补」，等新战报再重写。</span><span class="en">Other decks will adapt to it, so the MATCHUPS plans below are marked TBD until new results come in.</span></p>
   </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
+      <p><span class="zh">大赛和天梯差很远：MetaHub 天梯 17,974 局只有 47.7%（D 级，先攻 43.0% / 后攻 51.6%）；但 OP-18 大赛进前八 6 次、1 冠，仅次于 B Buggy。12/02 日本又拿两个冠军（16 船版本 5-0、14 船版本 6-0，下面 F、G），12/01 美国 Egman 41 人赛前八占 3 席。</span><span class="en">Events and ladder disagree: 47.7% over 17,974 MetaHub ladder games (tier D; 43.0% first / 51.6% second), yet 6 OP-18 top-8s and 1 win, second only to B Buggy. Two more Japanese wins on 12/02 (a 16-ship list 5-0 and a 14-ship list 6-0, F and G below); 3 of the top 8 at a 41-player Egman event on 12/01.</span></p>
+      <p><span class="zh">打 B Buggy 天梯 63.1%，强玩家公开战报 13-2。</span><span class="en">vs B Buggy: 63.1% on the ladder, 13-2 in strong players’ posted games.</span></p>
+      <p><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
+      <p><span class="zh">Ninja1k 打了 5 局 B Buggy 全胜，几乎都是后攻。SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">Ninja1k went 5-0 against B Buggy, almost all going second. SKYE says the worst matchup is RP Luffy.</span></p>
+  </div></details>
 </div></section>
+<!-- vsmeta:start -->
+<section class="block" id="vsmeta"><div class="in">
+<style>
+html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!important}
+.nbv{--t-bg:#fff;--t-ink:#0f1720;--t-mut:#5d6977;--t-rule:#dfe3e8;--fav:#0f8a50;--unf:#c62a35;--evn:#5d6977;--favt:rgba(15,138,80,.07);--unft:rgba(198,42,53,.07);--evnt:rgba(93,105,119,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}}
+:root[data-theme="dark"] .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}
+.nbv{color:var(--t-ink)}
+.nbv .vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 26px;align-items:stretch}
+.nbv .hb{position:relative;aspect-ratio:2;border-radius:10px;overflow:hidden;border:1px solid var(--t-rule)}
+.nbv .hb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,18,30,.55) 0%,rgba(10,18,30,0) 45%)}
+.nbv .hn{position:absolute;z-index:2;left:16px;bottom:12px;color:#fff}
+.nbv .hn b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.nbv .hn i{font:normal 11px "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+.nbv .vst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nbv .vst>div{border:1px solid var(--t-rule);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--t-bg)}
+.nbv .vst>div>span{font-size:11px;color:var(--t-mut);letter-spacing:.1em}
+.nbv .vst b{font:400 32px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.nbv .vst small{font-size:11px;color:var(--t-mut)}
+.nbv .vbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+.nbv .vbar h3{margin:0;font-size:16px;font-weight:900}
+.nbv .vchips{display:flex;gap:6px;flex-wrap:wrap}
+.nbv .vchips>span{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.nbv .fav{color:var(--fav)}.nbv .unf{color:var(--unf)}.nbv .evn{color:var(--evn)}
+.nbv .vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.nbv .vg li{position:relative;border-radius:10px;overflow:hidden;min-width:0;border:1px solid var(--t-rule);background:linear-gradient(180deg,var(--t-bg) 55%,var(--evnt) 100%),var(--t-bg);transition:box-shadow .2s,transform .2s}
+.nbv .vg li.fav{background:linear-gradient(180deg,var(--t-bg) 50%,var(--favt) 100%),var(--t-bg)}
+.nbv .vg li.unf{background:linear-gradient(180deg,var(--t-bg) 50%,var(--unft) 100%),var(--t-bg)}
+.nbv .vg li:hover{box-shadow:0 10px 22px -14px rgba(11,37,69,.45);transform:translateY(-2px)}
+.nbv .ban{position:relative;aspect-ratio:1.6;overflow:hidden;border-bottom:3px solid var(--t-rule)}
+.nbv li.fav .ban{border-bottom-color:var(--fav)}.nbv li.unf .ban{border-bottom-color:var(--unf)}
+.nbv .ban img{transition:scale .5s ease}.nbv .vg li:hover .ban img{scale:1.05}
+.nbv .vb{padding:8px 10px 10px}
+.nbv .vb b{display:block;color:var(--t-ink);font-size:13.5px;font-weight:900;line-height:1.3}
+.nbv .vb b i{font:normal 10px "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut);margin-left:5px;font-weight:400}
+.nbv .vp{display:block;font:400 32px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin-top:4px}
+.nbv .vn{display:block;font-size:11px;color:var(--t-mut)}
+.nbv .vs{display:block;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut)}
+.nbv .vfoot{font-size:12px;color:var(--t-mut);margin:12px 0 0}
+@media (max-width:900px){.nbv .vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.nbv .vh{grid-template-columns:1fr;gap:8px}.nbv .vst{gap:6px}.nbv .vst b{font-size:26px}.nbv .vst>div{padding:8px 12px}
+ .nbv .vg{gap:6px}.nbv .vb{padding:5px 6px 8px}.nbv .vb b{font-size:11.5px}.nbv .vb b i{display:none}.nbv .vp{font-size:25px}.nbv .vs{font-size:9.5px}.nbv .vn{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.nbv .ban img,.nbv .vg li{transition:none}}
+</style>
+<div class="sh"><h2><span class="e">VS META</span><span class="z"><span class="zh">对环境前 15 名</span><span class="en">Against the 15 most played</span></span></h2></div>
+<div class="nbv"><div class="vh"><div class="hb" data-crop="125" data-ar="2" data-cy="32" data-max="170" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-021.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-021.jpg'" alt="GP Franky" loading="lazy"><div class="hn"><b>GP Franky</b><i>OP18-021</i></div></div><div class="vst"><div><span class="zh">胜率</span><span class="en">Win rate</span><b>47.7%</b><small>±0.7</small></div><div><span class="zh">对局数</span><span class="en">Games</span><b>17,974</b><small><span class="zh">天梯</span><span class="en">ladder</span></small></div><div><span class="zh">先攻</span><span class="en">Going 1st</span><b>43.0%</b><small>8,053 <span class="zh">局</span><span class="en">games</span></small></div><div><span class="zh">后攻</span><span class="en">Going 2nd</span><b>51.6%</b><small>9,914 <span class="zh">局</span><span class="en">games</span></small></div></div></div><div class="vbar"><h3><span class="zh">GP Franky 对环境出场最多的 15 个领航卡</span><span class="en">GP Franky vs the 15 most-played leaders</span></h3><div class="vchips"><span class="fav">1 <span class="zh">优势</span><span class="en">favored</span></span><span class="evn">6 <span class="zh">均势</span><span class="en">even</span></span><span class="unf">8 <span class="zh">劣势</span><span class="en">unfavored</span></span></div></div><ul class="vg"><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="33,39"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-060.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-060.jpg'" alt="" loading="lazy"></div><div class="vb"><b>PK Gunko<i>OP18-060</i></b><span class="vp evn">48.0%</span><span class="vn">1,928 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 43% · <span class="zh">后</span><span class="en">2nd</span> 53%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP17-039.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP17-039.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Rocks<i>OP17-039</i></b><span class="vp unf">39.7%</span><span class="vn">1,901 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 37% · <span class="zh">后</span><span class="en">2nd</span> 42%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="57,32"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-042.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-042.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Buggy<i>OP09-042</i></b><span class="vp fav">63.1%</span><span class="vn">1,481 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 61% · <span class="zh">后</span><span class="en">2nd</span> 64%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,19"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST10-002.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST10-002.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RP Luffy<i>ST10-002</i></b><span class="vp unf">42.3%</span><span class="vn">1,318 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 40% · <span class="zh">后</span><span class="en">2nd</span> 44%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,22"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-079.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-079.jpg'" alt="" loading="lazy"></div><div class="vb"><b>YB Spandam<i>OP18-079</i></b><span class="vp unf">36.1%</span><span class="vn">1,057 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 30% · <span class="zh">后</span><span class="en">2nd</span> 43%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP15-058.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP15-058.jpg'" alt="" loading="lazy"></div><div class="vb"><b>P Enel<i>OP15-058</i></b><span class="vp evn">49.9%</span><span class="vn">1,007 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 53% · <span class="zh">后</span><span class="en">2nd</span> 48%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,29"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP14-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP14-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>R Law<i>OP14-001</i></b><span class="vp evn">50.6%</span><span class="vn">1,034 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 48% · <span class="zh">后</span><span class="en">2nd</span> 52%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="37,33"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy<i>OP13-001</i></b><span class="vp unf">43.0%</span><span class="vn">677 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 40% · <span class="zh">后</span><span class="en">2nd</span> 46%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="45,17"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/EB05-010.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/EB05-010.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GY Robin<i>EB05-010</i></b><span class="vp evn">49.2%</span><span class="vn">762 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 41% · <span class="zh">后</span><span class="en">2nd</span> 55%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="38,24"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-041.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-041.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Ms. All Sunday<i>OP18-041</i></b><span class="vp unf">36.9%</span><span class="vn">520 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 37% · <span class="zh">后</span><span class="en">2nd</span> 37%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="52,31"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-022.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-022.jpg'" alt="" loading="lazy"></div><div class="vb"><b>G Luffy<i>OP18-022</i></b><span class="vp evn">47.8%</span><span class="vn">557 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 43% · <span class="zh">后</span><span class="en">2nd</span> 54%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="26,28"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-004.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-004.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RK Sabo<i>OP13-004</i></b><span class="vp unf">40.0%</span><span class="vn">603 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 35% · <span class="zh">后</span><span class="en">2nd</span> 44%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="20,18"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST30-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST30-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy & Ace<i>ST30-001</i></b><span class="vp unf">36.2%</span><span class="vn">412 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 28% · <span class="zh">后</span><span class="en">2nd</span> 43%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="21,23"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RU Karoo<i>OP18-001</i></b><span class="vp evn">54.5%</span><span class="vn">253 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 47% · <span class="zh">后</span><span class="en">2nd</span> 61%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="50,26"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-081.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-081.jpg'" alt="" loading="lazy"></div><div class="vb"><b>K Teach<i>OP09-081</i></b><span class="vp unf">43.0%</span><span class="vn">249 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 37% · <span class="zh">后</span><span class="en">2nd</span> 51%</span></div></li></ul><p class="vfoot"><span class="zh">METAHUB 天梯 11/15–12/02，GP Franky 视角。误差范围整段在 50% 以上才算优势，整段在 50% 以下才算劣势。</span><span class="en">METAHUB ladder 2026-11-15 to 2026-12-02, from GP Franky's side. Favored or unfavored only when the margin of error stays clear of 50%.</span></p></div>
+</div></section>
+<!-- vsmeta:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
@@ -356,6 +420,8 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
       <tr><td class="n">11.29</td><td><a href="https://x.com/sakamoto2918" target="_blank" rel="noopener">@sakamoto2918</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强，10-2</span><span class="en">Top 4, 10-2</span></td><td><span class="zh">前 16：9 B Buggy、2 GP Franky。12 船 + SEC Luffy + Killingham（下面 C）。</span><span class="en">Top 16: 9 B Buggy, 2 GP Franky. 12 ships, SEC Luffy, Killingham (C below).</span></td></tr>
       <tr><td class="n">11.29</td><td><a href="https://x.com/cochanatsume" target="_blank" rel="noopener">@cochanatsume</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强</span><span class="en">Top 4</span></td><td><span class="zh">14 船 + Sanji &amp; Pudding + Mamaragan（下面 D）。</span><span class="en">14 ships, Sanji &amp; Pudding, Mamaragan (D below).</span></td></tr>
       <tr><td class="n">11.28</td><td>itocco <span class="small">JP</span></td><td>Bandai Fest FS EX</td><td><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">15 船 + Pudding + Franky Family，与 A 最接近（下面 E）。</span><span class="en">15 ships, Pudding, Franky Family; closest to A (E below).</span></td></tr>
+      <tr><td class="n">12.02</td><td><a href="https://x.com/pironekogift" target="_blank" rel="noopener">@pironekogift</a> <span class="small">JP</span></td><td>Extra Battle</td><td><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">B Buggy ×2、BP Luffy、KY Spandam 都是后攻赢，B Rocks 先攻赢。16 船 + Zambai + Zoro-Juurou，没有 9–10 费终结牌（下面 F）。</span><span class="en">Beat B Buggy ×2, BP Luffy and KY Spandam going second, B Rocks going first. 16 ships, Zambai, Zoro-Juurou, no 9–10 cost finisher (F below).</span></td></tr>
+      <tr><td class="n">12.02</td><td><a href="https://x.com/yuouhane" target="_blank" rel="noopener">ハネ @yuouhane</a> <span class="small">JP</span></td><td><span class="zh">天竜杯（店赛）</span><span class="en">Tenryu Cup (shop)</span></td><td><span class="zh">冠军 6-0，连续两天夺冠</span><span class="en">1st, 6-0, second win in two days</span></td><td><span class="zh">Y Enel、RK Sabo、B Rocks、PK Gunko、B Buggy ×3 全胜。14 船 + Sanji &amp; Pudding + Mamaragan，接近 D（下面 G）。</span><span class="en">Beat Y Enel, RK Sabo, B Rocks, PK Gunko and B Buggy ×3. 14 ships, Sanji &amp; Pudding, Mamaragan; close to D (G below).</span></td></tr>
       <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 Coliseum</span><span class="en">Malaysia Coliseum</span></td><td>Coliseum</td><td><span class="zh">前 64 有 2 副</span><span class="en">2 in top 64</span></td><td><span class="zh">其中 1 副在前 16 淘汰 RG Luffy（@elzeeyang）；PB Gunko 玩家 @ahkaionepi R1 输给 GP Franky。两位 GP Franky 玩家没有公开牌表。</span><span class="en">One knocked out RG Luffy (@elzeeyang) in top 16; PB Gunko player @ahkaionepi lost R1 to GP Franky. Neither Franky player posted a list.</span></td></tr>
       <tr><td class="n">11.28–29</td><td><span class="zh">香港 Coliseum</span><span class="en">Hong Kong Coliseum</span></td><td>Coliseum</td><td>—</td><td><span class="zh">B Rocks 的 @MindgameTeam 在前 32 遇到 GP Franky，胜负没写。</span><span class="en">@MindgameTeam (B Rocks) met GP Franky in top 32; result not stated.</span></td></tr>
     </tbody>
@@ -365,11 +431,17 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
   <hr class="sep">
   <h3 style="margin-bottom:14px"><span class="zh">已知对局（11/28 后，GP Franky 视角）</span><span class="en">Known games after 11/28 (GP Franky's side)</span></h3>
   <ul class="rec">
-    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl" style="color:var(--win)">5-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">全部来自 Ninja1k 的瑞士轮，多数是后攻</span><span class="en">All from Ninja1k's swiss rounds, mostly going second</span></span></li>
+    <li><span class="who">B Buggy<small>OP09-042</small></span><span class="wl" style="color:var(--win)">10-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">Ninja1k 5-0、ハネ 3-0、pironekogift 2-0，大多是后攻</span><span class="en">Ninja1k 5-0, ハネ 3-0, pironekogift 2-0, mostly going second</span></span></li>
+    <li><span class="who">B Rocks<small>OP17-039</small></span><span class="wl" style="color:var(--win)">2-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">12/02 两位冠军各 1 局，都是先攻</span><span class="en">One each by the two 12/02 winners, both going first</span></span></li>
     <li><span class="who">RG Luffy<small>OP13-001</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">马来西亚 Coliseum 前 16</span><span class="en">Malaysia Coliseum top 16</span></span></li>
     <li><span class="who">PB Gunko<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">马来西亚 Coliseum R1</span><span class="en">Malaysia Coliseum R1</span></span></li>
+    <li><span class="who">PK Gunko<small>OP18-060</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">ハネ 12/02，先攻</span><span class="en">ハネ on 12/02, going first</span></span></li>
+    <li><span class="who">BP Luffy<small>OP11-040</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">pironekogift 12/02，后攻</span><span class="en">pironekogift on 12/02, going second</span></span></li>
+    <li><span class="who">KY Spandam<small>OP18-079</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">pironekogift 12/02，后攻</span><span class="en">pironekogift on 12/02, going second</span></span></li>
+    <li><span class="who">Y Enel<small>OP05-098</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">ハネ 12/02，先攻</span><span class="en">ハネ on 12/02, going first</span></span></li>
+    <li><span class="who">RK Sabo<small>OP13-004</small></span><span class="wl">1-0</span><span class="track"><i class="tw" style="width:100%"></i></span><span class="why"><span class="zh">ハネ 12/02，后攻</span><span class="en">ハネ on 12/02, going second</span></span></li>
   </ul>
-  <p class="small" style="margin-top:12px"><span class="zh">样本很小。SKYE 的 7-2 和大阪两位四强没有公开逐轮对手，所以没算进来。</span><span class="en">Tiny sample. SKYE's 7-2 and the two Osaka top 4s did not post round-by-round opponents, so they are not counted.</span></p>
+  <p class="small" style="margin-top:12px"><span class="zh">样本还小。SKYE 的 7-2 和大阪两位四强没有公开逐轮对手，所以没算进来。</span><span class="en">Tiny sample. SKYE's 7-2 and the two Osaka top 4s did not post round-by-round opponents, so they are not counted.</span></p>
 </div></section>
 
 <section class="block" id="decklist"><div class="in">
@@ -418,50 +490,50 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     </div>
   </div>
 
-  <details class="nbfold"><summary><span class="zh">展开：其他牌表对照（参考用）</span><span class="en">Show other five top lists</span></summary>
+  <details class="nbfold"><summary><span class="zh">展开：其他牌表对照（参考用）</span><span class="en">Show other top lists</span></summary>
 
   <hr class="sep">
-  <h3 style="margin-bottom:14px"><span class="zh">五份上位牌表对照</span><span class="en">Five top lists side by side</span></h3>
+  <h3 style="margin-bottom:14px"><span class="zh">七份上位牌表对照</span><span class="en">Seven top lists side by side</span></h3>
   <div class="tbl cmp"><table>
-    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">A · SKYE<br>7-2</th><th class="c">B · Ninja1k<br><span class="zh">冠军</span><span class="en">1st</span></th><th class="c">C · sakamoto<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">D · natsume<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">E · itocco<br><span class="zh">冠军</span><span class="en">1st</span></th></tr></thead>
+    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">A · SKYE<br>7-2</th><th class="c">B · Ninja1k<br><span class="zh">冠军</span><span class="en">1st</span></th><th class="c">C · sakamoto<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">D · natsume<br><span class="zh">四强</span><span class="en">T4</span></th><th class="c">E · itocco<br><span class="zh">冠军</span><span class="en">1st</span></th><th class="c">F · pironeko<br><span class="zh">冠军</span><span class="en">1st</span></th><th class="c">G · ハネ<br><span class="zh">冠军</span><span class="en">1st</span></th></tr></thead>
     <tbody>
-      <tr class="grp"><td colspan="7"><span class="zh">舞台卡</span><span class="en">STAGES</span></td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-075</td><td>Thousand Sunny</td><td class="n hi">4</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-076</td><td>Shark Submerge 3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-077</td><td>White Hobby Horse 1</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-078</td><td>Mini-Merry</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td></tr>
-      <tr class="grp"><td colspan="7"><span class="zh">找牌 / 加速</span><span class="en">DIG / RAMP</span></td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-017</td><td>Nami</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-061</td><td>Iceburg</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-069</td><td>Trafalgar Law</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">ST18-004</td><td>Zoro-Juurou</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-070</td><td>Tom</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">2</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-067</td><td>Charlotte Pudding</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-035</td><td>Sanji &amp; Pudding</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">PRB02-005</td><td>Monkey.D.Luffy</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-038</td><td>Shoot Down That Flag.</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td></tr>
-      <tr class="grp"><td colspan="7"><span class="zh">5–6 费主力</span><span class="en">5–6 COST CORE</span></td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-066</td><td>Zambai</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-072</td><td>The Franky Family</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">3</td><td class="n hi">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-064</td><td>Saint Killingham</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-027</td><td>Zoro &amp; Sogeking</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">2</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-031</td><td>Nico Robin</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-034</td><td>Franky</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-032</td><td>Brook</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="n hi">1</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-061</td><td>Monkey.D.Luffy</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td><td class="n hi">2</td></tr>
-      <tr class="grp"><td colspan="7"><span class="zh">终结</span><span class="en">FINISHERS</span></td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-118</td><td>Monkey.D.Luffy (SEC)</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">3</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-022</td><td>Shanks</td><td class="n hi">2</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
-      <tr class="grp"><td colspan="7"><span class="zh">事件卡</span><span class="en">EVENTS</span></td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-078</td><td>Gum-Gum Giant</td><td class="n hi">2</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">2</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-078</td><td>Mamaragan</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td></tr>
-      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP12-037</td><td>Asura Blades…</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td></tr>
-      <tr class="sum"><td></td><td><span class="zh">合计</span><span class="en">Total</span></td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td></tr>
+      <tr class="grp"><td colspan="9"><span class="zh">舞台卡</span><span class="en">STAGES</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-075</td><td>Thousand Sunny</td><td class="n hi">4</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-076</td><td>Shark Submerge 3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-077</td><td>White Hobby Horse 1</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-078</td><td>Mini-Merry</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td></tr>
+      <tr class="grp"><td colspan="9"><span class="zh">找牌 / 加速</span><span class="en">DIG / RAMP</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-017</td><td>Nami</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-061</td><td>Iceburg</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-069</td><td>Trafalgar Law</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">ST18-004</td><td>Zoro-Juurou</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-070</td><td>Tom</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-067</td><td>Charlotte Pudding</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-035</td><td>Sanji &amp; Pudding</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">PRB02-005</td><td>Monkey.D.Luffy</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-038</td><td>Shoot Down That Flag.</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">4</td><td class="n hi">2</td></tr>
+      <tr class="grp"><td colspan="9"><span class="zh">5–6 费主力</span><span class="en">5–6 COST CORE</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-066</td><td>Zambai</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="n hi">4</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-072</td><td>The Franky Family</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-064</td><td>Saint Killingham</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-027</td><td>Zoro &amp; Sogeking</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-031</td><td>Nico Robin</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-034</td><td>Franky</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-032</td><td>Brook</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-061</td><td>Monkey.D.Luffy</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td></tr>
+      <tr class="grp"><td colspan="9"><span class="zh">终结</span><span class="en">FINISHERS</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-118</td><td>Monkey.D.Luffy (SEC)</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">3</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP17-022</td><td>Shanks</td><td class="n hi">2</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr class="grp"><td colspan="9"><span class="zh">事件卡</span><span class="en">EVENTS</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-078</td><td>Gum-Gum Giant</td><td class="n hi">2</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">2</td><td class="n hi">?</td><td class="n hi">3</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-078</td><td>Mamaragan</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="n hi">4</td><td class="z">·</td><td class="z">·</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP12-037</td><td>Asura Blades…</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr class="sum"><td></td><td><span class="zh">合计</span><span class="en">Total</span></td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">50</td><td class="n">48+2</td><td class="n">50</td></tr>
     </tbody>
   </table></div>
-  <p class="small" style="margin-top:10px"><span class="zh">红字 = 五份之间张数不同的卡。A 来自 SKYE 的 BANDAI TCG+ 截图；B 来自 Egman 牌表库；C、D、E 来自 onepiecetopdecks。</span><span class="en">Red = counts that differ between lists. A from SKYE's BANDAI TCG+ screenshot; B from the Egman decklist site; C, D, E from onepiecetopdecks.</span></p>
+  <p class="small" style="margin-top:10px"><span class="zh">红字 = 七份之间张数不同的卡。A 来自 SKYE 的 BANDAI TCG+ 截图；B 来自 Egman 牌表库；C、D、E 来自 onepiecetopdecks。F、G 来自 12/02 冠军本人在 X 发的牌表照片；F 有 2 张被挡住看不清（记为 48+2，Gum-Gum Giant 标「?」）。</span><span class="en">Red = counts that differ between lists. A from SKYE's BANDAI TCG+ screenshot; B from the Egman decklist site; C, D, E from onepiecetopdecks. F and G come from the 12/02 winners' own deck photos on X; 2 cards in F are hidden (shown as 48+2, Gum-Gum Giant marked "?").</span></p>
 
-  <details class="lists"><summary><span class="zh">B–E 文字牌表（可贴进模拟器）</span><span class="en">Text lists B–E (paste into a simulator)</span></summary>
+  <details class="lists"><summary><span class="zh">B–G 文字牌表（可贴进模拟器）</span><span class="en">Text lists B–G (paste into a simulator)</span></summary>
     <div class="listbar"><pre id="listN">1xOP18-021
 4xEB02-017
 4xOP18-061
@@ -526,6 +598,36 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 4xOP18-077
 4xOP18-078
 1xOP12-037</pre><div class="btns"><button class="btn copy" type="button" data-t="listE"><span class="zh">复制 E</span><span class="en">Copy E</span></button></div></div>
+    <div class="listbar"><pre id="listF">1xOP18-021
+4xEB02-017
+4xOP18-061
+4xST18-004
+4xPRB02-005
+4xOP18-066
+4xOP18-072
+4xOP18-034
+4xOP18-038
+4xOP18-075
+4xOP18-076
+4xOP18-077
+4xOP18-078
+2xOP09-078</pre><div class="btns"><button class="btn copy" type="button" data-t="listF"><span class="zh">复制 F（最后 2 张是补的）</span><span class="en">Copy F (last 2 cards are filled in)</span></button></div></div>
+    <div class="listbar"><pre id="listG">1xOP18-021
+4xEB02-017
+4xOP18-061
+3xPRB02-005
+3xEB02-035
+1xEB02-061
+4xOP18-072
+4xOP18-027
+4xOP18-034
+4xOP18-076
+4xOP18-075
+3xOP18-077
+3xOP18-078
+4xOP15-078
+3xOP09-078
+2xOP18-038</pre><div class="btns"><button class="btn copy" type="button" data-t="listG"><span class="zh">复制 G</span><span class="en">Copy G</span></button></div></div>
   </details>
 
   <hr class="sep">
@@ -555,7 +657,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <div class="box f">
       <p></p>
       <ul>
-        <li><span class="zh">五份牌表都是 Nami 4、Iceburg 4、Franky 6 费 4、Shark Submerge 3 ×4。这 16 张是不能动的部分。</span><span class="en">All five lists run 4 Nami, 4 Iceburg, 4 six-cost Franky and 4 Shark Submerge 3. Those 16 are fixed.</span></li>
+        <li><span class="zh">七份牌表都是 Nami 4、Iceburg 4、Franky 6 费 4、Shark Submerge 3 ×4。这 16 张是不能动的部分。</span><span class="en">All seven lists run 4 Nami, 4 Iceburg, 4 six-cost Franky and 4 Shark Submerge 3. Those 16 are fixed.</span></li>
         <li><span class="zh">Nami 找 Straw Hat Crew，船也算；Iceburg 一次拿 2 张舞台卡或 Water Seven 卡。这两张让你稳定在第 2 回合有船。</span><span class="en">Nami finds Straw Hat Crew cards, ships included; Iceburg takes 2 Stages or Water Seven cards. Together they make a turn-2 ship reliable.</span></li>
         <li><span class="zh">Franky 6 费：【登场时】从手牌使 1 张费用 5 以下的 Franky Family / Straw Hat Crew 卡登场（可以是船，也可以是 Zoro &amp; Sogeking），之后若有 5 费以上的舞台卡，将对手 1 张费用 6 以下的角色卡置为休息状态。6 咚!!换两张 5–6 费 + 一次控场。</span><span class="en">Six-cost Franky plays a 5-or-less Franky Family or Straw Hat Crew card from hand (a ship, or Zoro &amp; Sogeking), then rests a 6-or-less opposing Character if you have a 5+ Stage. Six DON buys two bodies and a tempo play.</span></li>
         <li><span class="zh">Zambai 和 The Franky Family 都是「将自己的船 KO」换效果：Zambai 获得【速攻】，Franky Family（本回合登场时）让对手 1 张 −3000。船【登场时】已经抽过卡，KO 掉不亏。</span><span class="en">Zambai and The Franky Family K.O. your own ship for value: Zambai gains Rush, Franky Family (if played this turn) gives −3000. The ship already drew its card, so losing it is cheap.</span></li>
@@ -601,20 +703,20 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩：11/28 后强玩家公开战报；天梯：MetaHub 11/15–12/01，GP Franky 视角。打法全部待补。</span><span class="en">Records: strong players’ posts after 11/28; ladder: MetaHub 11/15–12/01, GP Franky side. All plans TBD.</span></p></div>
-  <div class="mus">
-    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score" style="color:var(--win)">13-2</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP18-060.jpg" alt="" loading="lazy"></span><span>PK Gunko</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score" style="color:var(--win)">13-2</span></div>
       <p><span class="zh">MetaHub 天梯 63.1%（1,481 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 63.1% (1,481 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">Ninja1k 5-0、ハネ 3-0、pironekogift 2-0、なかぶー 3-2。</span><span class="en">Ninja1k 5-0, ハネ 3-0, pironekogift 2-0, なかぶー 3-2.</span></p><p><span class="zh">Ninja1k 5-0，几乎都是后攻。SKYE：先攻大优；后攻只要对手没有完美曲线也还行。</span><span class="en">Ninja1k 5-0, almost all going second. SKYE: big favourite going first; fine going second unless they curve perfectly.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">2-0</span></div>
+<article class="mu tabp" id="mu-2"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">2-0</span></div>
       <p><span class="zh">MetaHub 天梯 39.7%（1,901 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 39.7% (1,901 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">12/02 日本两位冠军（pironekogift、ハネ）都是先攻赢 B Rocks。天梯和实战相反。</span><span class="en">Both 12/02 Japanese winners beat B Rocks going first. Ladder and real games disagree.</span></p><p><span class="zh">SKYE：我方先攻且有 Pudding 时很轻松；对手先攻时，只要对手 7 咚!!时没有 Shiki 也容易。这和 AI 模拟器的「对 Rocks 21%」完全相反，以实战为准。</span><span class="en">SKYE: easy going first with Pudding; going second, easy as long as they don't have Shiki at 7 DON. That flatly contradicts a simulator's 21%; we trust the games.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">3-1</span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">3-1</span></div>
       <p><span class="zh">MetaHub 天梯 42.3%（1,318 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 42.3% (1,318 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">なかぶー 大阪 CS 对 RP Luffy 3-1。</span><span class="en">なかぶー went 3-1 vs RP Luffy at the Osaka CS.</span></p><p><span class="zh">SKYE 原话：对 RP Luffy「sucks」，是这副牌最大的弱点。</span><span class="en">SKYE says the deck "sucks vs RP"; it is the biggest weakness.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
       <p><span class="zh">MetaHub 天梯 49.9%（1,007 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 49.9% (1,007 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
       <p><span class="zh">MetaHub 天梯 50.6%（1,034 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 50.6% (1,034 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">1-0</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">1-0</span></div>
       <p><span class="zh">MetaHub 天梯 43.0%（677 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 43.0% (677 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">马来西亚 Coliseum 前 16 赢 1 局。</span><span class="en">One win in the Malaysia Coliseum top 16.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm">PK Gunko<small>OP18-060</small></span><span class="score">2-0</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm">PK Gunko<small>OP18-060</small></span><span class="score">2-0</span></div>
       <p><span class="zh">MetaHub 天梯 48.0%（1,928 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 48.0% (1,928 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">马来西亚 Coliseum R1、ハネ 12/02 各赢 1 局。</span><span class="en">One win at the Malaysia Coliseum R1, one by ハネ on 12/02.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
   </div>
 </div></section>
@@ -679,6 +781,12 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../wtblink.js?v=1"></script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>

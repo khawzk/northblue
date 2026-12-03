@@ -3,18 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>北海工作室 · ONE PIECE CARD GAME 研究</title>
-<meta name="description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 环境报告、牌表、卡组攻略与赛事资料，全部标日期。非官方粉丝站。">
+<meta name="description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 梯队卡组攻略、高水平对局复盘与上位牌表。非官方粉丝站。">
 <meta property="og:title" content="北海工作室 · ONE PIECE CARD GAME 研究">
-<meta property="og:description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 环境报告、牌表、卡组攻略与赛事资料，全部标日期。非官方粉丝站。">
+<meta property="og:description" content="北海工作室（NORTH BLUE STUDIO）的 OPTCG 梯队卡组攻略、高水平对局复盘与上位牌表。非官方粉丝站。">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>:root{box-sizing:border-box}body{margin:0;padding:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
-<script src="aa.js?v=4"></script>
+<script src="aa.js?v=10"></script>
 </head>
-<body>
+<body data-notoc>
 
 
 <style>
@@ -113,7 +113,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tabs button[aria-pressed="true"] .e{color:var(--red)}
 
 /* card tiles */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}
 .card{--c1:var(--l-blue);--c2:var(--c1);position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:8px;
   background-image:linear-gradient(var(--panel),var(--panel)),linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);
   background-origin:border-box;background-clip:padding-box,border-box;border:4px solid transparent;
@@ -185,14 +185,67 @@ footer ol{padding-left:18px}
   .news .row{grid-template-columns:auto 1fr;gap:6px 12px}
   .news .t{grid-column:1/-1}
   .news .arr{display:none}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:5px;border-width:3px;border-radius:10px}
+  .card .code{display:none}
+  .namebar{font-size:13px;padding:5px 8px;margin-top:8px}
+  .desc{font-size:12px;line-height:1.6}
+  .foot{margin:8px 2px 0;padding-top:8px}
+  .foot time{font-size:10px}
+  .btn{font-size:11px;padding:3px 8px}
+  .vs b{font-size:22px}
+  .mark small{display:none}
+  .lang button{white-space:nowrap;padding:4px 10px}
+  .rows time{display:none}
+  .rows a{grid-template-columns:34px minmax(0,1fr)}
   .ptabs button{padding:12px 14px 10px;gap:6px;flex-wrap:wrap}
   .ptabs .e{font-size:24px}
   .ptabs .z{display:none}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .tabs button{padding:8px 12px;flex:none}
-  .art{aspect-ratio:4/3}
+  .art{aspect-ratio:1/1}
 }
+
+/* sections */
+section.sec{padding-block:56px 0}
+
+.sec .sh h2{display:none}
+.sec .sh{margin-bottom:18px}
+.sh p{margin:0;max-width:52ch;color:var(--muted);font-size:13px}
+.tag.no{background:var(--muted);width:auto;padding:2px 8px}
+.rows{list-style:none;margin:8px 0 0;padding:0}
+.rows li{border-bottom:1px solid var(--rule)}
+.rows a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 2px;text-decoration:none}
+.rows img{width:34px;aspect-ratio:63/88;object-fit:cover;border-radius:3px;display:block}
+.rows b{font-weight:700;font-size:14px}
+.rows small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.rows time{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.rows a:hover b{color:var(--red)}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 2px}
+.lead b{font-size:18px;font-weight:900}
+.lead p{margin:2px 0 0;color:var(--muted);font-size:13px;max-width:60ch}
+.lead .btn{padding:8px 16px;font-size:13px}
+.tier{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.tier a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;border:1px solid var(--rule);border-top:3px solid var(--navy);padding:10px;background:var(--panel)}
+.tier a:first-child{border-top-color:var(--red)}
+.tier img{width:44px;aspect-ratio:63/88;object-fit:cover;border-radius:3px;display:block}
+.tier em{font-style:normal;font-family:var(--f-en);font-size:28px;line-height:1;display:block}
+.tier span{font-size:12px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tier i{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+@media (max-width:720px){.tier{grid-template-columns:repeat(2,minmax(0,1fr))}.tier a:first-child{grid-column:1/-1}section.sec{padding-block:40px 0}.sh h2 .e{font-size:36px}}
+
+/* centered section tabs */
+.htabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.htabs .in{display:flex;justify-content:center;gap:4px}
+.htabs button{position:relative;background:none;border:0;cursor:pointer;padding:14px 22px 12px;display:grid;justify-items:center;gap:0;color:var(--muted)}
+.htabs .e{font-family:var(--f-en);font-size:24px;letter-spacing:.1em;line-height:1}
+.htabs .z{font-size:11px;font-weight:700;letter-spacing:.14em}
+.htabs button::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:3px;background:transparent}
+.htabs button[aria-selected="true"]{color:var(--ink)}
+.htabs button[aria-selected="true"] .e{color:var(--red)}
+.htabs button[aria-selected="true"]::after{background:var(--red)}
+.htabs button:hover{color:var(--ink)}
+@media (max-width:720px){.htabs .in{gap:0;justify-content:space-between}.htabs button{padding:10px 8px 9px;flex:1}.htabs .e{font-size:19px}.htabs .z{font-size:10px;letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){.card,.news .t{transition:none}.card:hover{transform:none}}
 </style>
 
@@ -208,37 +261,23 @@ footer ol{padding-left:18px}
   <div>
     <div class="eyebrow">ONE PIECE CARD GAME</div>
     <h1 data-i18n="h1"></h1>
-    <div class="en">NORTH BLUE STUDIO · RESEARCH LOG</div>
+    <div class="en">NORTH BLUE STUDIO</div>
     <p data-i18n="lede"></p>
     <div class="stats">
-      <div class="stat"><b id="s-items"></b><span data-i18n="sItems"></span></div>
-      <div class="stat"><b id="s-last"></b><span data-i18n="sLast"></span></div>
       <div class="stat"><b>OP-18</b><span data-i18n="sFormat"></span></div>
+      <div class="stat"><b>11.28</b><span data-i18n="sBan"></span></div>
+      <div class="stat"><b id="s-last"></b><span data-i18n="sLast"></span></div>
     </div>
   </div>
   <div class="vert" aria-hidden="true">偉大なる航路への記録</div>
 </div></div>
 
-<nav class="ptabs" aria-label="Sections"><div class="in" role="tablist">
-  <button type="button" role="tab" id="pt-library" data-view="library"><span class="e">LIBRARY</span><span class="z" data-i18n="libZ"></span><span class="n" id="n-lib"></span></button>
-  <button type="button" role="tab" id="pt-news" data-view="news"><span class="e">NEWS</span><span class="z" data-i18n="newsZ"></span><span class="n" id="n-news"></span></button>
-</div></nav>
-
-<main>
-  <section class="block" id="v-library" role="tabpanel" aria-labelledby="pt-library"><div class="in">
-    <div class="tabs" id="tabs" role="group"></div>
-    <div class="grid" id="grid"></div>
-  </div></section>
-
-  <section class="block" id="v-news" role="tabpanel" aria-labelledby="pt-news" hidden><div class="in">
-    <ul class="news" id="news"></ul>
-  </div></section>
-</main>
+<nav class="htabs" aria-label="Sections"><div class="in" id="htabs" role="tablist"></div></nav>
+<main id="main"></main>
 
 <footer>
   <div class="in">
     <div><h3>ABOUT<span data-i18n="howZ"></span></h3><p data-i18n="aboutP"></p><p style="margin-top:8px"><a href="about/index.html" data-i18n="aboutLink"></a></p></div>
-    <div><h3>UPDATES<span data-i18n="accZ"></span></h3><ol id="how"></ol></div>
   </div>
   <div class="fine"><div class="in" data-i18n="fine"></div></div>
 </footer>
@@ -249,140 +288,141 @@ footer ol{padding-left:18px}
 /* One entry per tile. date YYYY-MM-DD · cat intel|deck|event|data · kind label · c1/c2 frame colours.
    links: url opens in a new tab; img opens in the in-page viewer. art: fan | bars | big | split. */
 const L = {red:"var(--l-red)",green:"var(--l-green)",blue:"var(--l-blue)",purple:"var(--l-purple)",black:"var(--l-black)",yellow:"var(--l-yellow)"};
+/* Sections in a fixed order. Inside a section, tiles keep the array order (strongest deck first), not date order.
+   fold:true = not recommended / superseded; shown as a compact folded list under the section. */
+const SECS = [
+  {id:"decks", e:"DECKS", zh:"卡组攻略", en:"Deck guides",
+   p:{zh:"只写梯队内的卡组，按强度排。", en:"Tiered decks only, strongest first."},
+   fold:{zh:"梯队外的卡组（不推荐）", en:"Outside the tiers (not recommended)"}},
+  {id:"matches", e:"MATCHES", zh:"对局复盘", en:"Match replays",
+   p:{zh:"高水平对局逐回合还原成牌桌动画，看节奏从哪里来。", en:"Top-level games rebuilt turn by turn as animated boards."}},
+  {id:"meta", e:"META", zh:"环境与牌表", en:"Meta & lists",
+   p:{zh:"11/28 亚洲禁卡表后的成绩。点领航卡看牌表。", en:"Results since the 11/28 Asia ban list. Tap a leader for its list."},
+   fold:{zh:"旧资料", en:"Archive"}},
+  {id:"tools", e:"TOOLS", zh:"工具", en:"Tools"}
+];
+const TIER = [["B Buggy",90,"OP09-042"],["B Rocks",78,"OP17-039"],["P Enel",70,"OP15-058"],["R Law",58,"OP14-001"],["RG Luffy",57,"OP13-001"]];
 const ITEMS = [
-  {date:"2026-12-03", cat:"tool", kind:"TOOL", c1:L.red, c2:L.purple, code:"WANT TO BUY · IMAGE MAKER",
-   art:{type:"binder", imgs:["cards/OP18-075.jpg","cards/OP18-021.jpg","cards/OP09-078.jpg"]},
-   zh:{t:"WTB 收卡图生成器", d:"贴上牌表（OPTCGSim 格式也行），点掉已经有的卡，一键下载带官方卡图、数量和 GOT 划线的 WTB 收卡图，可选原版或异画卡图，直接发到交易群。全部在浏览器里完成。"},
-   en:{t:"WTB image maker", d:"Paste a deck list (OPTCGSim format works), tap the cards you already have, and download a WTB image with official card art, quantities and GOT cross-outs. Base or parallel art per card. Runs entirely in your browser."},
-   links:[{zh:"打开工具",en:"Open tool",url:"tools/wtb/index.html",main:true}]},
-  {date:"2026-12-02", cat:"intel", kind:"REPLAY", c1:L.red, c2:L.blue, code:"RANKED · OP14-001 VS OP17-039",
-   art:{type:"vs", imgs:["cards/OP14-001.jpg","cards/OP17-039.jpg"]},
-   zh:{t:"经典对局：R Law 先攻每回合打进 B Rocks 1 血（牌桌动画）", d:"Diamond 天梯实况，R Law (OP14-001) 先攻胜 B Rocks (OP17-039)。11 个回合还原成滚动牌桌动画，数字全部取自模拟器对局记录：领航卡换力量值每回合多一个 7000、Jewelry Bonney 一张 3 个身体、L5 Stussy −4000 + Zoro 9000 清 Shiki、9 费 Law【速攻】收尾，附咚!! 账本。"},
-   en:{t:"Classic match: R Law first takes 1 life from B Rocks every turn (animated)", d:"Diamond's ranked stream, R Law (OP14-001) on the play beats B Rocks (OP17-039). Eleven turns rebuilt as a scroll-animated board with every number from the sim log: the leader power swap, Jewelry Bonney's three bodies, the Stussy −4000 + Zoro 9000 line on Shiki, and the 9-cost Law rush finish, plus a DON!! ledger."},
-   links:[{zh:"打开对局",en:"Open replay",url:"matches/ranked-law-rocks/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=Pzks9H_G7pU&t=1747s"}]},
-  {date:"2026-12-02", cat:"intel", kind:"REPLAY", c1:L.purple, c2:L.black, code:"HK COLISEUM R4 · OP15-058 VS OP09-042",
-   art:{type:"vs", imgs:["cards/OP15-058.jpg","cards/OP09-042.jpg"]},
-   zh:{t:"经典对局：P Enel 先攻一回合拆掉 B Buggy 的 Alvida（牌桌动画）", d:"HK Coliseum 第 4 轮，P Enel (OP15-058) 先攻胜 B Buggy (OP09-042)。13 个回合还原成滚动牌桌动画：先攻让 Buggy B2 空过、咚!!−1 先过牌再开领航卡效果、Gamma Knife + 两张 El Thor 打穿 Croc & Mihawk 保护、Kiten + Lightning Dragon 锁 Mihawk、把 Buggy 手牌拆到 0，附咚!! 账本。"},
-   en:{t:"Classic match: P Enel first breaks B Buggy's Alvida (animated)", d:"HK Coliseum round 4, P Enel (OP15-058) on the play beats B Buggy (OP09-042). Thirteen turns as a scroll-animated board: going first empties Buggy's turn 2, DON!! -1 draws before the leader refill, Gamma Knife + two El Thor through the Croc & Mihawk shield, Kiten + Lightning Dragon locking Mihawk, and Buggy's hand stripped to zero, plus a DON!! ledger."},
-   links:[{zh:"打开对局",en:"Open replay",url:"matches/hk-coliseum-r4-enel-buggy/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=Nco8McHJH6A"}]},
-  {date:"2026-12-02", cat:"intel", kind:"REPLAY", c1:L.blue, c2:L.black, code:"HK COLISEUM R2 · OP17-039 VS OP09-042",
-   art:{type:"vs", imgs:["cards/OP17-039.jpg","cards/OP09-042.jpg"]},
-   zh:{t:"经典对局：B Rocks 先攻顶住 B Buggy（牌桌动画）", d:"HK Coliseum 第 2 轮，B Rocks (OP17-039) 先攻胜 B Buggy (OP09-042)。13 个回合还原成滚动牌桌动画（血、场面对照录像，手牌推算），讲节奏从哪里来：先后手、Stussy 攻击还是锁、Shiki + Kyo 的 9 咚!! 回合、Boa 打手牌、1 + 9 咚!! 斩杀，附咚!! 账本。"},
-   en:{t:"Classic match: B Rocks first holds off B Buggy (animated)", d:"HK Coliseum round 2, B Rocks (OP17-039) on the play beats B Buggy (OP09-042). Thirteen turns rebuilt as a scroll-animated board (life and board checked against the video, hands estimated): where the tempo comes from, Stussy attack vs lock, the Shiki + Kyo 9 DON!! turn, Boa hitting the hand, the 1 + 9 DON!! lethal, plus a DON!! ledger."},
-   links:[{zh:"打开对局",en:"Open replay",url:"matches/hk-coliseum-r2-rocks-buggy/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=ct9O4K73JvU"}]},
-  {date:"2026-12-01", cat:"tool", kind:"TOOL", c1:L.blue, c2:L.red, code:"BANDAI TCG+ · EVENT FINDER",
-   art:{type:"binder", imgs:["cards/OP18-075.jpg","cards/OP17-022.jpg","cards/EB02-061.jpg"]},
-   zh:{t:"TCG+ 找赛助手", d:"用 Bandai TCG+ 找店赛和大赛：搜索链接生成、赛事种类、报名与取消流程、注意事项，加一个会标出时间撞车、快截止和竞争大的赛事比较表（资料只存在你的浏览器里）。"},
-   en:{t:"TCG+ event helper", d:"Find store events and big tournaments on Bandai TCG+: search-link builder, event types, apply and cancel steps, tips, and a compare table that flags clashes, deadlines and crowded events (saved only in your browser)."},
-   links:[{zh:"打开工具",en:"Open tool",url:"tools/tcg-plus/index.html",main:true}]},
-  {date:"2026-12-01", cat:"deck", kind:"GUIDE", c1:L.purple, c2:L.purple, code:"P ENEL · OP15-058",
-   art:{type:"fan", imgs:["cards/OP15-078.jpg","cards/OP15-058.jpg","cards/OP15-118.jpg"]},
-   zh:{t:"P Enel 完全攻略", d:"梯队内（HK Coliseum 冠军 14-2、METAHUB A 级 52%，先攻 59% / 后攻 43%）。北海参考构筑 50 张 + 10 张候补、领航卡咚!!循环、对 B Buggy / B Rocks 的逐回合沙盘推演（滚动时牌桌动画）、各对局先后攻与斩杀线、6 个录像要点。"},
-   en:{t:"P Enel complete guide", d:"In the tiers (HK Coliseum winner 14-2, METAHUB tier A 52%; 59% going first, 43% second). Twelve top lists compared with a reason for every card, the leader's DON!! loop, turn-by-turn sandbox games vs B Buggy and B Rocks, first/second picks and lethal lines for each matchup, and six video takeaways."},
-   links:[{zh:"打开攻略",en:"Open guide",url:"guides/p-enel/index.html",main:true}]},
-  {date:"2026-12-01", cat:"deck", kind:"MATCHUP", c1:L.blue, c2:L.blue, code:"B ROCKS VS B BUGGY · OP17-039 / OP09-042",
+  // DECKS
+  {sec:"decks", date:"2026-12-01", c1:L.blue, c2:L.blue, code:"B ROCKS VS B BUGGY · OP17-039",
    art:{type:"fan", imgs:["cards/OP17-054.jpg","cards/OP17-039.jpg","cards/EB05-021.jpg"]},
-   zh:{t:"B Rocks 对 B Buggy 对局攻略", d:"OP-18 环境 43 局战绩（19-24，先攻 6-4、后攻 6-10）、21 份 Rocks 上位牌表与对 Buggy 的副卡、6 个必学要点（先攻、Stussy 锁 Alvida、Shiki 战斗 KO、Hancock、Kyo、两张【防御不可】斩杀）、Buggy 威胁时间表、留牌与 HK Coliseum 实战回合记录。"},
-   en:{t:"B Rocks vs B Buggy matchup guide", d:"43 OP-18 games (19-24; 6-4 going first, 6-10 going second), 21 top Rocks lists and anti-Buggy flex slots, six key plays, Buggy's threat timeline, mulligans and a turn-by-turn HK Coliseum game."},
+   zh:{t:"B Rocks 怎么打赢 B Buggy", d:"环境里最常见的对局。先攻用 Stussy 锁 Alvida，第 4 回合出 Shiki，最后两张【防御不可】斩杀。"},
+   en:{t:"B Rocks vs B Buggy", d:"The most common matchup in the format. Lock Alvida with Stussy on the play, Shiki on turn 4, finish with two unblockable attackers."},
    links:[{zh:"打开攻略",en:"Open guide",url:"guides/rocks-vs-buggy/index.html",main:true}]},
-  {date:"2026-12-01", cat:"deck", kind:"GUIDE", c1:L.purple, c2:L.black, code:"PK GUNKO · OP18-060",
+  {sec:"decks", date:"2026-12-01", c1:L.purple, c2:L.purple, code:"P ENEL · OP15-058",
+   art:{type:"fan", imgs:["cards/OP15-078.jpg","cards/OP15-058.jpg","cards/OP15-118.jpg"]},
+   zh:{t:"P Enel 完全攻略", d:"HK Coliseum 冠军卡组。领航卡怎么把咚!!每回合用满，对 B Buggy、B Rocks 逐回合推到斩杀。"},
+   en:{t:"P Enel complete guide", d:"The HK Coliseum winner. How the leader spends every DON!! each turn, and turn-by-turn lines to lethal against B Buggy and B Rocks."},
+   links:[{zh:"打开攻略",en:"Open guide",url:"guides/p-enel/index.html",main:true}]},
+  {sec:"decks", date:"2026-12-01", c1:L.purple, c2:L.black, code:"PK GUNKO · OP18-060",
    art:{type:"fan", imgs:["cards/OP18-119.jpg","cards/OP18-060.jpg","cards/OP18-084.jpg"]},
-   zh:{t:"PK Gunko（紫黑军子宫）卡组攻略", d:"第二梯队、上限并列第一。香港 Coliseum Top 8 / Top 16，11/28 后 89 局战绩（55-34）、四地冠军牌表对照、北海参考构筑、每个主流对局的互动与节奏，以及 6 个 YouTube / 哔哩哔哩对局录像总结。"},
-   en:{t:"PK Gunko guide", d:"Tier 2 with a tied-best ceiling. HK Coliseum Top 8 and Top 16, 89 games since 11/28 (55-34), four winning lists compared, our build, interaction and tempo for each main matchup, and six YouTube and Bilibili match videos summarised."},
+   zh:{t:"PK Gunko 攻略", d:"上限最高的卡组之一。每个主流对局的节奏点和我们的构筑。"},
+   en:{t:"PK Gunko guide", d:"One of the highest ceilings in the format. Tempo points for every main matchup and our build."},
    links:[{zh:"打开攻略",en:"Open guide",url:"guides/pk-gunko/index.html",main:true}]},
-  {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.red, c2:L.blue, code:"NOT RECOMMENDED · RU KAROO · OP18-001",
-   art:{type:"fan", imgs:["cards/OP18-011.jpg","cards/OP18-001.jpg","cards/OP18-004.jpg"]},
-   zh:{t:"【不推荐】RU Karoo（红蓝鸭子）卡组攻略", d:"OP-18 新领航卡的 57 局战绩（对梯队 9-22、对 B Buggy 3-9）、日美两份冠军牌表对照、北海参考构筑（加 Mr.4 / Eyelashes、去 Usopp）、对主流卡组的卡位调整，以及对手用它时怎么打。"},
-   en:{t:"[Not recommended] RU Karoo guide", d:"57 games for the new OP-18 leader (9-22 vs tiered decks, 3-9 vs B Buggy), the JP and US winning lists compared, our build (adds Mr.4 and Eyelashes, drops Usopp), matchup tweaks and how to beat it."},
-   links:[{zh:"打开攻略",en:"Open guide",url:"guides/ru-karoo/index.html",main:true}]},
-  {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.purple, c2:L.purple, code:"NOT RECOMMENDED · P KAIDO · OP17-058",
-   art:{type:"fan", imgs:["cards/OP17-062.jpg","cards/OP17-058.jpg","cards/OP17-065.jpg"]},
-   zh:{t:"【不推荐】P Kaido 卡组攻略：OP-18 要怎么调整", d:"OP-17 强卡组在 OP-18 掉出亚洲上位的原因、11/27 后 23 局战绩（后攻 0-8）、禁卡表前后 52 份牌表对照、针对 B Buggy / B Rocks / PK Gunko 等主流的卡位增减，以及对手用它时怎么打。"},
-   en:{t:"[Not recommended] P Kaido guide: adjusting for OP-18", d:"Why the OP-17 power deck fell out of Asian top cuts, 23 games since 11/27 (0-8 going second), 52 lists compared, slot changes against B Buggy, B Rocks, PK Gunko and more, and how to beat it."},
-   links:[{zh:"打开攻略",en:"Open guide",url:"guides/p-kaido/index.html",main:true}]},
-  {date:"2026-11-30", cat:"intel", kind:"DOC", c1:L.blue, c2:L.blue, code:"OP-18 · 11/28 ASIA BAN LIST",
-   art:{type:"fan", imgs:["cards/OP17-039.jpg","cards/OP09-042.jpg","cards/OP15-058.jpg"]},
-   zh:{t:"OP-18 环境报告", d:"当前 OP-18 环境（11/28 亚洲禁卡表后）上位卡组分析，附 GP Franky (OP18-021) 卡表。"},
-   en:{t:"OP-18 meta report", d:"Top decks of the current OP-18 format after the 11/28 Asia ban list, with a GP Franky (OP18-021) list."},
-   links:[{zh:"打开报告",en:"Open report",url:"reports/op18-meta/index.html",main:true}]},
-  {date:"2026-12-01", cat:"intel", kind:"PAGE", c1:L.red, c2:L.blue, code:"63 LISTS · 25 LEADERS",
-   art:{type:"bars", rows:[["B Buggy",90,"OP09-042"],["B Rocks",78,"OP17-039"],["P Enel",70,"OP15-058"],["R Law",58,"OP14-001"],["RG Luffy",57,"OP13-001"]]},
-   zh:{t:"OP-18 牌表与工作室指数", d:"当前环境 25 个领航卡全部补齐，共 63 份上位牌表；每个卡组列最佳 50 张 + 10 张候补，其他牌表折叠。工作室指数按成绩、上限、出场、抗压分开看。"},
-   en:{t:"OP-18 lists and studio index", d:"All 25 leaders in the current format, 63 top lists. Each deck shows the best 50 plus 10 alternates, other lists collapsed. Studio index split into results, ceiling, play rate and resilience."},
-   links:[{zh:"打开页面",en:"Open page",url:"lists/op18/index.html",main:true}]},
-  {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.green, c2:L.purple, code:"GP FRANKY · OP18-021",
+  {sec:"decks", date:"2026-11-30", c1:L.green, c2:L.purple, code:"GP FRANKY · OP18-021",
    art:{type:"fan", imgs:["cards/OP18-034.jpg","cards/OP18-021.jpg","cards/OP18-075.jpg"]},
-   zh:{t:"GP Franky 卡组攻略", d:"禁卡表后战绩（SKYE 7-2、大阪 CS 两副四强、欧洲地区赛冠军）、五份上位牌表对照、卡位理由、起手节奏和对主流打法，事实与推测分开标注。"},
-   en:{t:"GP Franky deck guide", d:"Post-ban results (SKYE 7-2, two Osaka CS top 4s, an EU regional win), five top lists side by side, slot reasoning, opening plans and matchups. Facts and guesses are marked apart."},
+   zh:{t:"GP Franky 攻略", d:"专打 B Buggy 的卡组，大阪 CS 两副四强、欧洲地区赛冠军。起手节奏和对主流的打法。"},
+   en:{t:"GP Franky guide", d:"Built to beat B Buggy: two Osaka CS top 4s and an EU regional win. Openings and the main matchups."},
    links:[{zh:"打开攻略",en:"Open guide",url:"guides/gp-franky/index.html",main:true}]},
-  {date:"2026-11-30", cat:"deck", kind:"GUIDE", c1:L.green, c2:L.yellow, code:"GY ROBIN · EB05-010",
-   art:{type:"fan", imgs:["cards/EB05-016.jpg","cards/EB05-010.jpg","cards/EB05-055.jpg"]},
-   zh:{t:"GY Robin 卡组攻略", d:"11/28 后玩家战绩、两份带卡号牌表、卡位理由、起手节奏和对主流打法，事实与推测分开标注。"},
-   en:{t:"GY Robin deck guide", d:"Results since 11/28, two lists with card numbers, slot reasoning, opening plans and matchups. Facts and guesses are marked apart."},
-   links:[{zh:"打开攻略",en:"Open guide",url:"guides/gy-robin/index.html",main:true}]},
+  {sec:"decks", fold:true, date:"2026-11-30", thumb:"EB05-010", url:"guides/gy-robin/index.html",
+   zh:{t:"GY Robin", d:"店赛能赢，大赛打不过 B Buggy（3-7）。起手节奏和对主流的打法都在页里。"},
+   en:{t:"GY Robin", d:"Wins locals but loses to B Buggy (3-7) at big events. Openings and matchups inside."}},
+  {sec:"decks", fold:true, date:"2026-11-30", thumb:"OP18-001", url:"guides/ru-karoo/index.html",
+   zh:{t:"RU Karoo", d:"对梯队卡组 9-22，打不过 B Buggy。页面也写了对手用它时怎么打。"},
+   en:{t:"RU Karoo", d:"9-22 against tiered decks and loses to B Buggy. Also covers how to beat it."}},
+  {sec:"decks", fold:true, date:"2026-11-30", thumb:"OP17-058", url:"guides/p-kaido/index.html",
+   zh:{t:"P Kaido", d:"OP-18 掉出亚洲上位，后攻 0-8。页面也写了对手用它时怎么打。"},
+   en:{t:"P Kaido", d:"Fell out of Asian top cuts in OP-18, 0-8 going second. Also covers how to beat it."}},
+  // MATCHES
+  {sec:"matches", date:"2026-12-02", c1:L.purple, c2:L.black, code:"HK COLISEUM R4 · OP15-058 VS OP09-042",
+   art:{type:"vs", imgs:["cards/OP15-058.jpg","cards/OP09-042.jpg"]},
+   zh:{t:"P Enel 先攻拆掉 B Buggy", d:"Gamma Knife 加两张 El Thor 打穿 Croc & Mihawk，把 Buggy 手牌拆到 0。"},
+   en:{t:"P Enel on the play takes apart B Buggy", d:"Gamma Knife plus two El Thor through Croc & Mihawk, and Buggy's hand stripped to zero."},
+   links:[{zh:"看复盘",en:"Watch",url:"matches/hk-coliseum-r4-enel-buggy/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=Nco8McHJH6A"}]},
+  {sec:"matches", date:"2026-12-02", c1:L.blue, c2:L.black, code:"HK COLISEUM R2 · OP17-039 VS OP09-042",
+   art:{type:"vs", imgs:["cards/OP17-039.jpg","cards/OP09-042.jpg"]},
+   zh:{t:"B Rocks 先攻顶住 B Buggy", d:"Stussy 打还是锁、Shiki + Kyo 的 9 咚!! 回合、1 + 9 咚!! 斩杀。"},
+   en:{t:"B Rocks on the play holds off B Buggy", d:"Stussy attack or lock, the Shiki + Kyo 9 DON!! turn, and the 1 + 9 DON!! lethal."},
+   links:[{zh:"看复盘",en:"Watch",url:"matches/hk-coliseum-r2-rocks-buggy/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=ct9O4K73JvU"}]},
+  {sec:"matches", date:"2026-12-02", c1:L.red, c2:L.blue, code:"RANKED · OP14-001 VS OP17-039",
+   art:{type:"vs", imgs:["cards/OP14-001.jpg","cards/OP17-039.jpg"]},
+   zh:{t:"R Law 先攻每回合打进 B Rocks 1 血", d:"领航卡换力量值每回合多一个 7000，Stussy −4000 加 Zoro 清掉 Shiki，9 费 Law【速攻】收尾。"},
+   en:{t:"R Law on the play takes a life from B Rocks every turn", d:"The leader's power swap adds a 7000 attacker each turn, Stussy −4000 plus Zoro clears Shiki, and a 9-cost Law with Rush finishes."},
+   links:[{zh:"看复盘",en:"Watch",url:"matches/ranked-law-rocks/index.html",main:true},{zh:"原视频",en:"Video",url:"https://www.youtube.com/watch?v=Pzks9H_G7pU&t=1747s"}]},
+  // META
+  {sec:"meta", date:"2026-12-01", c1:L.red, c2:L.blue, code:"63 LISTS · 25 LEADERS",
+   art:{type:"bars", rows:TIER},
+   zh:{t:"OP-18 牌表与强度指数", d:"25 个领航卡、63 份上位牌表。每个卡组给最佳 50 张加 10 张候补，指数分成绩、上限、出场、抗压。"},
+   en:{t:"OP-18 lists and power index", d:"25 leaders, 63 top lists. Best 50 plus 10 alternates per deck; the index splits results, ceiling, play rate and resilience."},
+   links:[{zh:"看牌表",en:"Open lists",url:"lists/op18/index.html",main:true}]},
+  {sec:"meta", fold:true, date:"2026-11-30", thumb:"OP09-042", url:"reports/op18-meta/index.html",
+   zh:{t:"OP-18 环境速报（11/30）", d:"禁卡表后第一个周末的成绩，已并入牌表与强度指数。"},
+   en:{t:"OP-18 first-weekend report (11/30)", d:"Results from the first weekend after the ban list, now folded into the lists and index."}},
+  // TOOLS
+  {sec:"tools", date:"2026-12-03", c1:L.red, c2:L.purple, code:"WANT TO BUY · IMAGE MAKER",
+   art:{type:"binder", imgs:["cards/OP18-075.jpg","cards/OP18-021.jpg","cards/OP09-078.jpg"]},
+   zh:{t:"WTB 收卡图", d:"贴上牌表，点掉已有的卡，直接下载带卡图的 WTB 图。"},
+   en:{t:"WTB image maker", d:"Paste a list, tap what you already own, download a WTB image with card art."},
+   links:[{zh:"打开",en:"Open",url:"tools/wtb/index.html",main:true}]},
+  {sec:"tools", date:"2026-12-01", c1:L.blue, c2:L.red, code:"BANDAI TCG+ · EVENT FINDER",
+   art:{type:"binder", imgs:["cards/OP18-075.jpg","cards/OP17-022.jpg","cards/EB02-061.jpg"]},
+   zh:{t:"TCG+ 找赛助手", d:"在 Bandai TCG+ 上搜赛、报名，再用比较表挑出撞时间和快截止的比赛。"},
+   en:{t:"TCG+ event helper", d:"Search and sign up on Bandai TCG+, then use the compare table to catch clashes and deadlines."},
+   links:[{zh:"打开",en:"Open",url:"tools/tcg-plus/index.html",main:true}]},
 ];
 
-const CATS = {
-  all:{e:"ALL",zh:"全部",en:"Everything"}, intel:{e:"INTEL",zh:"情报",en:"Meta intel"},
-  deck:{e:"DECKS",zh:"卡组",en:"Decks"}, tool:{e:"TOOLS",zh:"工具",en:"Tools"}
-};
 const T = {
-  zh:{studio:"北海工作室 · OPTCG", h1:"北海工作室", lede:"ONE PIECE CARD GAME 竞技研究：环境报告、上位牌表和卡组攻略。每项都标日期，最新的排在最前面。",
-      sItems:"项成果", sLast:"最近更新", sFormat:"当前环境", newsZ:"更新记录", libZ:"资料一览",
-      howZ:"关于本站", accZ:"更新方式",
-      aboutP:"北海工作室是一个 ONE PIECE CARD GAME 竞技研究小组。这里放我们整理的环境报告、牌表和攻略。事实和推测分开标注，只采用当前环境的数据。",
+  zh:{studio:"北海工作室 · OPTCG", h1:"北海工作室", lede:"ONE PIECE CARD GAME 竞技研究：梯队卡组攻略、高水平对局复盘、上位牌表。",
+      sLast:"最近更新", sFormat:"当前环境", sBan:"禁卡表",
+      howZ:"关于本站", tierZ:"强度前五",
+      aboutP:"北海工作室是一个 ONE PIECE CARD GAME 竞技研究小组，只用当前环境的数据。",
       aboutLink:"关于本站与版权 →",
-      how:["每项成果都标日期，最新的排在最前面。","环境报告和牌表会随新比赛、新禁卡表更新；过期的数据会注明。"],
       fine:"北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。", close:"关闭"},
-  en:{studio:"北海 · OPTCG", h1:"North Blue Studio", lede:"ONE PIECE CARD GAME research: meta reports, top decklists and deck guides. Every item is dated, newest first.",
-      sItems:"items", sLast:"last update", sFormat:"current format", newsZ:"Update log", libZ:"Library",
-      howZ:"About", accZ:"Updates",
-      aboutP:"North Blue Studio is a small ONE PIECE CARD GAME research group. We publish meta reports, decklists and guides, with facts and guesses marked apart, using current-format data only.",
+  en:{studio:"北海 · OPTCG", h1:"North Blue Studio", lede:"ONE PIECE CARD GAME research: guides for tiered decks, top-level match replays and top lists.",
+      sLast:"last update", sFormat:"format", sBan:"ban list",
+      howZ:"About", tierZ:"Top five",
+      aboutP:"North Blue Studio is a small ONE PIECE CARD GAME research group. Current-format data only.",
       aboutLink:"About & copyright →",
-      how:["Every item is dated, newest first.","Reports and lists are updated after new events and ban lists; outdated data is marked."],
       fine:"North Blue Studio is a personal, non-commercial fan research site. It is not an official site and is not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI; card images come from the official ONE PIECE CARD GAME card list and are shown for commentary.", close:"Close"}
 };
 
-let lang = "zh", cat = "all", view = "library";
-const VIEWS = ["library","news"];
-function setView(v, push){
-  view = VIEWS.includes(v) ? v : "library";
-  VIEWS.forEach(k => {
-    document.getElementById("v-"+k).hidden = k!==view;
-    document.getElementById("pt-"+k).setAttribute("aria-selected", String(k===view));
-  });
-  if(push && location.hash !== "#"+view){ try{ history.replaceState(null,"","#"+view); }catch(e){ location.hash = view; } }
-}
+let lang = "zh";
+let cur = (location.hash||"").slice(1); if(!["decks","matches","meta","tools"].includes(cur)) cur = "decks";
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if(["decks","matches","meta","tools"].includes(h)){ cur = h; render(); } });
 try{ const s = localStorage.getItem("catalog-lang"); if(s==="en"||s==="zh") lang = s; }catch(e){}
 const el = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text!=null) n.textContent = text; return n; };
 const dot = d => d.replaceAll("-", ".");
-const sorted = () => ITEMS.map((it,i)=>({...it,n:i+1})).sort((a,b)=> b.date.localeCompare(a.date) || a.n-b.n);
-
+const img = (src) => { const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; return im; };
 
 function art(it){
   const a = el("div","art"); a.style.setProperty("--c1", it.c1);
-  a.append(el("div","kind", it.kind));
   const A = it.art;
   if(A.type==="fan"){
-    const f = el("div","fan"+(A.two?" two":""));
-    A.imgs.forEach(src => { const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; f.append(im); });
-    a.append(f);
+    const f = el("div","fan"); A.imgs.forEach(src => f.append(img(src))); a.append(f);
   } else if(A.type==="bars"){
     const b = el("div","bars"); const max = Math.max(...A.rows.map(r=>r[1]));
     A.rows.forEach(([name,v,id]) => { const r = el("div","bar"); const i = el("i"); i.style.width = (v/max*100)+"%";
-      const im = el("img"); im.src = "cards/"+id+".jpg"; im.alt = ""; im.loading = "lazy";
-      const track = el("div"); track.append(i); r.append(im, el("span",null,name), track, el("em",null,String(v))); b.append(r); });
+      const track = el("div"); track.append(i); r.append(img("cards/"+id+".jpg"), el("span",null,name), track, el("em",null,String(v))); b.append(r); });
     a.append(b);
-  } else if(A.type==="vs" || A.type==="binder"){
-    const w = el("div", A.type);
-    A.imgs.forEach((src,k) => { const im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; w.append(im);
-      if(A.type==="vs" && k===0) w.append(el("b",null,"VS")); });
-    a.append(w);
   } else {
-    if(A.type==="split") a.append(el("div","split"));
-    const big = el("div","big", A.text); a.append(big);
+    const w = el("div", A.type);
+    A.imgs.forEach((src,k) => { w.append(img(src)); if(A.type==="vs" && k===0) w.append(el("b",null,"VS")); });
+    a.append(w);
   }
   return a;
+}
+
+function tile(it){
+  const c = el("article","card"); c.style.setProperty("--c1", it.c1); c.style.setProperty("--c2", it.c2);
+  c.append(art(it), el("div","namebar", it[lang].t), el("div","code", it.code), el("p","desc", it[lang].d));
+  const foot = el("div","foot"); const links = el("div","links");
+  it.links.forEach(l => {
+    const n = el("a","btn"+(l.main?" main":""), l[lang]); n.href = l.url;
+    if(/^https?:/.test(l.url)){ n.target = "_blank"; n.rel = "noopener"; }
+    links.append(n);
+  });
+  foot.append(el("time",null,dot(it.date)), links); c.append(foot);
+  return c;
 }
 
 function render(){
@@ -390,41 +430,44 @@ function render(){
   document.documentElement.lang = lang==="zh" ? "zh-CN" : "en";
   document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t[n.dataset.i18n]; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
-  document.getElementById("how").replaceChildren(...t.how.map(s => el("li", null, s)));
-  document.getElementById("s-items").textContent = ITEMS.length;
-  const all = sorted();
-  document.getElementById("s-last").textContent = dot(all[0].date);
-  document.getElementById("n-lib").textContent = ITEMS.length;
-  document.getElementById("n-news").textContent = ITEMS.length;
+  document.getElementById("s-last").textContent = dot(ITEMS.map(i=>i.date).sort().pop()).slice(5);
 
-  const news = document.getElementById("news"); news.replaceChildren();
-  all.forEach(it => {
-    const li = el("li"); const l0 = it.links[0]; let b;
-    if(l0.img){ b = el("button","row"); b.type = "button"; b.onclick = () => showImg(l0.img, it[lang].t); }
-    else { b = el("a","row"); b.href = l0.url; if(/^https?:/.test(l0.url)){ b.target = "_blank"; b.rel = "noopener"; } }
-    b.append(el("time",null,dot(it.date)), el("span","tag "+it.cat, CATS[it.cat][lang==="zh"?"zh":"e"]), el("span","t",it[lang].t), el("span","arr","→"));
-    li.append(b); news.append(li);
-  });
-
-  const tabs = document.getElementById("tabs"); tabs.replaceChildren();
-  Object.keys(CATS).forEach(k => {
-    const b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(k===cat));
-    b.append(el("span","e",CATS[k].e), el("span","z",CATS[k][lang]));
-    b.onclick = () => { cat = k; render(); }; tabs.append(b);
-  });
-
-  const grid = document.getElementById("grid"); grid.replaceChildren();
-  all.filter(it => cat==="all" || it.cat===cat).forEach(it => {
-    const c = el("article","card"); c.style.setProperty("--c1", it.c1); c.style.setProperty("--c2", it.c2);
-    c.append(art(it), el("div","namebar", it[lang].t), el("div","code", it.code), el("p","desc", it[lang].d));
-    const foot = el("div","foot"); const links = el("div","links");
-    it.links.forEach(l => {
-      let n;
-      if(l.img){ n = el("button","btn"+(l.main?" main":""), l[lang]); n.type = "button"; n.onclick = () => showImg(l.img, it[lang].t+" · "+l[lang]); }
-      else { n = el("a","btn"+(l.main?" main":""), l[lang]); n.href = l.url; if(/^https?:/.test(l.url)){ n.target = "_blank"; n.rel = "noopener"; } }
-      links.append(n);
-    });
-    foot.append(el("time",null,dot(it.date)), links); c.append(foot); grid.append(c);
+  const bar = document.getElementById("htabs"); bar.replaceChildren();
+  SECS.forEach(S => { const b = el("button"); b.type = "button"; b.setAttribute("role","tab"); b.dataset.sec = S.id;
+    b.setAttribute("aria-selected", String(S.id===cur)); b.append(el("span","e",S.e), el("span","z",S[lang]||S.zh));
+    b.onclick = () => { cur = S.id; try{ history.replaceState(null,"","#"+cur); }catch(e){} render();
+      const top = document.querySelector(".htabs").getBoundingClientRect().top + scrollY; if(scrollY > top) scrollTo({top, behavior:"smooth"}); };
+    bar.append(b); });
+  const main = document.getElementById("main"); main.replaceChildren();
+  SECS.forEach(S => {
+    const sec = el("section","sec"); sec.id = S.id; sec.hidden = S.id!==cur; const inn = el("div","in");
+    const sh = el("div","sh"); const h2 = el("h2"); h2.append(el("span","e",S.e), el("span","z",S[lang]||S.zh)); sh.append(h2);
+    if(S.p) sh.append(el("p",null,S.p[lang])); inn.append(sh);
+    if(S.id==="meta"){
+      const tr = el("div","tier"); tr.setAttribute("aria-label", t.tierZ);
+      TIER.forEach(([name,v,id],k) => { const a = el("a"); a.href = "lists/op18/index.html";
+        const d = el("div"); d.append(el("em",null,String(v)), el("span",null,name), el("i",null,id)); a.append(img("cards/"+id+".jpg"), d); tr.append(a); });
+      inn.append(tr);
+    }
+    if(S.id==="meta"){
+      ITEMS.filter(i => i.sec===S.id && !i.fold).forEach(i => {
+        const r = el("div","lead"); const m = el("div"); m.append(el("b",null,i[lang].t), el("p",null,i[lang].d));
+        const a = el("a","btn main", i.links[0][lang]+" →"); a.href = i.links[0].url; r.append(m, a); inn.append(r); });
+    } else {
+      const grid = el("div","grid");
+      ITEMS.filter(i => i.sec===S.id && !i.fold).forEach(i => grid.append(tile(i)));
+      inn.append(grid);
+    }
+    const folded = ITEMS.filter(i => i.sec===S.id && i.fold);
+    if(folded.length){
+      const d = el("details","nbfold"); d.append(el("summary",null,S.fold[lang]+" · "+folded.length));
+      const ul = el("ul","rows");
+      folded.forEach(i => { const li = el("li"); const a = el("a"); a.href = i.url;
+        const m = el("div"); m.append(el("b",null,i[lang].t), el("small",null,i[lang].d));
+        a.append(img("cards/"+i.thumb+".jpg"), m, el("time",null,dot(i.date))); li.append(a); ul.append(li); });
+      d.append(ul); inn.append(d);
+    }
+    sec.append(inn); main.append(sec);
   });
 }
 
@@ -443,10 +486,7 @@ document.addEventListener("keydown", e => { if(e.key==="Escape") closeLb(); });
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
   lang = b.dataset.lang; try{ localStorage.setItem("catalog-lang", lang); }catch(e){} render();
 });
-document.querySelectorAll(".ptabs button").forEach(b => b.onclick = () => setView(b.dataset.view, true));
-window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
-setView(location.hash.slice(1));
 render();
 </script>
-<script src="nav.js?v=2"></script>
+<script src="nav.js?v=3"></script>
 </body></html>

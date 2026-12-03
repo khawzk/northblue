@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=4"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -88,6 +96,10 @@ html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
 .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
 .stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
 .stat b.l{color:var(--loss)}
+.norec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 2px;padding:8px 12px;border:2px solid var(--loss);background:color-mix(in srgb,var(--loss) 8%,transparent);max-width:560px}
+.norec b{font-weight:900;font-size:15px;letter-spacing:.12em;color:#fff;background:var(--loss);padding:2px 10px;white-space:nowrap}
+.norec>span{font-size:12.5px;line-height:1.6}
+
 .stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
 .stage{position:relative;height:460px}
 .stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
@@ -113,6 +125,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -262,6 +275,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <div class="eyebrow">DECK GUIDE</div>
     <h1><span class="zh">GY Robin 攻略</span><span class="en">GY Robin Guide</span></h1>
     <div class="sub">GREEN / YELLOW ROBIN · EB05-010</div>
+    <div class="norec" role="note"><b><span class="zh">不推荐</span><span class="en">NOT RECOMMENDED</span></b><span><span class="zh">店赛能赢，大赛打不过 B Buggy（3-7），不建议当大赛主卡组。</span><span class="en">Wins locals but loses to B Buggy (3-7); not a deck for big events.</span></span></div>
     <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
     <p class="lede"><span class="zh">一副「增加生命值 + 高【触发器】密度」的卡组。领航卡和 Nami、Sweet 3 Generals、Linlin 不断把卡组顶的卡放进生命值区，几乎每张卡都具有【触发器】，对手越打越容易翻出东西。日本有固定玩家，但在 CS 层级还没有亮眼成绩，对 B Buggy 的样本战绩偏差。</span><span class="en">A life-gain deck packed with Triggers. The leader, Nami, Sweet 3 Generals and Linlin keep adding cards to Life, and almost every card has a Trigger, so each hit the opponent lands can flip something. It has dedicated players in Japan but no strong CS results yet, and its sample record against B Buggy is poor.</span></p>
     <div class="stats">
@@ -290,18 +304,79 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols">
-    <div class="box f">
+  <div class="vlead">
+      <p><span class="zh">上限来自「生命值永远补得回来」。弱点是蓝色的回到手牌、置于卡组底部类移除不算「被 KO」，领航卡被动对 B Buggy 基本失效，和 3-7 的样本一致。</span><span class="en">The ceiling comes from always being able to refill Life. The weak spot: blue removal bounces or bottom-decks rather than K.O.s, so the leader's passive rarely fires against B Buggy, which fits the 3-7 sample.</span></p>
+      <p><span class="zh">如果亚洲大赛环境仍以 B Buggy、B Rocks 为主，GY Robin 适合店赛奇袭或当练习对手，不建议作为大赛主卡组。</span><span class="en">If big Asian events stay dominated by B Buggy and B Rocks, GY Robin is better as a shop-event surprise or a practice opponent than as a main deck for a major.</span></p>
+  </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
       <p><span class="zh">11/28–29 在 X 上找到约 15 位用 GY Robin 打标准赛的玩家（日本为主，美国 1 位，西班牙地区赛前 32 有 1 副）。马来西亚和香港搜不到 GY Robin 的帖子。</span><span class="en">About 15 players posted GY Robin results from standard events on 11/28–29: mostly Japan, one in the US, and one list in a Spanish regional top 32. Searches for Malaysia and Hong Kong found nothing.</span></p>
       <p><span class="zh">标准赛合计：对 B Buggy 3-7，对 B Rocks 3-3，对紫黑 Gunko 5-1（其中 4 局是交流会/自由对局）。</span><span class="en">Standard events combined: 3-7 vs B Buggy, 3-3 vs B Rocks, 5-1 vs PK Gunko (4 of those games were casual or free play).</span></p>
       <p><span class="zh">至少 2 个店赛冠军：@Saitoooou__K 11/29 自称「5 店连续优胜」；文教堂あきる野店 4 人标准赛冠军「ピオナ」，评语「10 シャン強い」。</span><span class="en">At least two shop wins: @Saitoooou__K claims five shop wins in a row as of 11/29, and "Piona" won a 4-player standard event at Bunkyodo Akiruno ("10-cost Shanks is strong").</span></p>
-    </div>
-    <div class="box g">
-      <p><span class="zh">上限来自「生命值永远补得回来」。弱点是蓝色的回到手牌、置于卡组底部类移除不算「被 KO」，领航卡被动对 B Buggy 基本失效，和 3-7 的样本一致。</span><span class="en">The ceiling comes from always being able to refill Life. The weak spot: blue removal bounces or bottom-decks rather than K.O.s, so the leader's passive rarely fires against B Buggy, which fits the 3-7 sample.</span></p>
-      <p><span class="zh">如果亚洲大赛环境仍以 B Buggy、B Rocks 为主，GY Robin 适合店赛奇袭或当练习对手，不建议作为大赛主卡组。</span><span class="en">If big Asian events stay dominated by B Buggy and B Rocks, GY Robin is better as a shop-event surprise or a practice opponent than as a main deck for a major.</span></p>
-    </div>
-  </div>
+  </div></details>
 </div></section>
+<!-- vsmeta:start -->
+<section class="block" id="vsmeta"><div class="in">
+<style>
+html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!important}
+.nbv{--t-bg:#fff;--t-ink:#0f1720;--t-mut:#5d6977;--t-rule:#dfe3e8;--fav:#0f8a50;--unf:#c62a35;--evn:#5d6977;--favt:rgba(15,138,80,.07);--unft:rgba(198,42,53,.07);--evnt:rgba(93,105,119,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}}
+:root[data-theme="dark"] .nbv{--t-bg:#111c2d;--t-ink:#e8edf3;--t-mut:#97a3b3;--t-rule:#233149;--fav:#4cc786;--unf:#ff6b6b;--evn:#97a3b3;--favt:rgba(76,199,134,.08);--unft:rgba(255,107,107,.08);--evnt:rgba(151,163,179,.05)}
+.nbv{color:var(--t-ink)}
+.nbv .vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 26px;align-items:stretch}
+.nbv .hb{position:relative;aspect-ratio:2;border-radius:10px;overflow:hidden;border:1px solid var(--t-rule)}
+.nbv .hb::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,18,30,.55) 0%,rgba(10,18,30,0) 45%)}
+.nbv .hn{position:absolute;z-index:2;left:16px;bottom:12px;color:#fff}
+.nbv .hn b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.nbv .hn i{font:normal 11px "JetBrains Mono",ui-monospace,monospace;opacity:.85}
+.nbv .vst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nbv .vst>div{border:1px solid var(--t-rule);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--t-bg)}
+.nbv .vst>div>span{font-size:11px;color:var(--t-mut);letter-spacing:.1em}
+.nbv .vst b{font:400 32px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.nbv .vst small{font-size:11px;color:var(--t-mut)}
+.nbv .vbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px}
+.nbv .vbar h3{margin:0;font-size:16px;font-weight:900}
+.nbv .vchips{display:flex;gap:6px;flex-wrap:wrap}
+.nbv .vchips>span{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.nbv .fav{color:var(--fav)}.nbv .unf{color:var(--unf)}.nbv .evn{color:var(--evn)}
+.nbv .vg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.nbv .vg li{position:relative;border-radius:10px;overflow:hidden;min-width:0;border:1px solid var(--t-rule);background:linear-gradient(180deg,var(--t-bg) 55%,var(--evnt) 100%),var(--t-bg);transition:box-shadow .2s,transform .2s}
+.nbv .vg li.fav{background:linear-gradient(180deg,var(--t-bg) 50%,var(--favt) 100%),var(--t-bg)}
+.nbv .vg li.unf{background:linear-gradient(180deg,var(--t-bg) 50%,var(--unft) 100%),var(--t-bg)}
+.nbv .vg li:hover{box-shadow:0 10px 22px -14px rgba(11,37,69,.45);transform:translateY(-2px)}
+.nbv .ban{position:relative;aspect-ratio:1.6;overflow:hidden;border-bottom:3px solid var(--t-rule)}
+.nbv li.fav .ban{border-bottom-color:var(--fav)}.nbv li.unf .ban{border-bottom-color:var(--unf)}
+.nbv .ban img{transition:scale .5s ease}.nbv .vg li:hover .ban img{scale:1.05}
+.nbv .vb{padding:8px 10px 10px}
+.nbv .vb b{display:block;color:var(--t-ink);font-size:13.5px;font-weight:900;line-height:1.3}
+.nbv .vb b i{font:normal 10px "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut);margin-left:5px;font-weight:400}
+.nbv .vp{display:block;font:400 32px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;margin-top:4px}
+.nbv .vn{display:block;font-size:11px;color:var(--t-mut)}
+.nbv .vs{display:block;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--t-mut)}
+.nbv .vfoot{font-size:12px;color:var(--t-mut);margin:12px 0 0}
+@media (max-width:900px){.nbv .vg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.nbv .vh{grid-template-columns:1fr;gap:8px}.nbv .vst{gap:6px}.nbv .vst b{font-size:26px}.nbv .vst>div{padding:8px 12px}
+ .nbv .vg{gap:6px}.nbv .vb{padding:5px 6px 8px}.nbv .vb b{font-size:11.5px}.nbv .vb b i{display:none}.nbv .vp{font-size:25px}.nbv .vs{font-size:9.5px}.nbv .vn{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.nbv .ban img,.nbv .vg li{transition:none}}
+</style>
+<div class="sh"><h2><span class="e">VS META</span><span class="z"><span class="zh">对环境前 15 名</span><span class="en">Against the 15 most played</span></span></h2></div>
+<div class="nbv"><div class="vh"><div class="hb" data-crop="125" data-ar="2" data-cy="32" data-max="170" data-f="45,17"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/EB05-010.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/EB05-010.jpg'" alt="GY Robin" loading="lazy"><div class="hn"><b>GY Robin</b><i>EB05-010</i></div></div><div class="vst"><div><span class="zh">胜率</span><span class="en">Win rate</span><b>48.9%</b><small>±1.0</small></div><div><span class="zh">对局数</span><span class="en">Games</span><b>10,502</b><small><span class="zh">天梯</span><span class="en">ladder</span></small></div><div><span class="zh">先攻</span><span class="en">Going 1st</span><b>49.3%</b><small>5,340 <span class="zh">局</span><span class="en">games</span></small></div><div><span class="zh">后攻</span><span class="en">Going 2nd</span><b>48.5%</b><small>5,159 <span class="zh">局</span><span class="en">games</span></small></div></div></div><div class="vbar"><h3><span class="zh">GY Robin 对环境出场最多的 15 个领航卡</span><span class="en">GY Robin vs the 15 most-played leaders</span></h3><div class="vchips"><span class="fav">3 <span class="zh">优势</span><span class="en">favored</span></span><span class="evn">6 <span class="zh">均势</span><span class="en">even</span></span><span class="unf">6 <span class="zh">劣势</span><span class="en">unfavored</span></span></div></div><ul class="vg"><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="33,39"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-060.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-060.jpg'" alt="" loading="lazy"></div><div class="vb"><b>PK Gunko<i>OP18-060</i></b><span class="vp evn">49.5%</span><span class="vn">1,298 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 47% · <span class="zh">后</span><span class="en">2nd</span> 53%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP17-039.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP17-039.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Rocks<i>OP17-039</i></b><span class="vp evn">49.6%</span><span class="vn">1,148 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 51% · <span class="zh">后</span><span class="en">2nd</span> 48%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="57,32"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-042.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-042.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Buggy<i>OP09-042</i></b><span class="vp fav">57.8%</span><span class="vn">868 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 63% · <span class="zh">后</span><span class="en">2nd</span> 54%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="56,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-021.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-021.jpg'" alt="" loading="lazy"></div><div class="vb"><b>GP Franky<i>OP18-021</i></b><span class="vp evn">50.8%</span><span class="vn">762 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 45% · <span class="zh">后</span><span class="en">2nd</span> 59%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,19"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST10-002.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST10-002.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RP Luffy<i>ST10-002</i></b><span class="vp unf">24.4%</span><span class="vn">676 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 24% · <span class="zh">后</span><span class="en">2nd</span> 24%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,22"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-079.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-079.jpg'" alt="" loading="lazy"></div><div class="vb"><b>YB Spandam<i>OP18-079</i></b><span class="vp fav">58.0%</span><span class="vn">541 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 53% · <span class="zh">后</span><span class="en">2nd</span> 65%</span></div></li><li class="fav"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="48,15"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP15-058.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP15-058.jpg'" alt="" loading="lazy"></div><div class="vb"><b>P Enel<i>OP15-058</i></b><span class="vp fav">63.2%</span><span class="vn">525 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 75% · <span class="zh">后</span><span class="en">2nd</span> 54%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="30,29"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP14-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP14-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>R Law<i>OP14-001</i></b><span class="vp evn">53.0%</span><span class="vn">536 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 63% · <span class="zh">后</span><span class="en">2nd</span> 48%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="37,33"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy<i>OP13-001</i></b><span class="vp unf">31.0%</span><span class="vn">436 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 27% · <span class="zh">后</span><span class="en">2nd</span> 34%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="38,24"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-041.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-041.jpg'" alt="" loading="lazy"></div><div class="vb"><b>B Ms. All Sunday<i>OP18-041</i></b><span class="vp unf">31.1%</span><span class="vn">344 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 38% · <span class="zh">后</span><span class="en">2nd</span> 26%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="52,31"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-022.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-022.jpg'" alt="" loading="lazy"></div><div class="vb"><b>G Luffy<i>OP18-022</i></b><span class="vp unf">40.7%</span><span class="vn">327 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 41% · <span class="zh">后</span><span class="en">2nd</span> 41%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="26,28"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP13-004.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP13-004.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RK Sabo<i>OP13-004</i></b><span class="vp unf">41.4%</span><span class="vn">280 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 39% · <span class="zh">后</span><span class="en">2nd</span> 46%</span></div></li><li class="unf"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="20,18"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/ST30-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/ST30-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RG Luffy & Ace<i>ST30-001</i></b><span class="vp unf">33.6%</span><span class="vn">244 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 34% · <span class="zh">后</span><span class="en">2nd</span> 34%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="21,23"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP18-001.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP18-001.jpg'" alt="" loading="lazy"></div><div class="vb"><b>RU Karoo<i>OP18-001</i></b><span class="vp evn">48.9%</span><span class="vn">190 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 44% · <span class="zh">后</span><span class="en">2nd</span> 55%</span></div></li><li class="evn"><div class="ban" data-crop="175" data-ar="1.6" data-cy="45" data-max="300" data-f="50,26"><img src="https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/OP09-081.png&amp;w=480&amp;output=jpg" onerror="this.onerror=null;this.src='../../cards/OP09-081.jpg'" alt="" loading="lazy"></div><div class="vb"><b>K Teach<i>OP09-081</i></b><span class="vp evn">56.9%</span><span class="vn">144 <span class="zh">局</span><span class="en">games</span></span><span class="vs"><span class="zh">先</span><span class="en">1st</span> 51% · <span class="zh">后</span><span class="en">2nd</span> 67%</span></div></li></ul><p class="vfoot"><span class="zh">METAHUB 天梯 11/15–12/02，GY Robin 视角。误差范围整段在 50% 以上才算优势，整段在 50% 以下才算劣势。</span><span class="en">METAHUB ladder 2026-11-15 to 2026-12-02, from GY Robin's side. Favored or unfavored only when the margin of error stays clear of 50%.</span></p></div>
+</div></section>
+<!-- vsmeta:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
@@ -490,20 +565,20 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组的打法</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩来自上面的 11/28–29 标准赛样本；打法还要实战验证。</span><span class="en">Records are the 11/28–29 standard sample above; plans still need testing.</span></p></div>
-  <div class="mus">
-    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score l">3-7</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi avx">…</span><span>其他</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score l">3-7</span></div>
       <p><span class="zh">蓝色移除多是回到手牌、置于卡组底部，不算 KO，领航卡被动增加不了生命值。改靠 Nami、Sweet 3、Linlin 直接增加生命值，保留反击值 2000 的卡，Gloriosa 留到斩杀回合。可以测试 OP18-031 Nico Robin（对方回合中角色要被效果移除时改为将它置为休息状态）。这张还没人实战过。</span><span class="en">Blue removal bounces or bottom-decks, which isn't a K.O., so the passive gains nothing. Gain Life through Nami, Sweet 3 Generals and Linlin, hold 2000 counters, and keep Gloriosa for the lethal turn. Worth testing: OP18-031 Nico Robin, which rests itself to save a Character from removal on the opponent's turn. Our idea only; nobody has played it here.</span></p></article>
-    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">3-3</span></div>
+<article class="mu tabp" id="mu-2"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">3-3</span></div>
       <p><span class="zh">正式比赛 0-3，2 胜都是交流会。打法同 B Buggy：少依赖被动，抢在对手展开前用 Shanks 将对手全场置为休息状态打一波。</span><span class="en">0-3 in real events; both wins were casual. Play it like B Buggy: rely less on the passive and use Shanks to rest their board before they set up.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
       <p><span class="zh">11/28 后没有对局记录。P Enel 在工作室指数里上限 90、抗压 94，是强卡组。GY Robin 能不断补充生命值，理论上能拖长局面，要先打几局再下结论。</span><span class="en">No games found after 11/28. P Enel scores 90 ceiling and 94 resilience in the studio index. GY Robin can keep refilling Life and drag games out in theory; play some games before judging.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">1-0</span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">1-0</span></div>
       <p><span class="zh">红色主要靠战斗和 KO，正好触发被动。小角色让对手攻击，每回合换 1 点生命值。Sweet 3 的 −3000 和 Rayleigh 处理关键角色。</span><span class="en">Red wins through battle and K.O.s, which feed the passive. Let small Characters get hit and trade them for Life each turn. Sweet 3 Generals' −3000 and Rayleigh handle key threats.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score na"><span class="zh">无标准赛数据</span><span class="en">NO DATA</span></span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score na"><span class="zh">无标准赛数据</span><span class="en">NO DATA</span></span></div>
       <p><span class="zh">只有美国休闲场 1 胜。@Saitoooou__K 11/21 说 RG Luffy 被限制后用 GY Robin 连胜 17 场（禁卡表前，不计入）。绿色常攻击休息状态的角色，攻完用领航卡置为活动状态可以避开。</span><span class="en">Only one casual win in the US. On 11/21 @Saitoooou__K claimed a 17-game streak after RG Luffy was restricted (before the ban list, not counted). Green attacks rested Characters, so standing yours back up after attacking dodges that.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score" style="color:var(--win)">5-1</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score" style="color:var(--win)">5-1</span></div>
       <p><span class="zh">目前最好的对局。@Saitoooou__K 11/20 也说这个对局「五五开以上」。照常节奏打即可。</span><span class="en">The best matchup so far; @Saitoooou__K also called it even or better on 11/20. Play the normal curve.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">0-1</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">0-1</span></div>
       <p><span class="zh">只有 1 局（输给 EGB 涩谷冠军），先当未知对局。</span><span class="en">One game only (a loss to the Shibuya EGB winner). Treat it as unknown for now.</span></p></article>
   </div>
 </div></section>
@@ -569,6 +644,12 @@ document.getElementById("copyA").addEventListener("click", function(){
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
 
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../wtblink.js?v=1"></script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>
