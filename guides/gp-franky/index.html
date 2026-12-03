@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=8"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -377,6 +385,7 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 
 
+
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
   <div class="leader">
@@ -656,20 +665,20 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩：11/28 后强玩家公开战报；天梯：MetaHub 11/15–12/01，GP Franky 视角。打法全部待补。</span><span class="en">Records: strong players’ posts after 11/28; ladder: MetaHub 11/15–12/01, GP Franky side. All plans TBD.</span></p></div>
-  <div class="mus">
-    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score" style="color:var(--win)">13-2</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP18-060.jpg" alt="" loading="lazy"></span><span>PK Gunko</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score" style="color:var(--win)">13-2</span></div>
       <p><span class="zh">MetaHub 天梯 63.1%（1,481 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 63.1% (1,481 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">Ninja1k 5-0、ハネ 3-0、pironekogift 2-0、なかぶー 3-2。</span><span class="en">Ninja1k 5-0, ハネ 3-0, pironekogift 2-0, なかぶー 3-2.</span></p><p><span class="zh">Ninja1k 5-0，几乎都是后攻。SKYE：先攻大优；后攻只要对手没有完美曲线也还行。</span><span class="en">Ninja1k 5-0, almost all going second. SKYE: big favourite going first; fine going second unless they curve perfectly.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">2-0</span></div>
+<article class="mu tabp" id="mu-2"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">2-0</span></div>
       <p><span class="zh">MetaHub 天梯 39.7%（1,901 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 39.7% (1,901 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">12/02 日本两位冠军（pironekogift、ハネ）都是先攻赢 B Rocks。天梯和实战相反。</span><span class="en">Both 12/02 Japanese winners beat B Rocks going first. Ladder and real games disagree.</span></p><p><span class="zh">SKYE：我方先攻且有 Pudding 时很轻松；对手先攻时，只要对手 7 咚!!时没有 Shiki 也容易。这和 AI 模拟器的「对 Rocks 21%」完全相反，以实战为准。</span><span class="en">SKYE: easy going first with Pudding; going second, easy as long as they don't have Shiki at 7 DON. That flatly contradicts a simulator's 21%; we trust the games.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">3-1</span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">3-1</span></div>
       <p><span class="zh">MetaHub 天梯 42.3%（1,318 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 42.3% (1,318 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">なかぶー 大阪 CS 对 RP Luffy 3-1。</span><span class="en">なかぶー went 3-1 vs RP Luffy at the Osaka CS.</span></p><p><span class="zh">SKYE 原话：对 RP Luffy「sucks」，是这副牌最大的弱点。</span><span class="en">SKYE says the deck "sucks vs RP"; it is the biggest weakness.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
       <p><span class="zh">MetaHub 天梯 49.9%（1,007 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 49.9% (1,007 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score na"><span class="zh">无战报</span><span class="en">NO RECORD</span></span></div>
       <p><span class="zh">MetaHub 天梯 50.6%（1,034 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 50.6% (1,034 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">1-0</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">1-0</span></div>
       <p><span class="zh">MetaHub 天梯 43.0%（677 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 43.0% (677 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">马来西亚 Coliseum 前 16 赢 1 局。</span><span class="en">One win in the Malaysia Coliseum top 16.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm">PK Gunko<small>OP18-060</small></span><span class="score">2-0</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm">PK Gunko<small>OP18-060</small></span><span class="score">2-0</span></div>
       <p><span class="zh">MetaHub 天梯 48.0%（1,928 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 48.0% (1,928 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">马来西亚 Coliseum R1、ハネ 12/02 各赢 1 局。</span><span class="en">One win at the Malaysia Coliseum R1, one by ハネ on 12/02.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新战报重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
   </div>
 </div></section>
@@ -734,5 +743,11 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>

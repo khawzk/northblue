@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=8"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -369,6 +377,7 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 
 
+
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
   <div class="leader">
@@ -556,20 +565,20 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组的打法</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">战绩来自上面的 11/28–29 标准赛样本；打法还要实战验证。</span><span class="en">Records are the 11/28–29 standard sample above; plans still need testing.</span></p></div>
-  <div class="mus">
-    <article class="mu"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score l">3-7</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi avx">…</span><span>其他</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score l">3-7</span></div>
       <p><span class="zh">蓝色移除多是回到手牌、置于卡组底部，不算 KO，领航卡被动增加不了生命值。改靠 Nami、Sweet 3、Linlin 直接增加生命值，保留反击值 2000 的卡，Gloriosa 留到斩杀回合。可以测试 OP18-031 Nico Robin（对方回合中角色要被效果移除时改为将它置为休息状态）。这张还没人实战过。</span><span class="en">Blue removal bounces or bottom-decks, which isn't a K.O., so the passive gains nothing. Gain Life through Nami, Sweet 3 Generals and Linlin, hold 2000 counters, and keep Gloriosa for the lethal turn. Worth testing: OP18-031 Nico Robin, which rests itself to save a Character from removal on the opponent's turn. Our idea only; nobody has played it here.</span></p></article>
-    <article class="mu"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">3-3</span></div>
+<article class="mu tabp" id="mu-2"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">3-3</span></div>
       <p><span class="zh">正式比赛 0-3，2 胜都是交流会。打法同 B Buggy：少依赖被动，抢在对手展开前用 Shanks 将对手全场置为休息状态打一波。</span><span class="en">0-3 in real events; both wins were casual. Play it like B Buggy: rely less on the passive and use Shanks to rest their board before they set up.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
       <p><span class="zh">11/28 后没有对局记录。P Enel 在工作室指数里上限 90、抗压 94，是强卡组。GY Robin 能不断补充生命值，理论上能拖长局面，要先打几局再下结论。</span><span class="en">No games found after 11/28. P Enel scores 90 ceiling and 94 resilience in the studio index. GY Robin can keep refilling Life and drag games out in theory; play some games before judging.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">1-0</span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">1-0</span></div>
       <p><span class="zh">红色主要靠战斗和 KO，正好触发被动。小角色让对手攻击，每回合换 1 点生命值。Sweet 3 的 −3000 和 Rayleigh 处理关键角色。</span><span class="en">Red wins through battle and K.O.s, which feed the passive. Let small Characters get hit and trade them for Life each turn. Sweet 3 Generals' −3000 and Rayleigh handle key threats.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score na"><span class="zh">无标准赛数据</span><span class="en">NO DATA</span></span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score na"><span class="zh">无标准赛数据</span><span class="en">NO DATA</span></span></div>
       <p><span class="zh">只有美国休闲场 1 胜。@Saitoooou__K 11/21 说 RG Luffy 被限制后用 GY Robin 连胜 17 场（禁卡表前，不计入）。绿色常攻击休息状态的角色，攻完用领航卡置为活动状态可以避开。</span><span class="en">Only one casual win in the US. On 11/21 @Saitoooou__K claimed a 17-game streak after RG Luffy was restricted (before the ban list, not counted). Green attacks rested Characters, so standing yours back up after attacking dodges that.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score" style="color:var(--win)">5-1</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm"><span class="zh">紫黑 Gunko</span><span class="en">PK Gunko</span><small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span><span class="score" style="color:var(--win)">5-1</span></div>
       <p><span class="zh">目前最好的对局。@Saitoooou__K 11/20 也说这个对局「五五开以上」。照常节奏打即可。</span><span class="en">The best matchup so far; @Saitoooou__K also called it even or better on 11/20. Play the normal curve.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">0-1</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">0-1</span></div>
       <p><span class="zh">只有 1 局（输给 EGB 涩谷冠军），先当未知对局。</span><span class="en">One game only (a loss to the Shibuya EGB winner). Treat it as unknown for now.</span></p></article>
   </div>
 </div></section>
@@ -635,5 +644,11 @@ document.getElementById("copyA").addEventListener("click", function(){
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
 
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>

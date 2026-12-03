@@ -27,11 +27,12 @@
 
   function build(tabs) {
     var btns = [].slice.call(tabs.querySelectorAll(":scope > button"));
+    btns.forEach(function (b) { var i = b.querySelector("img"); if (i) i.loading = "eager"; });
     var n = btns.length; if (n < 3) return;
     var whl = document.createElement("div"); whl.className = "whl";
     var ring = document.createElement("div"); ring.className = "ring";
     var hub = document.createElement("div"); hub.className = "hub";
-    var himg = document.createElement("img"); himg.alt = ""; hub.setAttribute("data-crop", "260"); hub.setAttribute("data-cy", "50");
+    var himg = document.createElement("img"); himg.alt = ""; hub.setAttribute("data-crop", ""); hub.setAttribute("data-cy", "50");
     var hb = document.createElement("b"), hi = document.createElement("i");
     hub.append(himg);
     var wrap = document.createElement("div"); wrap.className = "whlw";

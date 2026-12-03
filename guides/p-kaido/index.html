@@ -24,7 +24,15 @@
 .nbs-foot a{color:#fff}
 @media (max-width:520px){.nbs-mark small{display:none}}
 </style>
-<script src="../../aa.js?v=8"></script>
+<script src="../../aa.js?v=10"></script>
+<style id="muswheel">
+.mus.otabs{display:block}.mus.otabs>.mu{max-width:760px}
+.avtabs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 8px;margin-bottom:6px;scrollbar-width:none}.avtabs::-webkit-scrollbar{display:none}
+.avtabs button{flex:0 0 auto;display:grid;justify-items:center;gap:4px;width:66px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.avi{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--rule);background:var(--sea,#eef2f6);display:grid;place-items:center;font-size:20px;transition:border-color .2s,transform .2s}
+.avtabs button.on{color:var(--ink)}.avtabs button.on .avi{border-color:var(--accent,var(--ink))}
+.js-tabs>.tabp{display:none}.js-tabs>.mu.tabp.on{display:block}
+</style>
 </head>
 <body>
 
@@ -390,6 +398,7 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 
 
+
 <section class="block" id="leader"><div class="in">
   <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
   <div class="leader">
@@ -644,28 +653,28 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 
 <section class="block" id="matchups"><div class="in">
   <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组：战绩与卡位调整</span><span class="en">Main decks: record and slot changes</span></span></h2><p class="note"><span class="zh">战绩是 11/27 后已知对局（P Kaido 视角）。「调整」是你那边这副卡组特别多时，在北海版上再怎么改。</span><span class="en">Records are known games since 11/27 from P Kaido's side. "Adjust" is how to tweak our build if that deck dominates your local field.</span></p></div>
-  <div class="mus">
-    <article class="mu"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score l">0-3</span></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi avx">…</span><span>其他</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP18-021.jpg" alt="" loading="lazy"></span><span>GP Franky</span></button><button type="button" role="tab" data-t="mu-8"><span class="avi avx">…</span><span>其他</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="lead2"><img src="cards/OP09-042.jpg" alt="" loading="lazy"><span class="nm">B Buggy<small>OP09-042</small></span></span><span class="score l">0-3</span></div>
       <p><span class="zh">领航卡把 5 张咚!!置为休息状态、废弃 1 张手牌，就能从手牌让 Cross Guild 角色卡登场，所以他们每回合都在不付费地铺大角色卡，还有蓝色的「回到手牌」处理。亚洲人数最多（马来西亚前 64 有 20 副）。</span><span class="en">Its leader rests 5 DON and discards to play a Cross Guild Character from hand, so they flood big bodies without paying cost, backed by blue bounce. Most played deck in Asia (20 in Malaysia's top 64).</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">Nola 3→4、OP01-094 1→2、Queen（OP17-065）3→4；减 OP17-063、Kaido（EB04-030）、OP17-062 各 1。</span><span class="en">Nola 3→4, OP01-094 1→2, Queen (OP17-065) 3→4; cut one each of OP17-063, Kaido (EB04-030) and OP17-062.</span></p></article>
-    <article class="mu"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score l">0-1</span></div>
+<article class="mu tabp" id="mu-2"><div class="top"><span class="lead2"><img src="cards/OP17-039.jpg" alt="" loading="lazy"><span class="nm">B Rocks<small>OP17-039</small></span></span><span class="score l">0-1</span></div>
       <p><span class="zh">领航卡攻击时废弃 1 张手牌，翻到 Rocks Pirates 就抽 2 张卡片，手牌很多；中后期是 Gloriosa、蓝 Kaido、Shiki、Newgate 这些大角色卡。Queen 锁不到（费用超过 5）。</span><span class="en">Its leader discards on attack and draws 2 on a Rocks hit, so they have big hands and late bodies like Gloriosa, blue Kaido, Shiki and Newgate that Queen can't lock (cost over 5).</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">ST34-004 2→3（基础力量值 0 + 加生命值）、OP17-063 1→2；减 OP01-094 和 1 张 Queen（OP17-065）。</span><span class="en">ST34-004 2→3 (base power 0 plus Life), OP17-063 1→2; cut OP01-094 and one Queen (OP17-065).</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm">PK Gunko<small><span class="zh">紫黑 · </span><span class="en">P/Black · </span>OP18-060</small></span></span><span class="score l">0-3</span></div>
+<article class="mu tabp" id="mu-3" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="lead2"><img src="cards/OP18-060.jpg" alt="" loading="lazy"><span class="nm">PK Gunko<small><span class="zh">紫黑 · </span><span class="en">P/Black · </span>OP18-060</small></span></span><span class="score l">0-3</span></div>
       <p><span class="zh">角色卡从废弃区登场时领航卡抽 2 废 1；Saint Killingham 被 K.O. 会从废弃区回来，SR Gunko 也会从废弃区叫人。K.O. 等于帮他们。</span><span class="en">Its leader draws 2/discards 1 whenever a Character is played from trash; Saint Killingham returns from trash when K.O.'d and SR Gunko recurs bodies. K.O.ing feeds them.</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">OP01-094 拿掉，Queen（OP17-065）3→4、OP07-076 2→3（置为休息状态，不是 K.O.）。用「不能攻击 / 置为休息状态 / 基础力量值 0」处理，不用 K.O.。</span><span class="en">Drop OP01-094; Queen (OP17-065) 3→4, OP07-076 2→3 (rests, not K.O.). Answer with can't-attack, rest and base-power-0 effects instead of K.O.</span></p></article>
-    <article class="mu" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP15-058.jpg" alt="" loading="lazy"><span class="nm">P Enel<small>OP15-058</small></span></span><span class="score na"><span class="zh">无数据</span><span class="en">NO DATA</span></span></div>
       <p><span class="zh">咚!!卡组只有 6 张，第 2 回合起领航卡一次加满咚!!并把 4 张附加给 1 张角色卡，香港冠军卡组。他们的 Mamaragan 只能置为休息状态 5000 以下的角色卡，King（7000）不受影响。</span><span class="en">6-card DON deck; from turn 2 its leader fills DON and gives 4 to one Character. Hong Kong winner. Their Mamaragan only rests 5000-or-less, so King (7000) is safe.</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">对方回合一定用领航卡 -2000 打低那张被附加 4 张咚!!的角色卡；OP17-076 2→3。</span><span class="en">Always use the leader's −2000 on their turn against the Character holding 4 DON; OP17-076 2→3.</span></p></article>
-    <article class="mu" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score">1-2</span></div>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-red)"><div class="top"><span class="lead2"><img src="cards/OP14-001.jpg" alt="" loading="lazy"><span class="nm">R Law<small>OP14-001</small></span></span><span class="score">1-2</span></div>
       <p><span class="zh">领航卡交换 2 张 Supernovas / Heart Pirates 角色卡的基础力量值，马来西亚冠军卡组。用过的玩家说 Law「对 Kaido 还算好打」，赢的那局是先攻。</span><span class="en">Its leader swaps base power between two Supernovas/Heart Pirates. Malaysia winner. A Kaido player says Law is "still manageable"; the win was going first.</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">北海版不用改。注意 ST34-004 的「基础力量值变为 0」可能被他们交换走，优先用 Kaido（EB04-030）置为休息状态。</span><span class="en">No change. ST34-004's base-power-0 can be swapped away by their leader, so prefer resting with Kaido (EB04-030).</span></p></article>
-    <article class="mu" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score">1-1</span></div>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="lead2"><img src="cards/OP13-001.jpg" alt="" loading="lazy"><span class="nm">RG Luffy<small>OP13-001</small></span></span><span class="score">1-1</span></div>
       <p><span class="zh">对方回合把咚!!置为休息状态，每 1 张给领航卡或 Straw Hat Crew 角色卡 +2000，所以打领航卡很难。11/28 起不能和 Bonney（EB05-001）同组，变弱了。</span><span class="en">On your attacks it rests DON for +2000 each, so its leader is hard to hit. Since 11/28 it can't run Bonney (EB05-001) and is weaker.</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">不用改。主攻对手角色卡而不是领航卡；Lead Performers 和 ST34-004 的加生命值很重要。</span><span class="en">No change. Attack their Characters rather than the leader; Life gain from Lead Performers and ST34-004 matters.</span></p></article>
-    <article class="mu" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score">1-1</span></div>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="lead2"><img src="cards/OP18-021.jpg" alt="" loading="lazy"><span class="nm">GP Franky<small>OP18-021</small></span></span><span class="score">1-1</span></div>
       <p class="adj"><b><span class="zh">待补</span><span class="en">TBD</span></b><span class="zh">对 GP Franky 的打法待补：Franky 版本刚成熟，各卡组的对策还在变，1–2 周后按新战报重写。（2026.12.03）</span><span class="en">Plan vs GP Franky to be rewritten: the Franky build has just settled and answers are still changing; we will rewrite it in 1–2 weeks from new results. (2026.12.03)</span></p></article>
-    <article class="mu"><div class="top"><span class="lead2"><span class="nm">B All Sunday<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span></span><span class="score l">0-2</span></div>
+<article class="mu tabp" id="mu-8"><div class="top"><span class="lead2"><span class="nm">B All Sunday<small><span class="zh">卡号待查</span><span class="en">ID tbc</span></small></span></span><span class="score l">0-2</span></div>
       <p><span class="zh">日本 11/29 起店赛冠军变多，两局都是 P Kaido 后攻输。还没查到马来西亚/香港的上位牌表。</span><span class="en">Rising in Japanese shops since 11/29; both games lost going second. No Malaysia/Hong Kong top lists yet.</span></p>
       <p class="adj"><b>ADJUST</b><span class="zh">资料不足，先当 B Buggy 处理（Nola 4 张）。</span><span class="en">Too little data; treat like B Buggy (4 Nola).</span></p></article>
   </div>
@@ -753,5 +762,11 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script>document.querySelectorAll('.otabs').forEach(function(box){const w=box.querySelector('.avtabs');if(!w)return;box.classList.add('js-tabs');
+const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>b.classList.toggle('on',b.dataset.t===id));box.querySelectorAll(':scope>.tabp').forEach(a=>a.classList.toggle('on',a.id===id));window.dispatchEvent(new Event('scroll'));if(scroll)w.scrollIntoView({block:'start'});}
+bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
+function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
 <script src="../../nav.js?v=2"></script>
+<script src="../../wheel.js?v=3"></script>
 </body></html>

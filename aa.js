@@ -11,6 +11,12 @@
     var src = img.getAttribute("src") || "";
     var m = src.match(RE);
     if (!m || !map[m[1]]) return;
+    if (NOAA[m[1]] && img.parentElement && img.parentElement.matches(".avi,.thumb,.lthumb,[data-crop]")) {
+      img.dataset.aa = "base";                         // 头像用官方原画（异画里看不到脸）
+      img.onerror = function(){ img.onerror = null; img.src = src; };
+      img.src = "https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/" + m[1] + ".png&w=480&output=jpg";
+      return;
+    }
     img.dataset.aa = map[m[1]];
     img.onerror = function(){ img.onerror = null; img.src = src; };   // 异画图打不开就退回原版
     img.src = BASE + map[m[1]] + ".jpg";
@@ -18,17 +24,18 @@
 
   /* 头像/横幅裁切：按角色脸的位置裁（fx, fy = 脸在卡图上的位置，百分比，按实际显示的异画版）。
      容器：.avi .thumb .lthumb（正方形）或 [data-crop]（data-crop=放大倍数%，data-ar=容器宽高比）。 */
-  var FOCUS = {"EB05-010":[72,28],"OP01-003":[48,32],"OP05-002":[52,26],"OP05-077":[50,25],"OP09-042":[50,22],"OP09-081":[45,30],
-    "OP10-003":[42,30],"OP12-061":[53,30],"OP13-001":[48,30],"OP13-004":[35,22],"OP13-079":[42,32],"OP14-001":[48,32],"OP15-058":[55,22],
-    "OP15-074":[45,16],"OP16-022":[50,15],"OP16-079":[47,13],"OP17-020":[40,30],"OP17-039":[55,30],"OP17-058":[40,28],"OP18-001":[40,20],
-    "OP18-021":[55,33],"OP18-022":[35,22],"OP18-041":[50,36],"OP18-060":[22,34],"OP18-064":[45,30],"OP18-079":[38,18],"ST07-001":[42,35],
-    "ST10-002":[45,25],"ST10-010":[45,44],"ST30-001":[22,17]};
-  var RE2 = /((?:[A-Z]{1,5}\d{0,2})-\d{3})(?:_p\d+)?\.jpg/;
+  // [x%, y%, 头像放大倍数]：脸中心在卡图上的位置（12/03 按网格逐张量过）。FOCUS 是异画，BASEF 是官方原画。
+  var FOCUS = {"EB05-010":[66,38,150],"OP01-003":[47,37,200],"OP05-002":[57,30,280],"OP05-077":[61,25,350],"OP09-042":[57,11,380],"OP09-081":[50,28,180],"OP10-003":[35,36,260],"OP12-061":[62,26,300],"OP13-001":[47,36,180],"OP13-004":[37,26,300],"OP13-079":[36,35,200],"OP14-001":[44,38,260],"OP15-058":[52,24,300],"OP15-074":[27,19,260],"OP16-022":[45,16,340],"OP16-079":[34,17,320],"OP17-020":[62,34,190],"OP17-039":[50,35,170],"OP17-058":[48,30,230],"OP18-001":[16,23,330],"OP18-022":[33,26,260],"OP18-041":[46,34,380],"OP18-060":[29,38,300],"OP18-064":[25,18,260],"OP18-079":[32,21,260],"ST07-001":[42,35],"ST10-002":[45,25],"ST10-010":[62,27,300],"ST30-001":[14,17,360]};
+  var BASEF = {"OP18-060":[33,39],"OP17-039":[56,15],"OP09-042":[57,32,220],"OP18-021":[56,15,260],"ST10-002":[48,19],"OP18-079":[30,22],"OP15-058":[48,15],"OP14-001":[30,29],"OP13-001":[37,33],"EB05-010":[45,17],"OP18-041":[38,24],"OP18-022":[52,31],"OP13-004":[26,28],"ST30-001":[20,18],"OP18-001":[21,23],"OP09-081":[50,26],"OP17-058":[48,32]};
+  // 异画里看不到脸的，头像改用原画
+  var NOAA = {"OP18-021":1,"OP09-042":1};
+  var RE2 = /((?:[A-Z]{1,5}\d{0,2})-\d{3})(?:_p\d+)?\.(?:jpg|png)/;
   function crop(img){
     var box = img.parentElement; if (!box || !box.matches(".avi,.thumb,.lthumb,[data-crop]")) return;
     var m = (img.getAttribute("src") || "").match(RE2), fa = box.getAttribute("data-f");
-    var f = fa ? fa.split(",").map(Number) : ((m && FOCUS[m[1]]) || [50, 25]);
-    var z = parseFloat(box.getAttribute("data-crop")) || 300, ar = parseFloat(box.getAttribute("data-ar")) || 1;
+    var isAA = /\/aa\//.test(img.getAttribute("src") || "");
+    var f = fa ? fa.split(",").map(Number) : ((m && (isAA ? FOCUS : BASEF)[m[1]]) || [50, 25]);
+    var z = parseFloat(box.getAttribute("data-crop")) || f[2] || 300, ar = parseFloat(box.getAttribute("data-ar")) || 1;
     var cy = parseFloat(box.getAttribute("data-cy")) || 50, K = 88 / 63 * ar;
     var cap = parseFloat(box.getAttribute("data-max")) || 340;
     // 自动加大放大倍数，保证脸点正好落在 (50%, cy)，不会被卡边夹住
@@ -36,7 +43,7 @@
     var zy = Math.max(100 * cy / Math.max(1, f[1]), 100 * (100 - cy) / Math.max(1, 100 - f[1])) / K;
     z = Math.min(cap, Math.max(z, zx, zy));
     // 官方原图有 SAMPLE 水印（约卡高 44% 起）：放得下就让窗口底边停在水印上方
-    if (!/\/aa\//.test(img.getAttribute("src") || "") && f[1] < 40) {
+    if (!isAA && f[1] < 40) {
       var zb = (100 - cy) / (0.44 - f[1] / 100) / K;
       if (zb <= cap) z = Math.max(z, zb);
     }
