@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WTB Image Maker · North Blue Studio</title>
+<meta name="description" content="Paste a ONE PIECE CARD GAME deck list, tick the cards you already have, and download a WTB (want to buy) image with official card art. Free, runs in your browser.">
+<meta property="og:title" content="WTB Image Maker · North Blue Studio">
+<meta property="og:description" content="Turn a OPTCG deck list into a WTB image with card art, quantities and crossed-out cards you already have.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://wsrv.nl">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<script src="../../aa.js?v=4"></script>
+<style>
+:root{--bg:#fff;--sea:#f3f5f8;--panel:#fff;--ink:#0f1720;--muted:#5d6977;--rule:#dfe3e8;--red:#c8102e;--navy:#0b2545;--chart:rgba(11,37,69,.07);
+  --green:#169a5a;--yellow:#e2b40f;--blue:#1f62b0;--purple:#7a3fa0;--warn:#b45309;--warn-bg:#fff4e0;--ok-bg:#e6f5ec;
+  --f-en:"Bebas Neue",Impact,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a111c;--sea:#0e1726;--panel:#101b2c;--ink:#e8edf3;--muted:#97a3b3;--rule:#233149;--red:#ff4d5e;--navy:#9cc3ee;--chart:rgba(156,195,238,.07);--warn:#fbbf24;--warn-bg:#2d2412;--ok-bg:#12291d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a111c;--sea:#0e1726;--panel:#101b2c;--ink:#e8edf3;--muted:#97a3b3;--rule:#233149;--red:#ff4d5e;--navy:#9cc3ee;--chart:rgba(156,195,238,.07);--warn:#fbbf24;--warn-bg:#2d2412;--ok-bg:#12291d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.7;font-size:15px}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.strip{border-bottom:1px solid var(--rule)}
+.strip .in{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:22px;letter-spacing:.06em;text-decoration:none;line-height:1}
+.mark i{display:block;width:10px;height:22px;background:var(--red);transform:skewX(-14deg)}
+.mark small{font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.tools{display:flex;gap:6px;align-items:center}
+.pill{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:3px 10px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.hero{background:linear-gradient(var(--chart) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--chart) 1px,transparent 1px) 0 0/40px 40px,var(--sea);border-bottom:1px solid var(--rule);overflow:hidden}
+.hero .in{padding-block:36px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.eyebrow{font-family:var(--f-en);font-size:20px;letter-spacing:.18em;color:var(--red)}
+h1{font-weight:900;font-size:clamp(30px,6vw,48px);margin:4px 0 8px;line-height:1.15}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.date{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:10px}
+.fan{position:relative;width:230px;height:190px}
+.fan img{position:absolute;bottom:0;width:120px;height:auto;aspect-ratio:63/88;object-fit:contain;border-radius:7px;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);transform-origin:bottom center}
+.fan img:nth-child(1){left:0;transform:rotate(-12deg)}
+.fan img:nth-child(2){left:55px;z-index:2}
+.fan img:nth-child(3){left:110px;transform:rotate(12deg)}
+.fan b{position:absolute;z-index:3;left:-6px;top:6px;background:var(--red);color:#fff;font:900 26px/1 "Noto Sans SC",sans-serif;padding:6px 12px;transform:skewX(-10deg)}
+h2{font-family:var(--f-en);font-weight:400;font-size:34px;letter-spacing:.08em;margin:40px 0 12px;border-bottom:2px solid var(--ink);line-height:1.1;padding-bottom:6px}
+h2::first-letter{color:var(--red)}
+h2 span{font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900;letter-spacing:.1em;margin-left:10px}
+.note{font-size:13px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{font-family:var(--f-mono);font-size:14px;line-height:1.5;min-height:200px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid2 .wide{grid-column:1/-1}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--ink);background:var(--panel);color:var(--ink)}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.small{font-size:12px;padding:4px 9px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:6px 10px;margin-top:10px}
+.msg:empty{display:none}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:400;color:var(--ink)}
+.chk input{width:18px;height:18px;flex:none}
+/* card editor */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.cd{border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;min-width:0}
+.cd>*{min-width:0}
+.cd .im{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;background:var(--sea)}
+.cd .im img{display:block;width:100%;aspect-ratio:63/88;object-fit:contain}
+.cd.got .im img{filter:grayscale(1) brightness(.5)}
+.cd .im .g{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;color:#c8102e;font:900 20px/1 "Noto Sans SC",sans-serif;padding:5px 12px;border-radius:6px;display:none}
+.cd.got .im .g{display:block}
+.cd .id{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.3}
+.cd .nm{font-size:13px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.cd .q label{font-size:11px}
+.cd .q input{padding:4px 6px;font-size:14px}
+.cd select{padding:4px 6px;font-size:13px}
+.cd.unk{border-color:var(--warn)}
+/* preview */
+.pv{margin-top:12px;background:var(--sea);border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center}
+.pv canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px -16px rgba(0,0,0,.6)}
+.pv .ph{color:var(--muted);font-size:14px;padding:40px 10px}
+footer{margin-top:56px;background:#0b2545;color:#dfe6ee;font-size:12px;line-height:1.7}
+footer .in{padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+footer a{color:#fff}
+[data-l="zh"] .en,[data-l="en"] .zh{display:none}
+@media (max-width:640px){
+  .hero .in{grid-template-columns:1fr}
+  .fan{width:200px;height:150px;margin:0 auto}
+  .fan img{width:96px}.fan img:nth-child(2){left:52px}.fan img:nth-child(3){left:104px}
+  .mark small{display:none}
+  h2{font-size:30px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cd{padding:5px;gap:4px}
+  .cd .q{gap:4px}
+  .cd .q input,.cd select{padding:3px 4px;font-size:13px}
+  .cd .id{font-size:10px}.cd .nm{font-size:12px}
+  .cd .im .g{font-size:15px;padding:4px 8px}
+}
+</style>
+</head>
+<body data-l="en">
+<div class="strip"><div class="in"><a class="mark" href="../../index.html"><i></i>NORTH BLUE STUDIO <small>北海工作室 · OPTCG</small></a>
+<div class="tools"><button class="pill" type="button" id="lang">中文</button><a class="pill" href="../../index.html"><span class="en">← Library</span><span class="zh">← 成果目录</span></a></div></div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="eyebrow">TOOLS · WANT TO BUY</div>
+    <h1><span class="en">WTB Image Maker</span><span class="zh">WTB 收卡图生成器</span></h1>
+    <p class="lede"><span class="en">Paste a deck list, tap the cards you already have, and download a WTB image with official card art and quantities to post in your trading group. Everything runs in your browser; nothing is uploaded.</span><span class="zh">贴上牌表，点一下已经有的卡，就能下载一张带官方卡图和数量的 WTB 收卡图，直接发到交易群。全部在你的浏览器里完成，不会上传任何东西。</span></p>
+    <div class="date">2026.12.03 · <span class="en">unofficial fan tool</span><span class="zh">非官方粉丝工具</span></div>
+  </div>
+  <div class="fan" aria-hidden="true"><img src="../../cards/OP18-075.jpg" alt=""><img src="../../cards/OP18-021.jpg" alt=""><img src="../../cards/OP09-078.jpg" alt=""><b>WTB</b></div>
+</div></header>
+
+<main class="in">
+
+<h2 id="list">LIST<span class="en">Deck list</span><span class="zh">牌表</span></h2>
+<div class="panel">
+  <label><span class="en">One card per line. OPTCGSim export (4xOP18-034), “4 OP18-034”, “OP18-034 x4” all work. The leader goes in the header.</span><span class="zh">一行一张卡。OPTCGSim 导出格式（4xOP18-034）、「4 OP18-034」、「OP18-034 x4」都可以。领航卡会放在图的标题旁。</span>
+    <textarea id="src" spellcheck="false" autocapitalize="characters" placeholder="1xOP18-021&#10;4xOP18-034&#10;4xOP18-061&#10;..."></textarea></label>
+  <div class="row" style="margin-top:10px">
+    <button class="btn primary" type="button" id="load"><span class="en">Load cards</span><span class="zh">读取卡片</span></button>
+    <button class="btn" type="button" id="sample"><span class="en">Try a sample list</span><span class="zh">用示例牌表</span></button>
+    <button class="btn" type="button" id="clear"><span class="en">Clear</span><span class="zh">清空</span></button>
+  </div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<h2 id="have">HAVE<span class="en">Tap what you already have</span><span class="zh">点掉已经有的卡</span></h2>
+<p class="note"><span class="en">Tap a card to mark it GOT (crossed out). For a partial set, type how many you have; the image then asks only for the rest. “Art” picks base art or a parallel (AA).</span><span class="zh">点卡图标记 GOT（划掉）。只缺几张的话填「已有」张数，图上只写还要几张。「卡图」可选原版或异画（AA）。</span></p>
+<div class="row">
+  <label style="max-width:240px"><span class="en">Art for all cards</span><span class="zh">全部卡图</span>
+    <select id="allart"><option value="base">Base art</option><option value="aa">AA (newest parallel)</option></select></label>
+  <button class="btn small" type="button" id="allgot" style="align-self:end"><span class="en">Mark all GOT</span><span class="zh">全部标 GOT</span></button>
+  <button class="btn small" type="button" id="nonegot" style="align-self:end"><span class="en">Clear GOT</span><span class="zh">清除 GOT</span></button>
+</div>
+<div class="cards" id="cards"><div class="note"><span class="en">Load a list first.</span><span class="zh">先在上面读取牌表。</span></div></div>
+
+<h2 id="image">IMAGE<span class="en">Header and download</span><span class="zh">标题与下载</span></h2>
+<div class="panel">
+  <div class="grid2">
+    <label><span class="en">Deck name</span><span class="zh">卡组名</span><input id="title" placeholder="GP Franky"></label>
+    <label><span class="en">Leader (card no.)</span><span class="zh">领航卡（卡号）</span><input id="leader" placeholder="OP18-021" autocapitalize="characters"></label>
+    <label><span class="en">Note line</span><span class="zh">备注</span><input id="note" value="PM best price"></label>
+    <label><span class="en">Your name / contact (optional)</span><span class="zh">你的名字 / 联系方式（可留空）</span><input id="who" placeholder="@yourname"></label>
+    <label><span class="en">Columns</span><span class="zh">每行几张</span><select id="cols"><option>4</option><option selected>5</option><option>6</option></select></label>
+    <label><span class="en">Image theme</span><span class="zh">图片底色</span><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label class="chk"><input type="checkbox" id="gotlast" checked><span class="en">Put GOT cards last</span><span class="zh">GOT 的卡排到后面</span></label>
+    <label class="chk"><input type="checkbox" id="hidegot"><span class="en">Leave GOT cards out</span><span class="zh">不显示 GOT 的卡</span></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn primary" type="button" id="dl" disabled><span class="en">Download PNG</span><span class="zh">下载 PNG</span></button>
+    <button class="btn" type="button" id="copy" disabled><span class="en">Copy image</span><span class="zh">复制图片</span></button>
+    <span class="note" id="st"></span>
+  </div>
+</div>
+<div class="pv" id="pv"><div class="ph"><span class="en">The preview appears here.</span><span class="zh">预览会显示在这里。</span></div></div>
+<p class="note"><span class="en">Card images come from the official ONE PIECE CARD GAME card list (asia-en), resized through the free wsrv.nl image service so the browser can draw them. Cards newer than this tool's card list (2026.11.30) still load by number but show no name.</span><span class="zh">卡图来自 ONE PIECE CARD GAME 官方卡表（asia-en），经免费的 wsrv.nl 图片服务缩小后由浏览器绘制。比本工具卡表（2026.11.30）更新的卡也能按卡号出图，只是没有卡名。</span></p>
+
+</main>
+
+<footer><div class="in">
+  <div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div>
+  <div lang="en">North Blue Studio is a personal, non-commercial fan research site, not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI.</div>
+  <div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO · 2026.12.03</div>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var DB = {}, list = [], KEY = "nb-wtb-v1", imgCache = {};
+var COL = {r:"#d7262e", g:"#169a5a", u:"#1f62b0", p:"#7a3fa0", b:"#2b2b2b", y:"#e2b40f"};
+var ABBR = {r:"R", g:"G", u:"B", p:"P", b:"B", y:"Y"}; // community shorthand: blue and black are both "B"
+var SAMPLE = "1xOP18-021\n4xOP18-075\n4xOP18-076\n4xOP18-077\n4xOP18-078\n4xEB02-017\n4xOP18-061\n4xOP08-067\n4xOP18-066\n4xOP18-072\n3xOP18-027\n4xOP18-034\n2xEB02-061\n2xOP17-022\n2xOP09-078\n1xOP12-037";
+
+/* language */
+var lang = "en";
+try { lang = localStorage.getItem("nb-lang") || (/^zh/i.test(navigator.language) ? "zh" : "en"); } catch(e) {}
+function setLang(l){ lang = l; document.body.dataset.l = l; document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "EN" : "中文"; try { localStorage.setItem("nb-lang", l); } catch(e) {} }
+$("lang").onclick = function(){ setLang(lang === "zh" ? "en" : "zh"); };
+setLang(lang);
+function t(en, zh){ return lang === "zh" ? zh : en; }
+
+/* card art */
+function src(id, suf, w){ return "https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/" + id + (suf || "") + ".png&w=" + (w || 420) + "&output=jpg&q=86"; }
+function pars(id){ var d = DB[id]; return d && d[3] ? d[3].split(" ") : []; }
+function loadImg(url){
+  if (!imgCache[url]) imgCache[url] = new Promise(function(res){
+    var im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
+    im.onload = function(){ res(im); };
+    im.onerror = function(){ // second try through the weserv alias
+      if (url.indexOf("wsrv.nl") < 0) return res(null);
+      var b = new Image(); b.crossOrigin = "anonymous"; b.onload = function(){ res(b); }; b.onerror = function(){ res(null); };
+      b.src = url.replace("https://wsrv.nl/", "https://images.weserv.nl/");
+    };
+    im.src = url;
+  });
+  return imgCache[url];
+}
+
+/* parsing */
+var RE_ID = /((?:OP|EB|ST|PRB|P)\d{0,2}-\d{3})/;
+function parse(text){
+  var out = [], seen = {};
+  text.toUpperCase().split(/[\n;,]+/).forEach(function(line){
+    line = line.trim(); if (!line) return;
+    var m = line.match(RE_ID); if (!m) return;
+    var id = m[1], rest = line.replace(m[0], " "), q = rest.match(/(\d+)/), n = q ? Math.min(+q[1], 50) : 1;
+    if (seen[id]) { seen[id].need += n; return; }
+    var c = {id:id, need:n, have:0, art:"base"}; seen[id] = c; out.push(c);
+  });
+  return out;
+}
+function isLeader(id){ return DB[id] && DB[id][1] === "L"; }
+
+/* state */
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({src:$("src").value, list:list, title:$("title").value, leader:$("leader").value, note:$("note").value, who:$("who").value, cols:$("cols").value, theme:$("theme").value, gotlast:$("gotlast").checked, hidegot:$("hidegot").checked})); } catch(e) {} }
+function restore(){
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (!s) return;
+    $("src").value = s.src || ""; list = s.list || [];
+    ["title","leader","note","who","cols","theme"].forEach(function(k){ if (s[k] != null) $(k).value = s[k]; });
+    $("gotlast").checked = s.gotlast !== false; $("hidegot").checked = !!s.hidegot;
+  } catch(e) {}
+}
+
+function load(){
+  var parsed = parse($("src").value), lead = null, unknown = [];
+  var keep = {}; list.forEach(function(c){ keep[c.id] = c; });
+  list = [];
+  parsed.forEach(function(c){
+    if (isLeader(c.id)) { if (!lead) lead = c.id; return; }
+    if (!DB[c.id]) unknown.push(c.id);
+    var old = keep[c.id]; if (old) { c.have = Math.min(old.have, c.need); c.art = old.art; }
+    list.push(c);
+  });
+  if (lead) { $("leader").value = lead; if (!$("title").value || $("title").dataset.auto === "1") { $("title").value = autoTitle(lead); $("title").dataset.auto = "1"; } }
+  var m = [];
+  if (!parsed.length) m.push(t("No card numbers found. Use lines like 4xOP18-034.", "没找到卡号。请用 4xOP18-034 这样的格式。"));
+  if (unknown.length) m.push(t("Not in the card list (image still tried): ", "卡表里没有（仍会尝试出图）：") + unknown.join(", "));
+  $("msg").textContent = m.join(" ");
+  renderCards(); draw(); save();
+}
+function autoTitle(id){
+  var d = DB[id]; if (!d) return "";
+  var name = d[0].replace(/^.*\./, "").split(" ")[0]; // "Monkey.D.Luffy" -> "Luffy", "Franky" -> "Franky"
+  if (/^(Monkey|Portgas|Marshall|Trafalgar|Charlotte|Donquixote|Boa|Eustass|Roronoa|Nico|Vinsmoke|Kouzuki|Jewelry|Edward|Silvers|Gol|Sabo|Uta|Kozuki)$/i.test(name)) name = d[0].split(" ").pop();
+  return d[2].split("").map(function(k){ return ABBR[k]; }).join("") + " " + name;
+}
+
+/* editor */
+function artOptions(c){
+  var o = '<option value="base"' + (c.art === "base" ? " selected" : "") + ">" + t("Base", "原版") + "</option>";
+  pars(c.id).forEach(function(p){ o += '<option value="' + p + '"' + (c.art === p ? " selected" : "") + ">AA " + p.toUpperCase() + "</option>"; });
+  return o;
+}
+function sufOf(c){ return c.art && c.art !== "base" ? "_" + c.art : ""; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
+function renderCards(){
+  var box = $("cards");
+  if (!list.length) { box.innerHTML = '<div class="note">' + t("Load a list first.", "先在上面读取牌表。") + "</div>"; return; }
+  box.innerHTML = list.map(function(c, i){
+    var d = DB[c.id], got = c.have >= c.need;
+    return '<div class="cd' + (got ? " got" : "") + (d ? "" : " unk") + '" data-i="' + i + '">' +
+      '<div class="im" role="button" tabindex="0" aria-label="GOT"><img loading="lazy" alt="' + c.id + '" src="' + src(c.id, sufOf(c), 240) + '"><span class="g">GOT</span></div>' +
+      '<div><div class="id">' + c.id + '</div><div class="nm">' + esc(d ? d[0] : "?") + "</div></div>" +
+      '<div class="q"><label>' + t("Need", "要") + '<input type="number" min="1" max="50" inputmode="numeric" data-k="need" value="' + c.need + '"></label>' +
+      "<label>" + t("Have", "已有") + '<input type="number" min="0" max="50" inputmode="numeric" data-k="have" value="' + c.have + '"></label></div>' +
+      '<label>' + t("Art", "卡图") + '<select data-k="art">' + artOptions(c) + "</select></label></div>";
+  }).join("");
+}
+function cardOf(el){ var cd = el.closest(".cd"); return cd ? list[+cd.dataset.i] : null; }
+$("cards").addEventListener("click", function(e){
+  var im = e.target.closest(".im"); if (!im) return;
+  var c = cardOf(im); c.have = c.have >= c.need ? 0 : c.need; renderCards(); draw(); save();
+});
+$("cards").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("im")) { e.preventDefault(); e.target.click(); } });
+$("cards").addEventListener("change", function(e){
+  var k = e.target.dataset.k, c = cardOf(e.target); if (!k || !c) return;
+  if (k === "art") c.art = e.target.value;
+  else c[k] = Math.max(k === "need" ? 1 : 0, Math.min(50, parseInt(e.target.value, 10) || 0));
+  if (c.have > c.need) c.have = c.need;
+  renderCards(); draw(); save();
+});
+$("allart").onchange = function(){ var v = this.value; list.forEach(function(c){ var p = pars(c.id); c.art = v === "aa" && p.length ? p[p.length - 1] : "base"; }); renderCards(); draw(); save(); };
+$("allgot").onclick = function(){ list.forEach(function(c){ c.have = c.need; }); renderCards(); draw(); save(); };
+$("nonegot").onclick = function(){ list.forEach(function(c){ c.have = 0; }); renderCards(); draw(); save(); };
+$("load").onclick = load;
+$("sample").onclick = function(){ $("src").value = SAMPLE; $("title").dataset.auto = "1"; load(); };
+$("clear").onclick = function(){ $("src").value = ""; list = []; $("leader").value = ""; $("title").value = ""; $("msg").textContent = ""; renderCards(); draw(); save(); };
+["title","leader","note","who","cols","theme","gotlast","hidegot"].forEach(function(k){
+  $(k).addEventListener(k === "cols" || k === "theme" || k === "gotlast" || k === "hidegot" ? "change" : "input", function(){ if (k === "title") this.dataset.auto = ""; if (k === "leader") { this.value = this.value.toUpperCase(); if ($("title").dataset.auto === "1" && isLeader(this.value.trim())) $("title").value = autoTitle(this.value.trim()); } draw(); save(); });
+});
+
+/* drawing */
+var W = 2000, PAD = 70, FONT = '"Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif', MONO = '"JetBrains Mono",ui-monospace,Menlo,monospace';
+var THEMES = {
+  dark:{bg:"#0f1520", ink:"#ffffff", sub:"#c9b6e4", mute:"#8a93a3", gotInk:"#6b7280", gotBadge:"#555b66"},
+  light:{bg:"#ffffff", ink:"#0f1720", sub:"#4b5563", mute:"#6b7280", gotInk:"#9aa3ad", gotBadge:"#8a929c"}
+};
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function fit(ctx, s, max){ if (ctx.measureText(s).width <= max) return s; while (s.length > 1 && ctx.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; }
+function drawCard(ctx, im, x, y, w, h, dim){
+  ctx.save(); rr(ctx, x, y, w, h, 10); ctx.clip();
+  if (im) {
+    var s = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+    if (dim) { // manual grayscale (ctx.filter is missing in some Safari versions)
+      var c2 = document.createElement("canvas"); c2.width = Math.round(dw); c2.height = Math.round(dh);
+      var x2 = c2.getContext("2d"); x2.drawImage(im, 0, 0, c2.width, c2.height);
+      try { var px = x2.getImageData(0, 0, c2.width, c2.height), a = px.data;
+        for (var i = 0; i < a.length; i += 4) { var g = (a[i] * .299 + a[i+1] * .587 + a[i+2] * .114) * .45; a[i] = a[i+1] = a[i+2] = g; }
+        x2.putImageData(px, 0, 0); } catch(e) {}
+      ctx.drawImage(c2, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  } else { ctx.fillStyle = "#2a3344"; ctx.fillRect(x, y, w, h); }
+  ctx.restore();
+}
+var drawSeq = 0, lastCanvas = null;
+function draw(){
+  var seq = ++drawSeq;
+  var T = THEMES[$("theme").value] || THEMES.dark, cols = +$("cols").value || 5;
+  var items = list.slice();
+  if ($("hidegot").checked) items = items.filter(function(c){ return c.have < c.need; });
+  else if ($("gotlast").checked) items.sort(function(a, b){ return (a.have >= a.need) - (b.have >= b.need); });
+  if (!items.length) { $("pv").innerHTML = '<div class="ph">' + t(list.length ? "Every card is GOT. Nothing to buy!" : "The preview appears here.", list.length ? "全部都有了，没东西要收！" : "预览会显示在这里。") + "</div>"; lastCanvas = null; $("dl").disabled = $("copy").disabled = true; return; }
+  $("st").textContent = t("Loading card images…", "正在载入卡图…");
+  var leadId = $("leader").value.trim().toUpperCase(), lead = RE_ID.test(leadId) ? leadId : "";
+  var jobs = items.map(function(c){ return loadImg(src(c.id, sufOf(c))); });
+  jobs.push(lead ? loadImg(src(lead, "", 420)) : Promise.resolve(null));
+  Promise.all([Promise.all(jobs), document.fonts ? Promise.all([document.fonts.load('900 72px "Noto Sans SC"'), document.fonts.load('700 25px "Noto Sans SC"'), document.fonts.load('500 22px "JetBrains Mono"')]).catch(function(){}) : null]).then(function(r){
+    if (seq !== drawSeq) return;
+    var ims = r[0], leadIm = ims.pop(), missing = ims.filter(function(x){ return !x; }).length;
+    var gap = 30, cw = (W - PAD * 2 - gap * (cols - 1)) / cols, ch = cw * 88 / 63, capH = 52, rowH = ch + capH + 34;
+    var headH = lead ? 279 : 200, gridTop = 52 + headH + 30 + 6 + 40, rows = Math.ceil(items.length / cols);
+    var H = Math.round(gridTop + rows * rowH - 34 + 40 + 40);
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d"); ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = "alphabetic";
+    // header
+    var lx = PAD, tx = PAD;
+    if (lead) { drawCard(ctx, leadIm, lx, 52, 200, 279, false); tx = PAD + 240; }
+    var need = 0, gotN = 0, gotKinds = 0, needKinds = 0;
+    list.forEach(function(c){ var left = Math.max(0, c.need - c.have); need += left; gotN += c.have; if (left) needKinds++; if (c.have) gotKinds++; });
+    var cy = 52 + headH / 2;
+    // WTB tag
+    ctx.font = "italic 900 64px " + FONT; var tw = ctx.measureText("WTB").width + 44;
+    ctx.save(); ctx.translate(tx, cy - 40); ctx.transform(1, 0, -0.18, 1, 0, 0); ctx.fillStyle = "#c8102e"; ctx.fillRect(10, -42, tw, 76); ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.fillText("WTB", tx + 26, cy - 40 + 22);
+    ctx.font = "900 72px " + FONT; ctx.fillStyle = T.ink;
+    var title = ($("title").value.trim() || "Cards") + " · " + need + (need === 1 ? " card needed" : " cards needed");
+    ctx.fillText(fit(ctx, title, W - PAD - (tx + tw + 50)), tx + tw + 44, cy - 40 + 24);
+    ctx.font = "400 31px " + FONT; ctx.fillStyle = T.sub;
+    var l1 = [];
+    if (lead) l1.push("Leader " + lead + (DB[lead] ? " " + DB[lead][0] : ""));
+    if (gotN) l1.push(gotN + " already found (crossed out)");
+    l1.push(needKinds + (needKinds === 1 ? " card still needed" : " cards still needed"));
+    var d = new Date(), ds = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    var l2 = [ds]; if ($("who").value.trim()) l2.push($("who").value.trim()); if ($("note").value.trim()) l2.push($("note").value.trim());
+    ctx.fillText(fit(ctx, l1.join(" · "), W - PAD - tx), tx, cy + 40);
+    ctx.fillText(fit(ctx, l2.join(" · "), W - PAD - tx), tx, cy + 90);
+    // rule in leader colours
+    var cols2 = lead && DB[lead] ? DB[lead][2].split("").map(function(k){ return COL[k]; }) : ["#c8102e", "#0b2545"];
+    if (cols2.length < 2) cols2.push(cols2[0]);
+    var gy = 52 + headH + 30, grd = ctx.createLinearGradient(PAD, 0, W - PAD, 0);
+    grd.addColorStop(0, cols2[0]); grd.addColorStop(1, cols2[1]); ctx.fillStyle = grd; ctx.fillRect(PAD, gy, W - PAD * 2, 6);
+    // grid
+    items.forEach(function(c, i){
+      var x = PAD + (i % cols) * (cw + gap), y = gridTop + Math.floor(i / cols) * rowH, got = c.have >= c.need, left = c.need - c.have;
+      drawCard(ctx, ims[i], x, y, cw, ch, got);
+      if (!ims[i]) { ctx.fillStyle = "#cfd6e0"; ctx.font = "700 30px " + MONO; ctx.textAlign = "center"; ctx.fillText(c.id, x + cw / 2, y + ch / 2); ctx.textAlign = "left"; }
+      // badge
+      ctx.font = "900 50px " + FONT; var bt = "×" + (got ? c.need : left), bw = ctx.measureText(bt).width + 32;
+      ctx.fillStyle = got ? T.gotBadge : "#c8102e"; rr(ctx, x + cw - 12 - bw, y + ch - 14 - 66, bw, 66, 10); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText(bt, x + cw - 12 - bw + 16, y + ch - 14 - 15);
+      if (!got && c.have) { // partial: small "have k"
+        ctx.font = "700 24px " + FONT; var pt = "have " + c.have, pw = ctx.measureText(pt).width + 20;
+        ctx.fillStyle = "rgba(0,0,0,.72)"; rr(ctx, x + cw - 12 - pw, y + ch - 14 - 66 - 44, pw, 36, 8); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.fillText(pt, x + cw - 12 - pw + 10, y + ch - 14 - 66 - 18);
+      }
+      if (got) {
+        ctx.save(); ctx.translate(x + cw / 2, y + ch / 2); ctx.rotate(-55 * Math.PI / 180);
+        ctx.fillStyle = "#c8102e"; rr(ctx, -ch * .5, -5, ch, 10, 5); ctx.fill(); ctx.restore();
+        ctx.font = "900 38px " + FONT; var gw = ctx.measureText("GOT").width + 36;
+        ctx.fillStyle = "#fff"; rr(ctx, x + (cw - gw) / 2, y + ch * .22 - 4, gw, 56, 8); ctx.fill();
+        ctx.fillStyle = "#c8102e"; ctx.fillText("GOT", x + (cw - gw) / 2 + 18, y + ch * .22 + 38);
+      }
+      // caption
+      var by = y + ch + 38;
+      ctx.font = "500 22px " + MONO; ctx.fillStyle = got ? T.gotInk : T.mute; ctx.fillText(c.id, x, by);
+      var iw = ctx.measureText(c.id).width + 12;
+      ctx.font = "700 25px " + FONT; ctx.fillStyle = got ? T.gotInk : T.ink;
+      var nm = fit(ctx, DB[c.id] ? DB[c.id][0] : "", cw - iw); ctx.fillText(nm, x + iw, by);
+      if (got && nm) { var nw = ctx.measureText(nm).width; ctx.fillRect(x, by - 9, iw + nw, 2); }
+    });
+    // footer
+    ctx.font = "500 22px " + MONO; ctx.fillStyle = T.mute; ctx.textAlign = "right";
+    ctx.fillText("made with khawzk.github.io/northblue/tools/wtb", W - PAD, H - 34); ctx.textAlign = "left";
+    lastCanvas = cv; cv.setAttribute("aria-label", "WTB image preview");
+    $("pv").innerHTML = ""; $("pv").appendChild(cv);
+    $("dl").disabled = $("copy").disabled = false;
+    $("st").textContent = missing ? t(missing + " card image(s) could not load; check those card numbers.", missing + " 张卡图载入失败，请检查卡号。") : "";
+  });
+}
+function fname(){ return "wtb-" + ($("title").value.trim() || "cards").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; }
+$("dl").onclick = function(){
+  if (!lastCanvas) return;
+  lastCanvas.toBlob(function(b){ var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); document.body.append(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }, "image/png");
+};
+$("copy").onclick = function(){
+  if (!lastCanvas) return;
+  if (!navigator.clipboard || !window.ClipboardItem) { $("st").textContent = t("This browser can't copy images. Use Download.", "这个浏览器不能复制图片，请用下载。"); return; }
+  var p = new Promise(function(res){ lastCanvas.toBlob(res, "image/png"); });
+  navigator.clipboard.write([new ClipboardItem({"image/png": p})]).then(function(){ $("st").textContent = t("Copied. Paste it into your chat.", "已复制，直接贴到聊天里。"); }, function(){ $("st").textContent = t("Copy was blocked. Use Download.", "复制被浏览器拦下，请用下载。"); });
+};
+
+fetch("cards.json").then(function(r){ return r.json(); }).then(function(j){
+  DB = j; restore(); renderCards(); draw();
+}).catch(function(){ $("msg").textContent = t("Card list failed to load; card names will be missing.", "卡表载入失败，卡名会缺。"); restore(); renderCards(); draw(); });
+})();
+</script>
+<script src="../../nav.js?v=2"></script>
+</body></html>
