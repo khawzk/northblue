@@ -312,7 +312,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 </div></section>
 
 <section class="block" id="leader"><div class="in">
-  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文</span><span class="en">Text from the studio card database</span></p></div>
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
   <div class="leader">
     <img src="cards/OP18-021.jpg" alt="OP18-021 Franky" loading="lazy">
     <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
@@ -362,7 +362,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 </div></section>
 
 <section class="block" id="decklist"><div class="in">
-  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">卡图用异画版（没有异画的卡用原版）。点卡图看大图。</span><span class="en">Parallel art where it exists. Tap a card to enlarge.</span></p></div>
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2></div>
 
   <div class="deckhead">
     <h3><span class="zh">A · SKYE_TCG 亚洲 Coliseum 7-2（推荐起点）</span><span class="en">A · SKYE_TCG, Asian Coliseum 7-2 (recommended start)</span></h3>
@@ -406,6 +406,8 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
       <button class="btn main copy" type="button" data-t="listS"><span class="zh">复制文字牌表</span><span class="en">Copy list</span></button>
     </div>
   </div>
+
+  <details class="nbfold"><summary><span class="zh">展开：其他牌表对照（参考用）</span><span class="en">Show other five top lists</span></summary>
 
   <hr class="sep">
   <h3 style="margin-bottom:14px"><span class="zh">五份上位牌表对照</span><span class="en">Five top lists side by side</span></h3>
@@ -532,6 +534,8 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <figure class="card "><div class="im"><img src="cards/OP18-070.jpg" alt="Tom" loading="lazy"></div><div class="namebar">Tom</div><div class="code">OP18-070 · COST 1</div><p class="desc"><span class="zh">【登场时】咚!!-1、从手牌废弃 1 张：从废弃区将最多 2 张舞台卡加入手牌。反击值 2000。</span><span class="en">On Play: DON −1, trash 1: return up to 2 Stages from trash to hand. Counter 2000.</span></p></figure>
     <figure class="card "><div class="im"><img src="cards/OP09-069.jpg" alt="Trafalgar Law" loading="lazy"></div><div class="namebar">Trafalgar Law</div><div class="code">OP09-069 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 4 张，将 1 张费用 2 以上的 Straw Hat Crew 或 Heart Pirates 卡加入手牌。</span><span class="en">On Play: look at 4, take a 2+ cost Straw Hat Crew or Heart Pirates card.</span></p></figure>
   </div>
+
+  </details>
 </div></section>
 
 <section class="block" id="engine"><div class="in">
@@ -570,8 +574,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
       <ul>
         <li><span class="zh">先下 Pudding，再用领航卡咚!!-1，才能多拿 1 张咚!!。顺序反了就少 1 张。</span><span class="en">Play Pudding before the leader's DON −1, or you lose the extra DON.</span></li>
-        <li><span class="zh">船加的咚!!是休息状态，当回合不能用来登场卡。规划时只算活动状态的咚!!。</span><span class="en">The DON a ship adds is rested and can't pay for anything that turn. Count only active DON.</span></li>
-        <li><span class="zh">手里留 1–2 张船当 +3000 反击，不要每回合都把船全下完。</span><span class="en">Keep one or two ships in hand as +3000 counters; don't dump every ship.</span></li>
+                <li><span class="zh">手里留 1–2 张船当 +3000 反击，不要每回合都把船全下完。</span><span class="en">Keep one or two ships in hand as +3000 counters; don't dump every ship.</span></li>
         <li><span class="zh">Zambai、Franky Family 要 KO 自己的船：优先 KO 已经用过、被置为休息状态的船。</span><span class="en">Zambai and Franky Family K.O. your own ship: pick one you've already rested for its ability.</span></li>
       </ul></div>
   </div>
@@ -668,4 +671,5 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", func
 
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
+<script src="../../nav.js?v=1"></script>
 </body></html>

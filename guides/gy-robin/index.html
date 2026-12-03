@@ -304,7 +304,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 </div></section>
 
 <section class="block" id="leader"><div class="in">
-  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2><p class="note"><span class="zh">卡效来自卡片资料库英文原文</span><span class="en">Text from the studio card database</span></p></div>
+  <div class="sh"><h2><span class="e">LEADER</span><span class="z"><span class="zh">领航卡能力</span><span class="en">Leader ability</span></span></h2></div>
   <div class="leader">
     <img src="cards/EB05-010.jpg" alt="EB05-010 Nico Robin" loading="lazy">
     <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
@@ -360,7 +360,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 </div></section>
 
 <section class="block" id="decklist"><div class="in">
-  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">两份都没有文字卡号，卡号是我们把卡图和官网卡表逐张对上的。点卡图看大图。</span><span class="en">Neither source gave card numbers. We matched each card image to the official card list. Tap a card to enlarge.</span></p></div>
+  <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2><p class="note"><span class="zh">两份都没有文字卡号，卡号是我们把卡图和官网卡表逐张对上的。</span><span class="en">Neither source gave card numbers. We matched each card image to the official card list. Tap a card to enlarge.</span></p></div>
 
   <div class="deckhead">
     <h3><span class="zh">A · 官方 11/28 型（推荐起点）</span><span class="en">A · Official 11/28 list (recommended start)</span></h3>
@@ -404,6 +404,8 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     </div>
   </div>
 
+  <details class="nbfold"><summary><span class="zh">展开：其他牌表对照（参考用）</span><span class="en">Show the US PrestoHODL list</span></summary>
+
   <hr class="sep">
   <div class="deckhead">
     <h3><span class="zh">B · 美国 @PrestoHODL 型（照片估算，±1 张）</span><span class="en">B · @PrestoHODL list, US (counted from a photo, ±1)</span></h3>
@@ -429,6 +431,8 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
       <div class="box g"><p><span class="tag g"><span class="zh">推测 · 两版差别</span><span class="en">GUESS · A vs B</span></span><span class="zh">A 版偏防守和抽卡：Baby 5、事件卡、Gloriosa 都能扛，Rayleigh 移除角色。B 版偏价值和压制：Megalo 攻击休息状态的角色，Law 重复使用 Robin/Nami 的【登场时】效果，7 费 Robin 一次刷新生命值，Linlin 多 2 张。对回到手牌/置于卡组底部多的 B Buggy，A 版更稳。</span><span class="en">A leans on defense and card draw: Baby 5, the event and Gloriosa soak hits, Rayleigh removes. B leans on value and pressure: Megalo hits rested Characters, Law replays Robin or Nami's On Play, the 7-cost Robin refreshes Life, and Linlin goes up to 3. A looks steadier into bounce-heavy B Buggy.</span></p></div>
     </div>
   </div>
+
+  </details>
 </div></section>
 
 <section class="block" id="engine"><div class="in">
@@ -469,8 +473,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
       </ul></div>
     <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
       <ul>
-        <li><span class="zh">领航卡被动【每回合 1 次】，后面再被 KO 不会增加生命值。</span><span class="en">The passive fires once per turn; later K.O.s that turn add nothing.</span></li>
-        <li><span class="zh">将角色置为活动状态前先确认力量值还在 6000 以下：Nojiko 附加的咚!!和 Linlin 加成都会让它超过。</span><span class="en">Check the target is still 6000 or less before standing it up; Nojiko's DON and Linlin's buff push it over.</span></li>
+                <li><span class="zh">将角色置为活动状态前先确认力量值还在 6000 以下：Nojiko 附加的咚!!和 Linlin 加成都会让它超过。</span><span class="en">Check the target is still 6000 or less before standing it up; Nojiko's DON and Linlin's buff push it over.</span></li>
         <li><span class="zh">Gloriosa 是一次性护盾，留到对手可能斩杀的那一下。</span><span class="en">Gloriosa is a one-time shield; save it for the lethal swing.</span></li>
         <li><span class="zh">OP14-118 要生命值 ≤2 才有效，是残血保命卡。</span><span class="en">OP14-118 only works at 2 Life or less; it is a last-stand card.</span></li>
       </ul></div>
@@ -566,4 +569,5 @@ document.getElementById("copyA").addEventListener("click", function(){
 
 <script src="../../view.js" data-card=".card" data-text=".desc"></script>
 
+<script src="../../nav.js?v=1"></script>
 </body></html>
