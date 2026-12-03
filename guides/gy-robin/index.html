@@ -649,6 +649,7 @@ const bs=[...w.querySelectorAll('button')];function go(id,scroll){bs.forEach(b=>
 bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.t,false)));
 function fromHash(){const h=location.hash.slice(1);if(h&&bs.some(b=>b.dataset.t===h)){go(h,true);return true}return false}
 window.addEventListener('hashchange',fromHash);if(!fromHash())go(bs[0].dataset.t,false);});</script>
+<script src="../../wtblink.js?v=1"></script>
 <script src="../../nav.js?v=2"></script>
 <script src="../../wheel.js?v=3"></script>
 </body></html>
