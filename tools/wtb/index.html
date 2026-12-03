@@ -500,7 +500,7 @@ function draw(){
     // cards
     L.pos.forEach(function(p){
       if (p.head) {
-        ctx.fillStyle = p.head === "FOR TRADE" ? "#0b2545" : m.color; ctx.fillRect(PAD, p.y + 8, 10, 46);
+        ctx.fillStyle = p.head === "FOR TRADE" ? "#1f62b0" : m.color; ctx.fillRect(PAD, p.y + 8, 10, 46);
         ctx.font = "900 44px " + FONT; ctx.fillStyle = T.ink; ctx.fillText(p.head, PAD + 28, p.y + 48); return;
       }
       var c = p.c, x = p.x, y = p.y, got = c.k >= c.n, left = c.n - c.k, im = imOf.get(c), dl = p.sec.done;
@@ -508,7 +508,7 @@ function draw(){
       if (!im) { ctx.fillStyle = "#cfd6e0"; ctx.font = "700 30px " + MONO; ctx.textAlign = "center"; ctx.fillText(c.id, x + cw / 2, y + ch / 2); ctx.textAlign = "left"; }
       var bs = Math.min(1, cw / 348);
       ctx.font = "900 " + Math.round(50 * bs) + "px " + FONT; var bt = "×" + (got ? c.n : left), bw = ctx.measureText(bt).width + 32 * bs, bh = 66 * bs;
-      ctx.fillStyle = got ? T.gotBadge : (p.sec.sec === "B" ? "#0b2545" : m.color); rr(ctx, x + cw - 12 * bs - bw, y + ch - 14 * bs - bh, bw, bh, 10 * bs); ctx.fill();
+      ctx.fillStyle = got ? T.gotBadge : (p.sec.sec === "B" ? "#1f62b0" : m.color); rr(ctx, x + cw - 12 * bs - bw, y + ch - 14 * bs - bh, bw, bh, 10 * bs); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.fillText(bt, x + cw - 12 * bs - bw + 16 * bs, y + ch - 14 * bs - 15 * bs);
       if (!got && c.k && S.mode === "wtb") {
         ctx.font = "700 " + Math.round(24 * bs) + "px " + FONT; var pt = "have " + c.k, pw = ctx.measureText(pt).width + 20 * bs;
@@ -559,7 +559,8 @@ $("copy").onclick = function(){
 $("share").onclick = function(){
   var u = shareURL();
   function shown(ok){ $("st").innerHTML = (ok ? t("Link copied: ", "链接已复制：") : "") + '<span class="lnk">' + esc(u) + "</span>"; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function(){ shown(true); }, function(){ shown(false); }); else shown(false);
+  shown(false);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function(){ shown(true); }, function(){});
 };
 
 setLang(lang);
