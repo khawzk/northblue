@@ -29,9 +29,25 @@
     var m = (img.getAttribute("src") || "").match(RE2), fa = box.getAttribute("data-f");
     var f = fa ? fa.split(",").map(Number) : ((m && FOCUS[m[1]]) || [50, 25]);
     var z = parseFloat(box.getAttribute("data-crop")) || 300, ar = parseFloat(box.getAttribute("data-ar")) || 1;
-    var ih = z * 88 / 63 * ar;                      // 图高，按容器高的百分比
+    var cy = parseFloat(box.getAttribute("data-cy")) || 50, K = 88 / 63 * ar;
+    var cap = parseFloat(box.getAttribute("data-max")) || 340;
+    // 自动加大放大倍数，保证脸点正好落在 (50%, cy)，不会被卡边夹住
+    var zx = 5000 / Math.max(1, Math.min(f[0], 100 - f[0]));
+    var zy = Math.max(100 * cy / Math.max(1, f[1]), 100 * (100 - cy) / Math.max(1, 100 - f[1])) / K;
+    z = Math.min(cap, Math.max(z, zx, zy));
+    // 官方原图有 SAMPLE 水印（约卡高 44% 起）：放得下就让窗口底边停在水印上方
+    if (!/\/aa\//.test(img.getAttribute("src") || "") && f[1] < 40) {
+      var zb = (100 - cy) / (0.44 - f[1] / 100) / K;
+      if (zb <= cap) z = Math.max(z, zb);
+    }
+    // 右上角的战力数字（卡高 8% 以上、卡宽 65% 以右）：放得下就避开
+    var cand = [];
+    if (f[1] > 8) cand.push(100 * cy / (f[1] - 8) / K);
+    if (f[0] < 65) cand.push(5000 / (65 - f[0]));
+    var zp = Math.min.apply(null, cand.concat([1e9]));
+    if (zp <= cap && box.hasAttribute("data-max")) z = Math.max(z, zp);
+    var ih = z * K;                                  // 图高，按容器高的百分比
     var L = Math.min(0, Math.max(100 - z, 50 - f[0] / 100 * z));
-    var cy = parseFloat(box.getAttribute("data-cy")) || 50;
     var T = Math.min(0, Math.max(100 - ih, cy - f[1] / 100 * ih));
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     box.style.overflow = "hidden";
