@@ -113,6 +113,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -327,16 +328,14 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
   <div class="norec big" role="note"><b><span class="zh">不推荐</span><span class="en">NOT RECOMMENDED</span></b><span><span class="zh">掉出梯队。对 B Buggy、B Rocks、RG Luffy、RP Luffy、P Enel、GY Robin 等梯队卡组合计 9 胜 22 负；赢的局大多来自非主流对手。适合店赛娱乐和低预算练习，不适合拿去冲大赛。</span><span class="en">Out of the tiers. 9-22 combined against tiered decks (B Buggy, B Rocks, RG Luffy, RP Luffy, P Enel, GY Robin and others); most wins came against off-meta opponents. Fine for shop events and on a budget, not for majors.</span></span></div>
-  <div class="cols">
-    <div class="box f">
-      <p><span class="zh">onepiecetopdecks 的 OP-18 牌表库里，日本约 100 份上位牌表只有 1 份 RU Karoo（11/22 purukoking，店赛冠军），英文区约 100 份也只有 1 份（11/21 美国 Jin，店赛冠军）。马来西亚和香港 Coliseum（11/28–29）的上位牌表和工作室收集的 15 位玩家、约 200 局战报里，一次都没出现。</span><span class="en">In onepiecetopdecks' OP-18 database, about 100 Japanese top lists include just 1 RU Karoo (purukoking, shop win, 11/22), and about 100 English-region lists include 1 (Jin, US shop win, 11/21). It appears nowhere in the Malaysia and Hong Kong Coliseum (11/28–29) top lists or in the ~200 games from the 15 players in our report sheet.</span></p>
-      <p><span class="zh">X 上找到 13 位玩家用 RU Karoo 的战报（11/27–30，几乎都是日本店赛）：合计 29 胜 28 负。对梯队卡组 9-22，其中 B Buggy 3-9、B Rocks 3-4；对 BY Spandam、P Kaido 等非主流卡组 20-6。大阪 CS（11/29）有 1 位玩家 3-3 没进决赛圈，「Rocks 的 John 太难打」。另有 11 篇对手写的战报，RU Karoo 1-10。禁卡表没有动到任何 Karoo 用卡。</span><span class="en">13 players' own RU Karoo reports turned up on X (11/27–30, almost all Japanese shop events): 29-28 overall. 9-22 vs tiered decks, including 3-9 vs B Buggy and 3-4 vs B Rocks; 20-6 vs off-meta decks such as BY Spandam and P Kaido. One player went 3-3 at the Osaka CS (11/29) and missed the cut ("Rocks' John is too much"). 11 more posts by opponents show RU Karoo 1-10. The ban list touched none of its cards.</span></p>
-    </div>
-    <div class="box g">
+  <div class="vlead">
       <p><span class="zh">原因是结构性的：4 生命值、几乎没有能处理对手大角色卡的手段（只有 Pell 的「基础力量值 3000 以下」、Mr.4 和 Gravity Blade），全靠【速攻】抢节奏。B Buggy 和 B Rocks 会用「回到手牌 / 放到卡组底」拆掉 Vivi（OP18-011），Karoo 的加成一断，攻击就打不过反击值。手牌也容易打空（玩家原话「手牌没了吓一跳」）。</span><span class="en">The problem is structural: 4 Life, almost no way to remove big opposing Characters (only Pell's 3000-base hit, Mr.4 and Gravity Blade), and everything rides on Rush tempo. B Buggy and B Rocks bounce or bottom-deck Vivi (OP18-011); once the pump is gone your attacks no longer beat their counters. It also runs out of cards ("surprised how empty my hand gets").</span></p>
       <p><span class="zh">样本偏日本店赛、偏轻度玩家，强玩家手里的上限还看不到。如果你还是想玩：用下面的北海参考版（加 Mr.4、Eyelashes，拿掉 Usopp），猜拳赢了选先攻，在 B Buggy 多的赛场别带。等 ST37（Vivi & Karoo，ST37-013）上市后再重新评估——那是未来卡，现在不算进结论。</span><span class="en">The sample is Japanese shop events and casual players, so we can't see its ceiling in strong hands. If you still want to play it: use our build below (adds Mr.4 and Eyelashes, drops Usopp), go first when you win the roll, and skip it where B Buggy is popular. Re-check once ST37 (Vivi & Karoo, ST37-013) is out; that card is future and isn't in this verdict.</span></p>
-    </div>
   </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
+      <p><span class="zh">onepiecetopdecks 的 OP-18 牌表库里，日本约 100 份上位牌表只有 1 份 RU Karoo（11/22 purukoking，店赛冠军），英文区约 100 份也只有 1 份（11/21 美国 Jin，店赛冠军）。马来西亚和香港 Coliseum（11/28–29）的上位牌表和工作室收集的 15 位玩家、约 200 局战报里，一次都没出现。</span><span class="en">In onepiecetopdecks' OP-18 database, about 100 Japanese top lists include just 1 RU Karoo (purukoking, shop win, 11/22), and about 100 English-region lists include 1 (Jin, US shop win, 11/21). It appears nowhere in the Malaysia and Hong Kong Coliseum (11/28–29) top lists or in the ~200 games from the 15 players in our report sheet.</span></p>
+      <p><span class="zh">X 上找到 13 位玩家用 RU Karoo 的战报（11/27–30，几乎都是日本店赛）：合计 29 胜 28 负。对梯队卡组 9-22，其中 B Buggy 3-9、B Rocks 3-4；对 BY Spandam、P Kaido 等非主流卡组 20-6。大阪 CS（11/29）有 1 位玩家 3-3 没进决赛圈，「Rocks 的 John 太难打」。另有 11 篇对手写的战报，RU Karoo 1-10。禁卡表没有动到任何 Karoo 用卡。</span><span class="en">13 players' own RU Karoo reports turned up on X (11/27–30, almost all Japanese shop events): 29-28 overall. 9-22 vs tiered decks, including 3-9 vs B Buggy and 3-4 vs B Rocks; 20-6 vs off-meta decks such as BY Spandam and P Kaido. One player went 3-3 at the Osaka CS (11/29) and missed the cut ("Rocks' John is too much"). 11 more posts by opponents show RU Karoo 1-10. The ban list touched none of its cards.</span></p>
+  </div></details>
 </div></section>
 
 <section class="block" id="leader"><div class="in">

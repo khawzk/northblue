@@ -114,6 +114,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .tag.p{color:var(--muted);background:var(--sea);outline:1px dashed var(--muted);outline-offset:-1px}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -300,26 +301,18 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols" style="margin-bottom:28px">
-    <div class="box f">
-      <p><span class="zh">大赛和天梯差很远：MetaHub 天梯 17,974 局只有 47.7%（D 级，先攻 43.0% / 后攻 51.6%）；但 OP-18 大赛进前八 6 次、1 冠，仅次于 B Buggy。12/02 日本又拿两个冠军（5-0、6-0 的 14 船版本），12/01 美国 Egman 41 人赛前八占 3 席。</span><span class="en">Events and ladder disagree: 47.7% over 17,974 MetaHub ladder games (tier D; 43.0% first / 51.6% second), yet 6 OP-18 top-8s and 1 win, second only to B Buggy. Two more Japanese wins on 12/02 (5-0, and 6-0 with 14 ships); 3 of the top 8 at a 41-player Egman event on 12/01.</span></p>
-      <p><span class="zh">打 B Buggy 天梯 63.1%，强玩家公开战报 13-2。</span><span class="en">vs B Buggy: 63.1% on the ladder, 13-2 in strong players’ posted games.</span></p>
-    </div>
-    <div class="box g">
+  <div class="vlead">
       <p><span class="zh">版本已经成熟（12–16 船、Sanji &amp; Pudding / Mamaragan 的打法都有冠军背书）。预计 1–2 周内风评完全转向，有望成为使用人数最多的卡组。</span><span class="en">The build has settled (12–16 ships, Sanji &amp; Pudding / Mamaragan lines all have wins). We expect opinion to flip within 1–2 weeks and the deck may become the most played.</span></p>
-      <p><span class="zh">其他卡组会开始针对它调整，所以下面 MATCHUPS 的打法先标「待补」，等新战报再重写。</span><span class="en">Other decks will adapt to it, so the MATCHUPS plans below are marked TBD until new results come in.</span></p>
-    </div>
-  </div>
-  <div class="cols">
-    <div class="box f">
-      <p><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
-      <p><span class="zh">Ninja1k 打了 5 局 B Buggy 全胜，几乎都是后攻。SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">Ninja1k went 5-0 against B Buggy, almost all going second. SKYE says the worst matchup is RP Luffy.</span></p>
-    </div>
-    <div class="box g">
       <p><span class="zh">亚洲和日本人数最多的是 B Buggy，GP Franky 正好吃这个对局，是目前少数「上限有大赛成绩背书」的反制卡组。</span><span class="en">B Buggy is the most-played deck in Asia and Japan, and this deck beats it. It is one of the few counter-picks with a major-event result behind it.</span></p>
       <p><span class="zh">亚洲大赛建议直接用 SKYE 的 16 船版本（下面 A），它是在亚洲 Coliseum 的场面里打出来的。船抽太多、没有角色卡可以登场是这副牌唯一的稳定性问题，12 船版本是对这个问题的另一种答案。</span><span class="en">For Asian events, start from SKYE's 16-ship list (A below): it was tested in an Asian Coliseum field. Drawing too many ships and no Characters is its one consistency problem; the 12-ship lists are the other answer to that.</span></p>
-    </div>
+      <p><span class="zh">其他卡组会开始针对它调整，所以下面 MATCHUPS 的打法先标「待补」，等新战报再重写。</span><span class="en">Other decks will adapt to it, so the MATCHUPS plans below are marked TBD until new results come in.</span></p>
   </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
+      <p><span class="zh">大赛和天梯差很远：MetaHub 天梯 17,974 局只有 47.7%（D 级，先攻 43.0% / 后攻 51.6%）；但 OP-18 大赛进前八 6 次、1 冠，仅次于 B Buggy。12/02 日本又拿两个冠军（5-0、6-0 的 14 船版本），12/01 美国 Egman 41 人赛前八占 3 席。</span><span class="en">Events and ladder disagree: 47.7% over 17,974 MetaHub ladder games (tier D; 43.0% first / 51.6% second), yet 6 OP-18 top-8s and 1 win, second only to B Buggy. Two more Japanese wins on 12/02 (5-0, and 6-0 with 14 ships); 3 of the top 8 at a 41-player Egman event on 12/01.</span></p>
+      <p><span class="zh">打 B Buggy 天梯 63.1%，强玩家公开战报 13-2。</span><span class="en">vs B Buggy: 63.1% on the ladder, 13-2 in strong players’ posted games.</span></p>
+      <p><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
+      <p><span class="zh">Ninja1k 打了 5 局 B Buggy 全胜，几乎都是后攻。SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">Ninja1k went 5-0 against B Buggy, almost all going second. SKYE says the worst matchup is RP Luffy.</span></p>
+  </div></details>
 </div></section>
 
 <section class="block" id="leader"><div class="in">

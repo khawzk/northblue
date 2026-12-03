@@ -113,6 +113,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -352,16 +353,14 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols">
-    <div class="box f">
+  <div class="vlead">
+      <p><span class="zh">第二梯队，上限高。强在「场面打不掉」——角色卡被 K.O. 会回来，而且回来时还抽 2 张；对 RG Luffy、RP Luffy、B Rocks 这种靠场面和领航卡打的卡组压力很大。弱在两件事：① 没有抗移除，B Buggy 的 Mr.4 & Miss.MerryChristmas、Alvida 的无效化、10 费 Buggy 的「放到卡组底」都能绕过复活；② 4 生命值，被 R Law 这类快攻先打掉节奏就很难回。</span><span class="en">tier 2 with a high ceiling. Its edge is a board that won't die: K.O.'d bodies come back and draw 2 on the way, which crushes decks that fight on board or with their leader (RG Luffy, RP Luffy, B Rocks). Two weak spots: (1) no protection, so B Buggy's Mr.4 &amp; Miss.MerryChristmas, Alvida's negation and the 10-cost Buggy's bottom-deck all skip the recursion; (2) 4 Life, so fast decks like R Law can run it over.</span></p>
+      <p><span class="zh">值得认真练，但先打 20 局模拟器 + 2 个店赛再决定要不要带去 CS / EGB。起点用香港 Coliseum Top 16 的 Arlen 版（亚洲现行环境），再按下面「北海参考版」换 4 张。</span><span class="en">worth real practice, but play 20 sim games and two shop events before bringing it to a CS or EGB. Start from Arlen's HK Coliseum Top 16 list (current Asian format) and swap the four cards in our build below.</span></p>
+  </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
       <p><span class="zh">香港 Coliseum（11/28–29，1,118 人）：BrianLaw8 瑞士轮第 4 名进 Top 8，Arlen 进 Top 16（在 Top 16 输给 Gunko 同门）。马来西亚 Coliseum 的上位名单里没看到 Gunko。日本 11/28–30 有至少 7 个店赛 / Flash 冠军用 Gunko。onepiecetopdecks 收录 14 份上位牌表（日本库 5 份含香港 Arlen，英文库 9 份）。</span><span class="en">Hong Kong Coliseum (11/28–29, 1,118 players): BrianLaw8 finished 4th after Swiss and made Top 8; Arlen made Top 16 (lost the Gunko mirror there). No Gunko in the Malaysia Coliseum top lists we have. At least 7 Japanese shop or flash events from 11/28–30 were won with it. onepiecetopdecks has 14 top lists (5 in the JP database including Arlen's HK list, 9 in the EN one).</span></p>
       <p><span class="zh">X 上 11/28 后找到 89 局：合计 55-34。但 Gunko 玩家自己写的战报是 46-10，对手写的是 9-24。真实胜率应该在两者之间——英文模拟器 ladder（METAHUB，11/8–22）统计 Gunko 对其他领航卡 49%，是那边出场最多的领航卡。</span><span class="en">89 games on X since 11/28: 55-34. But Gunko players' own posts are 46-10 while opponents' posts are 9-24, so the true rate sits in between. The English sim ladder (METAHUB, 11/8–22) has Gunko at 49% against other leaders and as its most played leader.</span></p>
-    </div>
-    <div class="box g">
-      <p><span class="zh">强度：第二梯队，上限高。强在「场面打不掉」——角色卡被 K.O. 会回来，而且回来时还抽 2 张；对 RG Luffy、RP Luffy、B Rocks 这种靠场面和领航卡打的卡组压力很大。弱在两件事：① 没有抗移除，B Buggy 的 Mr.4 & Miss.MerryChristmas、Alvida 的无效化、10 费 Buggy 的「放到卡组底」都能绕过复活；② 4 生命值，被 R Law 这类快攻先打掉节奏就很难回。</span><span class="en">Strength: tier 2 with a high ceiling. Its edge is a board that won't die: K.O.'d bodies come back and draw 2 on the way, which crushes decks that fight on board or with their leader (RG Luffy, RP Luffy, B Rocks). Two weak spots: (1) no protection, so B Buggy's Mr.4 &amp; Miss.MerryChristmas, Alvida's negation and the 10-cost Buggy's bottom-deck all skip the recursion; (2) 4 Life, so fast decks like R Law can run it over.</span></p>
-      <p><span class="zh">建议：值得认真练，但先打 20 局模拟器 + 2 个店赛再决定要不要带去 CS / EGB。起点用香港 Coliseum Top 16 的 Arlen 版（亚洲现行环境），再按下面「北海参考版」换 4 张。</span><span class="en">Advice: worth real practice, but play 20 sim games and two shop events before bringing it to a CS or EGB. Start from Arlen's HK Coliseum Top 16 list (current Asian format) and swap the four cards in our build below.</span></p>
-    </div>
-  </div>
+  </div></details>
 </div></section>
 
 <section class="block" id="leader"><div class="in">

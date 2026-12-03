@@ -88,6 +88,10 @@ html[lang="en"] .zh, html:not([lang="en"]) .en{display:none!important}
 .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px}
 .stat b{display:block;font-family:var(--f-en);font-size:36px;line-height:1;letter-spacing:.04em}
 .stat b.l{color:var(--loss)}
+.norec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 2px;padding:8px 12px;border:2px solid var(--loss);background:color-mix(in srgb,var(--loss) 8%,transparent);max-width:560px}
+.norec b{font-weight:900;font-size:15px;letter-spacing:.12em;color:#fff;background:var(--loss);padding:2px 10px;white-space:nowrap}
+.norec>span{font-size:12.5px;line-height:1.6}
+
 .stat span{font-size:12px;color:var(--muted);letter-spacing:.1em}
 .stage{position:relative;height:460px}
 .stage img{position:absolute;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
@@ -113,6 +117,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -262,6 +267,7 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <div class="eyebrow">DECK GUIDE</div>
     <h1><span class="zh">GY Robin 攻略</span><span class="en">GY Robin Guide</span></h1>
     <div class="sub">GREEN / YELLOW ROBIN · EB05-010</div>
+    <div class="norec" role="note"><b><span class="zh">不推荐</span><span class="en">NOT RECOMMENDED</span></b><span><span class="zh">店赛能赢，大赛打不过 B Buggy（3-7），不建议当大赛主卡组。</span><span class="en">Wins locals but loses to B Buggy (3-7); not a deck for big events.</span></span></div>
     <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
     <p class="lede"><span class="zh">一副「增加生命值 + 高【触发器】密度」的卡组。领航卡和 Nami、Sweet 3 Generals、Linlin 不断把卡组顶的卡放进生命值区，几乎每张卡都具有【触发器】，对手越打越容易翻出东西。日本有固定玩家，但在 CS 层级还没有亮眼成绩，对 B Buggy 的样本战绩偏差。</span><span class="en">A life-gain deck packed with Triggers. The leader, Nami, Sweet 3 Generals and Linlin keep adding cards to Life, and almost every card has a Trigger, so each hit the opponent lands can flip something. It has dedicated players in Japan but no strong CS results yet, and its sample record against B Buggy is poor.</span></p>
     <div class="stats">
@@ -290,17 +296,15 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols">
-    <div class="box f">
+  <div class="vlead">
+      <p><span class="zh">上限来自「生命值永远补得回来」。弱点是蓝色的回到手牌、置于卡组底部类移除不算「被 KO」，领航卡被动对 B Buggy 基本失效，和 3-7 的样本一致。</span><span class="en">The ceiling comes from always being able to refill Life. The weak spot: blue removal bounces or bottom-decks rather than K.O.s, so the leader's passive rarely fires against B Buggy, which fits the 3-7 sample.</span></p>
+      <p><span class="zh">如果亚洲大赛环境仍以 B Buggy、B Rocks 为主，GY Robin 适合店赛奇袭或当练习对手，不建议作为大赛主卡组。</span><span class="en">If big Asian events stay dominated by B Buggy and B Rocks, GY Robin is better as a shop-event surprise or a practice opponent than as a main deck for a major.</span></p>
+  </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
       <p><span class="zh">11/28–29 在 X 上找到约 15 位用 GY Robin 打标准赛的玩家（日本为主，美国 1 位，西班牙地区赛前 32 有 1 副）。马来西亚和香港搜不到 GY Robin 的帖子。</span><span class="en">About 15 players posted GY Robin results from standard events on 11/28–29: mostly Japan, one in the US, and one list in a Spanish regional top 32. Searches for Malaysia and Hong Kong found nothing.</span></p>
       <p><span class="zh">标准赛合计：对 B Buggy 3-7，对 B Rocks 3-3，对紫黑 Gunko 5-1（其中 4 局是交流会/自由对局）。</span><span class="en">Standard events combined: 3-7 vs B Buggy, 3-3 vs B Rocks, 5-1 vs PK Gunko (4 of those games were casual or free play).</span></p>
       <p><span class="zh">至少 2 个店赛冠军：@Saitoooou__K 11/29 自称「5 店连续优胜」；文教堂あきる野店 4 人标准赛冠军「ピオナ」，评语「10 シャン強い」。</span><span class="en">At least two shop wins: @Saitoooou__K claims five shop wins in a row as of 11/29, and "Piona" won a 4-player standard event at Bunkyodo Akiruno ("10-cost Shanks is strong").</span></p>
-    </div>
-    <div class="box g">
-      <p><span class="zh">上限来自「生命值永远补得回来」。弱点是蓝色的回到手牌、置于卡组底部类移除不算「被 KO」，领航卡被动对 B Buggy 基本失效，和 3-7 的样本一致。</span><span class="en">The ceiling comes from always being able to refill Life. The weak spot: blue removal bounces or bottom-decks rather than K.O.s, so the leader's passive rarely fires against B Buggy, which fits the 3-7 sample.</span></p>
-      <p><span class="zh">如果亚洲大赛环境仍以 B Buggy、B Rocks 为主，GY Robin 适合店赛奇袭或当练习对手，不建议作为大赛主卡组。</span><span class="en">If big Asian events stay dominated by B Buggy and B Rocks, GY Robin is better as a shop-event surprise or a practice opponent than as a main deck for a major.</span></p>
-    </div>
-  </div>
+  </div></details>
 </div></section>
 
 <section class="block" id="leader"><div class="in">

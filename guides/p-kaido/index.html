@@ -113,6 +113,7 @@ h3{font-size:17px;font-weight:900;margin:0;letter-spacing:.02em}
 .tag.f{color:var(--fact);background:var(--factbg)}
 .tag.g{color:var(--guess);background:var(--guessbg)}
 .box{border-left:4px solid var(--rule);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vlead{max-width:76ch;border-left:4px solid var(--red);padding:2px 0 2px 18px}.vlead p{font-size:16px;line-height:1.85;margin:0 0 12px}.vlead p:last-child{margin-bottom:0}.vsrc{max-width:76ch;padding:8px 0 0}.vsrc p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 8px}
 .box.f{border-color:var(--fact)}.box.g{border-color:var(--guess)}
 ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -317,16 +318,14 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
-  <div class="cols">
-    <div class="box f">
-      <p><span class="zh">OP-17 时期 P Kaido 在日本有 20 份上位牌表（10/4 Flame-Flame 大会冠军 16-1），英文区 26 份。OP-18 之后只找到 6 份，最新的是 11/27 日本 Jeep 的 EGB 冠军 5-0。</span><span class="en">During OP-17 P Kaido had 20 top lists in Japan (including a 16-1 Flame-Flame win on 10/4) and 26 in English regions. After OP-18 there are only 6, the newest being Jeep's 5-0 EGB win in Japan on 11/27.</span></p>
-      <p><span class="zh">11/28 禁卡表之后：马来西亚和香港 Coliseum 的 32 份上位牌表里没有 P Kaido。X 上找到 23 局有它的对局，P Kaido 4 胜 19 负；后攻 0-8，先攻 3-7。禁卡表没有动到 P Kaido 用的任何一张卡（卡片资料库「禁限」列为空）。</span><span class="en">After the 11/28 ban list: none of the 32 top lists from the Malaysia and Hong Kong Coliseums is P Kaido. 23 games involving it turned up on X: P Kaido went 4-19, 0-8 going second and 3-7 going first. The ban list touched none of its cards (empty in our card database).</span></p>
-    </div>
-    <div class="box g">
+  <div class="vlead">
       <p><span class="zh">它变弱的主因是环境变快、变蓝：B Buggy、B Rocks 和新来的 PK Gunko、B All Sunday 都能在第 4 回合前打出压力，还会用「回到手牌 / 放到卡组底」处理掉加速角色卡。P Kaido 后攻来不及让 10 费登场。战报作者多半是赢家（被报告的对手平均只有 18% 胜率），所以 4-19 不代表它最弱，但确实不在第一梯队。</span><span class="en">The main cause is a faster, bluer field: B Buggy, B Rocks and the new PK Gunko and B All Sunday all apply pressure before turn 4 and remove ramp pieces with bounce or bottom-deck. Going second, P Kaido can't land its 10-costs in time. Reporters skew toward winners (opponents in our index average 18%), so 4-19 doesn't make it the worst deck, but it is not tier 1.</span></p>
       <p><span class="zh">照日本最新冠军的方向：4 张新检索 Black Maria（EB05-037）、加 Nola（OP15-069）保护加速角色卡、Lead Performers 加到 4 张补生命值并直接让 Queen 登场、10 费 Kaido（OP17-062）从 4 张减到 2 张、加 1 张清场 Kaido（OP01-094）。猜拳赢了一律先攻。详细见 ADJUST。</span><span class="en">Follow the newest Japanese winners: 4 of the new searcher Black Maria (EB05-037), add Nola (OP15-069) to protect ramp pieces, Lead Performers up to 4 for Life and a free Queen, the 10-cost Kaido (OP17-062) down from 4 to 2, and 1 board-wipe Kaido (OP01-094). Win the roll, go first. Details under ADJUST.</span></p>
-    </div>
   </div>
+  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
+      <p><span class="zh">OP-17 时期 P Kaido 在日本有 20 份上位牌表（10/4 Flame-Flame 大会冠军 16-1），英文区 26 份。OP-18 之后只找到 6 份，最新的是 11/27 日本 Jeep 的 EGB 冠军 5-0。</span><span class="en">During OP-17 P Kaido had 20 top lists in Japan (including a 16-1 Flame-Flame win on 10/4) and 26 in English regions. After OP-18 there are only 6, the newest being Jeep's 5-0 EGB win in Japan on 11/27.</span></p>
+      <p><span class="zh">11/28 禁卡表之后：马来西亚和香港 Coliseum 的 32 份上位牌表里没有 P Kaido。X 上找到 23 局有它的对局，P Kaido 4 胜 19 负；后攻 0-8，先攻 3-7。禁卡表没有动到 P Kaido 用的任何一张卡（卡片资料库「禁限」列为空）。</span><span class="en">After the 11/28 ban list: none of the 32 top lists from the Malaysia and Hong Kong Coliseums is P Kaido. 23 games involving it turned up on X: P Kaido went 4-19, 0-8 going second and 3-7 going first. The ban list touched none of its cards (empty in our card database).</span></p>
+  </div></details>
 </div></section>
 
 <section class="block" id="leader"><div class="in">
