@@ -506,6 +506,6 @@ function open(id){const c=C[id];if(!c)return;document.getElementById('lb-img').s
 document.addEventListener('click',e=>{const im=e.target.closest('img[data-id]');if(im&&!lb.contains(im)){open(im.dataset.id);return;}if(e.target===lb||e.target.closest('.lb-x'))lb.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});})();
 </script>
-<script src="../../nav.js?v=1"></script>
+<script src="../../nav.js?v=2"></script>
 </body>
 </html>
