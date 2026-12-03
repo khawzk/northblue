@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WTB Image Maker · North Blue Studio</title>
-<meta name="description" content="Paste a ONE PIECE CARD GAME deck list, tick the cards you already have, and download a WTB (want to buy) image with official card art. Free, runs in your browser.">
-<meta property="og:title" content="WTB Image Maker · North Blue Studio">
-<meta property="og:description" content="Turn a OPTCG deck list into a WTB image with card art, quantities and crossed-out cards you already have.">
+<title>WTB / WTS Image Maker · North Blue Studio</title>
+<meta name="description" content="Paste a ONE PIECE CARD GAME deck list and download a WTB (buy), WTS (sell) or WTT (trade) image with official card art. Free, runs in your browser.">
+<meta property="og:title" content="WTB / WTS Image Maker · North Blue Studio">
+<meta property="og:description" content="Turn a OPTCG deck list into a WTB, WTS or WTT image with card art and quantities.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://wsrv.nl">
@@ -97,6 +97,15 @@ footer a{color:#fff}
   .cd .id{font-size:10px}.cd .nm{font-size:12px}
   .cd .im .g{font-size:15px;padding:4px 8px}
 }
+.modes{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.modes button{font:inherit;font-size:14px;font-weight:900;border:0;background:transparent;color:var(--ink);padding:7px 16px;cursor:pointer;letter-spacing:.04em}
+.modes button+button{border-left:1px solid var(--ink)}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+[hidden]{display:none!important}
+h3.sec{font-family:var(--f-en);font-weight:400;font-size:24px;letter-spacing:.08em;margin:22px 0 0;display:flex;align-items:baseline;gap:10px}
+h3.sec small{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:0}
+.lnk{font-family:var(--f-mono);font-size:12px;color:var(--muted);word-break:break-all}
 </style>
 </head>
 <body data-l="en">
@@ -105,66 +114,75 @@ footer a{color:#fff}
 
 <header class="hero"><div class="in">
   <div>
-    <div class="eyebrow">TOOLS · WANT TO BUY</div>
-    <h1><span class="en">WTB Image Maker</span><span class="zh">WTB 收卡图生成器</span></h1>
-    <p class="lede"><span class="en">Paste a deck list, tap the cards you already have, and download a WTB image with official card art and quantities to post in your trading group. Everything runs in your browser; nothing is uploaded.</span><span class="zh">贴上牌表，点一下已经有的卡，就能下载一张带官方卡图和数量的 WTB 收卡图，直接发到交易群。全部在你的浏览器里完成，不会上传任何东西。</span></p>
-    <div class="date">2026.12.03 · <span class="en">unofficial fan tool</span><span class="zh">非官方粉丝工具</span></div>
+    <div class="eyebrow">TOOLS · WTB · WTS · WTT</div>
+    <h1><span class="en">Trade Image Maker</span><span class="zh">收卡 / 出卡图生成器</span></h1>
+    <p class="lede"><span class="en">Deck list in, WTB / WTS / WTT image out, with official card art. Runs in your browser; nothing is uploaded.</span><span class="zh">贴牌表，出 WTB 收卡、WTS 出卡、WTT 交换图，带官方卡图。全部在浏览器里完成，不上传任何东西。</span></p>
+    <div class="date">2026.12.03</div>
   </div>
-  <div class="fan" aria-hidden="true"><img src="../../cards/OP18-075.jpg" alt=""><img src="../../cards/OP18-021.jpg" alt=""><img src="../../cards/OP09-078.jpg" alt=""><b>WTB</b></div>
+  <div class="fan" aria-hidden="true"><img src="../../cards/OP18-075.jpg" alt=""><img src="../../cards/OP18-021.jpg" alt=""><img src="../../cards/OP09-078.jpg" alt=""><b id="fantag">WTB</b></div>
 </div></header>
 
 <main class="in">
 
-<h2 id="list">LIST<span class="en">Deck list</span><span class="zh">牌表</span></h2>
+<h2 id="list">LIST<span class="en">Cards</span><span class="zh">牌表</span></h2>
 <div class="panel">
-  <label><span class="en">One card per line. OPTCGSim export (4xOP18-034), “4 OP18-034”, “OP18-034 x4” all work. The leader goes in the header.</span><span class="zh">一行一张卡。OPTCGSim 导出格式（4xOP18-034）、「4 OP18-034」、「OP18-034 x4」都可以。领航卡会放在图的标题旁。</span>
-    <textarea id="src" spellcheck="false" autocapitalize="characters" placeholder="1xOP18-021&#10;4xOP18-034&#10;4xOP18-061&#10;..."></textarea></label>
+  <div class="modes" role="group" aria-label="Mode">
+    <button type="button" data-m="wtb">WTB <span class="en">buy</span><span class="zh">收卡</span></button>
+    <button type="button" data-m="wts">WTS <span class="en">sell</span><span class="zh">出卡</span></button>
+    <button type="button" data-m="wtt">WTT <span class="en">trade</span><span class="zh">交换</span></button>
+  </div>
+  <div class="lists">
+    <label><span id="srcLbl"></span>
+      <textarea id="src" spellcheck="false" autocapitalize="characters" placeholder="1xOP18-021&#10;4xOP18-034&#10;4xOP18-061&#10;..."></textarea></label>
+    <label id="src2box"><span id="src2Lbl"></span>
+      <textarea id="src2" spellcheck="false" autocapitalize="characters" placeholder="2xOP17-022&#10;1xEB02-061&#10;..."></textarea></label>
+  </div>
   <div class="row" style="margin-top:10px">
     <button class="btn primary" type="button" id="load"><span class="en">Load cards</span><span class="zh">读取卡片</span></button>
-    <button class="btn" type="button" id="sample"><span class="en">Try a sample list</span><span class="zh">用示例牌表</span></button>
+    <button class="btn" type="button" id="sample"><span class="en">Sample</span><span class="zh">示例</span></button>
     <button class="btn" type="button" id="clear"><span class="en">Clear</span><span class="zh">清空</span></button>
   </div>
   <div class="msg" id="msg"></div>
 </div>
 
-<h2 id="have">HAVE<span class="en">Tap what you already have</span><span class="zh">点掉已经有的卡</span></h2>
-<p class="note"><span class="en">Tap a card to mark it GOT (crossed out). For a partial set, type how many you have; the image then asks only for the rest. “Art” picks base art or a parallel (AA).</span><span class="zh">点卡图标记 GOT（划掉）。只缺几张的话填「已有」张数，图上只写还要几张。「卡图」可选原版或异画（AA）。</span></p>
+<h2 id="have">CARDS<span id="haveLbl"></span></h2>
 <div class="row">
   <label style="max-width:240px"><span class="en">Art for all cards</span><span class="zh">全部卡图</span>
     <select id="allart"><option value="base">Base art</option><option value="aa">AA (newest parallel)</option></select></label>
-  <button class="btn small" type="button" id="allgot" style="align-self:end"><span class="en">Mark all GOT</span><span class="zh">全部标 GOT</span></button>
-  <button class="btn small" type="button" id="nonegot" style="align-self:end"><span class="en">Clear GOT</span><span class="zh">清除 GOT</span></button>
+  <button class="btn small" type="button" id="alldone" style="align-self:end"></button>
+  <button class="btn small" type="button" id="nonedone" style="align-self:end"></button>
 </div>
-<div class="cards" id="cards"><div class="note"><span class="en">Load a list first.</span><span class="zh">先在上面读取牌表。</span></div></div>
+<div id="cards"></div>
 
 <h2 id="image">IMAGE<span class="en">Header and download</span><span class="zh">标题与下载</span></h2>
 <div class="panel">
   <div class="grid2">
     <label><span class="en">Deck name</span><span class="zh">卡组名</span><input id="title" placeholder="GP Franky"></label>
     <label><span class="en">Leader (card no.)</span><span class="zh">领航卡（卡号）</span><input id="leader" placeholder="OP18-021" autocapitalize="characters"></label>
-    <label><span class="en">Note line</span><span class="zh">备注</span><input id="note" value="PM best price"></label>
-    <label><span class="en">Your name / contact (optional)</span><span class="zh">你的名字 / 联系方式（可留空）</span><input id="who" placeholder="@yourname"></label>
-    <label><span class="en">Columns</span><span class="zh">每行几张</span><select id="cols"><option>4</option><option selected>5</option><option>6</option></select></label>
-    <label><span class="en">Image theme</span><span class="zh">图片底色</span><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    <label><span class="en">Note line</span><span class="zh">备注</span><input id="note"></label>
+    <label><span class="en">Name / contact</span><span class="zh">名字 / 联系方式</span><input id="who" placeholder="@yourname"></label>
+    <label><span class="en">Size</span><span class="zh">尺寸</span><select id="size"><option value="wide">Wide · 2000px</option><option value="portrait">Portrait 4:5 · 1080×1350</option></select></label>
+    <label id="colsBox"><span class="en">Cards per row</span><span class="zh">每行几张</span><select id="cols"><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+    <label><span class="en">Background</span><span class="zh">底色</span><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
   </div>
   <div class="row" style="margin-top:12px">
-    <label class="chk"><input type="checkbox" id="gotlast" checked><span class="en">Put GOT cards last</span><span class="zh">GOT 的卡排到后面</span></label>
-    <label class="chk"><input type="checkbox" id="hidegot"><span class="en">Leave GOT cards out</span><span class="zh">不显示 GOT 的卡</span></label>
+    <label class="chk"><input type="checkbox" id="gotlast" checked><span id="lastLbl"></span></label>
+    <label class="chk"><input type="checkbox" id="hidegot"><span id="hideLbl"></span></label>
   </div>
   <div class="row" style="margin-top:12px">
     <button class="btn primary" type="button" id="dl" disabled><span class="en">Download PNG</span><span class="zh">下载 PNG</span></button>
     <button class="btn" type="button" id="copy" disabled><span class="en">Copy image</span><span class="zh">复制图片</span></button>
+    <button class="btn" type="button" id="share" disabled><span class="en">Copy share link</span><span class="zh">复制分享链接</span></button>
     <span class="note" id="st"></span>
   </div>
 </div>
-<div class="pv" id="pv"><div class="ph"><span class="en">The preview appears here.</span><span class="zh">预览会显示在这里。</span></div></div>
-<p class="note"><span class="en">Card images come from the official ONE PIECE CARD GAME card list (asia-en), resized through the free wsrv.nl image service so the browser can draw them. Cards newer than this tool's card list (2026.11.30) still load by number but show no name.</span><span class="zh">卡图来自 ONE PIECE CARD GAME 官方卡表（asia-en），经免费的 wsrv.nl 图片服务缩小后由浏览器绘制。比本工具卡表（2026.11.30）更新的卡也能按卡号出图，只是没有卡名。</span></p>
+<div class="pv" id="pv"><div class="ph">—</div></div>
 
 </main>
 
 <footer><div class="in">
-  <div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站，仅用于介绍和评论。</div>
-  <div lang="en">North Blue Studio is a personal, non-commercial fan research site, not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI.</div>
+  <div>北海工作室是个人粉丝研究站，非官方网站，与 BANDAI、集英社、东映动画无关，不作任何商业用途。ONE PIECE 及卡图版权归 ©尾田荣一郎／集英社・東映アニメーション 与 ©BANDAI 所有；卡图取自 ONE PIECE CARD GAME 官方卡表网站（经 wsrv.nl 缩图），仅用于介绍和评论。</div>
+  <div lang="en">North Blue Studio is a personal, non-commercial fan research site, not affiliated with BANDAI, Shueisha or Toei Animation. ONE PIECE and all card images © Eiichiro Oda/Shueisha, Toei Animation and © BANDAI. Card images from the official card list, resized via wsrv.nl.</div>
   <div><a href="../../about/index.html">关于本站与版权 · About &amp; copyright</a> · 北海工作室 NORTH BLUE STUDIO · 2026.12.03</div>
 </div></footer>
 
@@ -172,18 +190,42 @@ footer a{color:#fff}
 (function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
-var DB = {}, list = [], KEY = "nb-wtb-v1", imgCache = {};
+var DB = {}, KEY = "nb-wtb-v2", imgCache = {};
+var S = {mode:"wtb", A:[], B:[]};
 var COL = {r:"#d7262e", g:"#169a5a", u:"#1f62b0", p:"#7a3fa0", b:"#2b2b2b", y:"#e2b40f"};
 var ABBR = {r:"R", g:"G", u:"B", p:"P", b:"B", y:"Y"}; // community shorthand: blue and black are both "B"
 var SAMPLE = "1xOP18-021\n4xOP18-075\n4xOP18-076\n4xOP18-077\n4xOP18-078\n4xEB02-017\n4xOP18-061\n4xOP08-067\n4xOP18-066\n4xOP18-072\n3xOP18-027\n4xOP18-034\n2xEB02-061\n2xOP17-022\n2xOP09-078\n1xOP12-037";
+var SAMPLE2 = "2xOP15-058\n4xOP15-078\n2xEB02-061\n3xOP17-022";
+var MODES = {
+  wtb:{tag:"WTB", color:"#c8102e", note:"PM best price", done:"GOT", srcEn:"Cards you want", srcZh:"要收的卡"},
+  wts:{tag:"WTS", color:"#1f62b0", note:"PM for price", done:"SOLD", srcEn:"Cards for sale", srcZh:"要出的卡"},
+  wtt:{tag:"WTT", color:"#7a3fa0", note:"PM to trade", done:"GOT", done2:"GONE", srcEn:"Looking for", srcZh:"想换到的卡", src2En:"For trade", src2Zh:"拿来换的卡"}
+};
+var DEFAULT_NOTES = ["PM best price", "PM for price", "PM to trade"];
 
 /* language */
 var lang = "en";
 try { lang = localStorage.getItem("nb-lang") || (/^zh/i.test(navigator.language) ? "zh" : "en"); } catch(e) {}
-function setLang(l){ lang = l; document.body.dataset.l = l; document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "EN" : "中文"; try { localStorage.setItem("nb-lang", l); } catch(e) {} }
-$("lang").onclick = function(){ setLang(lang === "zh" ? "en" : "zh"); };
-setLang(lang);
 function t(en, zh){ return lang === "zh" ? zh : en; }
+function setLang(l){ lang = l; document.body.dataset.l = l; document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "EN" : "中文"; try { localStorage.setItem("nb-lang", l); } catch(e) {} labels(); renderCards(); }
+$("lang").onclick = function(){ setLang(lang === "zh" ? "en" : "zh"); };
+
+function M(){ return MODES[S.mode]; }
+function doneLbl(sec){ return sec === "B" ? M().done2 : M().done; }
+function labels(){
+  var m = M();
+  document.querySelectorAll(".modes button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.m === S.mode)); });
+  $("fantag").textContent = m.tag; $("fantag").style.background = m.color;
+  $("srcLbl").textContent = t(m.srcEn, m.srcZh) + t(" · OPTCGSim list works", " · 可直接贴 OPTCGSim 牌表");
+  $("src2box").hidden = S.mode !== "wtt";
+  if (m.src2En) $("src2Lbl").textContent = t(m.src2En, m.src2Zh);
+  $("haveLbl").textContent = S.mode === "wts" ? t("Tap to mark SOLD", "点卡标 SOLD") : t("Tap what you already have", "点掉已经有的卡");
+  $("alldone").textContent = t("Mark all ", "全部标 ") + m.done;
+  $("nonedone").textContent = t("Clear ", "清除 ") + m.done;
+  $("lastLbl").textContent = t("Put " + m.done + " cards last", m.done + " 的卡排到后面");
+  $("hideLbl").textContent = t("Leave " + m.done + " cards out", "不显示 " + m.done + " 的卡");
+  $("colsBox").hidden = $("size").value === "portrait";
+}
 
 /* card art */
 function src(id, suf, w){ return "https://wsrv.nl/?url=asia-en.onepiece-cardgame.com/images/cardlist/card/" + id + (suf || "") + ".png&w=" + (w || 420) + "&output=jpg&q=86"; }
@@ -193,7 +235,6 @@ function loadImg(url){
     var im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
     im.onload = function(){ res(im); };
     im.onerror = function(){ // second try through the weserv alias
-      if (url.indexOf("wsrv.nl") < 0) return res(null);
       var b = new Image(); b.crossOrigin = "anonymous"; b.onload = function(){ res(b); }; b.onerror = function(){ res(null); };
       b.src = url.replace("https://wsrv.nl/", "https://images.weserv.nl/");
     };
@@ -206,48 +247,89 @@ function loadImg(url){
 var RE_ID = /((?:OP|EB|ST|PRB|P)\d{0,2}-\d{3})/;
 function parse(text){
   var out = [], seen = {};
-  text.toUpperCase().split(/[\n;,]+/).forEach(function(line){
+  String(text || "").toUpperCase().split(/[\n;,]+/).forEach(function(line){
     line = line.trim(); if (!line) return;
     var m = line.match(RE_ID); if (!m) return;
-    var id = m[1], rest = line.replace(m[0], " "), q = rest.match(/(\d+)/), n = q ? Math.min(+q[1], 50) : 1;
-    if (seen[id]) { seen[id].need += n; return; }
-    var c = {id:id, need:n, have:0, art:"base"}; seen[id] = c; out.push(c);
+    var id = m[1], q = line.replace(m[0], " ").match(/(\d+)/), n = q ? Math.min(+q[1], 50) : 1;
+    if (seen[id]) { seen[id].n += n; return; }
+    var c = {id:id, n:n, k:0, art:"base"}; seen[id] = c; out.push(c);
   });
   return out;
 }
 function isLeader(id){ return DB[id] && DB[id][1] === "L"; }
 
 /* state */
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({src:$("src").value, list:list, title:$("title").value, leader:$("leader").value, note:$("note").value, who:$("who").value, cols:$("cols").value, theme:$("theme").value, gotlast:$("gotlast").checked, hidegot:$("hidegot").checked})); } catch(e) {} }
+function snapshot(){ return {mode:S.mode, A:S.A, B:S.B, src:$("src").value, src2:$("src2").value, title:$("title").value, auto:$("title").dataset.auto || "", leader:$("leader").value, note:$("note").value, who:$("who").value, size:$("size").value, cols:$("cols").value, theme:$("theme").value, gotlast:$("gotlast").checked, hidegot:$("hidegot").checked}; }
+function apply(s){
+  if (!s) return;
+  S.mode = MODES[s.mode] ? s.mode : "wtb"; S.A = s.A || []; S.B = s.B || [];
+  ["src","src2","title","leader","note","who","size","cols","theme"].forEach(function(k){ if (s[k] != null) $(k).value = s[k]; });
+  $("title").dataset.auto = s.auto || "";
+  if (s.gotlast != null) $("gotlast").checked = !!s.gotlast; if (s.hidegot != null) $("hidegot").checked = !!s.hidegot;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch(e) {} }
 function restore(){
-  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (!s) return;
-    $("src").value = s.src || ""; list = s.list || [];
-    ["title","leader","note","who","cols","theme"].forEach(function(k){ if (s[k] != null) $(k).value = s[k]; });
-    $("gotlast").checked = s.gotlast !== false; $("hidegot").checked = !!s.hidegot;
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!s) { var o = JSON.parse(localStorage.getItem("nb-wtb-v1") || "null"); // first version kept one list
+      if (o) s = {mode:"wtb", A:(o.list || []).map(function(c){ return {id:c.id, n:c.need, k:c.have, art:c.art}; }), src:o.src, title:o.title, leader:o.leader, note:o.note, who:o.who, cols:o.cols, theme:o.theme, gotlast:o.gotlast, hidegot:o.hidegot}; }
+    apply(s);
   } catch(e) {}
 }
 
-function load(){
-  var parsed = parse($("src").value), lead = null, unknown = [];
-  var keep = {}; list.forEach(function(c){ keep[c.id] = c; });
-  list = [];
-  parsed.forEach(function(c){
-    if (isLeader(c.id)) { if (!lead) lead = c.id; return; }
-    if (!DB[c.id]) unknown.push(c.id);
-    var old = keep[c.id]; if (old) { c.have = Math.min(old.have, c.need); c.art = old.art; }
-    list.push(c);
-  });
+/* share links: #m=wtb&a=OP18-034*4*2*p1,...&b=...&t=..&ld=..&n=..&w=..   guide links: #list=<text>&t=.. */
+function enc(list){ return list.map(function(c){ return [c.id, c.n, c.k, c.art === "base" ? "" : c.art].join("*").replace(/\*+$/, ""); }).join(","); }
+function dec(s){ return (s || "").split(",").filter(Boolean).map(function(x){ var p = x.split("*"); return {id:p[0].toUpperCase(), n:Math.max(1, Math.min(50, +p[1] || 1)), k:Math.max(0, Math.min(50, +p[2] || 0)), art:p[3] || "base"}; }).filter(function(c){ return RE_ID.test(c.id); }); }
+function shareURL(){
+  var p = new URLSearchParams();
+  p.set("m", S.mode); p.set("a", enc(S.A)); if (S.mode === "wtt" && S.B.length) p.set("b", enc(S.B));
+  [["t","title"],["ld","leader"],["n","note"],["w","who"]].forEach(function(k){ var v = $(k[1]).value.trim(); if (v) p.set(k[0], v); });
+  if ($("size").value !== "wide") p.set("s", $("size").value);
+  if ($("theme").value !== "dark") p.set("th", $("theme").value);
+  return location.href.split("#")[0] + "#" + p.toString();
+}
+function fromHash(){
+  if (location.hash.length < 3) return false;
+  var p = new URLSearchParams(location.hash.slice(1)), s = null;
+  if (p.get("list")) { // from a guide page
+    var txt = p.get("list").replace(/,/g, "\n");
+    s = {mode:"wtb", A:[], B:[], src:txt, src2:"", title:p.get("t") || "", auto:p.get("t") ? "" : "1", leader:"", note:"PM best price", who:$("who").value};
+    apply(s); load(true);
+  } else if (p.get("a")) {
+    S.mode = MODES[p.get("m")] ? p.get("m") : "wtb"; S.A = dec(p.get("a")); S.B = dec(p.get("b"));
+    $("src").value = S.A.map(function(c){ return c.n + "x" + c.id; }).join("\n"); $("src2").value = S.B.map(function(c){ return c.n + "x" + c.id; }).join("\n");
+    $("title").value = p.get("t") || ""; $("title").dataset.auto = ""; $("leader").value = p.get("ld") || ""; $("note").value = p.get("n") || ""; $("who").value = p.get("w") || "";
+    $("size").value = p.get("s") === "portrait" ? "portrait" : "wide"; $("theme").value = p.get("th") === "light" ? "light" : "dark";
+  } else return false;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+  return true;
+}
+
+function load(fromGuide){
+  var keepA = {}, keepB = {}, lead = null, unknown = [];
+  S.A.forEach(function(c){ keepA[c.id] = c; }); S.B.forEach(function(c){ keepB[c.id] = c; });
+  function merge(parsed, keep, takeLeader){
+    var out = [];
+    parsed.forEach(function(c){
+      if (takeLeader && isLeader(c.id)) { if (!lead) lead = c.id; return; }
+      if (!DB[c.id]) unknown.push(c.id);
+      var o = keep[c.id]; if (o) { c.k = Math.min(o.k, c.n); c.art = o.art; }
+      out.push(c);
+    });
+    return out;
+  }
+  var pa = parse($("src").value), pb = S.mode === "wtt" ? parse($("src2").value) : [];
+  S.A = merge(pa, keepA, true); S.B = merge(pb, keepB, false);
   if (lead) { $("leader").value = lead; if (!$("title").value || $("title").dataset.auto === "1") { $("title").value = autoTitle(lead); $("title").dataset.auto = "1"; } }
   var m = [];
-  if (!parsed.length) m.push(t("No card numbers found. Use lines like 4xOP18-034.", "没找到卡号。请用 4xOP18-034 这样的格式。"));
-  if (unknown.length) m.push(t("Not in the card list (image still tried): ", "卡表里没有（仍会尝试出图）：") + unknown.join(", "));
+  if (!pa.length && !pb.length && !fromGuide) m.push(t("No card numbers found. Use lines like 4xOP18-034.", "没找到卡号。请用 4xOP18-034 这样的格式。"));
+  if (unknown.length) m.push(t("Not in the card list yet: ", "卡表里还没有：") + unknown.join(", "));
   $("msg").textContent = m.join(" ");
   renderCards(); draw(); save();
 }
 function autoTitle(id){
   var d = DB[id]; if (!d) return "";
-  var name = d[0].replace(/^.*\./, "").split(" ")[0]; // "Monkey.D.Luffy" -> "Luffy", "Franky" -> "Franky"
-  if (/^(Monkey|Portgas|Marshall|Trafalgar|Charlotte|Donquixote|Boa|Eustass|Roronoa|Nico|Vinsmoke|Kouzuki|Jewelry|Edward|Silvers|Gol|Sabo|Uta|Kozuki)$/i.test(name)) name = d[0].split(" ").pop();
+  var name = d[0].replace(/^.*\./, "").split(" ")[0];
+  if (/^(Monkey|Portgas|Marshall|Trafalgar|Charlotte|Donquixote|Boa|Eustass|Roronoa|Nico|Vinsmoke|Kouzuki|Jewelry|Edward|Silvers|Gol|Kozuki)$/i.test(name)) name = d[0].split(" ").pop();
   return d[2].split("").map(function(k){ return ABBR[k]; }).join("") + " " + name;
 }
 
@@ -259,40 +341,62 @@ function artOptions(c){
 }
 function sufOf(c){ return c.art && c.art !== "base" ? "_" + c.art : ""; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
-function renderCards(){
-  var box = $("cards");
-  if (!list.length) { box.innerHTML = '<div class="note">' + t("Load a list first.", "先在上面读取牌表。") + "</div>"; return; }
-  box.innerHTML = list.map(function(c, i){
-    var d = DB[c.id], got = c.have >= c.need;
-    return '<div class="cd' + (got ? " got" : "") + (d ? "" : " unk") + '" data-i="' + i + '">' +
-      '<div class="im" role="button" tabindex="0" aria-label="GOT"><img loading="lazy" alt="' + c.id + '" src="' + src(c.id, sufOf(c), 240) + '"><span class="g">GOT</span></div>' +
+function cardsHTML(list, sec){
+  var dl = doneLbl(sec), kL = S.mode === "wts" ? t("Sold", "已出") : sec === "B" ? t("Gone", "已换") : t("Have", "已有"), nL = S.mode === "wtb" || (S.mode === "wtt" && sec === "A") ? t("Need", "要") : t("Qty", "数量");
+  return '<div class="cards">' + list.map(function(c, i){
+    var d = DB[c.id], done = c.k >= c.n;
+    return '<div class="cd' + (done ? " got" : "") + (d ? "" : " unk") + '" data-s="' + sec + '" data-i="' + i + '">' +
+      '<div class="im" role="button" tabindex="0" aria-label="' + dl + '"><img loading="lazy" alt="' + c.id + '" src="' + src(c.id, sufOf(c), 240) + '"><span class="g">' + dl + "</span></div>" +
       '<div><div class="id">' + c.id + '</div><div class="nm">' + esc(d ? d[0] : "?") + "</div></div>" +
-      '<div class="q"><label>' + t("Need", "要") + '<input type="number" min="1" max="50" inputmode="numeric" data-k="need" value="' + c.need + '"></label>' +
-      "<label>" + t("Have", "已有") + '<input type="number" min="0" max="50" inputmode="numeric" data-k="have" value="' + c.have + '"></label></div>' +
+      '<div class="q"><label>' + nL + '<input type="number" min="1" max="50" inputmode="numeric" data-k="n" value="' + c.n + '"></label>' +
+      "<label>" + kL + '<input type="number" min="0" max="50" inputmode="numeric" data-k="k" value="' + c.k + '"></label></div>' +
       '<label>' + t("Art", "卡图") + '<select data-k="art">' + artOptions(c) + "</select></label></div>";
-  }).join("");
+  }).join("") + "</div>";
 }
-function cardOf(el){ var cd = el.closest(".cd"); return cd ? list[+cd.dataset.i] : null; }
+function renderCards(){
+  var box = $("cards"), h = "";
+  if (!S.A.length && !S.B.length) { box.innerHTML = '<div class="cards"><div class="note">—</div></div>'; return; }
+  if (S.mode === "wtt") {
+    h += '<h3 class="sec">LOOKING FOR <small>' + t("want", "想换到") + "</small></h3>" + cardsHTML(S.A, "A");
+    if (S.B.length) h += '<h3 class="sec">FOR TRADE <small>' + t("offering", "拿来换") + "</small></h3>" + cardsHTML(S.B, "B");
+  } else h = cardsHTML(S.A, "A");
+  box.innerHTML = h;
+}
+function cardOf(el){ var cd = el.closest(".cd"); return cd ? S[cd.dataset.s][+cd.dataset.i] : null; }
 $("cards").addEventListener("click", function(e){
   var im = e.target.closest(".im"); if (!im) return;
-  var c = cardOf(im); c.have = c.have >= c.need ? 0 : c.need; renderCards(); draw(); save();
+  var c = cardOf(im); c.k = c.k >= c.n ? 0 : c.n; renderCards(); draw(); save();
 });
 $("cards").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("im")) { e.preventDefault(); e.target.click(); } });
 $("cards").addEventListener("change", function(e){
   var k = e.target.dataset.k, c = cardOf(e.target); if (!k || !c) return;
   if (k === "art") c.art = e.target.value;
-  else c[k] = Math.max(k === "need" ? 1 : 0, Math.min(50, parseInt(e.target.value, 10) || 0));
-  if (c.have > c.need) c.have = c.need;
+  else c[k] = Math.max(k === "n" ? 1 : 0, Math.min(50, parseInt(e.target.value, 10) || 0));
+  if (c.k > c.n) c.k = c.n;
   renderCards(); draw(); save();
 });
-$("allart").onchange = function(){ var v = this.value; list.forEach(function(c){ var p = pars(c.id); c.art = v === "aa" && p.length ? p[p.length - 1] : "base"; }); renderCards(); draw(); save(); };
-$("allgot").onclick = function(){ list.forEach(function(c){ c.have = c.need; }); renderCards(); draw(); save(); };
-$("nonegot").onclick = function(){ list.forEach(function(c){ c.have = 0; }); renderCards(); draw(); save(); };
-$("load").onclick = load;
-$("sample").onclick = function(){ $("src").value = SAMPLE; $("title").dataset.auto = "1"; load(); };
-$("clear").onclick = function(){ $("src").value = ""; list = []; $("leader").value = ""; $("title").value = ""; $("msg").textContent = ""; renderCards(); draw(); save(); };
-["title","leader","note","who","cols","theme","gotlast","hidegot"].forEach(function(k){
-  $(k).addEventListener(k === "cols" || k === "theme" || k === "gotlast" || k === "hidegot" ? "change" : "input", function(){ if (k === "title") this.dataset.auto = ""; if (k === "leader") { this.value = this.value.toUpperCase(); if ($("title").dataset.auto === "1" && isLeader(this.value.trim())) $("title").value = autoTitle(this.value.trim()); } draw(); save(); });
+function all(f){ S.A.forEach(f); S.B.forEach(f); renderCards(); draw(); save(); }
+$("allart").onchange = function(){ var v = this.value; all(function(c){ var p = pars(c.id); c.art = v === "aa" && p.length ? p[p.length - 1] : "base"; }); };
+$("alldone").onclick = function(){ all(function(c){ c.k = c.n; }); };
+$("nonedone").onclick = function(){ all(function(c){ c.k = 0; }); };
+$("load").onclick = function(){ load(false); };
+$("sample").onclick = function(){ $("src").value = SAMPLE; if (S.mode === "wtt") $("src2").value = SAMPLE2; $("title").dataset.auto = "1"; load(false); };
+$("clear").onclick = function(){ $("src").value = $("src2").value = ""; S.A = []; S.B = []; $("leader").value = ""; $("title").value = ""; $("msg").textContent = ""; renderCards(); draw(); save(); };
+document.querySelectorAll(".modes button").forEach(function(b){ b.onclick = function(){
+  var cur = $("note").value.trim();
+  S.mode = b.dataset.m;
+  if (!cur || DEFAULT_NOTES.indexOf(cur) >= 0) $("note").value = M().note;
+  if (S.mode !== "wtt") S.B = [];
+  labels(); load(true);
+}; });
+["title","leader","note","who","size","cols","theme","gotlast","hidegot"].forEach(function(k){
+  var ev = $(k).tagName === "SELECT" || $(k).type === "checkbox" ? "change" : "input";
+  $(k).addEventListener(ev, function(){
+    if (k === "title") this.dataset.auto = "";
+    if (k === "leader") { this.value = this.value.toUpperCase(); if ($("title").dataset.auto === "1" && isLeader(this.value.trim())) $("title").value = autoTitle(this.value.trim()); }
+    if (k === "size") labels();
+    draw(); save();
+  });
 });
 
 /* drawing */
@@ -318,92 +422,130 @@ function drawCard(ctx, im, x, y, w, h, dim){
   } else { ctx.fillStyle = "#2a3344"; ctx.fillRect(x, y, w, h); }
   ctx.restore();
 }
+function sections(){
+  function prep(list, sec, label){
+    var items = list.slice();
+    if ($("hidegot").checked) items = items.filter(function(c){ return c.k < c.n; });
+    else if ($("gotlast").checked) items.sort(function(a, b){ return (a.k >= a.n) - (b.k >= b.n); });
+    return {sec:sec, label:label, items:items, done:doneLbl(sec)};
+  }
+  if (S.mode === "wtt") return [prep(S.A, "A", "LOOKING FOR"), prep(S.B, "B", "FOR TRADE")].filter(function(s){ return s.items.length; });
+  var one = prep(S.A, "A", ""); return one.items.length ? [one] : [];
+}
+var GAP = 30, SECH = 84;
+function layout(secs, cols, lead){
+  var cw = (W - PAD * 2 - GAP * (cols - 1)) / cols, ch = cw * 88 / 63, rowH = ch + 52 + 34;
+  var headH = lead ? 279 : 200, y = 52 + headH + 30 + 6 + 40, pos = [];
+  secs.forEach(function(s, si){
+    if (s.label) { pos.push({head:s.label, y:y}); y += SECH; }
+    s.items.forEach(function(c, i){ pos.push({c:c, sec:s, x:PAD + (i % cols) * (cw + GAP), y:y + Math.floor(i / cols) * rowH}); });
+    y += Math.ceil(s.items.length / cols) * rowH - 34 + (si < secs.length - 1 ? 40 : 0);
+  });
+  return {cw:cw, ch:ch, headH:headH, pos:pos, H:Math.round(y + 80)};
+}
 var drawSeq = 0, lastCanvas = null;
 function draw(){
-  var seq = ++drawSeq;
-  var T = THEMES[$("theme").value] || THEMES.dark, cols = +$("cols").value || 5;
-  var items = list.slice();
-  if ($("hidegot").checked) items = items.filter(function(c){ return c.have < c.need; });
-  else if ($("gotlast").checked) items.sort(function(a, b){ return (a.have >= a.need) - (b.have >= b.need); });
-  if (!items.length) { $("pv").innerHTML = '<div class="ph">' + t(list.length ? "Every card is GOT. Nothing to buy!" : "The preview appears here.", list.length ? "全部都有了，没东西要收！" : "预览会显示在这里。") + "</div>"; lastCanvas = null; $("dl").disabled = $("copy").disabled = true; return; }
+  var seq = ++drawSeq, T = THEMES[$("theme").value] || THEMES.dark, portrait = $("size").value === "portrait";
+  var secs = sections(), m = M();
+  $("share").disabled = !(S.A.length || S.B.length);
+  if (!secs.length) { $("pv").innerHTML = '<div class="ph">' + (S.A.length ? t("Every card is " + m.done + ".", "全部都 " + m.done + " 了。") : "—") + "</div>"; lastCanvas = null; $("dl").disabled = $("copy").disabled = true; return; }
   $("st").textContent = t("Loading card images…", "正在载入卡图…");
   var leadId = $("leader").value.trim().toUpperCase(), lead = RE_ID.test(leadId) ? leadId : "";
-  var jobs = items.map(function(c){ return loadImg(src(c.id, sufOf(c))); });
+  var cards = []; secs.forEach(function(s){ s.items.forEach(function(c){ cards.push(c); }); });
+  var jobs = cards.map(function(c){ return loadImg(src(c.id, sufOf(c))); });
   jobs.push(lead ? loadImg(src(lead, "", 420)) : Promise.resolve(null));
-  Promise.all([Promise.all(jobs), document.fonts ? Promise.all([document.fonts.load('900 72px "Noto Sans SC"'), document.fonts.load('700 25px "Noto Sans SC"'), document.fonts.load('500 22px "JetBrains Mono"')]).catch(function(){}) : null]).then(function(r){
+  var fonts = document.fonts ? Promise.all([document.fonts.load('900 72px "Noto Sans SC"'), document.fonts.load('700 25px "Noto Sans SC"'), document.fonts.load('500 22px "JetBrains Mono"')]).catch(function(){}) : null;
+  Promise.all([Promise.all(jobs), fonts]).then(function(r){
     if (seq !== drawSeq) return;
-    var ims = r[0], leadIm = ims.pop(), missing = ims.filter(function(x){ return !x; }).length;
-    var gap = 30, cw = (W - PAD * 2 - gap * (cols - 1)) / cols, ch = cw * 88 / 63, capH = 52, rowH = ch + capH + 34;
-    var headH = lead ? 279 : 200, gridTop = 52 + headH + 30 + 6 + 40, rows = Math.ceil(items.length / cols);
-    var H = Math.round(gridTop + rows * rowH - 34 + 40 + 40);
+    var ims = r[0], leadIm = ims.pop(), missing = ims.filter(function(x){ return !x; }).length, imOf = new Map();
+    cards.forEach(function(c, i){ imOf.set(c, ims[i]); });
+    var cols = +$("cols").value || 5;
+    if (portrait) { // pick the column count whose layout is closest to 4:5, then scale it into 1080x1350
+      var best = null;
+      for (var k = 3; k <= 12; k++) { var L0 = layout(secs, k, lead), d = Math.abs(Math.log((L0.H / W) / 1.25)); if (!best || d < best.d) best = {k:k, d:d}; }
+      cols = best.k;
+    }
+    var L = layout(secs, cols, lead), H = L.H, cw = L.cw, ch = L.ch, headH = L.headH;
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d"); ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = "alphabetic";
     // header
-    var lx = PAD, tx = PAD;
-    if (lead) { drawCard(ctx, leadIm, lx, 52, 200, 279, false); tx = PAD + 240; }
-    var need = 0, gotN = 0, gotKinds = 0, needKinds = 0;
-    list.forEach(function(c){ var left = Math.max(0, c.need - c.have); need += left; gotN += c.have; if (left) needKinds++; if (c.have) gotKinds++; });
+    var tx = PAD;
+    if (lead) { drawCard(ctx, leadIm, PAD, 52, 200, 279, false); tx = PAD + 240; }
+    var cnt = {A:{left:0, done:0, kinds:0}, B:{left:0, done:0, kinds:0}};
+    ["A","B"].forEach(function(sk){ S[sk].forEach(function(c){ var left = Math.max(0, c.n - c.k); cnt[sk].left += left; cnt[sk].done += c.k; if (left) cnt[sk].kinds++; }); });
     var cy = 52 + headH / 2;
-    // WTB tag
-    ctx.font = "italic 900 64px " + FONT; var tw = ctx.measureText("WTB").width + 44;
-    ctx.save(); ctx.translate(tx, cy - 40); ctx.transform(1, 0, -0.18, 1, 0, 0); ctx.fillStyle = "#c8102e"; ctx.fillRect(10, -42, tw, 76); ctx.restore();
-    ctx.fillStyle = "#fff"; ctx.fillText("WTB", tx + 26, cy - 40 + 22);
+    ctx.font = "italic 900 64px " + FONT; var tw = ctx.measureText(m.tag).width + 44;
+    ctx.save(); ctx.translate(tx, cy - 40); ctx.transform(1, 0, -0.18, 1, 0, 0); ctx.fillStyle = m.color; ctx.fillRect(10, -42, tw, 76); ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.fillText(m.tag, tx + 26, cy - 40 + 22);
     ctx.font = "900 72px " + FONT; ctx.fillStyle = T.ink;
-    var title = ($("title").value.trim() || "Cards") + " · " + need + (need === 1 ? " card needed" : " cards needed");
+    var nm0 = $("title").value.trim() || "Cards", a = cnt.A.left, title;
+    if (S.mode === "wtb") title = nm0 + " · " + a + (a === 1 ? " card needed" : " cards needed");
+    else if (S.mode === "wts") title = nm0 + " · " + a + (a === 1 ? " card for sale" : " cards for sale");
+    else title = nm0 + " · trade";
     ctx.fillText(fit(ctx, title, W - PAD - (tx + tw + 50)), tx + tw + 44, cy - 40 + 24);
     ctx.font = "400 31px " + FONT; ctx.fillStyle = T.sub;
     var l1 = [];
     if (lead) l1.push("Leader " + lead + (DB[lead] ? " " + DB[lead][0] : ""));
-    if (gotN) l1.push(gotN + " already found (crossed out)");
-    l1.push(needKinds + (needKinds === 1 ? " card still needed" : " cards still needed"));
-    var d = new Date(), ds = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    if (S.mode === "wtb") { if (cnt.A.done) l1.push(cnt.A.done + " already found (crossed out)"); l1.push(cnt.A.kinds + (cnt.A.kinds === 1 ? " card still needed" : " cards still needed")); }
+    else if (S.mode === "wts") { if (cnt.A.done) l1.push(cnt.A.done + " sold (crossed out)"); l1.push(cnt.A.kinds + (cnt.A.kinds === 1 ? " card left" : " different cards left")); }
+    else { l1.push("Want " + cnt.A.left); l1.push("For trade " + cnt.B.left); }
+    var dt = new Date(), ds = dt.getFullYear() + "." + String(dt.getMonth() + 1).padStart(2, "0") + "." + String(dt.getDate()).padStart(2, "0");
     var l2 = [ds]; if ($("who").value.trim()) l2.push($("who").value.trim()); if ($("note").value.trim()) l2.push($("note").value.trim());
     ctx.fillText(fit(ctx, l1.join(" · "), W - PAD - tx), tx, cy + 40);
     ctx.fillText(fit(ctx, l2.join(" · "), W - PAD - tx), tx, cy + 90);
-    // rule in leader colours
-    var cols2 = lead && DB[lead] ? DB[lead][2].split("").map(function(k){ return COL[k]; }) : ["#c8102e", "#0b2545"];
-    if (cols2.length < 2) cols2.push(cols2[0]);
+    var lc = lead && DB[lead] ? DB[lead][2].split("").map(function(k){ return COL[k]; }) : [m.color, "#0b2545"];
+    if (lc.length < 2) lc.push(lc[0]);
     var gy = 52 + headH + 30, grd = ctx.createLinearGradient(PAD, 0, W - PAD, 0);
-    grd.addColorStop(0, cols2[0]); grd.addColorStop(1, cols2[1]); ctx.fillStyle = grd; ctx.fillRect(PAD, gy, W - PAD * 2, 6);
-    // grid
-    items.forEach(function(c, i){
-      var x = PAD + (i % cols) * (cw + gap), y = gridTop + Math.floor(i / cols) * rowH, got = c.have >= c.need, left = c.need - c.have;
-      drawCard(ctx, ims[i], x, y, cw, ch, got);
-      if (!ims[i]) { ctx.fillStyle = "#cfd6e0"; ctx.font = "700 30px " + MONO; ctx.textAlign = "center"; ctx.fillText(c.id, x + cw / 2, y + ch / 2); ctx.textAlign = "left"; }
-      // badge
-      ctx.font = "900 50px " + FONT; var bt = "×" + (got ? c.need : left), bw = ctx.measureText(bt).width + 32;
-      ctx.fillStyle = got ? T.gotBadge : "#c8102e"; rr(ctx, x + cw - 12 - bw, y + ch - 14 - 66, bw, 66, 10); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.fillText(bt, x + cw - 12 - bw + 16, y + ch - 14 - 15);
-      if (!got && c.have) { // partial: small "have k"
-        ctx.font = "700 24px " + FONT; var pt = "have " + c.have, pw = ctx.measureText(pt).width + 20;
-        ctx.fillStyle = "rgba(0,0,0,.72)"; rr(ctx, x + cw - 12 - pw, y + ch - 14 - 66 - 44, pw, 36, 8); ctx.fill();
-        ctx.fillStyle = "#fff"; ctx.fillText(pt, x + cw - 12 - pw + 10, y + ch - 14 - 66 - 18);
+    grd.addColorStop(0, lc[0]); grd.addColorStop(1, lc[1]); ctx.fillStyle = grd; ctx.fillRect(PAD, gy, W - PAD * 2, 6);
+    // cards
+    L.pos.forEach(function(p){
+      if (p.head) {
+        ctx.fillStyle = p.head === "FOR TRADE" ? "#0b2545" : m.color; ctx.fillRect(PAD, p.y + 8, 10, 46);
+        ctx.font = "900 44px " + FONT; ctx.fillStyle = T.ink; ctx.fillText(p.head, PAD + 28, p.y + 48); return;
+      }
+      var c = p.c, x = p.x, y = p.y, got = c.k >= c.n, left = c.n - c.k, im = imOf.get(c), dl = p.sec.done;
+      drawCard(ctx, im, x, y, cw, ch, got);
+      if (!im) { ctx.fillStyle = "#cfd6e0"; ctx.font = "700 30px " + MONO; ctx.textAlign = "center"; ctx.fillText(c.id, x + cw / 2, y + ch / 2); ctx.textAlign = "left"; }
+      var bs = Math.min(1, cw / 348);
+      ctx.font = "900 " + Math.round(50 * bs) + "px " + FONT; var bt = "×" + (got ? c.n : left), bw = ctx.measureText(bt).width + 32 * bs, bh = 66 * bs;
+      ctx.fillStyle = got ? T.gotBadge : (p.sec.sec === "B" ? "#0b2545" : m.color); rr(ctx, x + cw - 12 * bs - bw, y + ch - 14 * bs - bh, bw, bh, 10 * bs); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText(bt, x + cw - 12 * bs - bw + 16 * bs, y + ch - 14 * bs - 15 * bs);
+      if (!got && c.k && S.mode === "wtb") {
+        ctx.font = "700 " + Math.round(24 * bs) + "px " + FONT; var pt = "have " + c.k, pw = ctx.measureText(pt).width + 20 * bs;
+        ctx.fillStyle = "rgba(0,0,0,.72)"; rr(ctx, x + cw - 12 * bs - pw, y + ch - 14 * bs - bh - 44 * bs, pw, 36 * bs, 8 * bs); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.fillText(pt, x + cw - 12 * bs - pw + 10 * bs, y + ch - 14 * bs - bh - 18 * bs);
       }
       if (got) {
         ctx.save(); ctx.translate(x + cw / 2, y + ch / 2); ctx.rotate(-55 * Math.PI / 180);
-        ctx.fillStyle = "#c8102e"; rr(ctx, -ch * .5, -5, ch, 10, 5); ctx.fill(); ctx.restore();
-        ctx.font = "900 38px " + FONT; var gw = ctx.measureText("GOT").width + 36;
-        ctx.fillStyle = "#fff"; rr(ctx, x + (cw - gw) / 2, y + ch * .22 - 4, gw, 56, 8); ctx.fill();
-        ctx.fillStyle = "#c8102e"; ctx.fillText("GOT", x + (cw - gw) / 2 + 18, y + ch * .22 + 38);
+        ctx.fillStyle = "#c8102e"; rr(ctx, -ch * .5, -5 * bs, ch, 10 * bs, 5 * bs); ctx.fill(); ctx.restore();
+        ctx.font = "900 " + Math.round(38 * bs) + "px " + FONT; var gw = ctx.measureText(dl).width + 36 * bs;
+        ctx.fillStyle = "#fff"; rr(ctx, x + (cw - gw) / 2, y + ch * .22 - 4 * bs, gw, 56 * bs, 8 * bs); ctx.fill();
+        ctx.fillStyle = "#c8102e"; ctx.fillText(dl, x + (cw - gw) / 2 + 18 * bs, y + ch * .22 + 38 * bs);
       }
-      // caption
       var by = y + ch + 38;
       ctx.font = "500 22px " + MONO; ctx.fillStyle = got ? T.gotInk : T.mute; ctx.fillText(c.id, x, by);
       var iw = ctx.measureText(c.id).width + 12;
       ctx.font = "700 25px " + FONT; ctx.fillStyle = got ? T.gotInk : T.ink;
-      var nm = fit(ctx, DB[c.id] ? DB[c.id][0] : "", cw - iw); ctx.fillText(nm, x + iw, by);
-      if (got && nm) { var nw = ctx.measureText(nm).width; ctx.fillRect(x, by - 9, iw + nw, 2); }
+      var nm = iw < cw - 40 ? fit(ctx, DB[c.id] ? DB[c.id][0] : "", cw - iw) : "";
+      if (nm) ctx.fillText(nm, x + iw, by);
+      if (got) ctx.fillRect(x, by - 9, iw + (nm ? ctx.measureText(nm).width : -12), 2);
     });
-    // footer
     ctx.font = "500 22px " + MONO; ctx.fillStyle = T.mute; ctx.textAlign = "right";
     ctx.fillText("made with khawzk.github.io/northblue/tools/wtb", W - PAD, H - 34); ctx.textAlign = "left";
-    lastCanvas = cv; cv.setAttribute("aria-label", "WTB image preview");
-    $("pv").innerHTML = ""; $("pv").appendChild(cv);
+    var out = cv;
+    if (portrait) {
+      out = document.createElement("canvas"); out.width = 1080; out.height = 1350;
+      var o = out.getContext("2d"), sc = Math.min(1080 / W, 1350 / H);
+      o.fillStyle = T.bg; o.fillRect(0, 0, 1080, 1350); o.imageSmoothingQuality = "high";
+      o.drawImage(cv, (1080 - W * sc) / 2, (1350 - H * sc) / 2, W * sc, H * sc);
+    }
+    lastCanvas = out; out.setAttribute("aria-label", m.tag + " image preview");
+    $("pv").innerHTML = ""; $("pv").appendChild(out);
     $("dl").disabled = $("copy").disabled = false;
     $("st").textContent = missing ? t(missing + " card image(s) could not load; check those card numbers.", missing + " 张卡图载入失败，请检查卡号。") : "";
   });
 }
-function fname(){ return "wtb-" + ($("title").value.trim() || "cards").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; }
+function fname(){ return S.mode + "-" + ($("title").value.trim() || "cards").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; }
 $("dl").onclick = function(){
   if (!lastCanvas) return;
   lastCanvas.toBlob(function(b){ var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); document.body.append(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }, "image/png");
@@ -412,12 +554,20 @@ $("copy").onclick = function(){
   if (!lastCanvas) return;
   if (!navigator.clipboard || !window.ClipboardItem) { $("st").textContent = t("This browser can't copy images. Use Download.", "这个浏览器不能复制图片，请用下载。"); return; }
   var p = new Promise(function(res){ lastCanvas.toBlob(res, "image/png"); });
-  navigator.clipboard.write([new ClipboardItem({"image/png": p})]).then(function(){ $("st").textContent = t("Copied. Paste it into your chat.", "已复制，直接贴到聊天里。"); }, function(){ $("st").textContent = t("Copy was blocked. Use Download.", "复制被浏览器拦下，请用下载。"); });
+  navigator.clipboard.write([new ClipboardItem({"image/png": p})]).then(function(){ $("st").textContent = t("Image copied.", "图片已复制。"); }, function(){ $("st").textContent = t("Copy was blocked. Use Download.", "复制被浏览器拦下，请用下载。"); });
+};
+$("share").onclick = function(){
+  var u = shareURL();
+  function shown(ok){ $("st").innerHTML = (ok ? t("Link copied: ", "链接已复制：") : "") + '<span class="lnk">' + esc(u) + "</span>"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function(){ shown(true); }, function(){ shown(false); }); else shown(false);
 };
 
-fetch("cards.json").then(function(r){ return r.json(); }).then(function(j){
-  DB = j; restore(); renderCards(); draw();
-}).catch(function(){ $("msg").textContent = t("Card list failed to load; card names will be missing.", "卡表载入失败，卡名会缺。"); restore(); renderCards(); draw(); });
+setLang(lang);
+fetch("cards.json").then(function(r){ return r.json(); }).catch(function(){ $("msg").textContent = t("Card list failed to load; card names will be missing.", "卡表载入失败，卡名会缺。"); return {}; }).then(function(j){
+  DB = j; restore(); if (!$("note").value) $("note").value = M().note;
+  fromHash(); labels(); renderCards(); draw();
+});
+window.addEventListener("hashchange", function(){ if (fromHash()) { labels(); renderCards(); draw(); save(); } });
 })();
 </script>
 <script src="../../nav.js?v=2"></script>
