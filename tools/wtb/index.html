@@ -199,7 +199,7 @@ function loadImg(url){
 }
 
 /* parsing */
-var RE_ID = /([A-Z]{1,4}\d{0,2}-\d{3})/;
+var RE_ID = /((?:OP|EB|ST|PRB|P)\d{0,2}-\d{3})/;
 function parse(text){
   var out = [], seen = {};
   text.toUpperCase().split(/[\n;,]+/).forEach(function(line){
