@@ -24,6 +24,7 @@ ONE PIECE CARD GAME（航海王卡牌游戏）竞技研究的个人粉丝网站�
 | 经典对局：B Rocks 对 B Buggy | [matches/hk-coliseum-r2-rocks-buggy/](https://khawzk.github.io/northblue/matches/hk-coliseum-r2-rocks-buggy/) | HK Coliseum R2，滚动牌桌动画、节奏要点、咚!! 账本 |
 | 经典对局：P Enel 对 B Buggy | [matches/hk-coliseum-r4-enel-buggy/](https://khawzk.github.io/northblue/matches/hk-coliseum-r4-enel-buggy/) | HK Coliseum R4，滚动牌桌动画、节奏要点、咚!! 账本 |
 | 经典对局：R Law 对 B Rocks | [matches/ranked-law-rocks/](https://khawzk.github.io/northblue/matches/ranked-law-rocks/) | 天梯对局，数字取自模拟器对局记录 |
+| WTB 收卡图 | [tools/wtb/](https://khawzk.github.io/northblue/tools/wtb/) | 贴上牌表、点掉已有的卡，下载带卡图的 WTB 图 |
 | TCG+ 找赛助手 | [tools/tcg-plus/](https://khawzk.github.io/northblue/tools/tcg-plus/) | Bandai TCG+ 找赛指南、搜索链接生成、赛事比较表（资料只存在你的浏览器里） |
 | 关于本站与版权 | [about/](https://khawzk.github.io/northblue/about/) | 非官方声明与版权 |
 
@@ -45,13 +46,17 @@ ONE PIECE 及相关名称、角色和卡图的版权归 ©尾田荣一郎／集�
 
 ### 目录
 
-- `index.html` 成果目录。新成果加在 `ITEMS` 数组里，带日期和类别。
-- `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `matches/` 经典对局牌桌动画 · `tools/` 小工具 · `about/` 关于与版权
-- `cards/`、各页面下的 `cards/` / `img/`：原版卡图
-- `aa/` + `aa.js`：异画（AA）卡图。每个页面都载入 `aa.js`，它把卡图换成 `aa/<卡号>_pN.jpg`（有多个异画时取最新一版，400px JPG）；没有异画或加载失败时显示原版。新增异画：把图放进 `aa/`，再把卡号加进 `aa.js` 的清单。
-- `view.js`：手机上卡图默认一行 3 张、卡效点开看，左下角按钮可切回列表大图（选择存在浏览器里）。
-- `404.html`：找不到页面时显示，路径按 `/northblue/` 写。
+- `index.html` 成果目录，新成果加在 `ITEMS` 数组里 · `reports/` 环境报告 · `lists/` 牌表与指数 · `guides/` 卡组攻略 · `matches/` 经典对局 · `tools/` 小工具 · `about/` 关于与版权
+- `aa/` + `aa.js` 异画卡图；`view.js` 手机卡图网格；`nav.js` 本页小目录
 
 ## 更新方式
 
-研究有新成果（新比赛牌表、新禁限卡表、新攻略）时更新对应页面并推送到 `main`。改了 `aa.js` 或 `view.js` 时，把 HTML 里的 `?v=` 版本号加一，避免浏览器用缓存的旧版。
+研究有新成果（新比赛牌表、新禁限卡表、新攻略）时更新对应页面，推送前跑：
+
+```
+python3 scripts/check.py
+```
+
+它检查共用脚本的 `?v=` 版本号、卡图文件是否存在、异画清单、`ITEMS` 的日期和链接、本表是否列全所有页面。推送到 `main` 后 GitHub Actions 会再跑一次，并要求改过的共用脚本换新版本号。检查不过就改网站，不要改检查。
+
+内容规则检查不了，要自己守：每项成果标日期，事实与推测分开标注，只用当前环境的数据，引用的战报和牌表注明出处。

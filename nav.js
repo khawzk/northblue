@@ -1,7 +1,7 @@
 /* 北海工作室：本页小目录。只列本页的段落（section[id] > h2、h2[id]），不放全站菜单。
    电脑宽屏（≥1420px）：滚过开头后，左侧空白处出现一列细小的段落名，滚到哪段就高亮哪段。
    较窄屏幕和手机：滚过开头后右下角出现小「目录」按钮，点开是本页段落的小清单。
-   每页在 </body> 前加 <script src="（相对根目录）nav.js?v=2"></script>。段落少于 3 个的页面不显示。 */
+   每页在 </body> 前载入 nav.js（版本号由 scripts/check.py 检查全站一致）。段落少于 3 个的页面不显示。 */
 (function () {
   var V = ":root{--nbt-ink:#0b1220;--nbt-mut:#8a94a3;--nbt-hi:#c8102e;--nbt-bg:#fff;--nbt-rule:#e3e6ea}" +
     "@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--nbt-ink:#e8edf3;--nbt-mut:#7d8898;--nbt-hi:#ff4d5e;--nbt-bg:#101b2c;--nbt-rule:#233149}}" +
