@@ -217,6 +217,9 @@ hr.sep{border:0;border-top:1px dashed var(--rule);margin:44px 0 8px}
 .mu .score{font-family:var(--f-en);font-size:34px;line-height:1;letter-spacing:.04em;white-space:nowrap}
 .mu .score.na{font-size:18px;color:var(--muted)}
 .mu p{font-size:13.5px;line-height:1.7}
+.mu .mdata{color:var(--muted);font-size:12.5px}.mu .mfs{font-weight:700}.mu .mfs:empty{display:none}
+.mu h4.mh{margin:6px 0 0;font-size:13px;letter-spacing:.08em;color:var(--red)}
+.mu ul.mul{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:14px;line-height:1.75}.mu ul.mul b{font-weight:900}
 
 /* footer */
 footer{margin-top:80px;background:var(--foot);color:var(--foot-ink)}
@@ -281,13 +284,13 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
     <div class="eyebrow">DECK GUIDE</div>
     <h1><span class="zh">GP Franky 攻略</span><span class="en">GP Franky Guide</span></h1>
     <div class="sub">GREEN / PURPLE FRANKY · OP18-021</div>
-    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><time datetime="2026-12-03" style="background:var(--red)"><span class="zh">更新 2026.12.03</span><span class="en">Updated 2026.12.03</span></time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
-    <p class="lede"><span class="zh">一副「船」卡组。领航卡用咚!!-1 让手牌中的舞台卡登场，4 种船都是 5 费、【登场时】抽 1 张卡片并补回 1 张咚!!，所以每回合都在免费抽卡、铺场。手牌中的船反击值 +3000，进攻和防守用的是同一批卡。禁卡表后第一个周末在亚洲 Coliseum、日本大阪 CS 和欧洲地区赛都打出了成绩，被普遍认为对 B Buggy 有利。</span><span class="en">A Stage deck. The leader spends DON −1 to play Stages from hand; all four ships cost 5 and draw 1 plus add back 1 DON on play, so every turn is a free draw and board piece. Ships in hand have a +3000 Counter, so the same cards attack and defend. In the first weekend after the ban list it posted results at Asian Coliseums, the Osaka CS and a European regional, and players broadly see it as favoured against B Buggy.</span></p>
+    <div class="dateline"><time datetime="2026-11-30">2026.11.30</time><time datetime="2026-12-07" style="background:var(--red)"><span class="zh">更新 2026.12.07</span><span class="en">Updated 2026.12.07</span></time><span class="zh">OP-18 环境 · 只用 11/28 禁卡表之后的比赛</span><span class="en">OP-18 format · events after the 11/28 ban list only</span></div>
+    <p class="lede"><span class="zh">一副「船」卡组。领航卡咚!!-1 让手牌中的船登场，4 种船都是 5 费、【登场时】抽 1 张并补回 1 张咚!!；手牌中的船反击值 +3000，进攻和防守用的是同一批卡。东京 CS Day1 12-0 夺冠之后，日本、美国的上位牌表都收敛到同一个「东京型」：14 船 + Sanji &amp; Pudding + 4 费 Luffy + Mamaragan。这页按这个版本讲各对局怎么打。</span><span class="en">A Stage deck. The leader spends DON −1 to play ships from hand; every ship costs 5 and draws 1 plus adds back 1 DON on play, and ships in hand have a +3000 Counter. Since the 12-0 win at Tokyo CS Day 1, top lists in Japan and the US have settled on one "Tokyo build": 14 ships, Sanji &amp; Pudding, the 4-cost Luffy and Mamaragan. This page covers how that build plays each matchup.</span></p>
     <div class="stats">
-      <div class="stat"><b>7-2</b><span class="zh">SKYE · Coliseum</span><span class="en">SKYE · Coliseum</span></div>
-      <div class="stat"><b>2</b><span class="zh">大阪 CS 四强</span><span class="en">Osaka CS top 4</span></div>
-      <div class="stat"><b>1st</b><span class="zh">欧洲地区赛 1536 人</span><span class="en">EU regional, 1536</span></div>
-      <div class="stat"><b style="color:var(--win)">5-0</b><span class="zh">冠军对 B Buggy</span><span class="en">Winner vs B Buggy</span></div>
+      <div class="stat"><b>12-0</b><span class="zh">东京 CS Day1 冠军</span><span class="en">Tokyo CS Day 1 winner</span></div>
+      <div class="stat"><b>4</b><span class="zh">东京 Day2 前八</span><span class="en">in Tokyo Day 2 top 8</span></div>
+      <div class="stat"><b>11.1%</b><span class="zh">天梯出场第一（11/29–12/05）</span><span class="en">most played on ladder (11/29–12/05)</span></div>
+      <div class="stat"><b style="color:var(--win)">64%</b><span class="zh">对 B Buggy</span><span class="en">vs B Buggy</span></div>
     </div>
     <nav class="toc" aria-label="Contents"><a href="#verdict">VERDICT</a><a href="#leader">LEADER</a><a href="#players">PLAYERS</a><a href="#decklist">DECKLIST</a><a href="#engine">ENGINE</a><a href="#plan">GAME PLAN</a><a href="#matchups">MATCHUPS</a></nav>
   </div>
@@ -310,16 +313,13 @@ html:not(.nbs-list) .card .qty{font-size:14px;width:24px;height:24px;left:4px;bo
 <section class="block" id="verdict"><div class="in">
   <div class="sh"><h2><span class="e">VERDICT</span><span class="z"><span class="zh">先看结论</span><span class="en">The short version</span></span></h2></div>
   <div class="vlead">
-      <p><span class="zh">版本已经成熟（12–16 船、Sanji &amp; Pudding / Mamaragan 的打法都有冠军背书）。预计 1–2 周内风评完全转向，有望成为使用人数最多的卡组。</span><span class="en">The build has settled (12–16 ships, Sanji &amp; Pudding / Mamaragan lines all have wins). We expect opinion to flip within 1–2 weeks and the deck may become the most played.</span></p>
-      <p><span class="zh">亚洲和日本人数最多的是 B Buggy，GP Franky 正好吃这个对局，是目前少数「上限有大赛成绩背书」的反制卡组。</span><span class="en">B Buggy is the most-played deck in Asia and Japan, and this deck beats it. It is one of the few counter-picks with a major-event result behind it.</span></p>
-      <p><span class="zh">亚洲大赛建议直接用 SKYE 的 16 船版本（下面 A），它是在亚洲 Coliseum 的场面里打出来的。船抽太多、没有角色卡可以登场是这副牌唯一的稳定性问题，12 船版本是对这个问题的另一种答案。</span><span class="en">For Asian events, start from SKYE's 16-ship list (A below): it was tested in an Asian Coliseum field. Drawing too many ships and no Characters is its one consistency problem; the 12-ship lists are the other answer to that.</span></p>
-      <p><span class="zh">其他卡组会开始针对它调整，所以下面 MATCHUPS 的打法先标「待补」，等新数据再重写。</span><span class="en">Other decks will adapt to it, so the MATCHUPS plans below are marked TBD until new results come in.</span></p>
+      <p><span class="zh">版本已经定型。东京 CS Day1 冠军（12-0）、Day2 前八里 4 副、12/05 日本 5 个店赛冠军、美国 Peoria 地区赛八强，用的几乎是同一份 50 张。直接用下面的东京型，不要再从 16 船版本改。</span><span class="en">The build is settled. The Tokyo CS Day 1 winner (12-0), 4 of the Day 2 top 8, five Japanese shop winners on 12/05 and a Peoria regional top 8 all ran almost the same 50. Use the Tokyo build below rather than tuning a 16-ship list.</span></p>
+      <p><span class="zh">天梯整体 48–49%，但出场已经是第一（11/29–12/05 一周 11.1%）。<b>先后手差很多：先攻 43%、后攻 53%</b>。除了对 P Enel，猜拳赢了都选后攻。</span><span class="en">About 48–49% overall on the ladder, but now the most played deck (11.1% in the week of 11/29–12/05). <b>Turn order matters a lot: 43% going first, 53% going second.</b> Win the roll and go second, except against P Enel.</span></p>
+      <p><span class="zh">好打的是 B Buggy（64%）；难打的是 BY Spandam（34%）、B Rocks（40%）、RP Luffy（43%）。这三个对局下面写了具体打法。</span><span class="en">B Buggy is the good matchup (64%); BY Spandam (34%), B Rocks (40%) and RP Luffy (43%) are the hard ones. Plans for each are below.</span></p>
   </div>
-  <details class="nbfold"><summary><span class="zh">成绩出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
-      <p><span class="zh">大赛和天梯差很远：MetaHub 天梯 17,974 局只有 47.7%（D 级，先攻 43.0% / 后攻 51.6%）；但 OP-18 大赛进前八 6 次、1 冠，仅次于 B Buggy。12/02 日本又拿两个冠军（16 船版本 5-0、14 船版本 6-0，下面 F、G），12/01 美国 Egman 41 人赛前八占 3 席。</span><span class="en">Events and ladder disagree: 47.7% over 17,974 MetaHub ladder games (tier D; 43.0% first / 51.6% second), yet 6 OP-18 top-8s and 1 win, second only to B Buggy. Two more Japanese wins on 12/02 (a 16-ship list 5-0 and a 14-ship list 6-0, F and G below); 3 of the top 8 at a 41-player Egman event on 12/01.</span></p>
-      <p><span class="zh">打 B Buggy 天梯 63.1%（1,481 局）。</span><span class="en">vs B Buggy: 63.1% on the ladder (1,481 games).</span></p>
-      <p><span class="zh">禁卡表后（11/28–29）的成绩：新加坡 @SKYE_TCG 在亚洲 Coliseum 7-2 并公开牌表；大阪 CS 前 16 有 2 副 GP Franky，两副都进四强；欧洲 Alicante 地区赛（1536 人）Ninja1k 夺冠，瑞士轮 9-1；日本 Bandai Fest FS EX 冠军 5-0。</span><span class="en">Results after the ban list (11/28–29): @SKYE_TCG (Singapore) went 7-2 at an Asian Coliseum and posted the list; the Osaka CS top 16 had 2 GP Franky and both made top 4; Ninja1k won the Alicante regional (1536 players) at 9-1 in swiss; a Bandai Fest FS EX was won 5-0.</span></p>
-      <p><span class="zh">SKYE 本人说最大弱点是 RP Luffy。</span><span class="en">SKYE says the worst matchup is RP Luffy.</span></p>
+  <details class="nbfold"><summary><span class="zh">数字出处</span><span class="en">Where the numbers come from</span></summary><div class="vsrc">
+      <p><span class="zh">天梯：METAHUB 11/22–12/06 共 24,306 局 GP Franky（先攻 10,942 局 43.0%，后攻 13,350 局 52.7%）；出场率是 11/29–12/05 整周 138,037 局。</span><span class="en">Ladder: METAHUB 11/22–12/06, 24,306 GP Franky games (going first 10,942 at 43.0%, going second 13,350 at 52.7%); play share is the full week 11/29–12/05, 138,037 games.</span></p>
+      <p><span class="zh">比赛：Egman 牌表库与 onepiecetopdecks（数据来自 BANDAI TCG+ 官方牌表）。亚洲 11/27 起 Top 8 共 73 份里 GP Franky 16 份，和 B Buggy 并列最多。</span><span class="en">Events: Egman and onepiecetopdecks (official BANDAI TCG+ lists). Of 73 Asian top-8 lists since 11/27, 16 are GP Franky, tied with B Buggy for the most.</span></p>
   </div></details>
 </div></section>
 <!-- vsmeta:start -->
@@ -412,33 +412,122 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
 </div></section>
 
 <section class="block" id="players"><div class="in">
-  <div class="sh"><h2><span class="e">PLAYERS</span><span class="z"><span class="zh">大赛成绩</span><span class="en">Tournament results</span></span></h2><p class="note"><span class="zh">来自大赛结果、冠军本人的发帖和牌表网站。只算 11/28 之后的比赛；之前的冠军表放在最后当构筑参考。</span><span class="en">From event results, winners' own posts and decklist sites. Only events after 11/28 count; earlier winning lists are listed last for build ideas only.</span></p></div>
+  <div class="sh"><h2><span class="e">PLAYERS</span><span class="z"><span class="zh">大赛成绩</span><span class="en">Tournament results</span></span></h2><p class="note"><span class="zh">只算 11/28 禁卡表之后的比赛。牌表来自 Egman、onepiecetopdecks（BANDAI TCG+ 官方牌表）。</span><span class="en">Events after the 11/28 ban list only. Lists from Egman and onepiecetopdecks (official BANDAI TCG+ lists).</span></p></div>
   <div class="tbl"><table>
     <thead><tr><th><span class="zh">日期</span><span class="en">DATE</span></th><th><span class="zh">玩家</span><span class="en">PLAYER</span></th><th><span class="zh">比赛</span><span class="en">EVENT</span></th><th><span class="zh">成绩</span><span class="en">RESULT</span></th><th><span class="zh">备注</span><span class="en">NOTES</span></th></tr></thead>
     <tbody>
-      <tr><td class="n">11.28–29</td><td><a href="https://x.com/SKYE_TCG" target="_blank" rel="noopener">@SKYE_TCG</a> <span class="small">SG</span></td><td><span class="zh">亚洲 Coliseum（港或马，帖子没写）</span><span class="en">Asian Coliseum (HK or MY, not stated)</span></td><td>7-2</td><td><span class="zh">公开 50 张牌表（下面 A）。本人对局说明见 MATCHUPS。</span><span class="en">Posted the full list (A below). His matchup notes are in MATCHUPS.</span></td></tr>
-      <tr><td class="n">11.29</td><td>Ninja1k <span class="small">EU</span></td><td><span class="zh">Alicante 地区赛 · 1536 人</span><span class="en">Alicante Regional · 1536</span></td><td><span class="zh">冠军，瑞士 9-1</span><span class="en">1st, 9-1 swiss</span></td><td><span class="zh">前 32 只有这 1 副 GP Franky。12 船版本（下面 B）。</span><span class="en">The only GP Franky in top 32. 12-ship list (B below).</span></td></tr>
-      <tr><td class="n">11.29</td><td><a href="https://x.com/sakamoto2918" target="_blank" rel="noopener">@sakamoto2918</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强，10-2</span><span class="en">Top 4, 10-2</span></td><td><span class="zh">前 16：9 B Buggy、2 GP Franky。12 船 + SEC Luffy + Killingham（下面 C）。</span><span class="en">Top 16: 9 B Buggy, 2 GP Franky. 12 ships, SEC Luffy, Killingham (C below).</span></td></tr>
-      <tr><td class="n">11.29</td><td><a href="https://x.com/cochanatsume" target="_blank" rel="noopener">@cochanatsume</a> <span class="small">JP</span></td><td><span class="zh">大阪 CS（BCG Fest）</span><span class="en">Osaka CS (BCG Fest)</span></td><td><span class="zh">四强</span><span class="en">Top 4</span></td><td><span class="zh">14 船 + Sanji &amp; Pudding + Mamaragan（下面 D）。</span><span class="en">14 ships, Sanji &amp; Pudding, Mamaragan (D below).</span></td></tr>
-      <tr><td class="n">11.28</td><td>itocco <span class="small">JP</span></td><td>Bandai Fest FS EX</td><td><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">15 船 + Pudding + Franky Family，与 A 最接近（下面 E）。</span><span class="en">15 ships, Pudding, Franky Family; closest to A (E below).</span></td></tr>
-      <tr><td class="n">12.02</td><td><a href="https://x.com/pironekogift" target="_blank" rel="noopener">@pironekogift</a> <span class="small">JP</span></td><td>Extra Battle</td><td><span class="zh">冠军 5-0</span><span class="en">1st, 5-0</span></td><td><span class="zh">16 船 + Zambai + Zoro-Juurou，没有 9–10 费终结牌（下面 F）。</span><span class="en">16 ships, Zambai, Zoro-Juurou, no 9–10 cost finisher (F below).</span></td></tr>
-      <tr><td class="n">12.02</td><td><a href="https://x.com/yuouhane" target="_blank" rel="noopener">ハネ @yuouhane</a> <span class="small">JP</span></td><td><span class="zh">天竜杯（店赛）</span><span class="en">Tenryu Cup (shop)</span></td><td><span class="zh">冠军 6-0，连续两天夺冠</span><span class="en">1st, 6-0, second win in two days</span></td><td><span class="zh">14 船 + Sanji &amp; Pudding + Mamaragan，接近 D（下面 G）。</span><span class="en">14 ships, Sanji &amp; Pudding, Mamaragan; close to D (G below).</span></td></tr>
-      <tr><td class="n">11.28–29</td><td><span class="zh">马来西亚 Coliseum</span><span class="en">Malaysia Coliseum</span></td><td>Coliseum</td><td><span class="zh">前 64 有 2 副</span><span class="en">2 in top 64</span></td><td><span class="zh">两位 GP Franky 玩家没有公开牌表。</span><span class="en">Neither Franky player posted a list.</span></td></tr>
+      <tr><td class="n">12.05</td><td>shohei <span class="small">JP</span></td><td><span class="zh">东京 CS Day1（CS 26-27 Season 2）</span><span class="en">Tokyo CS Day 1 (CS 26-27 Season 2)</span></td><td><span class="zh">冠军 12-0</span><span class="en">1st, 12-0</span></td><td><span class="zh">推荐牌表就是这份。半决赛对 P Enel 在官方直播里。</span><span class="en">The recommended list below. The semi-final vs P Enel was on the official stream.</span></td></tr>
+      <tr><td class="n">12.06</td><td><span class="zh">4 位玩家</span><span class="en">Four players</span> <span class="small">JP</span></td><td><span class="zh">东京 CS Day2</span><span class="en">Tokyo CS Day 2</span></td><td><span class="zh">四强 2、八强 2</span><span class="en">Top 4 ×2, top 8 ×2</span></td><td><span class="zh">さわだゆゆうた、Tomoyo 四强；クマシー、ポルカ 八强。Tomoyo 和 クマシー 的 50 张完全一样。</span><span class="en">さわだゆゆうた and Tomoyo top 4; クマシー and ポルカ top 8. Tomoyo and クマシー ran identical 50s.</span></td></tr>
+      <tr><td class="n">12.06</td><td>kramo <span class="small">US</span></td><td><span class="zh">Peoria 地区赛 · 768 人</span><span class="en">Peoria Regional · 768</span></td><td><span class="zh">八强</span><span class="en">Top 8</span></td><td><span class="zh">和 shohei 的 50 张完全一样。全场 66 副 GP Franky。</span><span class="en">Identical to shohei's 50. 66 GP Franky in the field.</span></td></tr>
+      <tr><td class="n">12.05</td><td>Taroto · Roto · nya0423 · Sakachan · M2 <span class="small">JP</span></td><td><span class="zh">日本店赛 5 场</span><span class="en">Five Japanese shop events</span></td><td><span class="zh">冠军 ×5</span><span class="en">1st ×5</span></td><td><span class="zh">4 份是东京型；Sakachan 是 SEC Luffy 版。</span><span class="en">Four Tokyo builds; Sakachan ran SEC Luffy.</span></td></tr>
+      <tr><td class="n">12.03</td><td>Taku <span class="small">JP</span></td><td><span class="zh">店赛</span><span class="en">Shop event</span></td><td><span class="zh">冠军</span><span class="en">1st</span></td><td><span class="zh">东京型，4 费 Luffy 4 张、Sanji &amp; Pudding 4 张。</span><span class="en">Tokyo build with 4 Luffy PRB02-005 and 4 Sanji &amp; Pudding.</span></td></tr>
+      <tr><td class="n">12.02</td><td>ハネ @yuouhane <span class="small">JP</span></td><td><span class="zh">天竜杯（店赛）</span><span class="en">Tenryu Cup (shop)</span></td><td><span class="zh">冠军 6-0</span><span class="en">1st, 6-0</span></td><td><span class="zh">14 船 + Sanji &amp; Pudding + Mamaragan，东京型的前身。</span><span class="en">14 ships, Sanji &amp; Pudding, Mamaragan: the Tokyo build's forerunner.</span></td></tr>
+      <tr><td class="n">11.29</td><td>@cochanatsume <span class="small">JP</span></td><td><span class="zh">大阪 CS</span><span class="en">Osaka CS</span></td><td><span class="zh">四强</span><span class="en">Top 4</span></td><td><span class="zh">同上，最早的 14 船版本。</span><span class="en">Same idea, the first 14-ship list.</span></td></tr>
+      <tr><td class="n">11.28–29</td><td>@SKYE_TCG <span class="small">SG</span></td><td><span class="zh">亚洲 Coliseum</span><span class="en">Asian Coliseum</span></td><td>7-2</td><td><span class="zh">16 船 + OP08 Pudding + Shanks。之前推荐的版本，放在下面「其他牌表」。</span><span class="en">16 ships, OP08 Pudding, Shanks. Our earlier pick, now under "other lists".</span></td></tr>
     </tbody>
   </table></div>
-  <p class="small" style="margin-top:12px"><span class="zh">禁卡表前（只看构筑）：11/27 Kusu 店赛冠军、11/22 Hikaru Unigun CS 冠军 7-1、11/22 pironekogift TobiCup 3v3 冠军 7-0、11/25 zockerdima 线上 ChinoizeCup 第 2。禁卡表没有动到 GP Franky 用的任何一张卡，但这些比赛的对手是禁卡表前的环境。</span><span class="en">Before the ban list (build ideas only): Kusu shop win 11/27, Hikaru Unigun CS 7-1 11/22, pironekogift TobiCup 3v3 7-0 11/22, zockerdima 2nd at online ChinoizeCup 11/25. The ban list touched none of this deck's cards, but those fields were pre-ban.</span></p>
-
-  
+  <p class="small" style="margin-top:12px"><span class="zh">更早的成绩（Alicante 地区赛冠军、大阪 CS 四强 sakamoto、Bandai Fest 冠军 itocco、Extra Battle 冠军 pironeko）的牌表都在下面「其他牌表」里。</span><span class="en">Earlier results (Alicante regional winner, Osaka CS top 4 sakamoto, Bandai Fest winner itocco, Extra Battle winner pironeko) are under "other lists" below.</span></p>
 </div></section>
 
 <section class="block" id="decklist"><div class="in">
   <div class="sh"><h2><span class="e">DECKLIST</span><span class="z"><span class="zh">牌表</span><span class="en">Lists</span></span></h2></div>
 
   <div class="deckhead">
-    <h3><span class="zh">A · SKYE_TCG 亚洲 Coliseum 7-2（推荐起点）</span><span class="en">A · SKYE_TCG, Asian Coliseum 7-2 (recommended start)</span></h3>
-    <span class="meta"><span class="zh">16 船 · 角色卡 31 · 事件卡 3 · 50 张</span><span class="en">16 ships · 31 Characters · 3 Events · 50 cards</span></span>
+    <h3><span class="zh">东京型 · shohei 东京 CS Day1 冠军 12-0（推荐）</span><span class="en">Tokyo build · shohei, Tokyo CS Day 1 winner 12-0 (recommended)</span></h3>
+    <span class="meta"><span class="zh">14 船 · 角色卡 26 · 事件卡 10 · 50 张</span><span class="en">14 ships · 26 Characters · 10 Events · 50 cards</span></span>
   </div>
   <div class="grid" id="deckA">
+    <figure class="card "><div class="im"><img src="cards/OP18-075.jpg" alt="Thousand Sunny" loading="lazy"><span class="qty">4</span></div><div class="namebar">Thousand Sunny</div><div class="code">OP18-075 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片，从咚!!卡组加 1 张休息状态的咚!!。【启动主要】咚!!-2、将它置为休息状态：将 1 张力量值 7000 以下的 Straw Hat Crew 角色卡置为活动状态。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: DON −2 and rest it: set a 7000-or-less Straw Hat Crew Character active.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-076.jpg" alt="Shark Submerge 3" loading="lazy"><span class="qty">4</span></div><div class="namebar">Shark Submerge 3</div><div class="code">OP18-076 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【对方攻击时】将它置为休息状态：力量值 5000 以下的领航卡和最多 2 张角色卡本回合 +1000。</span><span class="en">On Play: draw 1, add 1 rested DON. On your opponent's attack, rest it: leader (5000 or less) and up to 2 Characters +1000.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-077.jpg" alt="White Hobby Horse 1" loading="lazy"><span class="qty">3</span></div><div class="namebar">White Hobby Horse 1</div><div class="code">OP18-077 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【启动主要】将它置为休息状态：1 张 Straw Hat Crew 角色卡本回合获得【速攻：角色】。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: rest it to give a Straw Hat Crew Character [Rush: Character].</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-078.jpg" alt="Mini-Merry" loading="lazy"><span class="qty">3</span></div><div class="namebar">Mini-Merry</div><div class="code">OP18-078 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【启动主要】将它置为休息状态：给领航卡和角色卡合计最多 4 张各附加 1 张休息状态的咚!!。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: rest it to give up to 4 of your Leader/Characters 1 rested DON each.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/EB02-017.jpg" alt="Nami" loading="lazy"><span class="qty">4</span></div><div class="namebar">Nami</div><div class="code">EB02-017 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 5 张，将 1 张 Nami 以外的 Straw Hat Crew 卡加入手牌。船也是 Straw Hat Crew。</span><span class="en">On Play: look at 5, take a Straw Hat Crew card other than Nami. Ships count.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-061.jpg" alt="Iceburg" loading="lazy"><span class="qty">4</span></div><div class="namebar">Iceburg</div><div class="code">OP18-061 · COST 2</div><p class="desc"><span class="zh">【登场时】查看卡组顶 5 张，将合计最多 2 张舞台卡或 Water Seven 卡加入手牌。反击值 1000。</span><span class="en">On Play: look at 5, take up to 2 Stage or Water Seven cards. Counter 1000.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/PRB02-005.jpg" alt="Monkey.D.Luffy" loading="lazy"><span class="qty">3</span></div><div class="namebar">Monkey.D.Luffy</div><div class="code">PRB02-005 · COST 4</div><p class="desc"><span class="zh">【我方回合中】【登场时】多色领航卡且对手咚!!不超过 7 张：对手下回合主要阶段开始时，将 1 张活动状态的咚!!置为休息状态。</span><span class="en">Your turn, On Play: with a multicolor leader and opponent at 7 DON or less, they rest 1 active DON at the start of their next Main Phase.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-031.jpg" alt="Nico Robin" loading="lazy"><span class="qty">2</span></div><div class="namebar">Nico Robin</div><div class="code">OP18-031 · COST 4</div><p class="desc"><span class="zh">【对方回合中】我方角色卡要被对手效果移出场时，可改为将它置为休息状态。【我方回合结束时】将 1 张 Water Seven 卡和 1 张咚!!置为活动状态。</span><span class="en">Opponent's turn: rest it instead when a Character would be removed by an effect. End of your turn: set a Water Seven card and a DON active.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-027.jpg" alt="Zoro &amp; Sogeking" loading="lazy"><span class="qty">4</span></div><div class="namebar">Zoro &amp; Sogeking</div><div class="code">OP18-027 · COST 5</div><p class="desc"><span class="zh">【登场时】将 2 张咚!!置为活动状态，对手 1 张费用 6 以下的角色卡直到对方下回合结束不能置为休息状态。</span><span class="en">On Play: set 2 DON active; one opposing 6-or-less Character can't be rested through their next turn.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/EB02-035.jpg" alt="Sanji &amp; Pudding" loading="lazy"><span class="qty">3</span></div><div class="namebar">Sanji &amp; Pudding</div><div class="code">EB02-035 · COST 5</div><p class="desc"><span class="zh">【我方回合中】【每回合 1 次】一次退回 2 张以上咚!!时，加 1 张活动状态的咚!!。【登场时】我方咚!!不多于对手时抽 1 张卡片。</span><span class="en">Your turn, once per turn: when 2+ DON return at once, add 1 active DON. On Play: draw 1 if your DON ≤ theirs.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP18-072.jpg" alt="The Franky Family" loading="lazy"><span class="qty">2</span></div><div class="namebar">The Franky Family</div><div class="code">OP18-072 · COST 5</div><p class="desc"><span class="zh">【防御】。【启动主要】【每回合 1 次】将自己 1 张费用 5 以下的舞台卡 KO：若本回合登场，对手 1 张角色卡本回合 −3000。</span><span class="en">Blocker. Activate, once per turn: K.O. one of your Stages; if played this turn, one opposing Character −3000.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-034.jpg" alt="Franky" loading="lazy"><span class="qty">4</span></div><div class="namebar">Franky</div><div class="code">OP18-034 · COST 6</div><p class="desc"><span class="zh">【登场时】从手牌使 1 张费用 5 以下的 Franky Family / Straw Hat Crew 卡登场（船也可以），之后若场上有费用 5 以上的舞台卡，将对手 1 张费用 6 以下的角色卡置为休息状态。</span><span class="en">On Play: play a 5-or-less Franky Family / Straw Hat Crew card from hand (ships too); then, with a 5+ Stage out, rest a 6-or-less opposing Character.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP15-078.jpg" alt="Mamaragan" loading="lazy"><span class="qty">4</span></div><div class="namebar">Mamaragan</div><div class="code">OP15-078 · EVENT 0</div><p class="desc"><span class="zh">【主要】咚!!-2：抽 1 张卡片，将对手 1 张力量值 5000 以下的角色卡置为休息状态。【反击】+1000，咚!!不多于 6 张时抽 1 张卡片。</span><span class="en">Main: DON −2: draw 1, rest a 5000-or-less Character. Counter: +1000, draw 1 at 6 DON or less.</span></p></figure>
+    <figure class="card "><div class="im"><img src="cards/OP09-078.jpg" alt="Gum-Gum Giant" loading="lazy"><span class="qty">4</span></div><div class="namebar">Gum-Gum Giant</div><div class="code">OP09-078 · EVENT 1</div><p class="desc"><span class="zh">【反击】咚!!-2、从手牌废弃 1 张：领航卡具有 Straw Hat Crew 时 +4000，之后抽 2 张卡片。</span><span class="en">Counter: DON −2 and trash 1: +4000 with a Straw Hat Crew leader, then draw 2.</span></p></figure>
+    <figure class="card gr"><div class="im"><img src="cards/OP18-038.jpg" alt="Shoot Down That Flag." loading="lazy"><span class="qty">2</span></div><div class="namebar">Shoot Down That Flag.</div><div class="code">OP18-038 · EVENT 1</div><p class="desc"><span class="zh">【主要】查看卡组顶 5 张，将 1 张 Sogeking 或 Straw Hat Crew 卡加入手牌。【触发器】抽 1 张卡片。</span><span class="en">Main: look at 5, take Sogeking or a Straw Hat Crew card. Trigger: draw 1.</span></p></figure>
+  </div>
+  <div class="listbar">
+    <pre id="listS">1xOP18-021
+4xOP18-075
+4xOP18-076
+3xOP18-077
+3xOP18-078
+4xEB02-017
+4xOP18-061
+3xPRB02-005
+2xOP18-031
+4xOP18-027
+3xEB02-035
+2xOP18-072
+4xOP18-034
+4xOP15-078
+4xOP09-078
+2xOP18-038</pre>
+    <div class="btns">
+      <button class="btn main copy" type="button" data-t="listS"><span class="zh">复制文字牌表</span><span class="en">Copy list</span></button>
+    </div>
+  </div>
+
+  <h3 style="margin:34px 0 12px"><span class="zh">候补 10 张</span><span class="en">10 alternates</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c"><span class="zh">张数</span><span class="en">QTY</span></th><th><span class="zh">谁在用 / 什么时候加</span><span class="en">Who runs it / when</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-035</td><td>Sanji &amp; Pudding</td><td class="n">+1</td><td><span class="zh">第 4 张。Tomoyo、ポルカ、Taku 都放 4 张。</span><span class="en">4th copy; Tomoyo, ポルカ and Taku play 4.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-072</td><td>The Franky Family</td><td class="n">+2</td><td><span class="zh">3–4 张。Day2 三份放 3 张、店赛冠军多数放 4 张；对 B Buggy、BY Spandam 多一个【防御】。</span><span class="en">To 3–4. Three Day 2 lists play 3 and most shop winners 4; an extra Blocker vs B Buggy and BY Spandam.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">PRB02-005</td><td>Monkey.D.Luffy</td><td class="n">+1</td><td><span class="zh">第 4 张。对 P Enel、B Buggy 每回合都有用（Taku 4 张）。</span><span class="en">4th copy; it works every turn vs P Enel and B Buggy (Taku plays 4).</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-061</td><td>Monkey.D.Luffy</td><td class="n">+1</td><td><span class="zh">さわだ、Roto、M2 各 1 张，对手 5 咚!!以上时【速攻】。</span><span class="en">One copy in さわだ, Roto and M2: Rush once the opponent has 5+ DON.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-032</td><td>Brook</td><td class="n">+1</td><td><span class="zh">さわだ、ポルカ、M2、Taroto 各 1 张，【登场时】将对手 1 张卡置为休息状态。</span><span class="en">One copy in さわだ, ポルカ, M2 and Taroto: rests one opposing card on play.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-077</td><td>White Hobby Horse 1</td><td class="n">+1</td><td><span class="zh">ポルカ 放 4 张。</span><span class="en">ポルカ plays 4.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-078</td><td>Mini-Merry</td><td class="n">+1</td><td><span class="zh">さわだ 放 4 张。</span><span class="en">さわだ plays 4.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-069</td><td>Nola</td><td class="n">+1</td><td><span class="zh">Tomoyo、クマシー 各 1 张：我方基础力量 7000 以下的角色要被对手效果移出场时，改为退回 1 张咚!!。对 B Rocks、BY Spandam 用。</span><span class="en">One copy in Tomoyo and クマシー: when a 7000-or-less base-power Character would be removed by an opponent's effect, return 1 DON instead. For B Rocks and BY Spandam.</span></td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-067</td><td>Charlotte Pudding</td><td class="n">+1</td><td><span class="zh">Tomoyo、クマシー 各 1 张，配领航卡咚!!-1 每回合多 1 张咚!!。</span><span class="en">One copy in Tomoyo and クマシー; with the leader's DON −1 it nets a DON each turn.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">要加候补，先减 Shoot Down That Flag.、Mamaragan 或第 4 张 Gum-Gum Giant：东京前八 5 份里这几张的张数最不固定。</span><span class="en">To fit an alternate, cut Shoot Down That Flag., a Mamaragan or the 4th Gum-Gum Giant: those counts vary most across the five Tokyo-era lists.</span></p>
+
+  <details class="nbfold"><summary><span class="zh">展开：其他牌表（东京前八对照、11 月的 16 船 / 12 船版本）</span><span class="en">Show other lists (Tokyo top-8 comparison, November 16- and 12-ship builds)</span></summary>
+  <h3 style="margin:18px 0 14px"><span class="zh">东京型 5 份对照</span><span class="en">Five Tokyo-era lists side by side</span></h3>
+  <div class="tbl cmp"><table>
+    <thead><tr><th></th><th><span class="zh">卡</span><span class="en">CARD</span></th><th class="c">shohei<br><span class="zh">Day1 冠军</span><span class="en">Day 1 1st</span></th><th class="c">さわだ<br><span class="zh">Day2 四强</span><span class="en">Day 2 T4</span></th><th class="c">Tomoyo<br><span class="zh">Day2 四强</span><span class="en">Day 2 T4</span></th><th class="c">ポルカ<br><span class="zh">Day2 八强</span><span class="en">Day 2 T8</span></th><th class="c">Taku<br><span class="zh">店赛冠军</span><span class="en">Shop 1st</span></th></tr></thead>
+    <tbody>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-075</td><td>Thousand Sunny</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-076</td><td>Shark Submerge 3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-077</td><td>White Hobby Horse 1</td><td class="n hi">3</td><td class="n hi">2</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-078</td><td>Mini-Merry</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">2</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-017</td><td>Nami</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-061</td><td>Iceburg</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">PRB02-005</td><td>Monkey.D.Luffy</td><td class="n hi">3</td><td class="n hi">3</td><td class="n hi">2</td><td class="n hi">3</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-031</td><td>Nico Robin</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td><td class="n hi">2</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-069</td><td>Nola</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP08-067</td><td>Charlotte Pudding</td><td class="z">·</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-027</td><td>Zoro &amp; Sogeking</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-035</td><td>Sanji &amp; Pudding</td><td class="n hi">3</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">4</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-072</td><td>The Franky Family</td><td class="n hi">2</td><td class="n hi">3</td><td class="n hi">3</td><td class="n hi">2</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-034</td><td>Franky</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-032</td><td>Brook</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">EB02-061</td><td>Monkey.D.Luffy</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td><td class="z">·</td><td class="n hi">2</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP15-078</td><td>Mamaragan</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP09-078</td><td>Gum-Gum Giant</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td><td class="n hi">3</td><td class="n hi">4</td></tr>
+      <tr><td class="n" style="font-weight:500;color:var(--muted)">OP18-038</td><td>Shoot Down That Flag.</td><td class="n hi">2</td><td class="n hi">2</td><td class="z">·</td><td class="n hi">1</td><td class="z">·</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">红字 = 张数不同的卡。不含领航卡，每份 50 张。クマシー（Day2 八强）与 Tomoyo 相同，kramo（Peoria 八强）与 shohei 相同。</span><span class="en">Red = counts differ. Leader not counted, 50 cards each. クマシー (Day 2 top 8) matches Tomoyo; kramo (Peoria top 8) matches shohei.</span></p>
+  <hr class="sep">
+
+  
+
+  <div class="deckhead">
+    <h3><span class="zh">A · SKYE_TCG 亚洲 Coliseum 7-2（11/30 版推荐）</span><span class="en">A · SKYE_TCG, Asian Coliseum 7-2 (our 11/30 pick)</span></h3>
+    <span class="meta"><span class="zh">16 船 · 角色卡 31 · 事件卡 3 · 50 张</span><span class="en">16 ships · 31 Characters · 3 Events · 50 cards</span></span>
+  </div>
+  <div class="grid" id="deckA-old">
     <figure class="card "><div class="im"><img src="cards/OP18-075.jpg" alt="Thousand Sunny" loading="lazy"><span class="qty">4</span></div><div class="namebar">Thousand Sunny</div><div class="code">OP18-075 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片，从咚!!卡组加 1 张休息状态的咚!!。【启动主要】咚!!-2、将它置为休息状态：将 1 张力量值 7000 以下的 Straw Hat Crew 角色卡置为活动状态。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: DON −2 and rest it: set a 7000-or-less Straw Hat Crew Character active.</span></p></figure>
     <figure class="card "><div class="im"><img src="cards/OP18-076.jpg" alt="Shark Submerge 3" loading="lazy"><span class="qty">4</span></div><div class="namebar">Shark Submerge 3</div><div class="code">OP18-076 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【对方攻击时】将它置为休息状态：力量值 5000 以下的领航卡和最多 2 张角色卡本回合 +1000。</span><span class="en">On Play: draw 1, add 1 rested DON. On your opponent's attack, rest it: leader (5000 or less) and up to 2 Characters +1000.</span></p></figure>
     <figure class="card "><div class="im"><img src="cards/OP18-077.jpg" alt="White Hobby Horse 1" loading="lazy"><span class="qty">4</span></div><div class="namebar">White Hobby Horse 1</div><div class="code">OP18-077 · STAGE 5</div><p class="desc"><span class="zh">【登场时】抽 1 张卡片 + 1 张休息状态的咚!!。【启动主要】将它置为休息状态：1 张 Straw Hat Crew 角色卡本回合获得【速攻：角色】。</span><span class="en">On Play: draw 1, add 1 rested DON. Activate: rest it to give a Straw Hat Crew Character [Rush: Character].</span></p></figure>
@@ -477,7 +566,7 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
     </div>
   </div>
 
-  <details class="nbfold"><summary><span class="zh">展开：其他牌表对照（参考用）</span><span class="en">Show other top lists</span></summary>
+  
 
   <hr class="sep">
   <h3 style="margin-bottom:14px"><span class="zh">七份上位牌表对照</span><span class="en">Seven top lists side by side</span></h3>
@@ -635,77 +724,175 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
     <figure class="card "><div class="im"><img src="cards/OP09-069.jpg" alt="Trafalgar Law" loading="lazy"></div><div class="namebar">Trafalgar Law</div><div class="code">OP09-069 · COST 1</div><p class="desc"><span class="zh">【登场时】查看卡组顶 4 张，将 1 张费用 2 以上的 Straw Hat Crew 或 Heart Pirates 卡加入手牌。</span><span class="en">On Play: look at 4, take a 2+ cost Straw Hat Crew or Heart Pirates card.</span></p></figure>
   </div>
 
+  
+
   </details>
 </div></section>
 
 <section class="block" id="engine"><div class="in">
-  <div class="sh"><h2><span class="e">ENGINE</span><span class="z"><span class="zh">卡位理由：这副牌靠什么赢</span><span class="en">Why each slot is there</span></span></h2></div>
+  <div class="sh"><h2><span class="e">ENGINE</span><span class="z"><span class="zh">东京型为什么这样配</span><span class="en">Why the Tokyo build looks like this</span></span></h2></div>
   <div class="cols">
     <div class="box f">
-      <p></p>
       <ul>
-        <li><span class="zh">七份牌表都是 Nami 4、Iceburg 4、Franky 6 费 4、Shark Submerge 3 ×4。这 16 张是不能动的部分。</span><span class="en">All seven lists run 4 Nami, 4 Iceburg, 4 six-cost Franky and 4 Shark Submerge 3. Those 16 are fixed.</span></li>
-        <li><span class="zh">Nami 找 Straw Hat Crew，船也算；Iceburg 一次拿 2 张舞台卡或 Water Seven 卡。这两张让你稳定在第 2 回合有船。</span><span class="en">Nami finds Straw Hat Crew cards, ships included; Iceburg takes 2 Stages or Water Seven cards. Together they make a turn-2 ship reliable.</span></li>
-        <li><span class="zh">Franky 6 费：【登场时】从手牌使 1 张费用 5 以下的 Franky Family / Straw Hat Crew 卡登场（可以是船，也可以是 Zoro &amp; Sogeking），之后若有 5 费以上的舞台卡，将对手 1 张费用 6 以下的角色卡置为休息状态。6 咚!!换两张 5–6 费 + 一次控场。</span><span class="en">Six-cost Franky plays a 5-or-less Franky Family or Straw Hat Crew card from hand (a ship, or Zoro &amp; Sogeking), then rests a 6-or-less opposing Character if you have a 5+ Stage. Six DON buys two bodies and a tempo play.</span></li>
-        <li><span class="zh">Zambai 和 The Franky Family 都是「将自己的船 KO」换效果：Zambai 获得【速攻】，Franky Family（本回合登场时）让对手 1 张 −3000。船【登场时】已经抽过卡，KO 掉不亏。</span><span class="en">Zambai and The Franky Family K.O. your own ship for value: Zambai gains Rush, Franky Family (if played this turn) gives −3000. The ship already drew its card, so losing it is cheap.</span></li>
+        <li><span class="zh">不动的 16 张：Nami 4、Iceburg 4、Franky 6 费 4、Shark Submerge 3 ×4。所有上位版本都一样。</span><span class="en">The fixed 16: 4 Nami, 4 Iceburg, 4 six-cost Franky, 4 Shark Submerge 3. Every top list agrees.</span></li>
+        <li><span class="zh"><b>4 费 Luffy（PRB02-005）</b>：对手场上咚!! 7 张以下时，对手下个主要阶段开始要把 1 张活动的咚!!置为休息。对手关键回合少 1 张咚!!：B Buggy 5 咚!!开领航卡、B Rocks 7 咚!!出 Shiki、P Enel（咚!!卡组只有 6 张）每回合都中。</span><span class="en"><b>4-cost Luffy (PRB02-005)</b>: if the opponent has 7 or fewer DON, they rest 1 active DON at the start of their next Main Phase. It costs them a DON on their key turn: B Buggy's 5-DON leader turn, B Rocks' 7-DON Shiki, and every turn against P Enel (only 6 DON in their deck).</span></li>
+        <li><span class="zh"><b>Sanji &amp; Pudding + Mamaragan + Gum-Gum Giant</b>：Mamaragan、Giant 都是咚!!-2，一次退回 2 张，Sanji &amp; Pudding 在我方回合补 1 张活动的咚!!。shohei 的半决赛里 Sanji &amp; Pudding 留在手里，当最后一回合多出来的攻击手。</span><span class="en"><b>Sanji &amp; Pudding + Mamaragan + Gum-Gum Giant</b>: Mamaragan and Giant both return 2 DON at once, and Sanji &amp; Pudding gives back an active DON on your turn. In shohei's semi-final it stayed in hand as the extra attacker for the last turn.</span></li>
       </ul>
     </div>
     <div class="box g">
-      <p></p>
       <ul>
-        <li><span class="zh"><b>16 船 + OP08 Pudding（A、E）</b>：Pudding 在我方回合咚!!退回时补 1 张，配合领航卡每回合净 +1 咚!!，最快第 7–8 回合就能到 10 咚!!下 Shanks。缺点是船太多时手里没有角色卡可以登场（SKYE 本人说的）。</span><span class="en"><b>16 ships + OP08 Pudding (A, E)</b>: Pudding refunds a DON whenever one returns on your turn, so with the leader you gain a DON a turn and can reach Shanks at 10 by turn 7–8. The risk, per SKYE, is a hand of ships with no Characters to play.</span></li>
-        <li><span class="zh"><b>12–14 船 + Sanji &amp; Pudding / Mamaragan（B、D）</b>：Sanji &amp; Pudding 要一次退回 2 张以上咚!!才触发，正好配 Gum-Gum Giant、Mamaragan 的咚!!-2 和 EB02-061 Luffy 的退回 2 张。少几张船，换来更多找牌（Shoot Down That Flag.）和控场（Mamaragan、PRB02-005 Luffy 拖慢对手咚!!）。</span><span class="en"><b>12–14 ships + Sanji &amp; Pudding / Mamaragan (B, D)</b>: Sanji &amp; Pudding needs 2+ DON returned at once, which matches Gum-Gum Giant and Mamaragan's DON −2 and EB02-061 Luffy's return-2. Fewer ships, more digging (Shoot Down That Flag.) and tempo (Mamaragan, PRB02-005 Luffy slowing their DON).</span></li>
-        <li><span class="zh"><b>9–10 费终结</b>：SKYE 选 Shanks 2，理由是对 B Rocks、B Buggy 来说「1 张角色不能置为休息状态」作用不大，SEC Luffy 只对 P Enel 好。日本两份（C、E）用 OP18-118 SEC Luffy 3–4 张。</span><span class="en"><b>9–10 cost finisher</b>: SKYE runs 2 Shanks, saying the "can't be rested" clause does little against B Rocks or B Buggy and SEC Luffy is only good against P Enel. Two Japanese lists (C, E) run 3–4 OP18-118 SEC Luffy instead.</span></li>
-        <li><span class="zh">A 里 White Hobby Horse 1（给角色【速攻：角色】）和 Mini-Merry（一次附加 4 张咚!!）是进攻用的船；Thousand Sunny 能让 Straw Hat Crew 角色再攻击一次；Shark Submerge 3 是防守船。B 和 C 拿掉的是 Sunny 或 Hobby Horse，说明大家认为 Shark 和 Mini-Merry 最不能少。</span><span class="en">In A, White Hobby Horse 1 (Rush: Character) and Mini-Merry (4 DON at once) are attack ships, Thousand Sunny stands a Straw Hat Crew Character up again, and Shark Submerge 3 defends. B and C cut Sunny or Hobby Horse, which suggests Shark and Mini-Merry are the ones nobody wants to lose.</span></li>
+        <li><span class="zh"><b>Nico Robin（OP18-031）2 张</b>：对方回合中，我方角色要被对手效果移出场时，改为把 Robin 置为休息。挡的是 B Rocks 的 Gloriosa / Rocks Pirates、B Buggy 的 10 费 Buggy、BY Spandam 的 Buster Call。</span><span class="en"><b>Nico Robin (OP18-031) ×2</b>: on the opponent's turn, when your Character would be removed by their effect, rest Robin instead. It answers B Rocks' Gloriosa / Rocks Pirates, B Buggy's 10-cost Buggy and BY Spandam's Buster Call.</span></li>
+        <li><span class="zh"><b>没有 10 费终结牌</b>：METAHUB 上带 Shanks 的 GP Franky 胜率 45.9%（3,790 局），全部 GP Franky 是 48.3%。这副牌靠每回合多一下攻击、多一张船当反击赢，不靠 10 费。</span><span class="en"><b>No 10-cost finisher</b>: on METAHUB, GP Franky with Shanks wins 45.9% (3,790 games) against 48.3% for all GP Franky. The deck wins by having one more attack and one more ship counter each turn, not with a 10-drop.</span></li>
+        <li><span class="zh">14 船而不是 16 船：手里全是船、没有角色可登场是 16 船版本的老问题；少 2 张船换来 4 费 Luffy 和 Robin，第 2–3 回合有角色可下。</span><span class="en">14 ships, not 16: a hand of ships with no Characters was the 16-ship build's known problem; two fewer ships buy the 4-cost Luffy and Robin, so turns 2–3 always have a Character to play.</span></li>
       </ul>
     </div>
   </div>
 </div></section>
 
 <section class="block" id="plan"><div class="in">
-  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">起手与节奏</span><span class="en">Mulligan and turn plan</span></span></h2><p class="note"><span class="zh">以 A 为准的教练方案，还没实战验证</span><span class="en">Coach plan for list A, not yet tested by us</span></p></div>
+  <div class="sh"><h2><span class="e">GAME PLAN</span><span class="z"><span class="zh">起手与节奏</span><span class="en">Mulligan and turn plan</span></span></h2></div>
   <div class="cols" style="margin-bottom:28px">
-    <div><h3 style="margin-bottom:10px"><span class="zh">起手（重新抽取）</span><span class="en">Mulligan</span></h3>
+    <div><h3 style="margin-bottom:10px"><span class="zh">起手</span><span class="en">Mulligan</span></h3>
       <ul>
-        <li><span class="zh">留：至少 1 张船，加 1 张 Nami / Iceburg / Pudding。船是第 2 回合的引擎，也是 +3000 反击。</span><span class="en">Keep: at least one ship plus a Nami, Iceburg or Pudding. The ship is your turn-2 engine and a +3000 counter.</span></li>
-        <li><span class="zh">重新抽取：没有船、也没有 Nami / Iceburg 的手牌；或者 4 张以上都是船、没有任何角色卡。</span><span class="en">Mulligan: no ship and no Nami/Iceburg, or four-plus ships with no Characters.</span></li>
-        <li><span class="zh">对 B Buggy 后攻也可以留偏防守的手（2 张船 + Franky 6 费）。</span><span class="en">Going second into B Buggy, a defensive hand (two ships plus six-cost Franky) is fine.</span></li>
+        <li><span class="zh">留：1 张船 + Nami / Iceburg，或 1 张船 + 4 费 Luffy。</span><span class="en">Keep: a ship plus Nami or Iceburg, or a ship plus the 4-cost Luffy.</span></li>
+        <li><span class="zh">重抽：没有船也没有 Nami / Iceburg；或 4 张以上全是船。</span><span class="en">Mulligan: no ship and no Nami/Iceburg, or four-plus ships.</span></li>
       </ul></div>
-    <div><h3 style="margin-bottom:10px"><span class="zh">操作要点</span><span class="en">Key habits</span></h3>
+    <div><h3 style="margin-bottom:10px"><span class="zh">每回合都要做的</span><span class="en">Every turn</span></h3>
       <ul>
-        <li><span class="zh">先下 Pudding，再用领航卡咚!!-1，才能多拿 1 张咚!!。顺序反了就少 1 张。</span><span class="en">Play Pudding before the leader's DON −1, or you lose the extra DON.</span></li>
-                <li><span class="zh">手里留 1–2 张船当 +3000 反击，不要每回合都把船全下完。</span><span class="en">Keep one or two ships in hand as +3000 counters; don't dump every ship.</span></li>
-        <li><span class="zh">Zambai、Franky Family 要 KO 自己的船：优先 KO 已经用过、被置为休息状态的船。</span><span class="en">Zambai and Franky Family K.O. your own ship: pick one you've already rested for its ability.</span></li>
+        <li><span class="zh"><b>第一次能攻击就打领航卡。</b>这副牌赢在血差，前期不打血，后面手里的船再多也只是在防守。</span><span class="en"><b>Hit the leader from your first attack.</b> The deck wins on the life gap; without early damage, extra ships only defend.</span></li>
+        <li><span class="zh"><b>第 4 回合起，手里船 ≤2 张就不换。</b>场上已经有船，再放一张只是抽 1 张；留在手里是 +3000 反击，能保住一只角色。</span><span class="en"><b>From turn 4, keep ships in hand once you hold two or fewer.</b> With a ship already out, another only draws a card; in hand it is a +3000 counter that saves a Character.</span></li>
+        <li><span class="zh"><b>反击用来护角色。</b>角色被打掉，下回合就少一下攻击；领航卡吃一下只是少 1 血、还多 1 张手牌。</span><span class="en"><b>Counter to protect Characters.</b> A lost Character is one fewer attack next turn; a hit on the leader is 1 life and a card.</span></li>
+        <li><span class="zh">Mamaragan、Gum-Gum Giant 要在 Sanji &amp; Pudding 在场时用，才会补回咚!!（只在我方回合）。</span><span class="en">Use Mamaragan or Gum-Gum Giant with Sanji &amp; Pudding on board to get the DON back (your turn only).</span></li>
       </ul></div>
   </div>
   <ol class="turns">
-    <li><b>1<small>DON</small></b><span><span class="zh">Nami 找船或 Iceburg。</span><span class="en">Nami to find a ship or Iceburg.</span></span></li>
-    <li><b>2<small>DON</small></b><span><span class="zh">领航卡咚!!-1 → 5 费船登场：抽 1 张、补 1 张休息状态的咚!!。剩下 1 张活动状态的咚!!可以下 Nami。</span><span class="en">Leader DON −1 into a 5-cost ship: draw 1, add a rested DON. The remaining active DON can still play Nami.</span></span></li>
-    <li><b>3<small>DON</small></b><span><span class="zh">Pudding 登场，再用领航卡下船：船和 Pudding 各补 1 张，咚!!开始领先对手。</span><span class="en">Pudding, then the leader into a ship: both refund a DON and you pull ahead on DON.</span></span></li>
-    <li><b>4–5<small>DON</small></b><span><span class="zh">Zambai 或 Franky Family，KO 用过的船换【速攻】或 −3000。Zoro &amp; Sogeking 让 2 张咚!!置为活动状态。Mini-Merry 给全队附加咚!!。</span><span class="en">Zambai or Franky Family off a used ship for Rush or −3000. Zoro &amp; Sogeking refunds 2 DON. Mini-Merry spreads DON.</span></span></li>
-    <li><b>6<small>DON</small></b><span><span class="zh">Franky 6 费 → 免费下 Zoro &amp; Sogeking 或船，并将对手 1 张角色卡置为休息状态。对手咚!!有 5 张以上时 EB02-061 Luffy 有【速攻】。</span><span class="en">Six-cost Franky into a free Zoro &amp; Sogeking or ship, resting one of theirs. EB02-061 Luffy has Rush once they have 5+ DON.</span></span></li>
-    <li><b>8–10<small>DON</small></b><span><span class="zh">Shanks【速攻】将对手全场置为休息状态，2 张咚!!回到活动状态附加给攻击者冲斩杀。</span><span class="en">Shanks: Rush, rest their whole board, 2 DON back for the lethal push.</span></span></li>
+    <li><b>2<small>DON</small></b><span><span class="zh">（后攻第 1 回合）领航卡咚!!-1 放船：抽 1、补 1 张休息的咚!!。剩下的咚!!下 Nami 找船或 Iceburg。</span><span class="en">(Going second, turn 1) Leader DON −1 into a ship: draw 1, a rested DON back. Spend the rest on Nami for a ship or Iceburg.</span></span></li>
+    <li><b>4<small>DON</small></b><span><span class="zh">4 费 Luffy + 领航卡放船。对手下回合少 1 张活动的咚!!。领航卡带 2 张咚!! 7000 打血。</span><span class="en">4-cost Luffy plus a ship from the leader. The opponent starts next turn a DON short. Leader with 2 DON attacks face at 7000.</span></span></li>
+    <li><b>6<small>DON</small></b><span><span class="zh">Franky 6 费 → 免费登场 Zoro &amp; Sogeking（2 张咚!!回到活动状态），再把对手 1 个 6 费以下角色置为休息。多出来的 2 张咚!!给 Robin 或附加。</span><span class="en">Six-cost Franky into a free Zoro &amp; Sogeking (2 DON set active), resting one 6-or-less opponent. Spend the 2 refunded DON on Robin or attachments.</span></span></li>
+    <li><b>7–8<small>DON</small></b><span><span class="zh">Mamaragan 咚!!-2（抽 1，休息 1 个 5000 以下）+ Sanji &amp; Pudding 补回 1 张。场上 4–5 个攻击者，每下 7000 以上。</span><span class="en">Mamaragan for DON −2 (draw 1, rest a 5000-or-less) refunded by Sanji &amp; Pudding. Four or five attackers, each at 7000+.</span></span></li>
+    <li><b>9–10<small>DON</small></b><span><span class="zh">第二只 Franky 或 Zoro &amp; Sogeking 再锁一次，全员打领航卡。手里留 2 张船过对手回合。</span><span class="en">A second Franky or Zoro &amp; Sogeking to lock again, everyone attacks the leader. Keep two ships in hand for their turn.</span></span></li>
   </ol>
 </div></section>
 
 <section class="block" id="matchups"><div class="in">
-  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">对主流卡组</span><span class="en">Against the top decks</span></span></h2><p class="note"><span class="zh">天梯：MetaHub 11/15–12/01，GP Franky 视角。打法全部待补。</span><span class="en">Ladder: MetaHub 11/15–12/01, GP Franky side. All plans TBD.</span></p></div>
-  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/ST10-002.jpg" alt="" loading="lazy"></span><span>RP Luffy</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP13-001.jpg" alt="" loading="lazy"></span><span>RG Luffy</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP18-060.jpg" alt="" loading="lazy"></span><span>PK Gunko</span></button></div>
-<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score">63.1%</span></div>
-      <p><span class="zh">MetaHub 天梯 63.1%（1,481 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 63.1% (1,481 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">SKYE：先攻大优；后攻只要对手没有完美曲线也还行。</span><span class="en">SKYE: big favourite going first; fine going second unless they curve perfectly.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-2"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">39.7%</span></div>
-      <p><span class="zh">MetaHub 天梯 39.7%（1,901 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 39.7% (1,901 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">SKYE：我方先攻且有 Pudding 时很轻松；对手先攻时，只要对手 7 咚!!时没有 Shiki 也容易。</span><span class="en">SKYE: easy going first with Pudding; going second, easy as long as they don't have Shiki at 7 DON.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-3" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Luffy<small>ST10-002</small></span><span class="score">42.3%</span></div>
-      <p><span class="zh">MetaHub 天梯 42.3%（1,318 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 42.3% (1,318 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">SKYE 原话：对 RP Luffy「sucks」，是这副牌最大的弱点。</span><span class="en">SKYE says the deck "sucks vs RP"; it is the biggest weakness.</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-4" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score">49.9%</span></div>
-      <p><span class="zh">MetaHub 天梯 49.9%（1,007 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 49.9% (1,007 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-5" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">50.6%</span></div>
-      <p><span class="zh">MetaHub 天梯 50.6%（1,034 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 50.6% (1,034 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-6" style="--c1:var(--l-red);--c2:var(--l-green)"><div class="top"><span class="nm">RG Luffy<small>OP13-001</small></span><span class="score">43.0%</span></div>
-      <p><span class="zh">MetaHub 天梯 43.0%（677 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 43.0% (677 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
-<article class="mu tabp" id="mu-7" style="--c1:var(--l-purple);--c2:var(--l-black)"><div class="top"><span class="nm">PK Gunko<small>OP18-060</small></span><span class="score">48.0%</span></div>
-      <p><span class="zh">MetaHub 天梯 48.0%（1,928 局，GP Franky 视角，11/15–12/01）。</span><span class="en">MetaHub ladder 48.0% (1,928 games, GP Franky side, 11/15–12/01).</span></p><p><span class="zh">对局细节待补。GP Franky 版本刚成熟，各卡组对它的打法还在变，1–2 周后按新数据重写。</span><span class="en">Matchup details to be rewritten. The GP Franky build has just settled and other decks are still adapting; we will rewrite this in 1–2 weeks from new results.</span></p></article>
+  <div class="sh"><h2><span class="e">MATCHUPS</span><span class="z"><span class="zh">各对局怎么打</span><span class="en">How to play each matchup</span></span></h2><p class="note"><span class="zh">胜率：METAHUB 天梯 11/22–12/06，GP Franky 视角。200 局以下不写。</span><span class="en">Rates: METAHUB ladder 11/22–12/06, GP Franky side. Under 200 games shown as —.</span></p></div>
+  <div class="mus otabs"><div class="avtabs" role="tablist"><button type="button" role="tab" data-t="mu-1"><span class="avi"><img src="../../cards/OP17-039.jpg" alt="" loading="lazy"></span><span>B Rocks</span></button><button type="button" role="tab" data-t="mu-2"><span class="avi"><img src="../../cards/OP10-003.jpg" alt="" loading="lazy"></span><span>RP Sugar</span></button><button type="button" role="tab" data-t="mu-3"><span class="avi"><img src="../../cards/OP09-042.jpg" alt="" loading="lazy"></span><span>B Buggy</span></button><button type="button" role="tab" data-t="mu-4"><span class="avi"><img src="../../cards/OP18-021.jpg" alt="" loading="lazy"></span><span>GP Franky</span></button><button type="button" role="tab" data-t="mu-5"><span class="avi"><img src="../../cards/OP15-058.jpg" alt="" loading="lazy"></span><span>P Enel</span></button><button type="button" role="tab" data-t="mu-6"><span class="avi"><img src="../../cards/OP18-079.jpg" alt="" loading="lazy"></span><span>BY Spandam</span></button><button type="button" role="tab" data-t="mu-7"><span class="avi"><img src="../../cards/OP05-098.jpg" alt="" loading="lazy"></span><span>Y Enel</span></button><button type="button" role="tab" data-t="mu-8"><span class="avi"><img src="../../cards/OP14-001.jpg" alt="" loading="lazy"></span><span>R Law</span></button></div>
+<article class="mu tabp" id="mu-1"><div class="top"><span class="nm">B Rocks<small>OP17-039</small></span><span class="score">40.4%</span></div>
+      <p class="mdata"><span class="zh">天梯 2,691 局（METAHUB 11/22–12/06）。</span><span class="en">2,691 ladder games (METAHUB 11/22–12/06).</span></p>
+      <p class="mfs"><span class="zh"><b>选后攻</b>：先攻 38%，后攻 43%。</span><span class="en"><b>Go second</b>: 38% first, 43% second.</span></p>
+      <h4 class="mh"><span class="zh">它怎么防守</span><span class="en">How it defends</span></h4>
+      <ul class="mul">
+        <li><span class="zh">Rocks 的角色几乎都没有反击值，手里再多牌，能挡的只有事件 Rocks Pirates / There's No Authority…（各 +2000）、Linlin（+1000），以及 Newgate：领航卡被攻击时废弃 1 张 +3000，每回合 1 次。</span><span class="en">Almost no Rocks Character has a Counter. However big the hand, the defence is the events Rocks Pirates / There's No Authority… (+2000 each), Linlin (+1000) and Newgate: +3000 to the leader for a discard, once per turn.</span></li>
+        <li><span class="zh">所以别数它的手牌，数它用掉了几张事件。领航卡 7000 打 5000，它要交 2 张事件或 Newgate 才挡得住。</span><span class="en">So count events used, not cards in hand. A 7000 hit on its 5000 leader needs two events or Newgate to stop.</span></li>
+      </ul>
+      <h4 class="mh"><span class="zh">怎么赢</span><span class="en">How to win</span></h4>
+      <ul class="mul">
+        <li><span class="zh"><b>先吃掉 Newgate。</b>每回合第一下打领航卡用最小的攻击手（6000–7000），逼它用 Newgate，后面的 8000–9000 才是它要用事件挡的。</span><span class="en"><b>Draw out Newgate first.</b> Open each turn on the leader with your smallest attacker (6000–7000) so Newgate is spent; your 8000–9000 hits then cost it events.</span></li>
+        <li><span class="zh"><b>Zoro &amp; Sogeking 锁 Newgate。</b>「直到对方下回合结束不能置为休息」，Newgate 就不能攻击。区域赛决赛里 Franky 每回合锁 Newgate，它整场没攻击过。</span><span class="en"><b>Lock Newgate with Zoro &amp; Sogeking.</b> "Can't be rested through their next turn" means it can't attack. In a regional final the Franky player locked Newgate every turn and it never attacked.</span></li>
+        <li><span class="zh"><b>不要用 Franky 6 费把 Captain John 置为休息。</b>John 是休息状态时，你只能攻击 John。John 横着时，第一下就用 8000 以上打 John（它会 +2000），清掉再打领航卡。</span><span class="en"><b>Don't rest Captain John with six-cost Franky.</b> While John is rested you can only attack John. If it is rested, hit it first with 8000+ (it will add 2000), then go face.</span></li>
+        <li><span class="zh"><b>不要跟 Shiki 换攻击。</b>Shiki 7 费 9000，Franky、Zoro &amp; Sogeking 都管不到（6 费以下），打它只会被事件挡。手里留 1 张船，Shiki 打你角色（−3000）时用 +3000 保住。</span><span class="en"><b>Don't trade attacks into Shiki.</b> At 7 cost and 9000 it is out of Franky and Zoro &amp; Sogeking's range (6 or less), and events save it. Keep a ship to answer its −3000 attack on your Character.</span></li>
+        <li><span class="zh"><b>4 费 Luffy 放在它 7 咚!!的前一回合</b>（你后攻第 3 回合）。它 7 咚!!的回合少 1 张活动咚!!，Shiki 晚一回合。</span><span class="en"><b>Play the 4-cost Luffy the turn before its 7 DON</b> (your turn 3 going second). It starts that turn a DON short and Shiki comes a turn later.</span></li>
+        <li><span class="zh">它 10 咚!!时 Xebec（OP17-118）会再带 2 张 Rocks 卡（合计 9 费以下）登场。在那之前把它打到 2 血以下；Gloriosa、Rocks Pirates 的回手 / 放卡组底，用 Robin 挡。</span><span class="en">At 10 DON, Xebec (OP17-118) brings two more Rocks cards (total cost 9 or less). Have it at 2 life or less by then; Robin answers Gloriosa and Rocks Pirates removal.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-2" style="--c1:var(--l-red);--c2:var(--l-purple)"><div class="top"><span class="nm">RP Sugar<small>OP10-003</small></span><span class="score na">—</span></div>
+      <p class="mdata"><span class="zh">天梯只有 180 局，不写胜率。打法来自卡效原文和工作室的对局复盘。</span><span class="en">Only 180 ladder games, so no rate. The plan comes from card text and our own reviews.</span></p>
+      <p class="mfs"><span class="zh">后攻不吃亏，可以选后攻。</span><span class="en">Going second costs nothing here; take it.</span></p>
+      <h4 class="mh"><span class="zh">它怎么防守</span><span class="en">How it defends</span></h4>
+      <ul class="mul">
+        <li><span class="zh">Sugar 手牌一直有 7–8 张，打不空。单张反击能挡的上限（对 5000 领航卡）：EB05-040 6000、Divine Departure 7000、Bullet String 8000、Ten-Layer Igloo 9000。打 10000 它就要交 2 张。</span><span class="en">Sugar holds 7–8 cards all game; you won't empty it. One counter stops at most (on its 5000 leader): EB05-040 6000, Divine Departure 7000, Bullet String 8000, Ten-Layer Igloo 9000. At 10000 it needs two.</span></li>
+        <li><span class="zh">9 成的 Sugar 带 Trebol（我方回合 8000【防御】）。Zoro &amp; Sogeking 让它不能置为休息、Franky 6 费把它置为休息，它就挡不了。</span><span class="en">Nine in ten Sugar lists run Trebol (an 8000 Blocker on your turn). Zoro &amp; Sogeking ("can't be rested") or six-cost Franky (rest it) stops it blocking.</span></li>
+      </ul>
+      <h4 class="mh"><span class="zh">怎么赢</span><span class="en">How to win</span></h4>
+      <ul class="mul">
+        <li><span class="zh"><b>构筑不用改。</b>加 Shanks、SEC Luffy 都没有变好；前期铺场的 4 费比后期多一只大怪重要。</span><span class="en"><b>Don't change the list.</b> Adding Shanks or SEC Luffy doesn't help; early 4-drops matter more than one more big body.</span></li>
+        <li><span class="zh"><b>第一次能攻击就打血</b>（先攻第 2 回合、后攻第 1 回合起），领航卡带 2 张咚!! 7000。</span><span class="en"><b>Hit face from your first attack</b> (turn 2 going first, turn 1 going second), leader at 7000 with 2 DON.</span></li>
+        <li><span class="zh"><b>不要先打 Sugar 的角色。</b>它的角色会再来，血不会。只在保护自己角色、或清掉 Rosinante 这种会滚资源的角色时才打角色。</span><span class="en"><b>Don't hit Sugar's Characters first.</b> They come back; life doesn't. Only hit a Character to protect your own or to clear an engine like Rosinante.</span></li>
+        <li><span class="zh"><b>护角色、留船。</b>第 4 回合起手里船 ≤2 张就不换，留着 +3000 保角色。Sugar 会在自己回合打你休息的角色，角色死了下回合就少一下。</span><span class="en"><b>Protect Characters, keep ships.</b> From turn 4 keep ships in hand once you hold two or fewer. Sugar attacks your rested Characters on its turn, and each one lost is an attack gone.</span></li>
+        <li><span class="zh">第 4 回合场上要有 4 只，第 5–6 回合每回合 4 下打领航卡、每下 7000 以上：每一下都逼它交一张高额反击。</span><span class="en">Four Characters by turn 4, then four hits on the leader on turns 5–6, each 7000+: every hit costs it a big counter.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-3"><div class="top"><span class="nm">B Buggy<small>OP09-042</small></span><span class="score">64.1%</span></div>
+      <p class="mdata"><span class="zh">天梯 2,000 局。</span><span class="en">2,000 ladder games.</span></p>
+      <p class="mfs"><span class="zh">先后都好打：先攻 59%，后攻 67%。</span><span class="en">Good either way: 59% first, 67% second.</span></p>
+      <ul class="mul">
+        <li><span class="zh"><b>4 费 Luffy 卡它 5 咚!!的回合。</b>Buggy 领航卡要把 5 张咚!!置为休息才能从手牌登场 Alvida。你后攻第 2 回合（4 咚!!）下 4 费 Luffy，它先攻第 3 回合 5 咚!!只剩 4 张活动，那回合开不了领航卡。</span><span class="en"><b>Use the 4-cost Luffy on its 5-DON turn.</b> Buggy's leader rests 5 DON to play Alvida from hand. Play Luffy on your turn 2 going second (4 DON): on its turn 3 it has only 4 active DON and can't use the leader.</span></li>
+        <li><span class="zh"><b>先清 Mr.3（Galdino）。</b>它是 Buggy 找 Alvida 的牌，6 咚!!时 Franky → Zoro &amp; Sogeking 锁住它再打掉。</span><span class="en"><b>Remove Mr.3 (Galdino) early.</b> It finds Alvida. At 6 DON, Franky into Zoro &amp; Sogeking locks it and you knock it out.</span></li>
+        <li><span class="zh"><b>Mihawk 不要打，锁住。</b>Mihawk 是 7000【防御】：Franky 6 费把它置为休息、或 Zoro &amp; Sogeking 让它不能置为休息，它就挡不了，然后全员打领航卡。</span><span class="en"><b>Lock Mihawk, don't attack it.</b> It is a 7000 Blocker: rest it with six-cost Franky or lock it with Zoro &amp; Sogeking so it can't block, then everyone goes face.</span></li>
+        <li><span class="zh">10 费 Buggy（OP09-051）【登场时】把你 1 个角色放卡组底；Robin 能改为把自己置为休息。Alvida（EB05-021）攻击时会无效你 1 个角色的效果，Zoro &amp; Sogeking 的锁要在 Alvida 攻击前就已经生效。</span><span class="en">The 10-cost Buggy (OP09-051) bottom-decks one of your Characters on play; Robin can rest instead. Alvida (EB05-021) negates one of your Characters' effects when it attacks.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-4" style="--c1:var(--l-green);--c2:var(--l-purple)"><div class="top"><span class="nm">GP Franky<small>OP18-021</small></span><span class="score">50.0%</span></div>
+      <p class="mdata"><span class="zh">同门，天梯 2,330 局。</span><span class="en">Mirror, 2,330 ladder games.</span></p>
+      <p class="mfs"><span class="zh"><b>选后攻</b>：先攻 43%，后攻 57%。</span><span class="en"><b>Go second</b>: 43% first, 57% second.</span></p>
+      <ul class="mul">
+        <li><span class="zh"><b>算对面手里的船。</b>每张船 +3000。对面领航卡有 Shark Submerge 3 时，你攻击它会先 +1000（6000）：7000 的攻击要它交 1 张船，10000 要交 2 张。最后一回合就按「对面每张手牌都是 3000」算够不够。</span><span class="en"><b>Count ships in their hand.</b> Each is +3000. With Shark Submerge 3 their leader becomes 6000 when attacked: a 7000 hit costs one ship, 10000 costs two. On the lethal turn, assume every card in their hand is 3000.</span></li>
+        <li><span class="zh"><b>4 费 Luffy 越早越好。</b>条件是对手场上咚!! 7 张以下；对面也在靠船加咚!!，到 8 张就不能用了。</span><span class="en"><b>Play the 4-cost Luffy early.</b> It needs the opponent at 7 DON or less; they ramp with ships too, and at 8 it stops working.</span></li>
+        <li><span class="zh"><b>锁对面的 6 费 Franky。</b>Zoro &amp; Sogeking 让它不能置为休息（不能攻击）；你的 Franky 6 费置为休息的目标也优先选它或对面的 Zoro &amp; Sogeking。</span><span class="en"><b>Lock their six-cost Franky.</b> Zoro &amp; Sogeking stops it resting (attacking); point your own Franky's rest at it or at their Zoro &amp; Sogeking.</span></li>
+        <li><span class="zh">Mamaragan 只能休息 5000 以下的角色，对 Franky 镜像主要是抽牌 + 咚!!-2 配 Sanji &amp; Pudding。</span><span class="en">Mamaragan only rests 5000-or-less Characters; in the mirror it is mostly a draw plus DON −2 for Sanji &amp; Pudding.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-5" style="--c1:var(--l-purple)"><div class="top"><span class="nm">P Enel<small>OP15-058</small></span><span class="score">50.6%</span></div>
+      <p class="mdata"><span class="zh">天梯 1,400 局。东京 CS Day1 半决赛（官方直播）是这个对局，GP Franky 赢。</span><span class="en">1,400 ladder games. The Tokyo CS Day 1 semi-final (official stream) was this matchup; GP Franky won.</span></p>
+      <p class="mfs"><span class="zh"><b>这个对局选先攻</b>：先攻 53%，后攻 49%。</span><span class="en"><b>Go first here</b>: 53% first, 49% second.</span></p>
+      <ul class="mul">
+        <li><span class="zh"><b>4 费 Luffy 每回合都中。</b>P Enel 的咚!!卡组只有 6 张，永远在 7 张以下。拍下去它下回合就少 1 张活动的咚!!。</span><span class="en"><b>The 4-cost Luffy always works.</b> P Enel has only 6 DON, never more than 7, so every Luffy costs it an active DON next turn.</span></li>
+        <li><span class="zh"><b>SEC Enel 登场那回合就锁。</b>Zoro &amp; Sogeking 和 Franky 6 费都只打 6 费以下，SEC Enel 正好 6 费；它留 1 张咚!!用 Varie 把费用 +2 到 8，就锁不到了。看到它留了咚!!，先逼它用掉再锁。</span><span class="en"><b>Lock SEC Enel the turn it lands.</b> Zoro &amp; Sogeking and six-cost Franky reach cost 6 or less, which SEC Enel is; with a DON left for Varie it becomes cost 8 and escapes. If it holds a DON, make it spend it first.</span></li>
+        <li><span class="zh"><b>6 费 Franky 会被拆。</b>P Enel 用 Gamma Knife −5000 再接 Mamaragan（5000 以下休息）处理 7000 的 Franky。Franky 的价值在【登场时】，登场就算赚到。</span><span class="en"><b>Your six-cost Franky will get answered.</b> Gamma Knife (−5000) into Mamaragan (rest 5000 or less) handles it. Its value is on play, so it has already paid off.</span></li>
+        <li><span class="zh"><b>拖到后期你占优。</b>半决赛里 Franky 0 血，最后一回合用手里的船 + Gum-Gum Giant 挡下 17000 的领航卡。Iceburg 一次拿 2 张船，后期手里的船越多越打不穿。</span><span class="en"><b>The long game favours you.</b> In the semi-final Franky was at 0 life and blocked a 17000 leader attack with ships and Gum-Gum Giant. Iceburg finds two ships at a time; the more ships late, the harder you are to finish.</span></li>
+        <li><span class="zh">这个对局很长，比赛有时间限制：时间到后再打几回合，然后比血、再比卡组剩余张数。</span><span class="en">This matchup runs long. At time, a few extra turns are played, then life, then cards left in deck decide it.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-6" style="--c1:var(--l-black);--c2:var(--l-yellow)"><div class="top"><span class="nm">BY Spandam<small>OP18-079</small></span><span class="score">33.8%</span></div>
+      <p class="mdata"><span class="zh">天梯 1,475 局，GP Franky 最难的对局。</span><span class="en">1,475 ladder games; GP Franky's worst matchup.</span></p>
+      <p class="mfs"><span class="zh"><b>一定选后攻</b>：先攻 28%，后攻 41%。</span><span class="en"><b>Always go second</b>: 28% first, 41% second.</span></p>
+      <h4 class="mh"><span class="zh">它怎么赢</span><span class="en">How it wins</span></h4>
+      <ul class="mul">
+        <li><span class="zh">领航卡每回合 2 张咚!! + 领航卡休息回 1 血，Kalifa / Kaku 再把 1 张 CP 卡放进生命：一回合 +2 血。它的触发器（Kaku / Jabra / Lucci）把你 1 个 8 费以下角色放卡组底，GP Franky 的角色全在范围内。10 咚!!用 Buster Call 清场。</span><span class="en">Its leader rests 2 DON and itself to gain 1 life, and Kalifa / Kaku put a CP card into life: +2 life a turn. Its Triggers (Kaku / Jabra / Lucci) bottom-deck a Character of cost 8 or less, which is every GP Franky Character. At 10 DON, Buster Call wipes the board.</span></li>
+      </ul>
+      <h4 class="mh"><span class="zh">怎么打</span><span class="en">How to play it</span></h4>
+      <ul class="mul">
+        <li><span class="zh"><b>角色先打，领航卡最后打。</b>触发器大多只能指定角色；角色都打完了，翻出来的触发器送走的是已经攻击过的角色。</span><span class="en"><b>Characters attack first, the leader last.</b> Most Triggers only hit Characters; once they have all attacked, a Trigger only removes one that already swung.</span></li>
+        <li><span class="zh"><b>每回合至少打进 3 血才追得上。</b>它一回合回 2 血。从第一次能攻击就打血，在它 10 咚!!（后攻时是它第 6 回合）之前打完。</span><span class="en"><b>Land at least 3 hits a turn to keep up</b>; it gains 2 a turn. Hit face from your first attack and finish before its 10 DON (its turn 6 when you go second).</span></li>
+        <li><span class="zh"><b>4 费 Luffy 拖它的回血。</b>回血要 2 张咚!!，它少 1 张活动咚!!，就要在回血和出牌之间选一个。</span><span class="en"><b>The 4-cost Luffy slows the healing.</b> Healing costs 2 DON; a DON short, it has to choose between healing and developing.</span></li>
+        <li><span class="zh">Robin 只在对方回合生效：挡得住 Buster Call，挡不住你攻击时翻出来的触发器。</span><span class="en">Robin works only on the opponent's turn: it answers Buster Call, not the Triggers flipped during your attacks.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-7" style="--c1:var(--l-yellow)"><div class="top"><span class="nm">Y Enel<small>OP05-098</small></span><span class="score na">—</span></div>
+      <p class="mdata"><span class="zh">天梯样本太少，不写胜率。打法按领航卡原文算。</span><span class="en">Too few ladder games for a rate. The plan follows the leader text.</span></p>
+      <p class="mfs"></p>
+      <ul class="mul">
+        <li><span class="zh"><b>斩杀要「血 + 2」下。</b>Y Enel 领航卡：对方回合中生命第一次变成 0 时，从卡组顶补 1 张生命。它开你的回合时有 N 血，你要打进 N + 2 下才赢。</span><span class="en"><b>Lethal takes life + 2 hits.</b> The Y Enel leader adds a Life card the first time its life hits 0 on your turn. If it starts your turn at N life, you need N + 2 hits.</span></li>
+        <li><span class="zh"><b>做不到 N + 2，就打 N + 1 下。</b>补血是每回合 1 次：同一回合打到 0、补 1、再打到 0，它就以 0 血过回合，下回合只要打进 1 下。</span><span class="en"><b>If you can't reach N + 2, land N + 1.</b> The refill is once per turn: 0, refill, 0 again leaves it at 0 life, and next turn one hit wins.</span></li>
+        <li><span class="zh">多出来的攻击靠 Thousand Sunny（咚!!-2，让 7000 以下的 Straw Hat Crew 角色回到活动状态）。White Hobby Horse 1 给的是【速攻：角色】，打不了领航卡，不要算进斩杀。</span><span class="en">Extra attacks come from Thousand Sunny (DON −2, stand a 7000-or-less Straw Hat Crew Character). White Hobby Horse 1 only grants Rush: Character, which can't hit the leader, so don't count it for lethal.</span></li>
+      </ul>
+</article>
+<article class="mu tabp" id="mu-8" style="--c1:var(--l-red)"><div class="top"><span class="nm">R Law<small>OP14-001</small></span><span class="score">53.1%</span></div>
+      <p class="mdata"><span class="zh">天梯 1,545 局。马来西亚 Coliseum 第 9 轮的录像是这个对局，GP Franky 赢。</span><span class="en">1,545 ladder games. Malaysia Coliseum round 9 was this matchup on video; GP Franky won.</span></p>
+      <p class="mfs"><span class="zh">选后攻：先攻 48%，后攻 55%。</span><span class="en">Go second: 48% first, 55% second.</span></p>
+      <ul class="mul">
+        <li><span class="zh"><b>先清它的小怪。</b>R Law 领航卡会把场上的小角色换成大攻击手，留着的 1–2 费后面都会变成 7000 以上。</span><span class="en"><b>Clear its small Characters first.</b> The R Law leader swaps small bodies into big attackers; every 1–2 cost left now is a 7000+ later.</span></li>
+        <li><span class="zh">6 咚!!时 Franky → Zoro &amp; Sogeking 锁它的 Bonney，Franky 再把一个小怪置为休息；中盘用 The Franky Family −3000 补刀。</span><span class="en">At 6 DON, Franky into Zoro &amp; Sogeking locks Bonney and rests a small one; in midgame The Franky Family's −3000 finishes a body.</span></li>
+        <li><span class="zh">它的大回合（9 费 Law + Zoro）前，手里留【防御】和船。录像里 Franky 0 血后靠两个【防御】+ Gum-Gum Giant + 手里的船挡住，再用 Mini-Merry 分咚!!多次 7000 攻击反杀。</span><span class="en">Before its big turn (9-cost Law + Zoro), hold Blockers and ships. On the video Franky survived at 0 life with two Blockers, Gum-Gum Giant and ships, then won with several 7000 hits off Mini-Merry.</span></li>
+      </ul>
+</article>
   </div>
+  <details class="nbfold" style="margin-top:22px"><summary><span class="zh">其他对局的天梯数据</span><span class="en">Ladder numbers for other matchups</span></summary>
+  <div class="tbl" style="margin-top:12px"><table>
+    <thead><tr><th><span class="zh">对手</span><span class="en">OPPONENT</span></th><th><span class="zh">胜率</span><span class="en">WIN</span></th><th><span class="zh">局数</span><span class="en">GAMES</span></th><th><span class="zh">先攻</span><span class="en">1ST</span></th><th><span class="zh">后攻</span><span class="en">2ND</span></th></tr></thead>
+    <tbody>
+      <tr><td>RP Luffy <span class="small">ST10-002</span></td><td class="n">43.3%</td><td class="n">1,782</td><td class="n">42%</td><td class="n">44%</td></tr>
+      <tr><td>PK Gunko <span class="small">OP18-060</span></td><td class="n">50.1%</td><td class="n">2,427</td><td class="n">44%</td><td class="n">56%</td></tr>
+      <tr><td>GY Robin <span class="small">EB05-010</span></td><td class="n">51.2%</td><td class="n">1,069</td><td class="n">44%</td><td class="n">56%</td></tr>
+      <tr><td>RG Luffy <span class="small">OP13-001</span></td><td class="n">44.3%</td><td class="n">833</td><td class="n">39%</td><td class="n">48%</td></tr>
+      <tr><td>RK Sabo <span class="small">OP13-004</span></td><td class="n">40.0%</td><td class="n">787</td><td class="n">34%</td><td class="n">45%</td></tr>
+      <tr><td>G Luffy <span class="small">OP18-022</span></td><td class="n">47.4%</td><td class="n">726</td><td class="n">42%</td><td class="n">55%</td></tr>
+      <tr><td>B Ms. All Sunday <span class="small">OP18-041</span></td><td class="n">36.1%</td><td class="n">631</td><td class="n">36%</td><td class="n">36%</td></tr>
+      <tr><td>RG Luffy &amp; Ace <span class="small">ST30-001</span></td><td class="n">37.2%</td><td class="n">541</td><td class="n">30%</td><td class="n">44%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px"><span class="zh">RP Luffy、RK Sabo、B Ms. All Sunday、RG Luffy &amp; Ace 都是 40% 上下的难打对局；除了 B Ms. All Sunday，都是后攻好一些。</span><span class="en">RP Luffy, RK Sabo, B Ms. All Sunday and RG Luffy &amp; Ace are all near 40%; all but B Ms. All Sunday are better going second.</span></p>
+  </details>
 </div></section>
 
 </main>
@@ -714,16 +901,17 @@ html[lang="en"] #vsmeta .zh,html:not([lang="en"]) #vsmeta .en{display:none!impor
   <div class="in">
     <div><h3>SOURCES<span><span class="zh">资料来源</span><span class="en">Where this came from</span></span></h3>
       <ul>
-        <li><span class="zh">X 搜索（11/30）：SKYE_TCG 的帖子和回复、马来西亚与香港 Coliseum 战报、Alicante 地区赛前 32 统计。牌表：BANDAI TCG+ 截图、Egman 牌表库、onepiecetopdecks。</span><span class="en">X searches on 11/30: SKYE_TCG's posts and replies, Malaysia and Hong Kong Coliseum reports, the Alicante top-32 breakdown. Lists: BANDAI TCG+ screenshot, Egman's decklist site, onepiecetopdecks.</span></li>
-        <li><span class="zh">卡效：工作室卡片资料库英文原文，并对照官网卡图。术语按官方中文综合规则。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Card text: the studio card database, checked against official card images at asia-en.onepiece-cardgame.com (parallel art where available).</span></li>
+        <li><span class="zh">天梯：METAHUB（optcgwebsim.com）11/22–12/06。牌表与成绩：Egman 牌表库、onepiecetopdecks（BANDAI TCG+ 官方牌表），秋叶原 Flagship 冠军表。</span><span class="en">Ladder: METAHUB (optcgwebsim.com) 11/22–12/06. Lists and results: Egman, onepiecetopdecks (official BANDAI TCG+ lists), the Akihabara Flagship winners list.</span></li>
+        <li><span class="zh">录像：东京 CS Day1 半决赛（ONE PIECE 卡牌游戏官方频道）、Mr. Pow 的区域赛决赛讲解、马来西亚 Coliseum 第 9 轮。</span><span class="en">Video: Tokyo CS Day 1 semi-final (official ONE PIECE CARD GAME channel), Mr. Pow's regional-final breakdown, Malaysia Coliseum round 9.</span></li>
+        <li><span class="zh">卡效：工作室卡片资料库英文原文，对照官网卡图。卡图来自 asia-en.onepiece-cardgame.com（异画优先）。</span><span class="en">Card text: the studio card database, checked against official card images at asia-en.onepiece-cardgame.com (parallel art where available).</span></li>
       </ul></div>
     <div><h3>LIMITS<span><span class="zh">限制</span><span class="en">Caveats</span></span></h3>
       <ul>
-        <li><span class="zh">只采用 11/28 之后的比赛。欧洲是英文版环境，仅作参考。打法还要实战验证。</span><span class="en">Only events after 11/28 count. Europe uses the English card pool and is reference only. Plans still need testing.</span></li>
-        <li><span class="zh">马来西亚两位 GP Franky 玩家没有公开牌表；SKYE 没写是香港还是马来西亚的 Coliseum。</span><span class="en">The two Malaysian GP Franky players posted no lists; SKYE didn't say whether his Coliseum was Hong Kong or Malaysia.</span></li>
+        <li><span class="zh">只采用 11/28 禁卡表之后的比赛与天梯。</span><span class="en">Only events and ladder games after the 11/28 ban list.</span></li>
+        <li><span class="zh">RP Sugar、Y Enel 天梯局数不够，那两页只写卡效能推出来的打法。</span><span class="en">RP Sugar and Y Enel have too few ladder games; those tabs only cover what follows from card text.</span></li>
       </ul></div>
   </div>
-  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
+  <div class="fine"><div class="in"><span class="zh">北海工作室 · 2026.11.30 · 更新 2026.12.07 · 本页为个人研究整理，非官方页面。卡图版权归原权利人所有。</span><span class="en">NORTH BLUE STUDIO · 2026.11.30 · updated 2026.12.07 · A personal research page, not an official site. Card images belong to their rights holders.</span></div></div>
 </footer>
 
 <div id="lb" hidden><div class="barx"><span id="lb-t"></span><button id="lb-x" type="button"></button></div><div class="scroll"><div><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div></div></div>
