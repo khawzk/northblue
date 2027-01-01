@@ -1,0 +1,11 @@
+{
+ "metahub": "op18",
+ "format_start": "2026-11-28",
+ "topdecks_url": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+ "topdecks_from": "2026-12-26",
+ "half_life": 7,
+ "cap_k": 10,
+ "weights": [0.7, 0.2, 0.1],
+ "extra_copies": 0.25,
+ "points": {"col": {"1": 15, "4": 6, "8": 3, "16": 1.5}, "reg": {"1": 10, "2": 6, "4": 3, "8": 1.5}}
+}
