@@ -51,6 +51,10 @@ ONE PIECE 及相关名称、角色和卡图的版权归 ©尾田荣一郎／集�
 
 ## 更新方式
 
+**每天自动更新（不用人动手）：** GitHub Actions（`.github/workflows/daily.yml`）每天早上跑 `scripts/daily/update.py`，抓公开数据、重算牌表与指数（`lists/op18/`）、各攻略的 VS META 格子和首页排序，检查通过才发布；没有新数据就不提交。数据放在 `data/`，格式见 [data/README.md](data/README.md)。这些自动生成的部分不要手改 HTML，改 `data/` 或 `scripts/daily/`。
+
+**攻略文字等其余内容：**
+
 研究有新成果（新比赛牌表、新禁限卡表、新攻略）时更新对应页面，推送前跑：
 
 ```
